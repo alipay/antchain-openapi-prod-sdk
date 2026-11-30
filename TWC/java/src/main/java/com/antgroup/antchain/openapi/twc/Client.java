@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.13.36"),
+                    new TeaPair("sdk_version", "1.13.37"),
                     new TeaPair("_prod_code", "TWC"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -8000,5 +8000,341 @@ public class Client {
     public QueryContractCompanyfourmetacheckResponse queryContractCompanyfourmetacheckEx(QueryContractCompanyfourmetacheckRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "twc.notary.contract.companyfourmetacheck.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryContractCompanyfourmetacheckResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）</p>
+     */
+    public CreateAuthResponse createAuth(CreateAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）</p>
+     */
+    public CreateAuthResponse createAuthEx(CreateAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.auth.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权状态查询
+     * Summary: 静默授权状态查询</p>
+     */
+    public QueryAuthResponse queryAuth(QueryAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权状态查询
+     * Summary: 静默授权状态查询</p>
+     */
+    public QueryAuthResponse queryAuthEx(QueryAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.auth.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起</p>
+     */
+    public InitRealnameResponse initRealname(InitRealnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.initRealnameEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起</p>
+     */
+    public InitRealnameResponse initRealnameEx(InitRealnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.realname.init", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new InitRealnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 实名认证状态查询
+     * Summary: 实名认证状态查询</p>
+     */
+    public QueryRealnameResponse queryRealname(QueryRealnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryRealnameEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 实名认证状态查询
+     * Summary: 实名认证状态查询</p>
+     */
+    public QueryRealnameResponse queryRealnameEx(QueryRealnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.realname.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryRealnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取</p>
+     */
+    public UploadFileResponse uploadFile(UploadFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.uploadFileEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取</p>
+     */
+    public UploadFileResponse uploadFileEx(UploadFileRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.file.upload", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UploadFileResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 盖章授权书提交
+     * Summary: 盖章授权书提交</p>
+     */
+    public CommitFileResponse commitFile(CommitFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.commitFileEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 盖章授权书提交
+     * Summary: 盖章授权书提交</p>
+     */
+    public CommitFileResponse commitFileEx(CommitFileRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.file.commit", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CommitFileResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询</p>
+     */
+    public QueryCaResponse queryCa(QueryCaRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryCaEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询</p>
+     */
+    public QueryCaResponse queryCaEx(QueryCaRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.ca.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryCaResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号</p>
+     */
+    public CreateAccountResponse createAccount(CreateAccountRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createAccountEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号</p>
+     */
+    public CreateAccountResponse createAccountEx(CreateAccountRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.account.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateAccountResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）</p>
+     */
+    public CreateSilentauthAuthResponse createSilentauthAuth(CreateSilentauthAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSilentauthAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）</p>
+     */
+    public CreateSilentauthAuthResponse createSilentauthAuthEx(CreateSilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.auth.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateSilentauthAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权状态查询
+     * Summary: 静默授权状态查询</p>
+     */
+    public QuerySilentauthAuthResponse querySilentauthAuth(QuerySilentauthAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.querySilentauthAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权状态查询
+     * Summary: 静默授权状态查询</p>
+     */
+    public QuerySilentauthAuthResponse querySilentauthAuthEx(QuerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.auth.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QuerySilentauthAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起</p>
+     */
+    public InitSilentauthRealnameResponse initSilentauthRealname(InitSilentauthRealnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.initSilentauthRealnameEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起</p>
+     */
+    public InitSilentauthRealnameResponse initSilentauthRealnameEx(InitSilentauthRealnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.realname.init", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new InitSilentauthRealnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 实名认证状态查询
+     * Summary: 实名认证状态查询</p>
+     */
+    public QuerySilentauthRealnameResponse querySilentauthRealname(QuerySilentauthRealnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.querySilentauthRealnameEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 实名认证状态查询
+     * Summary: 实名认证状态查询</p>
+     */
+    public QuerySilentauthRealnameResponse querySilentauthRealnameEx(QuerySilentauthRealnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.realname.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QuerySilentauthRealnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取</p>
+     */
+    public UploadSilentauthFileResponse uploadSilentauthFile(UploadSilentauthFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.uploadSilentauthFileEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取</p>
+     */
+    public UploadSilentauthFileResponse uploadSilentauthFileEx(UploadSilentauthFileRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.file.upload", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UploadSilentauthFileResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 盖章授权书提交
+     * Summary: 盖章授权书提交</p>
+     */
+    public CommitSilentauthFileResponse commitSilentauthFile(CommitSilentauthFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.commitSilentauthFileEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 盖章授权书提交
+     * Summary: 盖章授权书提交</p>
+     */
+    public CommitSilentauthFileResponse commitSilentauthFileEx(CommitSilentauthFileRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.file.commit", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CommitSilentauthFileResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询</p>
+     */
+    public QuerySilentauthCaResponse querySilentauthCa(QuerySilentauthCaRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.querySilentauthCaEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询</p>
+     */
+    public QuerySilentauthCaResponse querySilentauthCaEx(QuerySilentauthCaRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.ca.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QuerySilentauthCaResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号</p>
+     */
+    public CreateSilentauthAccountResponse createSilentauthAccount(CreateSilentauthAccountRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSilentauthAccountEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号</p>
+     */
+    public CreateSilentauthAccountResponse createSilentauthAccountEx(CreateSilentauthAccountRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.account.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateSilentauthAccountResponse());
     }
 }
