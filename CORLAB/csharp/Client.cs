@@ -158,7 +158,7 @@ namespace AntChain.SDK.CORLAB
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.3.2"},
+                        {"sdk_version", "1.4.1"},
                         {"_prod_code", "CORLAB"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.CORLAB
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.3.2"},
+                        {"sdk_version", "1.4.1"},
                         {"_prod_code", "CORLAB"},
                         {"_prod_channel", "default"},
                     };
@@ -773,6 +773,98 @@ namespace AntChain.SDK.CORLAB
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<QueryModelbackProductextResponse>(await DoRequestAsync("1.0", "antdigital.corlab.modelback.productext.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public QueryModelbackSubtenantResponse QueryModelbackSubtenant(QueryModelbackSubtenantRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryModelbackSubtenantEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public async Task<QueryModelbackSubtenantResponse> QueryModelbackSubtenantAsync(QueryModelbackSubtenantRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryModelbackSubtenantExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public QueryModelbackSubtenantResponse QueryModelbackSubtenantEx(QueryModelbackSubtenantRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryModelbackSubtenantResponse>(DoRequest("1.0", "antdigital.corlab.modelback.subtenant.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public async Task<QueryModelbackSubtenantResponse> QueryModelbackSubtenantExAsync(QueryModelbackSubtenantRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryModelbackSubtenantResponse>(await DoRequestAsync("1.0", "antdigital.corlab.modelback.subtenant.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public QueryModelbackSubtenantnameResponse QueryModelbackSubtenantname(QueryModelbackSubtenantnameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryModelbackSubtenantnameEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public async Task<QueryModelbackSubtenantnameResponse> QueryModelbackSubtenantnameAsync(QueryModelbackSubtenantnameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryModelbackSubtenantnameExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public QueryModelbackSubtenantnameResponse QueryModelbackSubtenantnameEx(QueryModelbackSubtenantnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryModelbackSubtenantnameResponse>(DoRequest("1.0", "antdigital.corlab.modelback.subtenantname.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 模型回溯二级租户信息查询
+        /// Summary: 模型回溯二级租户信息查询</para>
+        /// </description>
+        public async Task<QueryModelbackSubtenantnameResponse> QueryModelbackSubtenantnameExAsync(QueryModelbackSubtenantnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryModelbackSubtenantnameResponse>(await DoRequestAsync("1.0", "antdigital.corlab.modelback.subtenantname.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
