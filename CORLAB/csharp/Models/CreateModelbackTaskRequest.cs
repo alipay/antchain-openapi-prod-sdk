@@ -57,6 +57,11 @@ namespace AntChain.SDK.CORLAB.Models
         [Validation(Required=true)]
         public string UniqueCode { get; set; }
 
+        // 添加二级租户字段，方便客户识别二级租户信息
+        [NameInMap("sub_tenant_name")]
+        [Validation(Required=false)]
+        public string SubTenantName { get; set; }
+
     }
 
 }
