@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.1.8"),
+                    new TeaPair("sdk_version", "1.1.9"),
                     new TeaPair("_prod_code", "IDPROOFING"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -270,6 +270,27 @@ public class Client {
     public VerifyZolozhkRaasIdentityAadhaarResponse verifyZolozhkRaasIdentityAadhaarEx(VerifyZolozhkRaasIdentityAadhaarRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "zolozhk.raas.identity.aadhaar.verify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new VerifyZolozhkRaasIdentityAadhaarResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 印尼官方库校验接口
+     * Summary: 印尼官方库校验接口</p>
+     */
+    public QueryZolozhkRaasIdproofingVerifyResponse queryZolozhkRaasIdproofingVerify(QueryZolozhkRaasIdproofingVerifyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryZolozhkRaasIdproofingVerifyEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 印尼官方库校验接口
+     * Summary: 印尼官方库校验接口</p>
+     */
+    public QueryZolozhkRaasIdproofingVerifyResponse queryZolozhkRaasIdproofingVerifyEx(QueryZolozhkRaasIdproofingVerifyRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "zolozhk.raas.idproofing.verify.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryZolozhkRaasIdproofingVerifyResponse());
     }
 
     /**
