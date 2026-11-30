@@ -798,6 +798,7 @@ class CreateModelbackTaskRequest(TeaModel):
         sample_file_name: str = None,
         key_type: str = None,
         unique_code: str = None,
+        sub_tenant_name: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -816,6 +817,8 @@ class CreateModelbackTaskRequest(TeaModel):
         self.key_type = key_type
         # 客户方唯一code
         self.unique_code = unique_code
+        # 添加二级租户字段，方便客户识别二级租户信息
+        self.sub_tenant_name = sub_tenant_name
 
     def validate(self):
         self.validate_required(self.file_id, 'file_id')
@@ -848,6 +851,8 @@ class CreateModelbackTaskRequest(TeaModel):
             result['key_type'] = self.key_type
         if self.unique_code is not None:
             result['unique_code'] = self.unique_code
+        if self.sub_tenant_name is not None:
+            result['sub_tenant_name'] = self.sub_tenant_name
         return result
 
     def from_map(self, m: dict = None):
@@ -870,6 +875,8 @@ class CreateModelbackTaskRequest(TeaModel):
             self.key_type = m.get('key_type')
         if m.get('unique_code') is not None:
             self.unique_code = m.get('unique_code')
+        if m.get('sub_tenant_name') is not None:
+            self.sub_tenant_name = m.get('sub_tenant_name')
         return self
 
 
@@ -1604,6 +1611,186 @@ class QueryModelbackProductextResponse(TeaModel):
             for k in m.get('product_context'):
                 temp_model = ProductExtContext()
                 self.product_context.append(temp_model.from_map(k))
+        return self
+
+
+class QueryModelbackSubtenantRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        return self
+
+
+class QueryModelbackSubtenantResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        channel_tenant: bool = None,
+        sub_tenant_names: List[str] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 用于判断是否为渠道租户，如果是渠道租户=true，如果是直客则返回false
+        self.channel_tenant = channel_tenant
+        # 返回的是该渠道租户下的二级租户信息
+        self.sub_tenant_names = sub_tenant_names
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.channel_tenant is not None:
+            result['channel_tenant'] = self.channel_tenant
+        if self.sub_tenant_names is not None:
+            result['sub_tenant_names'] = self.sub_tenant_names
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('channel_tenant') is not None:
+            self.channel_tenant = m.get('channel_tenant')
+        if m.get('sub_tenant_names') is not None:
+            self.sub_tenant_names = m.get('sub_tenant_names')
+        return self
+
+
+class QueryModelbackSubtenantnameRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        return self
+
+
+class QueryModelbackSubtenantnameResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        channel_tenant: str = None,
+        sub_tenant_names: List[str] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 用于判断是否为渠道租户，如果是渠道租户=true，如果是直客则返回false
+        self.channel_tenant = channel_tenant
+        # 返回的是该渠道租户下的二级租户信息
+        self.sub_tenant_names = sub_tenant_names
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.channel_tenant is not None:
+            result['channel_tenant'] = self.channel_tenant
+        if self.sub_tenant_names is not None:
+            result['sub_tenant_names'] = self.sub_tenant_names
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('channel_tenant') is not None:
+            self.channel_tenant = m.get('channel_tenant')
+        if m.get('sub_tenant_names') is not None:
+            self.sub_tenant_names = m.get('sub_tenant_names')
         return self
 
 

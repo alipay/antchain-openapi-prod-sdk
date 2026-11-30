@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.3.2',
+                    'sdk_version': '1.4.1',
                     '_prod_code': 'CORLAB',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.3.2',
+                    'sdk_version': '1.4.1',
                     '_prod_code': 'CORLAB',
                     '_prod_channel': 'default'
                 }
@@ -757,6 +757,118 @@ class Client:
         return TeaCore.from_map(
             corlab_models.QueryModelbackProductextResponse(),
             await self.do_request_async('1.0', 'antdigital.corlab.modelback.productext.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_modelback_subtenant(
+        self,
+        request: corlab_models.QueryModelbackSubtenantRequest,
+    ) -> corlab_models.QueryModelbackSubtenantResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_modelback_subtenant_ex(request, headers, runtime)
+
+    async def query_modelback_subtenant_async(
+        self,
+        request: corlab_models.QueryModelbackSubtenantRequest,
+    ) -> corlab_models.QueryModelbackSubtenantResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_modelback_subtenant_ex_async(request, headers, runtime)
+
+    def query_modelback_subtenant_ex(
+        self,
+        request: corlab_models.QueryModelbackSubtenantRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> corlab_models.QueryModelbackSubtenantResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            corlab_models.QueryModelbackSubtenantResponse(),
+            self.do_request('1.0', 'antdigital.corlab.modelback.subtenant.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_modelback_subtenant_ex_async(
+        self,
+        request: corlab_models.QueryModelbackSubtenantRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> corlab_models.QueryModelbackSubtenantResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            corlab_models.QueryModelbackSubtenantResponse(),
+            await self.do_request_async('1.0', 'antdigital.corlab.modelback.subtenant.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_modelback_subtenantname(
+        self,
+        request: corlab_models.QueryModelbackSubtenantnameRequest,
+    ) -> corlab_models.QueryModelbackSubtenantnameResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_modelback_subtenantname_ex(request, headers, runtime)
+
+    async def query_modelback_subtenantname_async(
+        self,
+        request: corlab_models.QueryModelbackSubtenantnameRequest,
+    ) -> corlab_models.QueryModelbackSubtenantnameResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_modelback_subtenantname_ex_async(request, headers, runtime)
+
+    def query_modelback_subtenantname_ex(
+        self,
+        request: corlab_models.QueryModelbackSubtenantnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> corlab_models.QueryModelbackSubtenantnameResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            corlab_models.QueryModelbackSubtenantnameResponse(),
+            self.do_request('1.0', 'antdigital.corlab.modelback.subtenantname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_modelback_subtenantname_ex_async(
+        self,
+        request: corlab_models.QueryModelbackSubtenantnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> corlab_models.QueryModelbackSubtenantnameResponse:
+        """
+        Description: 模型回溯二级租户信息查询
+        Summary: 模型回溯二级租户信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            corlab_models.QueryModelbackSubtenantnameResponse(),
+            await self.do_request_async('1.0', 'antdigital.corlab.modelback.subtenantname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_antcloud_gatewayx_file_upload(
