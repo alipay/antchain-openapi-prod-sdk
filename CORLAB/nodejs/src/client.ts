@@ -678,6 +678,8 @@ export class CreateModelbackTaskRequest extends $tea.Model {
   keyType: string;
   // 客户方唯一code
   uniqueCode: string;
+  // 添加二级租户字段，方便客户识别二级租户信息
+  subTenantName?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -689,6 +691,7 @@ export class CreateModelbackTaskRequest extends $tea.Model {
       sampleFileName: 'sample_file_name',
       keyType: 'key_type',
       uniqueCode: 'unique_code',
+      subTenantName: 'sub_tenant_name',
     };
   }
 
@@ -703,6 +706,7 @@ export class CreateModelbackTaskRequest extends $tea.Model {
       sampleFileName: 'string',
       keyType: 'string',
       uniqueCode: 'string',
+      subTenantName: 'string',
     };
   }
 
@@ -1152,6 +1156,124 @@ export class QueryModelbackProductextResponse extends $tea.Model {
   }
 }
 
+export class QueryModelbackSubtenantRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryModelbackSubtenantResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 用于判断是否为渠道租户，如果是渠道租户=true，如果是直客则返回false
+  channelTenant?: boolean;
+  // 返回的是该渠道租户下的二级租户信息
+  subTenantNames?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      channelTenant: 'channel_tenant',
+      subTenantNames: 'sub_tenant_names',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      channelTenant: 'boolean',
+      subTenantNames: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryModelbackSubtenantnameRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryModelbackSubtenantnameResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 用于判断是否为渠道租户，如果是渠道租户=true，如果是直客则返回false
+  channelTenant?: string;
+  // 返回的是该渠道租户下的二级租户信息
+  subTenantNames?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      channelTenant: 'channel_tenant',
+      subTenantNames: 'sub_tenant_names',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      channelTenant: 'string',
+      subTenantNames: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAntcloudGatewayxFileUploadRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -1357,7 +1479,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.3.2",
+          sdk_version: "1.4.1",
           _prod_code: "CORLAB",
           _prod_channel: "default",
         };
@@ -1593,6 +1715,48 @@ export default class Client {
   async queryModelbackProductextEx(request: QueryModelbackProductextRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryModelbackProductextResponse> {
     Util.validateModel(request);
     return $tea.cast<QueryModelbackProductextResponse>(await this.doRequest("1.0", "antdigital.corlab.modelback.productext.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryModelbackProductextResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 模型回溯二级租户信息查询
+   * Summary: 模型回溯二级租户信息查询
+   */
+  async queryModelbackSubtenant(request: QueryModelbackSubtenantRequest): Promise<QueryModelbackSubtenantResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryModelbackSubtenantEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 模型回溯二级租户信息查询
+   * Summary: 模型回溯二级租户信息查询
+   */
+  async queryModelbackSubtenantEx(request: QueryModelbackSubtenantRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryModelbackSubtenantResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryModelbackSubtenantResponse>(await this.doRequest("1.0", "antdigital.corlab.modelback.subtenant.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryModelbackSubtenantResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 模型回溯二级租户信息查询
+   * Summary: 模型回溯二级租户信息查询
+   */
+  async queryModelbackSubtenantname(request: QueryModelbackSubtenantnameRequest): Promise<QueryModelbackSubtenantnameResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryModelbackSubtenantnameEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 模型回溯二级租户信息查询
+   * Summary: 模型回溯二级租户信息查询
+   */
+  async queryModelbackSubtenantnameEx(request: QueryModelbackSubtenantnameRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryModelbackSubtenantnameResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryModelbackSubtenantnameResponse>(await this.doRequest("1.0", "antdigital.corlab.modelback.subtenantname.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryModelbackSubtenantnameResponse({}));
   }
 
   /**
