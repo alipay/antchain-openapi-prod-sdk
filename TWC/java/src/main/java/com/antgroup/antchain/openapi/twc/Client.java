@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.13.37"),
+                    new TeaPair("sdk_version", "1.13.38"),
                     new TeaPair("_prod_code", "TWC"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -8193,8 +8193,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 静默授权状态查询
-     * Summary: 静默授权状态查询</p>
+     * <p>Description: 静默授权状态查询（authId维度）
+     * Summary: 静默授权状态查询（authId维度）</p>
      */
     public QuerySilentauthAuthResponse querySilentauthAuth(QuerySilentauthAuthRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -8204,8 +8204,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 静默授权状态查询
-     * Summary: 静默授权状态查询</p>
+     * <p>Description: 静默授权状态查询（authId维度）
+     * Summary: 静默授权状态查询（authId维度）</p>
      */
     public QuerySilentauthAuthResponse querySilentauthAuthEx(QuerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -8336,5 +8336,26 @@ public class Client {
     public CreateSilentauthAccountResponse createSilentauthAccountEx(CreateSilentauthAccountRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.account.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateSilentauthAccountResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</p>
+     */
+    public RecordquerySilentauthAuthResponse recordquerySilentauthAuth(RecordquerySilentauthAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.recordquerySilentauthAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</p>
+     */
+    public RecordquerySilentauthAuthResponse recordquerySilentauthAuthEx(RecordquerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "twc.notary.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new RecordquerySilentauthAuthResponse());
     }
 }
