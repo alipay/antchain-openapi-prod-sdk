@@ -34,7 +34,7 @@ namespace AntChain.SDK.CREATIVERENDER.Models
         [Validation(Required=false)]
         public long? Resolution { get; set; }
 
-        // 原视频+替换图片
+        // 替换图片（可空）
         [NameInMap("media_refs")]
         [Validation(Required=true)]
         public List<CreativeVideoAssetRef> MediaRefs { get; set; }
@@ -43,6 +43,11 @@ namespace AntChain.SDK.CREATIVERENDER.Models
         [NameInMap("session_id")]
         [Validation(Required=false)]
         public string SessionId { get; set; }
+
+        // 原视频
+        [NameInMap("origin_video")]
+        [Validation(Required=true)]
+        public CreativeVideoAssetRef OriginVideo { get; set; }
 
     }
 
