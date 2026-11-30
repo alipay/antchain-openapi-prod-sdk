@@ -12,11 +12,13 @@ class ExecDatalinkSourceRequest extends Model {
         'configType' => 'config_type',
         'alias' => 'alias',
         'sql' => 'sql',
+        'rowLimit' => 'row_limit',
     ];
     public function validate() {
         Model::validateRequired('configType', $this->configType, true);
         Model::validateRequired('alias', $this->alias, true);
         Model::validateRequired('sql', $this->sql, true);
+        Model::validateRequired('rowLimit', $this->rowLimit, true);
     }
     public function toMap() {
         $res = [];
@@ -34,6 +36,9 @@ class ExecDatalinkSourceRequest extends Model {
         }
         if (null !== $this->sql) {
             $res['sql'] = $this->sql;
+        }
+        if (null !== $this->rowLimit) {
+            $res['row_limit'] = $this->rowLimit;
         }
         return $res;
     }
@@ -57,6 +62,9 @@ class ExecDatalinkSourceRequest extends Model {
         }
         if(isset($map['sql'])){
             $model->sql = $map['sql'];
+        }
+        if(isset($map['row_limit'])){
+            $model->rowLimit = $map['row_limit'];
         }
         return $model;
     }
@@ -88,5 +96,11 @@ class ExecDatalinkSourceRequest extends Model {
      * @var string
      */
     public $sql;
+
+    // 返回最大数据量
+    /**
+     * @var int
+     */
+    public $rowLimit;
 
 }

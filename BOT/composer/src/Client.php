@@ -220,6 +220,12 @@ use AntChain\BOT\Models\ListIotagentKbRequest;
 use AntChain\BOT\Models\ListIotagentKbResponse;
 use AntChain\BOT\Models\ListIotagentModelRequest;
 use AntChain\BOT\Models\ListIotagentModelResponse;
+use AntChain\BOT\Models\UpdateIotagentTaskRequest;
+use AntChain\BOT\Models\UpdateIotagentTaskResponse;
+use AntChain\BOT\Models\DeleteIotagentTaskRequest;
+use AntChain\BOT\Models\DeleteIotagentTaskResponse;
+use AntChain\BOT\Models\ListIotagentTaskRequest;
+use AntChain\BOT\Models\ListIotagentTaskResponse;
 use AntChain\BOT\Models\CreateAcsDeviceRequest;
 use AntChain\BOT\Models\CreateAcsDeviceResponse;
 use AntChain\BOT\Models\SendAcsCollectorRequest;
@@ -1037,7 +1043,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.22.23",
+                    "sdk_version" => "1.22.25",
                     "_prod_code" => "BOT",
                     "_prod_channel" => "undefined"
                 ];
@@ -3695,6 +3701,81 @@ class Client {
     public function listIotagentModelEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ListIotagentModelResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.model.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * @param UpdateIotagentTaskRequest $request
+     * @return UpdateIotagentTaskResponse
+     */
+    public function updateIotagentTask($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->updateIotagentTaskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * @param UpdateIotagentTaskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UpdateIotagentTaskResponse
+     */
+    public function updateIotagentTaskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UpdateIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.update", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * @param DeleteIotagentTaskRequest $request
+     * @return DeleteIotagentTaskResponse
+     */
+    public function deleteIotagentTask($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->deleteIotagentTaskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * @param DeleteIotagentTaskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DeleteIotagentTaskResponse
+     */
+    public function deleteIotagentTaskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DeleteIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.delete", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * @param ListIotagentTaskRequest $request
+     * @return ListIotagentTaskResponse
+     */
+    public function listIotagentTask($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listIotagentTaskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * @param ListIotagentTaskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListIotagentTaskResponse
+     */
+    public function listIotagentTaskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
