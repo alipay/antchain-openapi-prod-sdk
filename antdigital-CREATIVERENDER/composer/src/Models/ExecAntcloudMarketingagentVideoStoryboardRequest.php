@@ -16,10 +16,12 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest extends Model {
         'resolution' => 'resolution',
         'mediaRefs' => 'media_refs',
         'sessionId' => 'session_id',
+        'originVideo' => 'origin_video',
     ];
     public function validate() {
         Model::validateRequired('prompt', $this->prompt, true);
         Model::validateRequired('mediaRefs', $this->mediaRefs, true);
+        Model::validateRequired('originVideo', $this->originVideo, true);
     }
     public function toMap() {
         $res = [];
@@ -49,6 +51,9 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest extends Model {
         }
         if (null !== $this->sessionId) {
             $res['session_id'] = $this->sessionId;
+        }
+        if (null !== $this->originVideo) {
+            $res['origin_video'] = null !== $this->originVideo ? $this->originVideo->toMap() : null;
         }
         return $res;
     }
@@ -85,6 +90,9 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest extends Model {
         if(isset($map['session_id'])){
             $model->sessionId = $map['session_id'];
         }
+        if(isset($map['origin_video'])){
+            $model->originVideo = CreativeVideoAssetRef::fromMap($map['origin_video']);
+        }
         return $model;
     }
     // OAuth模式下的授权token
@@ -117,7 +125,7 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest extends Model {
      */
     public $resolution;
 
-    // 原视频+替换图片
+    // 替换图片（可空）
     /**
      * @var CreativeVideoAssetRef[]
      */
@@ -128,5 +136,11 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest extends Model {
      * @var string
      */
     public $sessionId;
+
+    // 原视频
+    /**
+     * @var CreativeVideoAssetRef
+     */
+    public $originVideo;
 
 }
