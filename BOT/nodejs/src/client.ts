@@ -10869,6 +10869,103 @@ export class ScfLeaseEqpInfo extends $tea.Model {
   }
 }
 
+// 定时任务项（IoTAgent task.list 响应 items 元素）
+export class OpenApiTaskItem extends $tea.Model {
+  // 任务 ID
+  /**
+   * @example
+   * task-8f3a2c
+   */
+  taskId: string;
+  // 业务幂等键；同一指令重复发起不重复注册
+  /**
+   * @example
+   * remind-medicine-0800
+   */
+  businessKey?: string;
+  // 任务标题
+  /**
+   * @example
+   * 吃药提醒
+   */
+  title: string;
+  // 任务类型（对话内注册的提醒类为 SCHEDULE_REMINDER）
+  /**
+   * @example
+   * SCHEDULE_REMINDER
+   */
+  taskType: string;
+  // 任务状态：ACTIVE/PAUSED/CANCELLED
+  /**
+   * @example
+   * ACTIVE
+   */
+  status: string;
+  // 触发类型：CRON 周期 / AT 一次性
+  /**
+   * @example
+   * CRON
+   */
+  triggerType: string;
+  // cron 表达式（CRON 任务，6 位 quartz 格式；AT 任务为空）
+  /**
+   * @example
+   * 0 0 20 * * ?
+   */
+  cronExpr?: string;
+  // 一次性触发时间（AT 任务，ISO-8601；CRON 任务为空）
+  /**
+   * @example
+   * 2026-11-28T08:00:00+08:00
+   */
+  fireAt?: string;
+  // 下次触发时间（ISO-8601；已暂停/取消为空）
+  /**
+   * @example
+   * 2026-11-27T20:00:00+08:00
+   */
+  nextFireAt?: string;
+  // 任务过期时间（ISO-8601，可空）
+  /**
+   * @example
+   * 2026-12-31T23:59:59+08:00
+   */
+  expireAt?: string;
+  static names(): { [key: string]: string } {
+    return {
+      taskId: 'task_id',
+      businessKey: 'business_key',
+      title: 'title',
+      taskType: 'task_type',
+      status: 'status',
+      triggerType: 'trigger_type',
+      cronExpr: 'cron_expr',
+      fireAt: 'fire_at',
+      nextFireAt: 'next_fire_at',
+      expireAt: 'expire_at',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      taskId: 'string',
+      businessKey: 'string',
+      title: 'string',
+      taskType: 'string',
+      status: 'string',
+      triggerType: 'string',
+      cronExpr: 'string',
+      fireAt: 'string',
+      nextFireAt: 'string',
+      expireAt: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 房源信息同步实体类
 export class HouseInfo extends $tea.Model {
   // 房源唯一ID
@@ -23982,6 +24079,235 @@ export class ListIotagentModelResponse extends $tea.Model {
       resultMsg: 'string',
       total: 'number',
       items: { 'type': 'array', 'itemType': OpenApiModelItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateIotagentTaskRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 任务 ID（对话轨迹或 task.list 获取）
+  taskId: string;
+  // 新标题；省略不修改
+  title?: string;
+  // 新内容（提醒事项文本）；省略不修改
+  content?: string;
+  // 新 cron 表达式（仅 CRON 周期任务可改，6 位 quartz 格式）；省略不修改
+  cronExpr?: string;
+  // 新一次性触发时间（仅 AT 一次性任务可改，ISO-8601）；省略不修改
+  fireAt?: string;
+  // 启停：true 恢复调度 / false 暂停；省略不改启停状态
+  enabled?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      taskId: 'task_id',
+      title: 'title',
+      content: 'content',
+      cronExpr: 'cron_expr',
+      fireAt: 'fire_at',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      taskId: 'string',
+      title: 'string',
+      content: 'string',
+      cronExpr: 'string',
+      fireAt: 'string',
+      enabled: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateIotagentTaskResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 任务 ID
+  taskId: string;
+  // 更新后任务状态：ACTIVE/PAUSED/CANCELLED
+  status: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteIotagentTaskRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 任务 ID（对话轨迹或 task.list 获取）
+  taskId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      taskId: 'task_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      taskId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteIotagentTaskResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 任务 ID
+  taskId: string;
+  // 删除后状态：CANCELLED
+  status: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotagentTaskRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 按 Agent 过滤；省略查实例下全部任务
+  agentId?: string;
+  // 页码，从 1 开始，默认 1
+  pageIndex?: number;
+  // 每页条数，默认 10，上限 100
+  pageSize?: number;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      agentId: 'agent_id',
+      pageIndex: 'page_index',
+      pageSize: 'page_size',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      agentId: 'string',
+      pageIndex: 'number',
+      pageSize: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotagentTaskResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 过滤的 Agent ID（省略过滤时为空）
+  agentId?: string;
+  // 任务总数
+  total: number;
+  // 当前页码
+  pageIndex: number;
+  // 每页条数
+  pageSize: number;
+  // 当前页任务列表
+  items: OpenApiTaskItem[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      agentId: 'agent_id',
+      total: 'total',
+      pageIndex: 'page_index',
+      pageSize: 'page_size',
+      items: 'items',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      agentId: 'string',
+      total: 'number',
+      pageIndex: 'number',
+      pageSize: 'number',
+      items: { 'type': 'array', 'itemType': OpenApiTaskItem },
     };
   }
 
@@ -49173,6 +49499,8 @@ export class ExecDatalinkSourceRequest extends $tea.Model {
   alias: string;
   // 执行查询的SQL
   sql: string;
+  // 返回最大数据量
+  rowLimit: number;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -49180,6 +49508,7 @@ export class ExecDatalinkSourceRequest extends $tea.Model {
       configType: 'config_type',
       alias: 'alias',
       sql: 'sql',
+      rowLimit: 'row_limit',
     };
   }
 
@@ -49190,6 +49519,7 @@ export class ExecDatalinkSourceRequest extends $tea.Model {
       configType: 'string',
       alias: 'string',
       sql: 'string',
+      rowLimit: 'number',
     };
   }
 
@@ -51035,7 +51365,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.22.23",
+          sdk_version: "1.22.25",
           _prod_code: "BOT",
           _prod_channel: "undefined",
         };
@@ -53288,6 +53618,69 @@ export default class Client {
   async listIotagentModelEx(request: ListIotagentModelRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListIotagentModelResponse> {
     Util.validateModel(request);
     return $tea.cast<ListIotagentModelResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.model.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListIotagentModelResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+   * Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+   */
+  async updateIotagentTask(request: UpdateIotagentTaskRequest): Promise<UpdateIotagentTaskResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateIotagentTaskEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+   * Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+   */
+  async updateIotagentTaskEx(request: UpdateIotagentTaskRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UpdateIotagentTaskResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UpdateIotagentTaskResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.task.update", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UpdateIotagentTaskResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+   * Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+   */
+  async deleteIotagentTask(request: DeleteIotagentTaskRequest): Promise<DeleteIotagentTaskResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteIotagentTaskEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+   * Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+   */
+  async deleteIotagentTaskEx(request: DeleteIotagentTaskRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<DeleteIotagentTaskResponse> {
+    Util.validateModel(request);
+    return $tea.cast<DeleteIotagentTaskResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.task.delete", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new DeleteIotagentTaskResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+   * Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+   */
+  async listIotagentTask(request: ListIotagentTaskRequest): Promise<ListIotagentTaskResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listIotagentTaskEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+   * Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+   */
+  async listIotagentTaskEx(request: ListIotagentTaskRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListIotagentTaskResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ListIotagentTaskResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.task.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListIotagentTaskResponse({}));
   }
 
   /**
