@@ -48,6 +48,10 @@ public class CreateModelbackTaskRequest extends TeaModel {
     @Validation(required = true)
     public String uniqueCode;
 
+    // 添加二级租户字段，方便客户识别二级租户信息
+    @NameInMap("sub_tenant_name")
+    public String subTenantName;
+
     public static CreateModelbackTaskRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateModelbackTaskRequest self = new CreateModelbackTaskRequest();
         return TeaModel.build(map, self);
@@ -123,6 +127,14 @@ public class CreateModelbackTaskRequest extends TeaModel {
     }
     public String getUniqueCode() {
         return this.uniqueCode;
+    }
+
+    public CreateModelbackTaskRequest setSubTenantName(String subTenantName) {
+        this.subTenantName = subTenantName;
+        return this;
+    }
+    public String getSubTenantName() {
+        return this.subTenantName;
     }
 
 }
