@@ -16,10 +16,6 @@ public class NotifySilentauthResultResponse extends TeaModel {
     @NameInMap("result_msg")
     public String resultMsg;
 
-    // 接收结果
-    @NameInMap("receive_result")
-    public Boolean receiveResult;
-
     public static NotifySilentauthResultResponse build(java.util.Map<String, ?> map) throws Exception {
         NotifySilentauthResultResponse self = new NotifySilentauthResultResponse();
         return TeaModel.build(map, self);
@@ -47,14 +43,6 @@ public class NotifySilentauthResultResponse extends TeaModel {
     }
     public String getResultMsg() {
         return this.resultMsg;
-    }
-
-    public NotifySilentauthResultResponse setReceiveResult(Boolean receiveResult) {
-        this.receiveResult = receiveResult;
-        return this;
-    }
-    public Boolean getReceiveResult() {
-        return this.receiveResult;
     }
 
 }

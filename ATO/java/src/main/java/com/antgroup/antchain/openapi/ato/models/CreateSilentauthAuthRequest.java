@@ -31,16 +31,16 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     @Validation(required = true)
     public String merchantLegalIdNumber;
 
-    // 授权方式：ONLINE 线上（默认）、OFFLINE 线下
+    // 授权方式：ONLINE线上电子签署、OFFLINE线下盖章回传
     @NameInMap("authorized_way")
     @Validation(required = true)
     public String authorizedWay;
 
-    // 签署完成跳转地址，仅 ONLINE 生效
+    // 签署完成后的跳转地址，仅ONLINE生效
     @NameInMap("return_url")
     public String returnUrl;
 
-    // 经办人实名认证流程ID，OFFLINE 时必填
+    // 经办人实名认证流程ID，OFFLINE必填
     @NameInMap("user_flowid")
     public String userFlowid;
 

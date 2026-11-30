@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.20.42"),
+                    new TeaPair("sdk_version", "1.20.43"),
                     new TeaPair("_prod_code", "ATO"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -1126,8 +1126,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: e签宝静默授权状态查询
-     * Summary: e签宝静默授权状态查询</p>
+     * <p>Description: e签宝静默授权状态查询（authId维度）
+     * Summary: e签宝静默授权状态查询（authId维度）</p>
      */
     public QuerySilentauthAuthResponse querySilentauthAuth(QuerySilentauthAuthRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -1137,8 +1137,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: e签宝静默授权状态查询
-     * Summary: e签宝静默授权状态查询</p>
+     * <p>Description: e签宝静默授权状态查询（authId维度）
+     * Summary: e签宝静默授权状态查询（authId维度）</p>
      */
     public QuerySilentauthAuthResponse querySilentauthAuthEx(QuerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -1252,8 +1252,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: e签宝授权结果通知（TWC推送ATO）
-     * Summary: e签宝授权结果通知（TWC推送ATO）</p>
+     * <p>Description: e签宝静默授权结果通知（TWC推送ATO）
+     * Summary: e签宝静默授权结果通知（TWC推送ATO）</p>
      */
     public NotifySilentauthResultResponse notifySilentauthResult(NotifySilentauthResultRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -1263,12 +1263,33 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: e签宝授权结果通知（TWC推送ATO）
-     * Summary: e签宝授权结果通知（TWC推送ATO）</p>
+     * <p>Description: e签宝静默授权结果通知（TWC推送ATO）
+     * Summary: e签宝静默授权结果通知（TWC推送ATO）</p>
      */
     public NotifySilentauthResultResponse notifySilentauthResultEx(NotifySilentauthResultRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.silentauth.result.notify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new NotifySilentauthResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+     * Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）</p>
+     */
+    public RecordquerySilentauthAuthResponse recordquerySilentauthAuth(RecordquerySilentauthAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.recordquerySilentauthAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+     * Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）</p>
+     */
+    public RecordquerySilentauthAuthResponse recordquerySilentauthAuthEx(RecordquerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new RecordquerySilentauthAuthResponse());
     }
 
     /**

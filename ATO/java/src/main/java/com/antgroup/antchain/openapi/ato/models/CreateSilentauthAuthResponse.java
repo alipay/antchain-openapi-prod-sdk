@@ -16,15 +16,15 @@ public class CreateSilentauthAuthResponse extends TeaModel {
     @NameInMap("result_msg")
     public String resultMsg;
 
-    // e签宝授权流程ID
+    // 授权流程ID，后续查询/回传的凭据
     @NameInMap("auth_id")
     public String authId;
 
-    // 授权方式：ONLINE、OFFLINE
+    // 本次授权方式
     @NameInMap("authorized_way")
     public String authorizedWay;
 
-    // 统一社会信用代码
+    // 企业统一社会信用代码
     @NameInMap("merchant_id")
     public String merchantId;
 
@@ -32,11 +32,11 @@ public class CreateSilentauthAuthResponse extends TeaModel {
     @NameInMap("merchant_name")
     public String merchantName;
 
-    // 授权书签署链接，90天内有效，仅 ONLINE 返回
+    // 授权书签署链接，90天内有效，仅ONLINE返回
     @NameInMap("sign_url")
     public String signUrl;
 
-    // 授权资料下载地址，60分钟内有效，仅 OFFLINE 返回
+    // 授权资料下载地址zip，60分钟内有效，仅OFFLINE返回
     @NameInMap("file_url")
     public String fileUrl;
 
