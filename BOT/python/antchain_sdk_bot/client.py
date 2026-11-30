@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.22.23',
+                    'sdk_version': '1.22.25',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.22.23',
+                    'sdk_version': '1.22.25',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -6113,6 +6113,174 @@ class Client:
         return TeaCore.from_map(
             bot_models.ListIotagentModelResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.iotagent.model.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def update_iotagent_task(
+        self,
+        request: bot_models.UpdateIotagentTaskRequest,
+    ) -> bot_models.UpdateIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.update_iotagent_task_ex(request, headers, runtime)
+
+    async def update_iotagent_task_async(
+        self,
+        request: bot_models.UpdateIotagentTaskRequest,
+    ) -> bot_models.UpdateIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.update_iotagent_task_ex_async(request, headers, runtime)
+
+    def update_iotagent_task_ex(
+        self,
+        request: bot_models.UpdateIotagentTaskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UpdateIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UpdateIotagentTaskResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.task.update', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def update_iotagent_task_ex_async(
+        self,
+        request: bot_models.UpdateIotagentTaskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UpdateIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UpdateIotagentTaskResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.task.update', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def delete_iotagent_task(
+        self,
+        request: bot_models.DeleteIotagentTaskRequest,
+    ) -> bot_models.DeleteIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.delete_iotagent_task_ex(request, headers, runtime)
+
+    async def delete_iotagent_task_async(
+        self,
+        request: bot_models.DeleteIotagentTaskRequest,
+    ) -> bot_models.DeleteIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.delete_iotagent_task_ex_async(request, headers, runtime)
+
+    def delete_iotagent_task_ex(
+        self,
+        request: bot_models.DeleteIotagentTaskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DeleteIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DeleteIotagentTaskResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.task.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def delete_iotagent_task_ex_async(
+        self,
+        request: bot_models.DeleteIotagentTaskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DeleteIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DeleteIotagentTaskResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.task.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def list_iotagent_task(
+        self,
+        request: bot_models.ListIotagentTaskRequest,
+    ) -> bot_models.ListIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.list_iotagent_task_ex(request, headers, runtime)
+
+    async def list_iotagent_task_async(
+        self,
+        request: bot_models.ListIotagentTaskRequest,
+    ) -> bot_models.ListIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.list_iotagent_task_ex_async(request, headers, runtime)
+
+    def list_iotagent_task_ex(
+        self,
+        request: bot_models.ListIotagentTaskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotagentTaskResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.task.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def list_iotagent_task_ex_async(
+        self,
+        request: bot_models.ListIotagentTaskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotagentTaskResponse:
+        """
+        Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotagentTaskResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.task.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_acs_device(

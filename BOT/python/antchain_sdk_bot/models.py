@@ -11262,6 +11262,101 @@ class ScfLeaseEqpInfo(TeaModel):
         return self
 
 
+class OpenApiTaskItem(TeaModel):
+    def __init__(
+        self,
+        task_id: str = None,
+        business_key: str = None,
+        title: str = None,
+        task_type: str = None,
+        status: str = None,
+        trigger_type: str = None,
+        cron_expr: str = None,
+        fire_at: str = None,
+        next_fire_at: str = None,
+        expire_at: str = None,
+    ):
+        # 任务 ID
+        self.task_id = task_id
+        # 业务幂等键；同一指令重复发起不重复注册
+        self.business_key = business_key
+        # 任务标题
+        self.title = title
+        # 任务类型（对话内注册的提醒类为 SCHEDULE_REMINDER）
+        self.task_type = task_type
+        # 任务状态：ACTIVE/PAUSED/CANCELLED
+        self.status = status
+        # 触发类型：CRON 周期 / AT 一次性
+        self.trigger_type = trigger_type
+        # cron 表达式（CRON 任务，6 位 quartz 格式；AT 任务为空）
+        self.cron_expr = cron_expr
+        # 一次性触发时间（AT 任务，ISO-8601；CRON 任务为空）
+        self.fire_at = fire_at
+        # 下次触发时间（ISO-8601；已暂停/取消为空）
+        self.next_fire_at = next_fire_at
+        # 任务过期时间（ISO-8601，可空）
+        self.expire_at = expire_at
+
+    def validate(self):
+        self.validate_required(self.task_id, 'task_id')
+        self.validate_required(self.title, 'title')
+        self.validate_required(self.task_type, 'task_type')
+        self.validate_required(self.status, 'status')
+        self.validate_required(self.trigger_type, 'trigger_type')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        if self.business_key is not None:
+            result['business_key'] = self.business_key
+        if self.title is not None:
+            result['title'] = self.title
+        if self.task_type is not None:
+            result['task_type'] = self.task_type
+        if self.status is not None:
+            result['status'] = self.status
+        if self.trigger_type is not None:
+            result['trigger_type'] = self.trigger_type
+        if self.cron_expr is not None:
+            result['cron_expr'] = self.cron_expr
+        if self.fire_at is not None:
+            result['fire_at'] = self.fire_at
+        if self.next_fire_at is not None:
+            result['next_fire_at'] = self.next_fire_at
+        if self.expire_at is not None:
+            result['expire_at'] = self.expire_at
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        if m.get('business_key') is not None:
+            self.business_key = m.get('business_key')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        if m.get('task_type') is not None:
+            self.task_type = m.get('task_type')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('trigger_type') is not None:
+            self.trigger_type = m.get('trigger_type')
+        if m.get('cron_expr') is not None:
+            self.cron_expr = m.get('cron_expr')
+        if m.get('fire_at') is not None:
+            self.fire_at = m.get('fire_at')
+        if m.get('next_fire_at') is not None:
+            self.next_fire_at = m.get('next_fire_at')
+        if m.get('expire_at') is not None:
+            self.expire_at = m.get('expire_at')
+        return self
+
+
 class HouseInfo(TeaModel):
     def __init__(
         self,
@@ -29716,6 +29811,381 @@ class ListIotagentModelResponse(TeaModel):
         if m.get('items') is not None:
             for k in m.get('items'):
                 temp_model = OpenApiModelItem()
+                self.items.append(temp_model.from_map(k))
+        return self
+
+
+class UpdateIotagentTaskRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        task_id: str = None,
+        title: str = None,
+        content: str = None,
+        cron_expr: str = None,
+        fire_at: str = None,
+        enabled: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 任务 ID（对话轨迹或 task.list 获取）
+        self.task_id = task_id
+        # 新标题；省略不修改
+        self.title = title
+        # 新内容（提醒事项文本）；省略不修改
+        self.content = content
+        # 新 cron 表达式（仅 CRON 周期任务可改，6 位 quartz 格式）；省略不修改
+        self.cron_expr = cron_expr
+        # 新一次性触发时间（仅 AT 一次性任务可改，ISO-8601）；省略不修改
+        self.fire_at = fire_at
+        # 启停：true 恢复调度 / false 暂停；省略不改启停状态
+        self.enabled = enabled
+
+    def validate(self):
+        self.validate_required(self.task_id, 'task_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        if self.title is not None:
+            result['title'] = self.title
+        if self.content is not None:
+            result['content'] = self.content
+        if self.cron_expr is not None:
+            result['cron_expr'] = self.cron_expr
+        if self.fire_at is not None:
+            result['fire_at'] = self.fire_at
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        if m.get('title') is not None:
+            self.title = m.get('title')
+        if m.get('content') is not None:
+            self.content = m.get('content')
+        if m.get('cron_expr') is not None:
+            self.cron_expr = m.get('cron_expr')
+        if m.get('fire_at') is not None:
+            self.fire_at = m.get('fire_at')
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+        return self
+
+
+class UpdateIotagentTaskResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        task_id: str = None,
+        status: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 任务 ID
+        self.task_id = task_id
+        # 更新后任务状态：ACTIVE/PAUSED/CANCELLED
+        self.status = status
+
+    def validate(self):
+        self.validate_required(self.task_id, 'task_id')
+        self.validate_required(self.status, 'status')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        if self.status is not None:
+            result['status'] = self.status
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        return self
+
+
+class DeleteIotagentTaskRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        task_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 任务 ID（对话轨迹或 task.list 获取）
+        self.task_id = task_id
+
+    def validate(self):
+        self.validate_required(self.task_id, 'task_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        return self
+
+
+class DeleteIotagentTaskResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        task_id: str = None,
+        status: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 任务 ID
+        self.task_id = task_id
+        # 删除后状态：CANCELLED
+        self.status = status
+
+    def validate(self):
+        self.validate_required(self.task_id, 'task_id')
+        self.validate_required(self.status, 'status')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        if self.status is not None:
+            result['status'] = self.status
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        return self
+
+
+class ListIotagentTaskRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        agent_id: str = None,
+        page_index: int = None,
+        page_size: int = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 按 Agent 过滤；省略查实例下全部任务
+        self.agent_id = agent_id
+        # 页码，从 1 开始，默认 1
+        self.page_index = page_index
+        # 每页条数，默认 10，上限 100
+        self.page_size = page_size
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.agent_id is not None:
+            result['agent_id'] = self.agent_id
+        if self.page_index is not None:
+            result['page_index'] = self.page_index
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('agent_id') is not None:
+            self.agent_id = m.get('agent_id')
+        if m.get('page_index') is not None:
+            self.page_index = m.get('page_index')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        return self
+
+
+class ListIotagentTaskResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        agent_id: str = None,
+        total: int = None,
+        page_index: int = None,
+        page_size: int = None,
+        items: List[OpenApiTaskItem] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 过滤的 Agent ID（省略过滤时为空）
+        self.agent_id = agent_id
+        # 任务总数
+        self.total = total
+        # 当前页码
+        self.page_index = page_index
+        # 每页条数
+        self.page_size = page_size
+        # 当前页任务列表
+        self.items = items
+
+    def validate(self):
+        self.validate_required(self.total, 'total')
+        self.validate_required(self.page_index, 'page_index')
+        self.validate_required(self.page_size, 'page_size')
+        self.validate_required(self.items, 'items')
+        if self.items:
+            for k in self.items:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.agent_id is not None:
+            result['agent_id'] = self.agent_id
+        if self.total is not None:
+            result['total'] = self.total
+        if self.page_index is not None:
+            result['page_index'] = self.page_index
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        result['items'] = []
+        if self.items is not None:
+            for k in self.items:
+                result['items'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('agent_id') is not None:
+            self.agent_id = m.get('agent_id')
+        if m.get('total') is not None:
+            self.total = m.get('total')
+        if m.get('page_index') is not None:
+            self.page_index = m.get('page_index')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        self.items = []
+        if m.get('items') is not None:
+            for k in m.get('items'):
+                temp_model = OpenApiTaskItem()
                 self.items.append(temp_model.from_map(k))
         return self
 
@@ -71311,6 +71781,7 @@ class ExecDatalinkSourceRequest(TeaModel):
         config_type: str = None,
         alias: str = None,
         sql: str = None,
+        row_limit: int = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -71321,11 +71792,14 @@ class ExecDatalinkSourceRequest(TeaModel):
         self.alias = alias
         # 执行查询的SQL
         self.sql = sql
+        # 返回最大数据量
+        self.row_limit = row_limit
 
     def validate(self):
         self.validate_required(self.config_type, 'config_type')
         self.validate_required(self.alias, 'alias')
         self.validate_required(self.sql, 'sql')
+        self.validate_required(self.row_limit, 'row_limit')
 
     def to_map(self):
         _map = super().to_map()
@@ -71343,6 +71817,8 @@ class ExecDatalinkSourceRequest(TeaModel):
             result['alias'] = self.alias
         if self.sql is not None:
             result['sql'] = self.sql
+        if self.row_limit is not None:
+            result['row_limit'] = self.row_limit
         return result
 
     def from_map(self, m: dict = None):
@@ -71357,6 +71833,8 @@ class ExecDatalinkSourceRequest(TeaModel):
             self.alias = m.get('alias')
         if m.get('sql') is not None:
             self.sql = m.get('sql')
+        if m.get('row_limit') is not None:
+            self.row_limit = m.get('row_limit')
         return self
 
 
