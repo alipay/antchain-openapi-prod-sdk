@@ -15,6 +15,7 @@ class CreateModelbackTaskRequest extends Model {
         'sampleFileName' => 'sample_file_name',
         'keyType' => 'key_type',
         'uniqueCode' => 'unique_code',
+        'subTenantName' => 'sub_tenant_name',
     ];
     public function validate() {
         Model::validateRequired('fileId', $this->fileId, true);
@@ -52,6 +53,9 @@ class CreateModelbackTaskRequest extends Model {
         if (null !== $this->uniqueCode) {
             $res['unique_code'] = $this->uniqueCode;
         }
+        if (null !== $this->subTenantName) {
+            $res['sub_tenant_name'] = $this->subTenantName;
+        }
         return $res;
     }
     /**
@@ -88,6 +92,9 @@ class CreateModelbackTaskRequest extends Model {
         }
         if(isset($map['unique_code'])){
             $model->uniqueCode = $map['unique_code'];
+        }
+        if(isset($map['sub_tenant_name'])){
+            $model->subTenantName = $map['sub_tenant_name'];
         }
         return $model;
     }
@@ -143,5 +150,11 @@ class CreateModelbackTaskRequest extends Model {
      * @var string
      */
     public $uniqueCode;
+
+    // 添加二级租户字段，方便客户识别二级租户信息
+    /**
+     * @var string
+     */
+    public $subTenantName;
 
 }

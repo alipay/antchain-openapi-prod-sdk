@@ -30,6 +30,10 @@ use AntChain\CORLAB\Models\QueryFeatureminingPlanRequest;
 use AntChain\CORLAB\Models\QueryFeatureminingPlanResponse;
 use AntChain\CORLAB\Models\QueryModelbackProductextRequest;
 use AntChain\CORLAB\Models\QueryModelbackProductextResponse;
+use AntChain\CORLAB\Models\QueryModelbackSubtenantRequest;
+use AntChain\CORLAB\Models\QueryModelbackSubtenantResponse;
+use AntChain\CORLAB\Models\QueryModelbackSubtenantnameRequest;
+use AntChain\CORLAB\Models\QueryModelbackSubtenantnameResponse;
 use AntChain\CORLAB\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
@@ -167,7 +171,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.3.2",
+                    "sdk_version" => "1.4.1",
                     "_prod_code" => "CORLAB",
                     "_prod_channel" => "default"
                 ];
@@ -430,6 +434,56 @@ class Client {
     public function queryModelbackProductextEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return QueryModelbackProductextResponse::fromMap($this->doRequest("1.0", "antdigital.corlab.modelback.productext.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 模型回溯二级租户信息查询
+     * Summary: 模型回溯二级租户信息查询
+     * @param QueryModelbackSubtenantRequest $request
+     * @return QueryModelbackSubtenantResponse
+     */
+    public function queryModelbackSubtenant($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryModelbackSubtenantEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 模型回溯二级租户信息查询
+     * Summary: 模型回溯二级租户信息查询
+     * @param QueryModelbackSubtenantRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryModelbackSubtenantResponse
+     */
+    public function queryModelbackSubtenantEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryModelbackSubtenantResponse::fromMap($this->doRequest("1.0", "antdigital.corlab.modelback.subtenant.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 模型回溯二级租户信息查询
+     * Summary: 模型回溯二级租户信息查询
+     * @param QueryModelbackSubtenantnameRequest $request
+     * @return QueryModelbackSubtenantnameResponse
+     */
+    public function queryModelbackSubtenantname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryModelbackSubtenantnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 模型回溯二级租户信息查询
+     * Summary: 模型回溯二级租户信息查询
+     * @param QueryModelbackSubtenantnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryModelbackSubtenantnameResponse
+     */
+    public function queryModelbackSubtenantnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryModelbackSubtenantnameResponse::fromMap($this->doRequest("1.0", "antdigital.corlab.modelback.subtenantname.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
