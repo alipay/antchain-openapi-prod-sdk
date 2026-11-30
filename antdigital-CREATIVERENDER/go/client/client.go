@@ -3811,10 +3811,12 @@ type ExecAntcloudMarketingagentVideoStoryboardRequest struct {
 	Ratio *string `json:"ratio,omitempty" xml:"ratio,omitempty"`
 	// 分辨率
 	Resolution *int64 `json:"resolution,omitempty" xml:"resolution,omitempty"`
-	// 原视频+替换图片
+	// 替换图片（可空）
 	MediaRefs []*CreativeVideoAssetRef `json:"media_refs,omitempty" xml:"media_refs,omitempty" require:"true" type:"Repeated"`
 	// 会话ID
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+	// 原视频
+	OriginVideo *CreativeVideoAssetRef `json:"origin_video,omitempty" xml:"origin_video,omitempty" require:"true"`
 }
 
 func (s ExecAntcloudMarketingagentVideoStoryboardRequest) String() string {
@@ -3857,6 +3859,11 @@ func (s *ExecAntcloudMarketingagentVideoStoryboardRequest) SetMediaRefs(v []*Cre
 
 func (s *ExecAntcloudMarketingagentVideoStoryboardRequest) SetSessionId(v string) *ExecAntcloudMarketingagentVideoStoryboardRequest {
 	s.SessionId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentVideoStoryboardRequest) SetOriginVideo(v *CreativeVideoAssetRef) *ExecAntcloudMarketingagentVideoStoryboardRequest {
+	s.OriginVideo = v
 	return s
 }
 
@@ -4644,7 +4651,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("2.2.4"),
+				"sdk_version":      tea.String("2.2.5"),
 				"_prod_code":       tea.String("CREATIVERENDER"),
 				"_prod_channel":    tea.String("default"),
 			}
