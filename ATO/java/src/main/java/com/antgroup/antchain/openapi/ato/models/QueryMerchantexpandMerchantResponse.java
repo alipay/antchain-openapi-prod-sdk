@@ -43,13 +43,6 @@ public class QueryMerchantexpandMerchantResponse extends TeaModel {
     @NameInMap("product_service")
     public String productService;
 
-    // 京东支付工具码
-    // EXPR	快捷
-    // WECHAT	微信
-    // ALIPAY	支付宝
-    @NameInMap("pay_tool_code")
-    public String payToolCode;
-
     public static QueryMerchantexpandMerchantResponse build(java.util.Map<String, ?> map) throws Exception {
         QueryMerchantexpandMerchantResponse self = new QueryMerchantexpandMerchantResponse();
         return TeaModel.build(map, self);
@@ -117,14 +110,6 @@ public class QueryMerchantexpandMerchantResponse extends TeaModel {
     }
     public String getProductService() {
         return this.productService;
-    }
-
-    public QueryMerchantexpandMerchantResponse setPayToolCode(String payToolCode) {
-        this.payToolCode = payToolCode;
-        return this;
-    }
-    public String getPayToolCode() {
-        return this.payToolCode;
     }
 
 }
