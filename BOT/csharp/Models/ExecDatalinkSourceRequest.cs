@@ -33,6 +33,11 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=true)]
         public string Sql { get; set; }
 
+        // 返回最大数据量
+        [NameInMap("row_limit")]
+        [Validation(Required=true)]
+        public long? RowLimit { get; set; }
+
     }
 
 }
