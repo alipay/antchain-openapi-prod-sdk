@@ -4349,6 +4349,7 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest(TeaModel):
         resolution: int = None,
         media_refs: List[CreativeVideoAssetRef] = None,
         session_id: str = None,
+        origin_video: CreativeVideoAssetRef = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -4360,10 +4361,12 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest(TeaModel):
         self.ratio = ratio
         # 分辨率
         self.resolution = resolution
-        # 原视频+替换图片
+        # 替换图片（可空）
         self.media_refs = media_refs
         # 会话ID
         self.session_id = session_id
+        # 原视频
+        self.origin_video = origin_video
 
     def validate(self):
         self.validate_required(self.prompt, 'prompt')
@@ -4372,6 +4375,9 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest(TeaModel):
             for k in self.media_refs:
                 if k:
                     k.validate()
+        self.validate_required(self.origin_video, 'origin_video')
+        if self.origin_video:
+            self.origin_video.validate()
 
     def to_map(self):
         _map = super().to_map()
@@ -4395,6 +4401,8 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest(TeaModel):
                 result['media_refs'].append(k.to_map() if k else None)
         if self.session_id is not None:
             result['session_id'] = self.session_id
+        if self.origin_video is not None:
+            result['origin_video'] = self.origin_video.to_map()
         return result
 
     def from_map(self, m: dict = None):
@@ -4416,6 +4424,9 @@ class ExecAntcloudMarketingagentVideoStoryboardRequest(TeaModel):
                 self.media_refs.append(temp_model.from_map(k))
         if m.get('session_id') is not None:
             self.session_id = m.get('session_id')
+        if m.get('origin_video') is not None:
+            temp_model = CreativeVideoAssetRef()
+            self.origin_video = temp_model.from_map(m['origin_video'])
         return self
 
 
