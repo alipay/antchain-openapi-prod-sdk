@@ -760,6 +760,8 @@ type CreateModelbackTaskRequest struct {
 	KeyType *string `json:"key_type,omitempty" xml:"key_type,omitempty" require:"true"`
 	// 客户方唯一code
 	UniqueCode *string `json:"unique_code,omitempty" xml:"unique_code,omitempty" require:"true"`
+	// 添加二级租户字段，方便客户识别二级租户信息
+	SubTenantName *string `json:"sub_tenant_name,omitempty" xml:"sub_tenant_name,omitempty"`
 }
 
 func (s CreateModelbackTaskRequest) String() string {
@@ -812,6 +814,11 @@ func (s *CreateModelbackTaskRequest) SetKeyType(v string) *CreateModelbackTaskRe
 
 func (s *CreateModelbackTaskRequest) SetUniqueCode(v string) *CreateModelbackTaskRequest {
 	s.UniqueCode = &v
+	return s
+}
+
+func (s *CreateModelbackTaskRequest) SetSubTenantName(v string) *CreateModelbackTaskRequest {
+	s.SubTenantName = &v
 	return s
 }
 
@@ -1393,6 +1400,146 @@ func (s *QueryModelbackProductextResponse) SetProductContext(v []*ProductExtCont
 	return s
 }
 
+type QueryModelbackSubtenantRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+}
+
+func (s QueryModelbackSubtenantRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryModelbackSubtenantRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryModelbackSubtenantRequest) SetAuthToken(v string) *QueryModelbackSubtenantRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantRequest) SetProductInstanceId(v string) *QueryModelbackSubtenantRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+type QueryModelbackSubtenantResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 用于判断是否为渠道租户，如果是渠道租户=true，如果是直客则返回false
+	ChannelTenant *bool `json:"channel_tenant,omitempty" xml:"channel_tenant,omitempty"`
+	// 返回的是该渠道租户下的二级租户信息
+	SubTenantNames []*string `json:"sub_tenant_names,omitempty" xml:"sub_tenant_names,omitempty" type:"Repeated"`
+}
+
+func (s QueryModelbackSubtenantResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryModelbackSubtenantResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryModelbackSubtenantResponse) SetReqMsgId(v string) *QueryModelbackSubtenantResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantResponse) SetResultCode(v string) *QueryModelbackSubtenantResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantResponse) SetResultMsg(v string) *QueryModelbackSubtenantResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantResponse) SetChannelTenant(v bool) *QueryModelbackSubtenantResponse {
+	s.ChannelTenant = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantResponse) SetSubTenantNames(v []*string) *QueryModelbackSubtenantResponse {
+	s.SubTenantNames = v
+	return s
+}
+
+type QueryModelbackSubtenantnameRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+}
+
+func (s QueryModelbackSubtenantnameRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryModelbackSubtenantnameRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryModelbackSubtenantnameRequest) SetAuthToken(v string) *QueryModelbackSubtenantnameRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantnameRequest) SetProductInstanceId(v string) *QueryModelbackSubtenantnameRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+type QueryModelbackSubtenantnameResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 用于判断是否为渠道租户，如果是渠道租户=true，如果是直客则返回false
+	ChannelTenant *string `json:"channel_tenant,omitempty" xml:"channel_tenant,omitempty"`
+	// 返回的是该渠道租户下的二级租户信息
+	SubTenantNames []*string `json:"sub_tenant_names,omitempty" xml:"sub_tenant_names,omitempty" type:"Repeated"`
+}
+
+func (s QueryModelbackSubtenantnameResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryModelbackSubtenantnameResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryModelbackSubtenantnameResponse) SetReqMsgId(v string) *QueryModelbackSubtenantnameResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantnameResponse) SetResultCode(v string) *QueryModelbackSubtenantnameResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantnameResponse) SetResultMsg(v string) *QueryModelbackSubtenantnameResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantnameResponse) SetChannelTenant(v string) *QueryModelbackSubtenantnameResponse {
+	s.ChannelTenant = &v
+	return s
+}
+
+func (s *QueryModelbackSubtenantnameResponse) SetSubTenantNames(v []*string) *QueryModelbackSubtenantnameResponse {
+	s.SubTenantNames = v
+	return s
+}
+
 type CreateAntcloudGatewayxFileUploadRequest struct {
 	// OAuth模式下的授权token
 	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -1643,7 +1790,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.3.2"),
+				"sdk_version":      tea.String("1.4.1"),
 				"_prod_code":       tea.String("CORLAB"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -2012,6 +2159,78 @@ func (client *Client) QueryModelbackProductextEx(request *QueryModelbackProducte
 	}
 	_result = &QueryModelbackProductextResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.corlab.modelback.productext.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 模型回溯二级租户信息查询
+//
+// Summary: 模型回溯二级租户信息查询
+func (client *Client) QueryModelbackSubtenant(request *QueryModelbackSubtenantRequest) (_result *QueryModelbackSubtenantResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryModelbackSubtenantResponse{}
+	_body, _err := client.QueryModelbackSubtenantEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 模型回溯二级租户信息查询
+//
+// Summary: 模型回溯二级租户信息查询
+func (client *Client) QueryModelbackSubtenantEx(request *QueryModelbackSubtenantRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryModelbackSubtenantResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryModelbackSubtenantResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.corlab.modelback.subtenant.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 模型回溯二级租户信息查询
+//
+// Summary: 模型回溯二级租户信息查询
+func (client *Client) QueryModelbackSubtenantname(request *QueryModelbackSubtenantnameRequest) (_result *QueryModelbackSubtenantnameResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryModelbackSubtenantnameResponse{}
+	_body, _err := client.QueryModelbackSubtenantnameEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 模型回溯二级租户信息查询
+//
+// Summary: 模型回溯二级租户信息查询
+func (client *Client) QueryModelbackSubtenantnameEx(request *QueryModelbackSubtenantnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryModelbackSubtenantnameResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryModelbackSubtenantnameResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.corlab.modelback.subtenantname.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
