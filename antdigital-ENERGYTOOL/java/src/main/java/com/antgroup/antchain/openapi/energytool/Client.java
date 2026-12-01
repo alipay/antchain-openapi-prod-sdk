@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.2.0"),
+                    new TeaPair("sdk_version", "1.3.0"),
                     new TeaPair("_prod_code", "ENERGYTOOL"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -400,8 +400,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 天气中短期预测服务，支持15天以内的天气数据查询
-     * Summary: 天气中短期预测服务，支持15天以内的天气数据查询</p>
+     * <p>Description: 天气中短期预测，支持15天以内查询。
+     * Summary: 天气中短期预测，支持15天以内查询。</p>
      */
     public QueryWeatherForecastResponse queryWeatherForecast(QueryWeatherForecastRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -411,8 +411,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 天气中短期预测服务，支持15天以内的天气数据查询
-     * Summary: 天气中短期预测服务，支持15天以内的天气数据查询</p>
+     * <p>Description: 天气中短期预测，支持15天以内查询。
+     * Summary: 天气中短期预测，支持15天以内查询。</p>
      */
     public QueryWeatherForecastResponse queryWeatherForecastEx(QueryWeatherForecastRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -421,8 +421,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 天气中长期预测服务，支持未来第 16～45 天的天气数据查询
-     * Summary: 天气中长期预测服务，支持未来第 16～45 天的天气数据查询</p>
+     * <p>Description: 天气中长期预测，支持未来第16～45天查询。
+     * Summary: 天气中长期预测，支持未来第16～45天查询。</p>
      */
     public QueryWeatherLongrangeResponse queryWeatherLongrange(QueryWeatherLongrangeRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -432,12 +432,117 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 天气中长期预测服务，支持未来第 16～45 天的天气数据查询
-     * Summary: 天气中长期预测服务，支持未来第 16～45 天的天气数据查询</p>
+     * <p>Description: 天气中长期预测，支持未来第16～45天查询。
+     * Summary: 天气中长期预测，支持未来第16～45天查询。</p>
      */
     public QueryWeatherLongrangeResponse queryWeatherLongrangeEx(QueryWeatherLongrangeRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.weather.longrange.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryWeatherLongrangeResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 历史实测天气查询。
+     * Summary: 历史实测天气查询。</p>
+     */
+    public QueryWeatherHistoryResponse queryWeatherHistory(QueryWeatherHistoryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryWeatherHistoryEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 历史实测天气查询。
+     * Summary: 历史实测天气查询。</p>
+     */
+    public QueryWeatherHistoryResponse queryWeatherHistoryEx(QueryWeatherHistoryRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.weather.history.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryWeatherHistoryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 提交历史天气预测导出请求，受理返回原 request_id，使用结果查询 API 轮询下载。
+     * Summary: 提交历史天气预测导出请求，受理返回原 request_id，使用结果查询 API 轮询下载。</p>
+     */
+    public PushWeatherHistoryforecastResponse pushWeatherHistoryforecast(PushWeatherHistoryforecastRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.pushWeatherHistoryforecastEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 提交历史天气预测导出请求，受理返回原 request_id，使用结果查询 API 轮询下载。
+     * Summary: 提交历史天气预测导出请求，受理返回原 request_id，使用结果查询 API 轮询下载。</p>
+     */
+    public PushWeatherHistoryforecastResponse pushWeatherHistoryforecastEx(PushWeatherHistoryforecastRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.weather.historyforecast.push", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new PushWeatherHistoryforecastResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询已受理的历史天气预测导出结果。
+     * Summary: 查询已受理的历史天气预测导出结果。</p>
+     */
+    public QueryWeatherHistoryforecastResponse queryWeatherHistoryforecast(QueryWeatherHistoryforecastRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryWeatherHistoryforecastEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询已受理的历史天气预测导出结果。
+     * Summary: 查询已受理的历史天气预测导出结果。</p>
+     */
+    public QueryWeatherHistoryforecastResponse queryWeatherHistoryforecastEx(QueryWeatherHistoryforecastRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.weather.historyforecast.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryWeatherHistoryforecastResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询指定经纬度或省市区代表点当前的极端天气预警。
+     * Summary: 查询指定经纬度或省市区代表点当前的极端天气预警。</p>
+     */
+    public QueryWeatherAlertResponse queryWeatherAlert(QueryWeatherAlertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryWeatherAlertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询指定经纬度或省市区代表点当前的极端天气预警。
+     * Summary: 查询指定经纬度或省市区代表点当前的极端天气预警。</p>
+     */
+    public QueryWeatherAlertResponse queryWeatherAlertEx(QueryWeatherAlertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.weather.alert.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryWeatherAlertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 独立查询指定经纬度或省市区代表点的分钟级短临降水预报。
+     * Summary: 独立查询指定经纬度或省市区代表点的分钟级短临降水预报。</p>
+     */
+    public QueryWeatherShorttermrainResponse queryWeatherShorttermrain(QueryWeatherShorttermrainRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryWeatherShorttermrainEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 独立查询指定经纬度或省市区代表点的分钟级短临降水预报。
+     * Summary: 独立查询指定经纬度或省市区代表点的分钟级短临降水预报。</p>
+     */
+    public QueryWeatherShorttermrainResponse queryWeatherShorttermrainEx(QueryWeatherShorttermrainRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.weather.shorttermrain.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryWeatherShorttermrainResponse());
     }
 
     /**
@@ -459,6 +564,27 @@ public class Client {
     public QueryPanoraindexPolicyResponse queryPanoraindexPolicyEx(QueryPanoraindexPolicyRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.panoraindex.policy.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryPanoraindexPolicyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 触发任务
+     * Summary: 触发任务</p>
+     */
+    public TriggerDatacollectionCrawlerResponse triggerDatacollectionCrawler(TriggerDatacollectionCrawlerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.triggerDatacollectionCrawlerEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 触发任务
+     * Summary: 触发任务</p>
+     */
+    public TriggerDatacollectionCrawlerResponse triggerDatacollectionCrawlerEx(TriggerDatacollectionCrawlerRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.datacollection.crawler.trigger", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new TriggerDatacollectionCrawlerResponse());
     }
 
     /**
@@ -522,6 +648,27 @@ public class Client {
     public QueryElectricCommondataResponse queryElectricCommondataEx(QueryElectricCommondataRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.electric.commondata.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryElectricCommondataResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 电力行情主数据对外透出接口
+     * Summary: 电力行情主数据对外透出接口</p>
+     */
+    public QueryElectricDatacontentResponse queryElectricDatacontent(QueryElectricDatacontentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryElectricDatacontentEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 电力行情主数据对外透出接口
+     * Summary: 电力行情主数据对外透出接口</p>
+     */
+    public QueryElectricDatacontentResponse queryElectricDatacontentEx(QueryElectricDatacontentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.energytool.electric.datacontent.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryElectricDatacontentResponse());
     }
 
     /**

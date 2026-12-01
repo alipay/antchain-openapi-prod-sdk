@@ -13,14 +13,12 @@ public class QueryWeatherForecastRequest extends TeaModel {
     @Validation(required = true)
     public String requestId;
 
-    // 纬度，十进制度数；Java 类型 BigDecimal。查询位置须符合产品合约的站点授权范围。
+    // 纬度，十进制度数，范围[-90,90]。与longitude成对传入；经纬度和province/city/district地区查询方式必须二选一，按地区查询时不传。
     @NameInMap("latitude")
-    @Validation(required = true)
     public String latitude;
 
-    // 经度，十进制度数；Java 类型 BigDecimal。查询位置须符合产品合约的站点授权范围。
+    // 经度，十进制度数，范围[-180,180]。与latitude成对传入；经纬度和province/city/district地区查询方式必须二选一，按地区查询时不传。
     @NameInMap("longitude")
-    @Validation(required = true)
     public String longitude;
 
     // 需要预测的天数；未传 past_days 时必须大于等于 1；当前产品面向 15 天以内预测。注意：当输入为1时表示预测今天的数据，输入2时表示预测明天数据，以此推类。
@@ -32,10 +30,70 @@ public class QueryWeatherForecastRequest extends TeaModel {
     @NameInMap("past_days")
     public Long pastDays;
 
-    // 气象要素编码列表，不可为空，数量不得超过合约许可。示例包含温度、湿度、天气代码、10米风速、降水量和总云量；short_term_rain 须使用独立短临降水接口。
+    // 非空，数量受合约限制。完整枚举：
+    // temperature_2m:2m气温
+    // relative_humidity_2m:2m相对湿度
+    // dew_point_2m:2m露点温度
+    // apparent_temperature:体感温度
+    // pressure_msl:海平面气压
+    // surface_pressure:地表气压
+    // precipitation_probability:降水概率
+    // precipitation:降水量
+    // cloud_cover:总云量
+    // cloud_cover_low:低云量
+    // cloud_cover_mid:中云量
+    // cloud_cover_high:高云量
+    // shortwave_radiation:短波辐照
+    // direct_radiation:直接辐照
+    // diffuse_radiation:散射辐照
+    // shortwave_radiation_mean:平均短波辐照
+    // direct_radiation_mean:平均直接辐照
+    // diffuse_radiation_mean:平均散射辐照
+    // shortwave_radiation_instant:瞬时短波辐照
+    // direct_radiation_instant:瞬时直接辐照
+    // diffuse_radiation_instant:瞬时散射辐照
+    // wind_speed_10m:10m风速
+    // wind_direction_10m:10m风向
+    // u_wind_10m:东西风分量
+    // v_wind_10m:南北风分量
+    // wind_gusts_10m:10m阵风
+    // wind_speed_80m:80m风速
+    // wind_direction_80m:80m风向
+    // u_wind_80m:东西风分量
+    // v_wind_80m:南北风分量
+    // wind_speed_100m:100m风速
+    // wind_direction_100m:100m风向
+    // u_wind_100m:东西风分量
+    // v_wind_100m:南北风分量
+    // wind_speed_120m:120m风速
+    // wind_direction_120m:120m风向
+    // u_wind_120m:东西风分量
+    // v_wind_120m:南北风分量
+    // wind_speed_180m:180m风速
+    // wind_direction_180m:180m风向
+    // u_wind_180m:东西风分量
+    // v_wind_180m:南北风分量
+    // weather_code:WMO天气码
+    // weather_type_code:原始整数天气码。
     @NameInMap("weather_variables")
     @Validation(required = true)
     public java.util.List<String> weatherVariables;
+
+    // 合约编码，非必填。
+    @NameInMap("agreement_code")
+    public String agreementCode;
+
+    // 省级行政区名称。地区查询时province/city/district至少填一项，须唯一匹配行政区；同名地区请补充上级地区。与latitude、longitude经纬度方式必须二选一。
+    @NameInMap("province")
+    public String province;
+
+    // 市级行政区名称。地区查询时province/city/district至少填一项，须唯一匹配行政区；同名城市请补充province。与latitude、longitude经纬度方式必须二选一。
+    @NameInMap("city")
+    public String city;
+
+    // 区县级行政区名称。地区查询时province/city/district至少填一项，须唯一匹配行政区；同名区县请补充province、city。与latitude、longitude经纬度方式必须二选一。
+    @NameInMap("district")
+    public String district;
 
     public static QueryWeatherForecastRequest build(java.util.Map<String, ?> map) throws Exception {
         QueryWeatherForecastRequest self = new QueryWeatherForecastRequest();
@@ -96,6 +154,38 @@ public class QueryWeatherForecastRequest extends TeaModel {
     }
     public java.util.List<String> getWeatherVariables() {
         return this.weatherVariables;
+    }
+
+    public QueryWeatherForecastRequest setAgreementCode(String agreementCode) {
+        this.agreementCode = agreementCode;
+        return this;
+    }
+    public String getAgreementCode() {
+        return this.agreementCode;
+    }
+
+    public QueryWeatherForecastRequest setProvince(String province) {
+        this.province = province;
+        return this;
+    }
+    public String getProvince() {
+        return this.province;
+    }
+
+    public QueryWeatherForecastRequest setCity(String city) {
+        this.city = city;
+        return this;
+    }
+    public String getCity() {
+        return this.city;
+    }
+
+    public QueryWeatherForecastRequest setDistrict(String district) {
+        this.district = district;
+        return this;
+    }
+    public String getDistrict() {
+        return this.district;
     }
 
 }
