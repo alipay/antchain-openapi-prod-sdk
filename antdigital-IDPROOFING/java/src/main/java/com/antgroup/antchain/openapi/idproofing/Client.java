@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.1.10"),
+                    new TeaPair("sdk_version", "1.1.11"),
                     new TeaPair("_prod_code", "IDPROOFING"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -295,6 +295,27 @@ public class Client {
 
     /**
      * <b>description</b> :
+     * <p>Description: 印尼官方库接口  HK
+     * Summary: 印尼官方库接口  HK</p>
+     */
+    public VerifyZolozhkRaasIdproofingResponse verifyZolozhkRaasIdproofing(VerifyZolozhkRaasIdproofingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.verifyZolozhkRaasIdproofingEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 印尼官方库接口  HK
+     * Summary: 印尼官方库接口  HK</p>
+     */
+    public VerifyZolozhkRaasIdproofingResponse verifyZolozhkRaasIdproofingEx(VerifyZolozhkRaasIdproofingRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "zolozhk.raas.idproofing.verify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new VerifyZolozhkRaasIdproofingResponse());
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Description: 印度 Aadhaar 官方库核验接口
      * Summary: 印度 Aadhaar 官方库核验接口</p>
      */
@@ -354,5 +375,26 @@ public class Client {
     public VerifyZolozmyRaasIdentityAadhaarResponse verifyZolozmyRaasIdentityAadhaarEx(VerifyZolozmyRaasIdentityAadhaarRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "zolozmy.raas.identity.aadhaar.verify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new VerifyZolozmyRaasIdentityAadhaarResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 印尼官方库接口
+     * Summary: 印尼官方库接口</p>
+     */
+    public QueryZolozmyRaasIdproofingVerifyResponse queryZolozmyRaasIdproofingVerify(QueryZolozmyRaasIdproofingVerifyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryZolozmyRaasIdproofingVerifyEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 印尼官方库接口
+     * Summary: 印尼官方库接口</p>
+     */
+    public QueryZolozmyRaasIdproofingVerifyResponse queryZolozmyRaasIdproofingVerifyEx(QueryZolozmyRaasIdproofingVerifyRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "zolozmy.raas.idproofing.verify.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryZolozmyRaasIdproofingVerifyResponse());
     }
 }
