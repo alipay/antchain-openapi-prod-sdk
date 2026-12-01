@@ -57,6 +57,10 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     @NameInMap("fancy_text")
     public Boolean fancyText;
 
+    // 视频风格，可选值为 AI_RECOMMEND（AI推荐，默认）、FOOD_BLOGGER（美食博主风）、LIFE_RECORD（生活记录风）、QUALITY_STORE_VISIT（品质探店风）。
+    @NameInMap("video_style")
+    public String videoStyle;
+
     public static ExecAntcloudMarketingagentCreativeVideoRequest build(java.util.Map<String, ?> map) throws Exception {
         ExecAntcloudMarketingagentCreativeVideoRequest self = new ExecAntcloudMarketingagentCreativeVideoRequest();
         return TeaModel.build(map, self);
@@ -164,6 +168,14 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     }
     public Boolean getFancyText() {
         return this.fancyText;
+    }
+
+    public ExecAntcloudMarketingagentCreativeVideoRequest setVideoStyle(String videoStyle) {
+        this.videoStyle = videoStyle;
+        return this;
+    }
+    public String getVideoStyle() {
+        return this.videoStyle;
     }
 
 }
