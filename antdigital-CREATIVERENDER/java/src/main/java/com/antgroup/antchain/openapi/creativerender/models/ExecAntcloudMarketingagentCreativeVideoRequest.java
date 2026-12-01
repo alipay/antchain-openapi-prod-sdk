@@ -53,6 +53,10 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     @NameInMap("media_refs")
     public java.util.List<CreativeVideoAssetRef> mediaRefs;
 
+    // 是否开启花字
+    @NameInMap("fancy_text")
+    public Boolean fancyText;
+
     public static ExecAntcloudMarketingagentCreativeVideoRequest build(java.util.Map<String, ?> map) throws Exception {
         ExecAntcloudMarketingagentCreativeVideoRequest self = new ExecAntcloudMarketingagentCreativeVideoRequest();
         return TeaModel.build(map, self);
@@ -152,6 +156,14 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     }
     public java.util.List<CreativeVideoAssetRef> getMediaRefs() {
         return this.mediaRefs;
+    }
+
+    public ExecAntcloudMarketingagentCreativeVideoRequest setFancyText(Boolean fancyText) {
+        this.fancyText = fancyText;
+        return this;
+    }
+    public Boolean getFancyText() {
+        return this.fancyText;
     }
 
 }
