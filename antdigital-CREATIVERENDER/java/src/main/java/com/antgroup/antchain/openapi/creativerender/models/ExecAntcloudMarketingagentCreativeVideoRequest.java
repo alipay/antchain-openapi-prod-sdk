@@ -61,6 +61,10 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     @NameInMap("video_style")
     public String videoStyle;
 
+    // 配音人设，可选值为 AI_RECOMMEND（AI推荐，默认）、LIVELY_FEMALE（活泼小姐姐）、WARM_FEMALE（温暖女声）、STEADY_MALE（沉稳男声）。
+    @NameInMap("voice_persona")
+    public String voicePersona;
+
     public static ExecAntcloudMarketingagentCreativeVideoRequest build(java.util.Map<String, ?> map) throws Exception {
         ExecAntcloudMarketingagentCreativeVideoRequest self = new ExecAntcloudMarketingagentCreativeVideoRequest();
         return TeaModel.build(map, self);
@@ -176,6 +180,14 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     }
     public String getVideoStyle() {
         return this.videoStyle;
+    }
+
+    public ExecAntcloudMarketingagentCreativeVideoRequest setVoicePersona(String voicePersona) {
+        this.voicePersona = voicePersona;
+        return this;
+    }
+    public String getVoicePersona() {
+        return this.voicePersona;
     }
 
 }

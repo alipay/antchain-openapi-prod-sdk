@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>antdigital-creativerender</artifactId>
-   <version>2.2.7</version>
+   <version>2.2.8</version>
 </dependency>
 ```
 
