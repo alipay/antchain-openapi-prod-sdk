@@ -11,18 +11,20 @@ public class ListIotagentSessionRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 智能体id
+    // 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
     @NameInMap("agent_id")
-    @Validation(required = true)
     public String agentId;
 
-    // 用户id
+    // 用户ID；仅作可选过滤，不作为授权依据（I-0152）
     @NameInMap("user_id")
     public String userId;
 
-    // 实例id
+    // 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+    @NameInMap("client_id")
+    public String clientId;
+
+    // 实例ID；设备模式可省略；存量模式保留（I-0152）
     @NameInMap("instance_id")
-    @Validation(required = true)
     public String instanceId;
 
     // 当前页
@@ -70,6 +72,14 @@ public class ListIotagentSessionRequest extends TeaModel {
     }
     public String getUserId() {
         return this.userId;
+    }
+
+    public ListIotagentSessionRequest setClientId(String clientId) {
+        this.clientId = clientId;
+        return this;
+    }
+    public String getClientId() {
+        return this.clientId;
     }
 
     public ListIotagentSessionRequest setInstanceId(String instanceId) {

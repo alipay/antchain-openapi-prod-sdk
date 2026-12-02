@@ -11,9 +11,8 @@ public class HistoryIotagentSessionRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 智能体Id
+    // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     @NameInMap("agent_id")
-    @Validation(required = true)
     public String agentId;
 
     // 会话id
@@ -21,9 +20,8 @@ public class HistoryIotagentSessionRequest extends TeaModel {
     @Validation(required = true)
     public String sessionId;
 
-    // 实例id
+    // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     @NameInMap("instance_id")
-    @Validation(required = true)
     public String instanceId;
 
     // 用户id

@@ -11,9 +11,8 @@ public class ChatIotagentSessionRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 智能体id
+    // 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
     @NameInMap("agent_id")
-    @Validation(required = true)
     public String agentId;
 
     // 会话id
@@ -21,13 +20,12 @@ public class ChatIotagentSessionRequest extends TeaModel {
     @Validation(required = true)
     public String sessionId;
 
-    // 用户ID
+    // 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
     @NameInMap("user_id")
     public String userId;
 
-    // 会话类型
+    // 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
     @NameInMap("type")
-    @Validation(required = true)
     public String type;
 
     // 问题（新建模式必填；携 resume 续接时互斥不传）
@@ -53,6 +51,10 @@ public class ChatIotagentSessionRequest extends TeaModel {
     // 用户侧思考等级选择（§8.1.2）：受控选项，须为选中模型目录声明 supported_efforts 内取值（model.list 返回），非法值拒绝；仅新建 Turn 可传，不得经 extra_params 携带
     @NameInMap("reasoning_effort")
     public String reasoningEffort;
+
+    // 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+    @NameInMap("tools")
+    public String tools;
 
     public static ChatIotagentSessionRequest build(java.util.Map<String, ?> map) throws Exception {
         ChatIotagentSessionRequest self = new ChatIotagentSessionRequest();
@@ -153,6 +155,14 @@ public class ChatIotagentSessionRequest extends TeaModel {
     }
     public String getReasoningEffort() {
         return this.reasoningEffort;
+    }
+
+    public ChatIotagentSessionRequest setTools(String tools) {
+        this.tools = tools;
+        return this;
+    }
+    public String getTools() {
+        return this.tools;
     }
 
 }
