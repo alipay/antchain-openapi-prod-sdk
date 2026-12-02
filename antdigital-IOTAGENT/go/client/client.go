@@ -12156,6 +12156,118 @@ func (s *ScfLeaseEqpInfo) SetDataUpdateTime(v string) *ScfLeaseEqpInfo {
 	return s
 }
 
+// 定时任务项（IoTAgent task.list 响应 items 元素）
+type OpenApiTaskItem struct {
+	// 任务 ID
+	// example:
+	//
+	// task-8f3a2c
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+	// 业务幂等键；同一指令重复发起不重复注册
+	// example:
+	//
+	// remind-medicine-0800
+	BusinessKey *string `json:"business_key,omitempty" xml:"business_key,omitempty"`
+	// 任务标题
+	// example:
+	//
+	// 吃药提醒
+	Title *string `json:"title,omitempty" xml:"title,omitempty" require:"true"`
+	// 任务类型（对话内注册的提醒类为 SCHEDULE_REMINDER）
+	// example:
+	//
+	// SCHEDULE_REMINDER
+	TaskType *string `json:"task_type,omitempty" xml:"task_type,omitempty" require:"true"`
+	// 任务状态：ACTIVE/PAUSED/CANCELLED
+	// example:
+	//
+	// ACTIVE
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 触发类型：CRON 周期 / AT 一次性
+	// example:
+	//
+	// CRON
+	TriggerType *string `json:"trigger_type,omitempty" xml:"trigger_type,omitempty" require:"true"`
+	// cron 表达式（CRON 任务，6 位 quartz 格式；AT 任务为空）
+	// example:
+	//
+	// 0 0 20 	- 	- ?
+	CronExpr *string `json:"cron_expr,omitempty" xml:"cron_expr,omitempty"`
+	// 一次性触发时间（AT 任务，ISO-8601；CRON 任务为空）
+	// example:
+	//
+	// 2026-11-28T08:00:00+08:00
+	FireAt *string `json:"fire_at,omitempty" xml:"fire_at,omitempty"`
+	// 下次触发时间（ISO-8601；已暂停/取消为空）
+	// example:
+	//
+	// 2026-11-27T20:00:00+08:00
+	NextFireAt *string `json:"next_fire_at,omitempty" xml:"next_fire_at,omitempty"`
+	// 任务过期时间（ISO-8601，可空）
+	// example:
+	//
+	// 2026-12-31T23:59:59+08:00
+	ExpireAt *string `json:"expire_at,omitempty" xml:"expire_at,omitempty"`
+}
+
+func (s OpenApiTaskItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiTaskItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiTaskItem) SetTaskId(v string) *OpenApiTaskItem {
+	s.TaskId = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetBusinessKey(v string) *OpenApiTaskItem {
+	s.BusinessKey = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetTitle(v string) *OpenApiTaskItem {
+	s.Title = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetTaskType(v string) *OpenApiTaskItem {
+	s.TaskType = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetStatus(v string) *OpenApiTaskItem {
+	s.Status = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetTriggerType(v string) *OpenApiTaskItem {
+	s.TriggerType = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetCronExpr(v string) *OpenApiTaskItem {
+	s.CronExpr = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetFireAt(v string) *OpenApiTaskItem {
+	s.FireAt = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetNextFireAt(v string) *OpenApiTaskItem {
+	s.NextFireAt = &v
+	return s
+}
+
+func (s *OpenApiTaskItem) SetExpireAt(v string) *OpenApiTaskItem {
+	s.ExpireAt = &v
+	return s
+}
+
 // 房源信息同步实体类
 type HouseInfo struct {
 	// 房源唯一ID
@@ -19903,14 +20015,14 @@ type CreateBlockchainBotIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体ID
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
-	// 用户ID
+	// 智能体ID；设备模式可省略，由 client_id 权威绑定解析唯一 Agent；存量模式保留必传；显式传入须与解析结果一致（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 用户ID；可省略；设备模式未传时由服务端分配会话级匿名身份并保存；后续从 Session 继承（I-0152）
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 客户端ID，可选；显式传时服务端按绑定记录恢复实际clientType，不传默认DEFAULT_IOA_API
+	// 设备标识（如 MAC/IMEI）；设备模式主入口：按权威绑定解析 Agent/业务实例；存量模式为可选绑定校验（I-0152）
 	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
-	// 实例ID
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 实例ID；设备绑定归属唯一时可省略，歧义时须补传；显式传入须与归属一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 客户端类型，可选；支持 DEFAULT_IOA_API（默认）、MOBILE_IOA_API（移动端 H5/App）、WEB_IOA_API（PC 网页端），不传默认走 DEFAULT_IOA_API
 	ClientType *string `json:"client_type,omitempty" xml:"client_type,omitempty"`
 }
@@ -20176,12 +20288,12 @@ type HistoryBlockchainBotIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体Id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
 	// 会话id
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
-	// 实例id
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 用户id
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
 	// 页面大小
@@ -20309,12 +20421,14 @@ type ListBlockchainBotIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
-	// 用户id
+	// 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 用户ID；仅作可选过滤，不作为授权依据（I-0152）
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 实例id
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
+	// 实例ID；设备模式可省略；存量模式保留（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 当前页
 	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
 	// 页面大小
@@ -20346,6 +20460,11 @@ func (s *ListBlockchainBotIotagentSessionRequest) SetAgentId(v string) *ListBloc
 
 func (s *ListBlockchainBotIotagentSessionRequest) SetUserId(v string) *ListBlockchainBotIotagentSessionRequest {
 	s.UserId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentSessionRequest) SetClientId(v string) *ListBlockchainBotIotagentSessionRequest {
+	s.ClientId = &v
 	return s
 }
 
@@ -20435,14 +20554,14 @@ type ChatBlockchainBotIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
 	// 会话id
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
-	// 用户ID
+	// 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 会话类型
-	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 	// 问题（新建模式必填；携 resume 续接时互斥不传）
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
 	// 附件
@@ -20455,6 +20574,8 @@ type ChatBlockchainBotIotagentSessionRequest struct {
 	ModelKey *string `json:"model_key,omitempty" xml:"model_key,omitempty"`
 	// 用户侧思考等级选择（§8.1.2）：受控选项，须为选中模型目录声明 supported_efforts 内取值（model.list 返回），非法值拒绝；仅新建 Turn 可传，不得经 extra_params 携带
 	ReasoningEffort *string `json:"reasoning_effort,omitempty" xml:"reasoning_effort,omitempty"`
+	// 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+	Tools *string `json:"tools,omitempty" xml:"tools,omitempty"`
 }
 
 func (s ChatBlockchainBotIotagentSessionRequest) String() string {
@@ -20525,6 +20646,11 @@ func (s *ChatBlockchainBotIotagentSessionRequest) SetReasoningEffort(v string) *
 	return s
 }
 
+func (s *ChatBlockchainBotIotagentSessionRequest) SetTools(v string) *ChatBlockchainBotIotagentSessionRequest {
+	s.Tools = &v
+	return s
+}
+
 type ChatBlockchainBotIotagentSessionResponse struct {
 	// 请求唯一ID，用于链路跟踪和问题排查
 	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
@@ -20568,14 +20694,14 @@ type InterruptBlockchainBotIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
 	// 会话id
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
 	// 用户ID
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 实例ID
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s InterruptBlockchainBotIotagentSessionRequest) String() string {
@@ -22487,10 +22613,10 @@ type UsageBlockchainBotIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体ID
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
-	// ioa平台开通的实例ID
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 会话ID
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
 	// 页码，从1开始，默认1
@@ -23963,6 +24089,307 @@ func (s *ListBlockchainBotIotagentModelResponse) SetTotal(v int64) *ListBlockcha
 }
 
 func (s *ListBlockchainBotIotagentModelResponse) SetItems(v []*OpenApiModelItem) *ListBlockchainBotIotagentModelResponse {
+	s.Items = v
+	return s
+}
+
+type UpdateBlockchainBotIotagentTaskRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 任务 ID（对话轨迹或 task.list 获取）
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+	// 新标题；省略不修改
+	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+	// 新内容（提醒事项文本）；省略不修改
+	Content *string `json:"content,omitempty" xml:"content,omitempty"`
+	// 新 cron 表达式（仅 CRON 周期任务可改，6 位 quartz 格式）；省略不修改
+	CronExpr *string `json:"cron_expr,omitempty" xml:"cron_expr,omitempty"`
+	// 新一次性触发时间（仅 AT 一次性任务可改，ISO-8601）；省略不修改
+	FireAt *string `json:"fire_at,omitempty" xml:"fire_at,omitempty"`
+	// 启停：true 恢复调度 / false 暂停；省略不改启停状态
+	Enabled *string `json:"enabled,omitempty" xml:"enabled,omitempty"`
+}
+
+func (s UpdateBlockchainBotIotagentTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateBlockchainBotIotagentTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetAuthToken(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetProductInstanceId(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetTaskId(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.TaskId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetTitle(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.Title = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetContent(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.Content = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetCronExpr(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.CronExpr = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetFireAt(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.FireAt = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskRequest) SetEnabled(v string) *UpdateBlockchainBotIotagentTaskRequest {
+	s.Enabled = &v
+	return s
+}
+
+type UpdateBlockchainBotIotagentTaskResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 任务 ID
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+	// 更新后任务状态：ACTIVE/PAUSED/CANCELLED
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+}
+
+func (s UpdateBlockchainBotIotagentTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateBlockchainBotIotagentTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateBlockchainBotIotagentTaskResponse) SetReqMsgId(v string) *UpdateBlockchainBotIotagentTaskResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskResponse) SetResultCode(v string) *UpdateBlockchainBotIotagentTaskResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskResponse) SetResultMsg(v string) *UpdateBlockchainBotIotagentTaskResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskResponse) SetTaskId(v string) *UpdateBlockchainBotIotagentTaskResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotagentTaskResponse) SetStatus(v string) *UpdateBlockchainBotIotagentTaskResponse {
+	s.Status = &v
+	return s
+}
+
+type DeleteBlockchainBotIotagentTaskRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 任务 ID（对话轨迹或 task.list 获取）
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+}
+
+func (s DeleteBlockchainBotIotagentTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteBlockchainBotIotagentTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteBlockchainBotIotagentTaskRequest) SetAuthToken(v string) *DeleteBlockchainBotIotagentTaskRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentTaskRequest) SetProductInstanceId(v string) *DeleteBlockchainBotIotagentTaskRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentTaskRequest) SetTaskId(v string) *DeleteBlockchainBotIotagentTaskRequest {
+	s.TaskId = &v
+	return s
+}
+
+type DeleteBlockchainBotIotagentTaskResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 任务 ID
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+	// 删除后状态：CANCELLED
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+}
+
+func (s DeleteBlockchainBotIotagentTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteBlockchainBotIotagentTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteBlockchainBotIotagentTaskResponse) SetReqMsgId(v string) *DeleteBlockchainBotIotagentTaskResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentTaskResponse) SetResultCode(v string) *DeleteBlockchainBotIotagentTaskResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentTaskResponse) SetResultMsg(v string) *DeleteBlockchainBotIotagentTaskResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentTaskResponse) SetTaskId(v string) *DeleteBlockchainBotIotagentTaskResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentTaskResponse) SetStatus(v string) *DeleteBlockchainBotIotagentTaskResponse {
+	s.Status = &v
+	return s
+}
+
+type ListBlockchainBotIotagentTaskRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 按 Agent 过滤；省略查实例下全部任务
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 页码，从 1 开始，默认 1
+	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty"`
+	// 每页条数，默认 10，上限 100
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+}
+
+func (s ListBlockchainBotIotagentTaskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotagentTaskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotagentTaskRequest) SetAuthToken(v string) *ListBlockchainBotIotagentTaskRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskRequest) SetProductInstanceId(v string) *ListBlockchainBotIotagentTaskRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskRequest) SetAgentId(v string) *ListBlockchainBotIotagentTaskRequest {
+	s.AgentId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskRequest) SetPageIndex(v int64) *ListBlockchainBotIotagentTaskRequest {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskRequest) SetPageSize(v int64) *ListBlockchainBotIotagentTaskRequest {
+	s.PageSize = &v
+	return s
+}
+
+type ListBlockchainBotIotagentTaskResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 过滤的 Agent ID（省略过滤时为空）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 任务总数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 当前页码
+	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
+	// 每页条数
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+	// 当前页任务列表
+	Items []*OpenApiTaskItem `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ListBlockchainBotIotagentTaskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotagentTaskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetReqMsgId(v string) *ListBlockchainBotIotagentTaskResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetResultCode(v string) *ListBlockchainBotIotagentTaskResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetResultMsg(v string) *ListBlockchainBotIotagentTaskResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetAgentId(v string) *ListBlockchainBotIotagentTaskResponse {
+	s.AgentId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetTotal(v int64) *ListBlockchainBotIotagentTaskResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetPageIndex(v int64) *ListBlockchainBotIotagentTaskResponse {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetPageSize(v int64) *ListBlockchainBotIotagentTaskResponse {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentTaskResponse) SetItems(v []*OpenApiTaskItem) *ListBlockchainBotIotagentTaskResponse {
 	s.Items = v
 	return s
 }
@@ -28568,7 +28995,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.5.2"),
+				"sdk_version":      tea.String("1.5.4"),
 				"_prod_code":       tea.String("IOTAGENT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -30803,6 +31230,114 @@ func (client *Client) ListBlockchainBotIotagentModelEx(request *ListBlockchainBo
 	}
 	_result = &ListBlockchainBotIotagentModelResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.model.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+//
+// Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+func (client *Client) UpdateBlockchainBotIotagentTask(request *UpdateBlockchainBotIotagentTaskRequest) (_result *UpdateBlockchainBotIotagentTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateBlockchainBotIotagentTaskResponse{}
+	_body, _err := client.UpdateBlockchainBotIotagentTaskEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+//
+// Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+func (client *Client) UpdateBlockchainBotIotagentTaskEx(request *UpdateBlockchainBotIotagentTaskRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateBlockchainBotIotagentTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UpdateBlockchainBotIotagentTaskResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.task.update"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+//
+// Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+func (client *Client) DeleteBlockchainBotIotagentTask(request *DeleteBlockchainBotIotagentTaskRequest) (_result *DeleteBlockchainBotIotagentTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteBlockchainBotIotagentTaskResponse{}
+	_body, _err := client.DeleteBlockchainBotIotagentTaskEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+//
+// Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+func (client *Client) DeleteBlockchainBotIotagentTaskEx(request *DeleteBlockchainBotIotagentTaskRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteBlockchainBotIotagentTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DeleteBlockchainBotIotagentTaskResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.task.delete"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+//
+// Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+func (client *Client) ListBlockchainBotIotagentTask(request *ListBlockchainBotIotagentTaskRequest) (_result *ListBlockchainBotIotagentTaskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListBlockchainBotIotagentTaskResponse{}
+	_body, _err := client.ListBlockchainBotIotagentTaskEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+//
+// Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+func (client *Client) ListBlockchainBotIotagentTaskEx(request *ListBlockchainBotIotagentTaskRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListBlockchainBotIotagentTaskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListBlockchainBotIotagentTaskResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.task.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
