@@ -20885,14 +20885,14 @@ export class CreateIotagentSessionRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 智能体ID
-  agentId: string;
-  // 用户ID
+  // 智能体ID；设备模式可省略，由 client_id 权威绑定解析唯一 Agent；存量模式保留必传；显式传入须与解析结果一致（I-0152）
+  agentId?: string;
+  // 用户ID；可省略；设备模式未传时由服务端分配会话级匿名身份并保存；后续从 Session 继承（I-0152）
   userId?: string;
-  // 客户端ID，可选；显式传时服务端按绑定记录恢复实际clientType，不传默认DEFAULT_IOA_API
+  // 设备标识（如 MAC/IMEI）；设备模式主入口：按权威绑定解析 Agent/业务实例；存量模式为可选绑定校验（I-0152）
   clientId?: string;
-  // 实例ID
-  instanceId: string;
+  // 实例ID；设备绑定归属唯一时可省略，歧义时须补传；显式传入须与归属一致否则拒绝（I-0152）
+  instanceId?: string;
   // 客户端类型，可选；支持 DEFAULT_IOA_API（默认）、MOBILE_IOA_API（移动端 H5/App）、WEB_IOA_API（PC 网页端），不传默认走 DEFAULT_IOA_API
   clientType?: string;
   static names(): { [key: string]: string } {
@@ -21098,12 +21098,12 @@ export class HistoryIotagentSessionRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 智能体Id
-  agentId: string;
+  // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+  agentId?: string;
   // 会话id
   sessionId: string;
-  // 实例id
-  instanceId: string;
+  // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+  instanceId?: string;
   // 用户id
   userId?: string;
   // 页面大小
@@ -21193,12 +21193,14 @@ export class ListIotagentSessionRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 智能体id
-  agentId: string;
-  // 用户id
+  // 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
+  agentId?: string;
+  // 用户ID；仅作可选过滤，不作为授权依据（I-0152）
   userId?: string;
-  // 实例id
-  instanceId: string;
+  // 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+  clientId?: string;
+  // 实例ID；设备模式可省略；存量模式保留（I-0152）
+  instanceId?: string;
   // 当前页
   pageIndex: number;
   // 页面大小
@@ -21209,6 +21211,7 @@ export class ListIotagentSessionRequest extends $tea.Model {
       productInstanceId: 'product_instance_id',
       agentId: 'agent_id',
       userId: 'user_id',
+      clientId: 'client_id',
       instanceId: 'instance_id',
       pageIndex: 'page_index',
       pageSize: 'page_size',
@@ -21221,6 +21224,7 @@ export class ListIotagentSessionRequest extends $tea.Model {
       productInstanceId: 'string',
       agentId: 'string',
       userId: 'string',
+      clientId: 'string',
       instanceId: 'string',
       pageIndex: 'number',
       pageSize: 'number',
@@ -21284,14 +21288,14 @@ export class ChatIotagentSessionRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 智能体id
-  agentId: string;
+  // 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
+  agentId?: string;
   // 会话id
   sessionId: string;
-  // 用户ID
+  // 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
   userId?: string;
-  // 会话类型
-  type: string;
+  // 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
+  type?: string;
   // 问题（新建模式必填；携 resume 续接时互斥不传）
   query?: string;
   // 附件
@@ -21304,6 +21308,8 @@ export class ChatIotagentSessionRequest extends $tea.Model {
   modelKey?: string;
   // 用户侧思考等级选择（§8.1.2）：受控选项，须为选中模型目录声明 supported_efforts 内取值（model.list 返回），非法值拒绝；仅新建 Turn 可传，不得经 extra_params 携带
   reasoningEffort?: string;
+  // 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+  tools?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -21318,6 +21324,7 @@ export class ChatIotagentSessionRequest extends $tea.Model {
       resume: 'resume',
       modelKey: 'model_key',
       reasoningEffort: 'reasoning_effort',
+      tools: 'tools',
     };
   }
 
@@ -21335,6 +21342,7 @@ export class ChatIotagentSessionRequest extends $tea.Model {
       resume: 'string',
       modelKey: 'string',
       reasoningEffort: 'string',
+      tools: 'string',
     };
   }
 
@@ -21379,14 +21387,14 @@ export class InterruptIotagentSessionRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 智能体id
-  agentId: string;
+  // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+  agentId?: string;
   // 会话id
   sessionId: string;
   // 用户ID
   userId?: string;
-  // 实例ID
-  instanceId: string;
+  // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+  instanceId?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -22827,10 +22835,10 @@ export class UsageIotagentSessionRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 智能体ID
-  agentId: string;
-  // ioa平台开通的实例ID
-  instanceId: string;
+  // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+  agentId?: string;
+  // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+  instanceId?: string;
   // 会话ID
   sessionId: string;
   // 页码，从1开始，默认1
@@ -51365,7 +51373,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.22.25",
+          sdk_version: "1.22.26",
           _prod_code: "BOT",
           _prod_channel: "undefined",
         };
