@@ -24626,20 +24626,19 @@ class CreateIotagentSessionRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 智能体ID
+        # 智能体ID；设备模式可省略，由 client_id 权威绑定解析唯一 Agent；存量模式保留必传；显式传入须与解析结果一致（I-0152）
         self.agent_id = agent_id
-        # 用户ID
+        # 用户ID；可省略；设备模式未传时由服务端分配会话级匿名身份并保存；后续从 Session 继承（I-0152）
         self.user_id = user_id
-        # 客户端ID，可选；显式传时服务端按绑定记录恢复实际clientType，不传默认DEFAULT_IOA_API
+        # 设备标识（如 MAC/IMEI）；设备模式主入口：按权威绑定解析 Agent/业务实例；存量模式为可选绑定校验（I-0152）
         self.client_id = client_id
-        # 实例ID
+        # 实例ID；设备绑定归属唯一时可省略，歧义时须补传；显式传入须与归属一致否则拒绝（I-0152）
         self.instance_id = instance_id
         # 客户端类型，可选；支持 DEFAULT_IOA_API（默认）、MOBILE_IOA_API（移动端 H5/App）、WEB_IOA_API（PC 网页端），不传默认走 DEFAULT_IOA_API
         self.client_type = client_type
 
     def validate(self):
-        self.validate_required(self.agent_id, 'agent_id')
-        self.validate_required(self.instance_id, 'instance_id')
+        pass
 
     def to_map(self):
         _map = super().to_map()
@@ -24966,11 +24965,11 @@ class HistoryIotagentSessionRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 智能体Id
+        # 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         self.agent_id = agent_id
         # 会话id
         self.session_id = session_id
-        # 实例id
+        # 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         self.instance_id = instance_id
         # 用户id
         self.user_id = user_id
@@ -24980,9 +24979,7 @@ class HistoryIotagentSessionRequest(TeaModel):
         self.page_index = page_index
 
     def validate(self):
-        self.validate_required(self.agent_id, 'agent_id')
         self.validate_required(self.session_id, 'session_id')
-        self.validate_required(self.instance_id, 'instance_id')
         self.validate_required(self.page_size, 'page_size')
         self.validate_required(self.page_index, 'page_index')
 
@@ -25115,6 +25112,7 @@ class ListIotagentSessionRequest(TeaModel):
         product_instance_id: str = None,
         agent_id: str = None,
         user_id: str = None,
+        client_id: str = None,
         instance_id: str = None,
         page_index: int = None,
         page_size: int = None,
@@ -25122,11 +25120,13 @@ class ListIotagentSessionRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 智能体id
+        # 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
         self.agent_id = agent_id
-        # 用户id
+        # 用户ID；仅作可选过滤，不作为授权依据（I-0152）
         self.user_id = user_id
-        # 实例id
+        # 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+        self.client_id = client_id
+        # 实例ID；设备模式可省略；存量模式保留（I-0152）
         self.instance_id = instance_id
         # 当前页
         self.page_index = page_index
@@ -25134,8 +25134,6 @@ class ListIotagentSessionRequest(TeaModel):
         self.page_size = page_size
 
     def validate(self):
-        self.validate_required(self.agent_id, 'agent_id')
-        self.validate_required(self.instance_id, 'instance_id')
         self.validate_required(self.page_index, 'page_index')
         self.validate_required(self.page_size, 'page_size')
 
@@ -25153,6 +25151,8 @@ class ListIotagentSessionRequest(TeaModel):
             result['agent_id'] = self.agent_id
         if self.user_id is not None:
             result['user_id'] = self.user_id
+        if self.client_id is not None:
+            result['client_id'] = self.client_id
         if self.instance_id is not None:
             result['instance_id'] = self.instance_id
         if self.page_index is not None:
@@ -25171,6 +25171,8 @@ class ListIotagentSessionRequest(TeaModel):
             self.agent_id = m.get('agent_id')
         if m.get('user_id') is not None:
             self.user_id = m.get('user_id')
+        if m.get('client_id') is not None:
+            self.client_id = m.get('client_id')
         if m.get('instance_id') is not None:
             self.instance_id = m.get('instance_id')
         if m.get('page_index') is not None:
@@ -25280,17 +25282,18 @@ class ChatIotagentSessionRequest(TeaModel):
         resume: str = None,
         model_key: str = None,
         reasoning_effort: str = None,
+        tools: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 智能体id
+        # 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
         self.agent_id = agent_id
         # 会话id
         self.session_id = session_id
-        # 用户ID
+        # 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
         self.user_id = user_id
-        # 会话类型
+        # 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
         self.type = type
         # 问题（新建模式必填；携 resume 续接时互斥不传）
         self.query = query
@@ -25304,11 +25307,11 @@ class ChatIotagentSessionRequest(TeaModel):
         self.model_key = model_key
         # 用户侧思考等级选择（§8.1.2）：受控选项，须为选中模型目录声明 supported_efforts 内取值（model.list 返回），非法值拒绝；仅新建 Turn 可传，不得经 extra_params 携带
         self.reasoning_effort = reasoning_effort
+        # 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+        self.tools = tools
 
     def validate(self):
-        self.validate_required(self.agent_id, 'agent_id')
         self.validate_required(self.session_id, 'session_id')
-        self.validate_required(self.type, 'type')
         if self.attach_files:
             for k in self.attach_files:
                 if k:
@@ -25346,6 +25349,8 @@ class ChatIotagentSessionRequest(TeaModel):
             result['model_key'] = self.model_key
         if self.reasoning_effort is not None:
             result['reasoning_effort'] = self.reasoning_effort
+        if self.tools is not None:
+            result['tools'] = self.tools
         return result
 
     def from_map(self, m: dict = None):
@@ -25377,6 +25382,8 @@ class ChatIotagentSessionRequest(TeaModel):
             self.model_key = m.get('model_key')
         if m.get('reasoning_effort') is not None:
             self.reasoning_effort = m.get('reasoning_effort')
+        if m.get('tools') is not None:
+            self.tools = m.get('tools')
         return self
 
 
@@ -25442,19 +25449,17 @@ class InterruptIotagentSessionRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 智能体id
+        # 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         self.agent_id = agent_id
         # 会话id
         self.session_id = session_id
         # 用户ID
         self.user_id = user_id
-        # 实例ID
+        # 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         self.instance_id = instance_id
 
     def validate(self):
-        self.validate_required(self.agent_id, 'agent_id')
         self.validate_required(self.session_id, 'session_id')
-        self.validate_required(self.instance_id, 'instance_id')
 
     def to_map(self):
         _map = super().to_map()
@@ -27788,9 +27793,9 @@ class UsageIotagentSessionRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 智能体ID
+        # 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         self.agent_id = agent_id
-        # ioa平台开通的实例ID
+        # 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         self.instance_id = instance_id
         # 会话ID
         self.session_id = session_id
@@ -27800,8 +27805,6 @@ class UsageIotagentSessionRequest(TeaModel):
         self.page_size = page_size
 
     def validate(self):
-        self.validate_required(self.agent_id, 'agent_id')
-        self.validate_required(self.instance_id, 'instance_id')
         self.validate_required(self.session_id, 'session_id')
         self.validate_required(self.page_index, 'page_index')
         self.validate_required(self.page_size, 'page_size')
