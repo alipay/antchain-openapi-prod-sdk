@@ -11,14 +11,12 @@ public class UsageBlockchainBotIotagentSessionRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 智能体ID
+    // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     @NameInMap("agent_id")
-    @Validation(required = true)
     public String agentId;
 
-    // ioa平台开通的实例ID
+    // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     @NameInMap("instance_id")
-    @Validation(required = true)
     public String instanceId;
 
     // 会话ID

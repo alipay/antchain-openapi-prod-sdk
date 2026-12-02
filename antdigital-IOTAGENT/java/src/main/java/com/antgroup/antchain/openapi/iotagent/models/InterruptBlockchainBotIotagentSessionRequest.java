@@ -11,9 +11,8 @@ public class InterruptBlockchainBotIotagentSessionRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 智能体id
+    // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     @NameInMap("agent_id")
-    @Validation(required = true)
     public String agentId;
 
     // 会话id
@@ -25,9 +24,8 @@ public class InterruptBlockchainBotIotagentSessionRequest extends TeaModel {
     @NameInMap("user_id")
     public String userId;
 
-    // 实例ID
+    // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     @NameInMap("instance_id")
-    @Validation(required = true)
     public String instanceId;
 
     public static InterruptBlockchainBotIotagentSessionRequest build(java.util.Map<String, ?> map) throws Exception {
