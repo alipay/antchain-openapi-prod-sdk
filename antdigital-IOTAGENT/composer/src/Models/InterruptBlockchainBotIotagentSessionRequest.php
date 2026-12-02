@@ -15,9 +15,7 @@ class InterruptBlockchainBotIotagentSessionRequest extends Model {
         'instanceId' => 'instance_id',
     ];
     public function validate() {
-        Model::validateRequired('agentId', $this->agentId, true);
         Model::validateRequired('sessionId', $this->sessionId, true);
-        Model::validateRequired('instanceId', $this->instanceId, true);
     }
     public function toMap() {
         $res = [];
@@ -78,7 +76,7 @@ class InterruptBlockchainBotIotagentSessionRequest extends Model {
      */
     public $productInstanceId;
 
-    // 智能体id
+    // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     /**
      * @var string
      */
@@ -96,7 +94,7 @@ class InterruptBlockchainBotIotagentSessionRequest extends Model {
      */
     public $userId;
 
-    // 实例ID
+    // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     /**
      * @var string
      */

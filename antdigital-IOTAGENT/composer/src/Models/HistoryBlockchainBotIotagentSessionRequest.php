@@ -17,9 +17,7 @@ class HistoryBlockchainBotIotagentSessionRequest extends Model {
         'pageIndex' => 'page_index',
     ];
     public function validate() {
-        Model::validateRequired('agentId', $this->agentId, true);
         Model::validateRequired('sessionId', $this->sessionId, true);
-        Model::validateRequired('instanceId', $this->instanceId, true);
         Model::validateRequired('pageSize', $this->pageSize, true);
         Model::validateRequired('pageIndex', $this->pageIndex, true);
     }
@@ -94,7 +92,7 @@ class HistoryBlockchainBotIotagentSessionRequest extends Model {
      */
     public $productInstanceId;
 
-    // 智能体Id
+    // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     /**
      * @var string
      */
@@ -106,7 +104,7 @@ class HistoryBlockchainBotIotagentSessionRequest extends Model {
      */
     public $sessionId;
 
-    // 实例id
+    // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     /**
      * @var string
      */

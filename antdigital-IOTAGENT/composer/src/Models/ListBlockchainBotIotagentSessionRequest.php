@@ -11,13 +11,12 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
         'productInstanceId' => 'product_instance_id',
         'agentId' => 'agent_id',
         'userId' => 'user_id',
+        'clientId' => 'client_id',
         'instanceId' => 'instance_id',
         'pageIndex' => 'page_index',
         'pageSize' => 'page_size',
     ];
     public function validate() {
-        Model::validateRequired('agentId', $this->agentId, true);
-        Model::validateRequired('instanceId', $this->instanceId, true);
         Model::validateRequired('pageIndex', $this->pageIndex, true);
         Model::validateRequired('pageSize', $this->pageSize, true);
     }
@@ -34,6 +33,9 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
         }
         if (null !== $this->userId) {
             $res['user_id'] = $this->userId;
+        }
+        if (null !== $this->clientId) {
+            $res['client_id'] = $this->clientId;
         }
         if (null !== $this->instanceId) {
             $res['instance_id'] = $this->instanceId;
@@ -64,6 +66,9 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
         if(isset($map['user_id'])){
             $model->userId = $map['user_id'];
         }
+        if(isset($map['client_id'])){
+            $model->clientId = $map['client_id'];
+        }
         if(isset($map['instance_id'])){
             $model->instanceId = $map['instance_id'];
         }
@@ -86,19 +91,25 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
      */
     public $productInstanceId;
 
-    // 智能体id
+    // 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
     /**
      * @var string
      */
     public $agentId;
 
-    // 用户id
+    // 用户ID；仅作可选过滤，不作为授权依据（I-0152）
     /**
      * @var string
      */
     public $userId;
 
-    // 实例id
+    // 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+    /**
+     * @var string
+     */
+    public $clientId;
+
+    // 实例ID；设备模式可省略；存量模式保留（I-0152）
     /**
      * @var string
      */

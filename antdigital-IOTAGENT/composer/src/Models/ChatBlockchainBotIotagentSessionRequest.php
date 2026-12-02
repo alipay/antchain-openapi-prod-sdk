@@ -21,11 +21,10 @@ class ChatBlockchainBotIotagentSessionRequest extends Model {
         'resume' => 'resume',
         'modelKey' => 'model_key',
         'reasoningEffort' => 'reasoning_effort',
+        'tools' => 'tools',
     ];
     public function validate() {
-        Model::validateRequired('agentId', $this->agentId, true);
         Model::validateRequired('sessionId', $this->sessionId, true);
-        Model::validateRequired('type', $this->type, true);
     }
     public function toMap() {
         $res = [];
@@ -70,6 +69,9 @@ class ChatBlockchainBotIotagentSessionRequest extends Model {
         }
         if (null !== $this->reasoningEffort) {
             $res['reasoning_effort'] = $this->reasoningEffort;
+        }
+        if (null !== $this->tools) {
+            $res['tools'] = $this->tools;
         }
         return $res;
     }
@@ -121,6 +123,9 @@ class ChatBlockchainBotIotagentSessionRequest extends Model {
         if(isset($map['reasoning_effort'])){
             $model->reasoningEffort = $map['reasoning_effort'];
         }
+        if(isset($map['tools'])){
+            $model->tools = $map['tools'];
+        }
         return $model;
     }
     // OAuth模式下的授权token
@@ -134,7 +139,7 @@ class ChatBlockchainBotIotagentSessionRequest extends Model {
      */
     public $productInstanceId;
 
-    // 智能体id
+    // 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
     /**
      * @var string
      */
@@ -146,13 +151,13 @@ class ChatBlockchainBotIotagentSessionRequest extends Model {
      */
     public $sessionId;
 
-    // 用户ID
+    // 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
     /**
      * @var string
      */
     public $userId;
 
-    // 会话类型
+    // 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
     /**
      * @var string
      */
@@ -193,5 +198,11 @@ class ChatBlockchainBotIotagentSessionRequest extends Model {
      * @var string
      */
     public $reasoningEffort;
+
+    // 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+    /**
+     * @var string
+     */
+    public $tools;
 
 }

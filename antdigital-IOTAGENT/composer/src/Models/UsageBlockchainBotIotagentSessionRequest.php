@@ -16,8 +16,6 @@ class UsageBlockchainBotIotagentSessionRequest extends Model {
         'pageSize' => 'page_size',
     ];
     public function validate() {
-        Model::validateRequired('agentId', $this->agentId, true);
-        Model::validateRequired('instanceId', $this->instanceId, true);
         Model::validateRequired('sessionId', $this->sessionId, true);
         Model::validateRequired('pageIndex', $this->pageIndex, true);
         Model::validateRequired('pageSize', $this->pageSize, true);
@@ -87,13 +85,13 @@ class UsageBlockchainBotIotagentSessionRequest extends Model {
      */
     public $productInstanceId;
 
-    // 智能体ID
+    // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     /**
      * @var string
      */
     public $agentId;
 
-    // ioa平台开通的实例ID
+    // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
     /**
      * @var string
      */

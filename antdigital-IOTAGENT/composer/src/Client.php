@@ -132,6 +132,12 @@ use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentKbRequest;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentKbResponse;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentModelRequest;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentModelResponse;
+use AntChain\IOTAGENT\Models\UpdateBlockchainBotIotagentTaskRequest;
+use AntChain\IOTAGENT\Models\UpdateBlockchainBotIotagentTaskResponse;
+use AntChain\IOTAGENT\Models\DeleteBlockchainBotIotagentTaskRequest;
+use AntChain\IOTAGENT\Models\DeleteBlockchainBotIotagentTaskResponse;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentTaskRequest;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentTaskResponse;
 use AntChain\IOTAGENT\Models\QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest;
 use AntChain\IOTAGENT\Models\QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantResponse;
 use AntChain\IOTAGENT\Models\SigncontractBlockchainBotAiotdatalinkAntfinanceassistantRequest;
@@ -357,7 +363,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.5.2",
+                    "sdk_version" => "1.5.4",
                     "_prod_code" => "IOTAGENT",
                     "_prod_channel" => "undefined"
                 ];
@@ -1915,6 +1921,81 @@ class Client {
     public function listBlockchainBotIotagentModelEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ListBlockchainBotIotagentModelResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.model.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * @param UpdateBlockchainBotIotagentTaskRequest $request
+     * @return UpdateBlockchainBotIotagentTaskResponse
+     */
+    public function updateBlockchainBotIotagentTask($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->updateBlockchainBotIotagentTaskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * Summary: 定时任务管理（IR）：编辑任务——标题/内容/触发时间/启停，非空字段生效；新增走对话内自然语言注册，本接口仅管理已有任务
+     * @param UpdateBlockchainBotIotagentTaskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UpdateBlockchainBotIotagentTaskResponse
+     */
+    public function updateBlockchainBotIotagentTaskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UpdateBlockchainBotIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.update", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * @param DeleteBlockchainBotIotagentTaskRequest $request
+     * @return DeleteBlockchainBotIotagentTaskResponse
+     */
+    public function deleteBlockchainBotIotagentTask($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->deleteBlockchainBotIotagentTaskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * Summary: 定时任务管理（IR）：取消任务（软删除——不再触发，状态置 CANCELLED，历史执行轨迹保留可查）
+     * @param DeleteBlockchainBotIotagentTaskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DeleteBlockchainBotIotagentTaskResponse
+     */
+    public function deleteBlockchainBotIotagentTaskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DeleteBlockchainBotIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.delete", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * @param ListBlockchainBotIotagentTaskRequest $request
+     * @return ListBlockchainBotIotagentTaskResponse
+     */
+    public function listBlockchainBotIotagentTask($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listBlockchainBotIotagentTaskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * Summary: 定时任务管理（IR）：分页查询当前实例下已注册的定时任务（含对话内自动创建的），返回任务清单与下次触发时间
+     * @param ListBlockchainBotIotagentTaskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListBlockchainBotIotagentTaskResponse
+     */
+    public function listBlockchainBotIotagentTaskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListBlockchainBotIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
