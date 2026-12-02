@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>antdigital-dtkya</artifactId>
-   <version>1.0.40</version>
+   <version>1.0.41</version>
 </dependency>
 ```
 
