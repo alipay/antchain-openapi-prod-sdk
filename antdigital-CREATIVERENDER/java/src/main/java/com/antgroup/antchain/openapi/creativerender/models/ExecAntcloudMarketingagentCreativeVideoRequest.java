@@ -65,6 +65,14 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     @NameInMap("voice_persona")
     public String voicePersona;
 
+    // 背景音乐模式，支持 AI_RECOMMEND（AI 推荐，默认）、NONE（无背景音乐）和 CUSTOM（指定风格）。CUSTOM 时必须传 bgm_style，其余模式不能传 bgm_style。
+    @NameInMap("bgm_mode")
+    public String bgmMode;
+
+    // 背景音乐风格，仅在 bgm_mode 为 CUSTOM 时必填。支持 LIGHT_WARM（轻快温暖）、FRESH_NATURAL（清新自然）、ENERGETIC（活力动感）、SOOTHING（舒缓治愈）、QUALITY_ATMOSPHERE（质感氛围）。
+    @NameInMap("bgm_style")
+    public String bgmStyle;
+
     public static ExecAntcloudMarketingagentCreativeVideoRequest build(java.util.Map<String, ?> map) throws Exception {
         ExecAntcloudMarketingagentCreativeVideoRequest self = new ExecAntcloudMarketingagentCreativeVideoRequest();
         return TeaModel.build(map, self);
@@ -188,6 +196,22 @@ public class ExecAntcloudMarketingagentCreativeVideoRequest extends TeaModel {
     }
     public String getVoicePersona() {
         return this.voicePersona;
+    }
+
+    public ExecAntcloudMarketingagentCreativeVideoRequest setBgmMode(String bgmMode) {
+        this.bgmMode = bgmMode;
+        return this;
+    }
+    public String getBgmMode() {
+        return this.bgmMode;
+    }
+
+    public ExecAntcloudMarketingagentCreativeVideoRequest setBgmStyle(String bgmStyle) {
+        this.bgmStyle = bgmStyle;
+        return this;
+    }
+    public String getBgmStyle() {
+        return this.bgmStyle;
     }
 
 }
