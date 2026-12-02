@@ -4,7 +4,7 @@ package com.antgroup.antchain.openapi.backgroundcheck.models;
 import com.aliyun.tea.*;
 
 public class Education extends TeaModel {
-    // 学历编号
+    // 学历编码
     /**
      * <strong>example:</strong>
      * <p>无</p>
@@ -31,7 +31,7 @@ public class Education extends TeaModel {
     @Validation(required = true)
     public String major;
 
-    // 学历
+    // 学历等级
     /**
      * <strong>example:</strong>
      * <p>无</p>
@@ -49,7 +49,7 @@ public class Education extends TeaModel {
     @Validation(required = true)
     public String studyForm;
 
-    // 开始日期
+    // 开始时间
     /**
      * <strong>example:</strong>
      * <p>无</p>
@@ -58,7 +58,7 @@ public class Education extends TeaModel {
     @Validation(required = true)
     public String startDate;
 
-    // 结束日期
+    // 结束时间
     /**
      * <strong>example:</strong>
      * <p>无</p>
