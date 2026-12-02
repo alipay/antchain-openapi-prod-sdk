@@ -18,9 +18,9 @@ namespace AntChain.SDK.IOTAGENT.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 智能体Id
+        // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         [NameInMap("agent_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string AgentId { get; set; }
 
         // 会话id
@@ -28,9 +28,9 @@ namespace AntChain.SDK.IOTAGENT.Models
         [Validation(Required=true)]
         public string SessionId { get; set; }
 
-        // 实例id
+        // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         [NameInMap("instance_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string InstanceId { get; set; }
 
         // 用户id
