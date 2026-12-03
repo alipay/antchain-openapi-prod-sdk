@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>antdigital-finmaterial</artifactId>
-   <version>1.0.17</version>
+   <version>1.0.18</version>
 </dependency>
 ```
 
