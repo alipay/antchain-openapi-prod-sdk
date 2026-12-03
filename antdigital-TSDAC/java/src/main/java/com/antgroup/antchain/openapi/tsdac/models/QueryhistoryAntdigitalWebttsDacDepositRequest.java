@@ -35,6 +35,22 @@ public class QueryhistoryAntdigitalWebttsDacDepositRequest extends TeaModel {
     @NameInMap("operation_type")
     public String operationType;
 
+    // 订单状态
+    @NameInMap("status")
+    public String status;
+
+    // 提交时间范围起，格式 yyyy-MM-dd HH:mm:ss
+    @NameInMap("submit_time_from")
+    public String submitTimeFrom;
+
+    // 提交时间范围起，格式 yyyy-MM-dd HH:mm:ss
+    @NameInMap("submit_time_to")
+    public String submitTimeTo;
+
+    // 币种
+    @NameInMap("token_symbol")
+    public String tokenSymbol;
+
     public static QueryhistoryAntdigitalWebttsDacDepositRequest build(java.util.Map<String, ?> map) throws Exception {
         QueryhistoryAntdigitalWebttsDacDepositRequest self = new QueryhistoryAntdigitalWebttsDacDepositRequest();
         return TeaModel.build(map, self);
@@ -94,6 +110,38 @@ public class QueryhistoryAntdigitalWebttsDacDepositRequest extends TeaModel {
     }
     public String getOperationType() {
         return this.operationType;
+    }
+
+    public QueryhistoryAntdigitalWebttsDacDepositRequest setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
+    }
+
+    public QueryhistoryAntdigitalWebttsDacDepositRequest setSubmitTimeFrom(String submitTimeFrom) {
+        this.submitTimeFrom = submitTimeFrom;
+        return this;
+    }
+    public String getSubmitTimeFrom() {
+        return this.submitTimeFrom;
+    }
+
+    public QueryhistoryAntdigitalWebttsDacDepositRequest setSubmitTimeTo(String submitTimeTo) {
+        this.submitTimeTo = submitTimeTo;
+        return this;
+    }
+    public String getSubmitTimeTo() {
+        return this.submitTimeTo;
+    }
+
+    public QueryhistoryAntdigitalWebttsDacDepositRequest setTokenSymbol(String tokenSymbol) {
+        this.tokenSymbol = tokenSymbol;
+        return this;
+    }
+    public String getTokenSymbol() {
+        return this.tokenSymbol;
     }
 
 }

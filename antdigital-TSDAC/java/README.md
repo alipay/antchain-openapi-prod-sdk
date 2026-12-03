@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>antdigital-tsdac</artifactId>
-   <version>1.2.20</version>
+   <version>1.2.21</version>
 </dependency>
 ```
 
