@@ -17,24 +17,20 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     public String resultMsg;
 
     // 组织机构名称
-    @NameInMap("org_name")
-    public String orgName;
+    @NameInMap("merchant_id")
+    public String merchantId;
 
     // 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
-    @NameInMap("org_cert_type")
-    public String orgCertType;
-
-    // 组织机构证件号
-    @NameInMap("org_cert_no")
-    public String orgCertNo;
+    @NameInMap("merchant_name")
+    public String merchantName;
 
     // 授权生效时间（unix毫秒时间戳，对齐e签宝官方出参）
-    @NameInMap("auth_start_time")
-    public Long authStartTime;
+    @NameInMap("start_time")
+    public Long startTime;
 
     // 授权失效时间（unix毫秒时间戳，对齐e签宝官方出参）
-    @NameInMap("auth_end_time")
-    public Long authEndTime;
+    @NameInMap("end_time")
+    public Long endTime;
 
     public static RecordquerySilentauthAuthResponse build(java.util.Map<String, ?> map) throws Exception {
         RecordquerySilentauthAuthResponse self = new RecordquerySilentauthAuthResponse();
@@ -65,44 +61,36 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
         return this.resultMsg;
     }
 
-    public RecordquerySilentauthAuthResponse setOrgName(String orgName) {
-        this.orgName = orgName;
+    public RecordquerySilentauthAuthResponse setMerchantId(String merchantId) {
+        this.merchantId = merchantId;
         return this;
     }
-    public String getOrgName() {
-        return this.orgName;
+    public String getMerchantId() {
+        return this.merchantId;
     }
 
-    public RecordquerySilentauthAuthResponse setOrgCertType(String orgCertType) {
-        this.orgCertType = orgCertType;
+    public RecordquerySilentauthAuthResponse setMerchantName(String merchantName) {
+        this.merchantName = merchantName;
         return this;
     }
-    public String getOrgCertType() {
-        return this.orgCertType;
+    public String getMerchantName() {
+        return this.merchantName;
     }
 
-    public RecordquerySilentauthAuthResponse setOrgCertNo(String orgCertNo) {
-        this.orgCertNo = orgCertNo;
+    public RecordquerySilentauthAuthResponse setStartTime(Long startTime) {
+        this.startTime = startTime;
         return this;
     }
-    public String getOrgCertNo() {
-        return this.orgCertNo;
+    public Long getStartTime() {
+        return this.startTime;
     }
 
-    public RecordquerySilentauthAuthResponse setAuthStartTime(Long authStartTime) {
-        this.authStartTime = authStartTime;
+    public RecordquerySilentauthAuthResponse setEndTime(Long endTime) {
+        this.endTime = endTime;
         return this;
     }
-    public Long getAuthStartTime() {
-        return this.authStartTime;
-    }
-
-    public RecordquerySilentauthAuthResponse setAuthEndTime(Long authEndTime) {
-        this.authEndTime = authEndTime;
-        return this;
-    }
-    public Long getAuthEndTime() {
-        return this.authEndTime;
+    public Long getEndTime() {
+        return this.endTime;
     }
 
 }

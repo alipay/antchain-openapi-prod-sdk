@@ -16,10 +16,6 @@ public class CommitSilentauthFileResponse extends TeaModel {
     @NameInMap("result_msg")
     public String resultMsg;
 
-    // 授权流程ID
-    @NameInMap("auth_id")
-    public String authId;
-
     public static CommitSilentauthFileResponse build(java.util.Map<String, ?> map) throws Exception {
         CommitSilentauthFileResponse self = new CommitSilentauthFileResponse();
         return TeaModel.build(map, self);
@@ -47,14 +43,6 @@ public class CommitSilentauthFileResponse extends TeaModel {
     }
     public String getResultMsg() {
         return this.resultMsg;
-    }
-
-    public CommitSilentauthFileResponse setAuthId(String authId) {
-        this.authId = authId;
-        return this;
-    }
-    public String getAuthId() {
-        return this.authId;
     }
 
 }

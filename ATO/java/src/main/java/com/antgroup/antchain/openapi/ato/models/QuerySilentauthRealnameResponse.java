@@ -16,10 +16,6 @@ public class QuerySilentauthRealnameResponse extends TeaModel {
     @NameInMap("result_msg")
     public String resultMsg;
 
-    // 实名认证流程ID
-    @NameInMap("auth_flow_id")
-    public String authFlowId;
-
     // 认证状态：INIT 已发起、ING 进行中、SUCCESS 已成功、FAIL 已失败
     @NameInMap("status")
     public String status;
@@ -63,14 +59,6 @@ public class QuerySilentauthRealnameResponse extends TeaModel {
     }
     public String getResultMsg() {
         return this.resultMsg;
-    }
-
-    public QuerySilentauthRealnameResponse setAuthFlowId(String authFlowId) {
-        this.authFlowId = authFlowId;
-        return this;
-    }
-    public String getAuthFlowId() {
-        return this.authFlowId;
     }
 
     public QuerySilentauthRealnameResponse setStatus(String status) {

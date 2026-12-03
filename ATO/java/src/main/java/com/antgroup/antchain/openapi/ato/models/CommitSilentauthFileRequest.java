@@ -17,12 +17,25 @@ public class CommitSilentauthFileRequest extends TeaModel {
     public String authId;
 
     // 授权书文件ID（盖章后上传取得）
+    /**
+     * <p>待上传文件</p>
+     */
+    @NameInMap("fileObject")
+    public java.io.InputStream fileObject;
+
+    /**
+     * <p>待上传文件名</p>
+     */
+    @NameInMap("fileObjectName")
+    public String fileObjectName;
+
     @NameInMap("file_id")
     @Validation(required = true)
     public String fileId;
 
-    // 电子认证服务协议文件ID，平台开启拆分模式时必填
+    // 电子认证服务协议文件ID
     @NameInMap("ca_agreement_file_id")
+    @Validation(required = true)
     public String caAgreementFileId;
 
     public static CommitSilentauthFileRequest build(java.util.Map<String, ?> map) throws Exception {
@@ -52,6 +65,22 @@ public class CommitSilentauthFileRequest extends TeaModel {
     }
     public String getAuthId() {
         return this.authId;
+    }
+
+    public CommitSilentauthFileRequest setFileObject(java.io.InputStream fileObject) {
+        this.fileObject = fileObject;
+        return this;
+    }
+    public java.io.InputStream getFileObject() {
+        return this.fileObject;
+    }
+
+    public CommitSilentauthFileRequest setFileObjectName(String fileObjectName) {
+        this.fileObjectName = fileObjectName;
+        return this;
+    }
+    public String getFileObjectName() {
+        return this.fileObjectName;
     }
 
     public CommitSilentauthFileRequest setFileId(String fileId) {

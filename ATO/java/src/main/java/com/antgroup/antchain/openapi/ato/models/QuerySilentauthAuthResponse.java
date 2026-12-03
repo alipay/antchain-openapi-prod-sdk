@@ -33,16 +33,12 @@ public class QuerySilentauthAuthResponse extends TeaModel {
     public String failReason;
 
     // 授权生效时间，格式 yyyyMMdd
-    @NameInMap("valid_start_time")
-    public String validStartTime;
+    @NameInMap("start_time")
+    public String startTime;
 
     // 授权失效时间，格式 yyyyMMdd
-    @NameInMap("valid_end_time")
-    public String validEndTime;
-
-    // 授权书下载链接，60分钟内有效，仅 status 为 2 时返回
-    @NameInMap("auth_download_url")
-    public String authDownloadUrl;
+    @NameInMap("end_time")
+    public String endTime;
 
     public static QuerySilentauthAuthResponse build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthAuthResponse self = new QuerySilentauthAuthResponse();
@@ -105,28 +101,20 @@ public class QuerySilentauthAuthResponse extends TeaModel {
         return this.failReason;
     }
 
-    public QuerySilentauthAuthResponse setValidStartTime(String validStartTime) {
-        this.validStartTime = validStartTime;
+    public QuerySilentauthAuthResponse setStartTime(String startTime) {
+        this.startTime = startTime;
         return this;
     }
-    public String getValidStartTime() {
-        return this.validStartTime;
+    public String getStartTime() {
+        return this.startTime;
     }
 
-    public QuerySilentauthAuthResponse setValidEndTime(String validEndTime) {
-        this.validEndTime = validEndTime;
+    public QuerySilentauthAuthResponse setEndTime(String endTime) {
+        this.endTime = endTime;
         return this;
     }
-    public String getValidEndTime() {
-        return this.validEndTime;
-    }
-
-    public QuerySilentauthAuthResponse setAuthDownloadUrl(String authDownloadUrl) {
-        this.authDownloadUrl = authDownloadUrl;
-        return this;
-    }
-    public String getAuthDownloadUrl() {
-        return this.authDownloadUrl;
+    public String getEndTime() {
+        return this.endTime;
     }
 
 }
