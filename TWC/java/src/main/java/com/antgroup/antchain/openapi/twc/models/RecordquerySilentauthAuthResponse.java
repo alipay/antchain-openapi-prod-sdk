@@ -20,7 +20,7 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("org_name")
     public String orgName;
 
-    // 组织机构证件类型
+    // 组织机构证件类型（CRED_ORG_USCC统一社会信用代码）
     @NameInMap("org_cert_type")
     public String orgCertType;
 
@@ -28,11 +28,11 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("org_cert_no")
     public String orgCertNo;
 
-    // 授权生效时间（unix毫秒时间戳，对齐e签宝官方出参）
+    // 授权生效时间（unix毫秒时间戳）
     @NameInMap("auth_start_time")
     public Long authStartTime;
 
-    // 授权失效时间（unix毫秒时间戳，对齐e签宝官方出参）
+    // 授权失效时间（unix毫秒时间戳）
     @NameInMap("auth_end_time")
     public Long authEndTime;
 

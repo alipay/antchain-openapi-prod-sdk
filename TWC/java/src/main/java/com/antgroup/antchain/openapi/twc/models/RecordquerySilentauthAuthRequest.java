@@ -37,6 +37,10 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     @NameInMap("src_merchant_id")
     public String srcMerchantId;
 
+    // 企业账号，twc直连商户必传
+    @NameInMap("organization_id")
+    public String organizationId;
+
     public static RecordquerySilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         RecordquerySilentauthAuthRequest self = new RecordquerySilentauthAuthRequest();
         return TeaModel.build(map, self);
@@ -104,6 +108,14 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     }
     public String getSrcMerchantId() {
         return this.srcMerchantId;
+    }
+
+    public RecordquerySilentauthAuthRequest setOrganizationId(String organizationId) {
+        this.organizationId = organizationId;
+        return this;
+    }
+    public String getOrganizationId() {
+        return this.organizationId;
     }
 
 }

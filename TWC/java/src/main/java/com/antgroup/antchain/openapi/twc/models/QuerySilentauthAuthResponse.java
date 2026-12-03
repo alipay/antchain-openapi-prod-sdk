@@ -44,7 +44,7 @@ public class QuerySilentauthAuthResponse extends TeaModel {
     @NameInMap("valid_end_time")
     public String validEndTime;
 
-    // 授权书下载链接，60分钟内有效
+    // 授权书下载链接，仅成功时返回
     @NameInMap("auth_download_url")
     public String authDownloadUrl;
 
