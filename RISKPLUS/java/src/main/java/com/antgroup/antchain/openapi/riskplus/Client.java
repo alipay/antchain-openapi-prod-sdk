@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.33.17"),
+                    new TeaPair("sdk_version", "1.33.18"),
                     new TeaPair("_prod_code", "RISKPLUS"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -396,6 +396,48 @@ public class Client {
     public QueryBenefithubBlacklistResponse queryBenefithubBlacklistEx(QueryBenefithubBlacklistRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "riskplus.benefithub.blacklist.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryBenefithubBlacklistResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 多模态决策智能体渠道、平台方，联合登陆推送登陆通知信息，用户端
+     * Summary: 多模态决策智能体渠道、平台方，联合登陆推送登陆通知信息，用户端</p>
+     */
+    public NotifyBenefithubRiskUserloginResponse notifyBenefithubRiskUserlogin(NotifyBenefithubRiskUserloginRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.notifyBenefithubRiskUserloginEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 多模态决策智能体渠道、平台方，联合登陆推送登陆通知信息，用户端
+     * Summary: 多模态决策智能体渠道、平台方，联合登陆推送登陆通知信息，用户端</p>
+     */
+    public NotifyBenefithubRiskUserloginResponse notifyBenefithubRiskUserloginEx(NotifyBenefithubRiskUserloginRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "riskplus.benefithub.risk.userlogin.notify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new NotifyBenefithubRiskUserloginResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: PC端工作台，渠道、平台方，联合登陆推送登陆通知信息
+     * Summary: PC端工作台，渠道、平台方，联合登陆推送登陆通知信息</p>
+     */
+    public NotifyBenefithubRiskWorkerloginResponse notifyBenefithubRiskWorkerlogin(NotifyBenefithubRiskWorkerloginRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.notifyBenefithubRiskWorkerloginEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: PC端工作台，渠道、平台方，联合登陆推送登陆通知信息
+     * Summary: PC端工作台，渠道、平台方，联合登陆推送登陆通知信息</p>
+     */
+    public NotifyBenefithubRiskWorkerloginResponse notifyBenefithubRiskWorkerloginEx(NotifyBenefithubRiskWorkerloginRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "riskplus.benefithub.risk.workerlogin.notify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new NotifyBenefithubRiskWorkerloginResponse());
     }
 
     /**
