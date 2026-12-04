@@ -52,6 +52,10 @@ public class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse extends T
     @Validation(required = true)
     public java.util.List<String> associatedProductKeys;
 
+    // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+    @NameInMap("instance_id")
+    public String instanceId;
+
     public static DetailBlockchainBotIotsuccessProductKnowledgebaseResponse build(java.util.Map<String, ?> map) throws Exception {
         DetailBlockchainBotIotsuccessProductKnowledgebaseResponse self = new DetailBlockchainBotIotsuccessProductKnowledgebaseResponse();
         return TeaModel.build(map, self);
@@ -143,6 +147,14 @@ public class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse extends T
     }
     public java.util.List<String> getAssociatedProductKeys() {
         return this.associatedProductKeys;
+    }
+
+    public DetailBlockchainBotIotsuccessProductKnowledgebaseResponse setInstanceId(String instanceId) {
+        this.instanceId = instanceId;
+        return this;
+    }
+    public String getInstanceId() {
+        return this.instanceId;
     }
 
 }

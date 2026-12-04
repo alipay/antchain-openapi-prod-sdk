@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>antdigital-iotagent</artifactId>
-   <version>1.5.4</version>
+   <version>1.5.5</version>
 </dependency>
 ```
 
