@@ -3468,6 +3468,7 @@ class OpenApiKbInfo(TeaModel):
         content_count: int = None,
         paragraph_count: int = None,
         associated_product_keys: List[str] = None,
+        instance_id: str = None,
     ):
         self.kb_id = kb_id
         # 映射kbName
@@ -3482,6 +3483,8 @@ class OpenApiKbInfo(TeaModel):
         self.paragraph_count = paragraph_count
         # 沿现有关联查询聚合；不新增版本账本
         self.associated_product_keys = associated_product_keys
+        # 归属实例ID（按实例创建的知识库）；租户范围库为 null
+        self.instance_id = instance_id
 
     def validate(self):
         self.validate_required(self.kb_id, 'kb_id')
@@ -3514,6 +3517,8 @@ class OpenApiKbInfo(TeaModel):
             result['paragraph_count'] = self.paragraph_count
         if self.associated_product_keys is not None:
             result['associated_product_keys'] = self.associated_product_keys
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
         return result
 
     def from_map(self, m: dict = None):
@@ -3534,6 +3539,8 @@ class OpenApiKbInfo(TeaModel):
             self.paragraph_count = m.get('paragraph_count')
         if m.get('associated_product_keys') is not None:
             self.associated_product_keys = m.get('associated_product_keys')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
         return self
 
 
@@ -16070,6 +16077,86 @@ class JtExtraData(TeaModel):
         return self
 
 
+class OpenApiKbDocumentInfo(TeaModel):
+    def __init__(
+        self,
+        doc_id: str = None,
+        file_name: str = None,
+        file_type: str = None,
+        file_size: str = None,
+        status: str = None,
+        error_message: str = None,
+        parse_task_id: str = None,
+        created_at: str = None,
+    ):
+        # 文档ID（K07 状态查询/K08 删除的入参）
+        self.doc_id = doc_id
+        # 文件名
+        self.file_name = file_name
+        # 文件类型（TXT/MD/JSON/CSV/XLSX/XLS/DOCX/DOC/PDF）
+        self.file_type = file_type
+        # 文件大小（字节）
+        self.file_size = file_size
+        # 解析状态：PENDING/PROCESSING/COMPLETED/FAILED
+        self.status = status
+        # 解析失败原因（脱敏；仅 FAILED 时有值）
+        self.error_message = error_message
+        # 解析任务ID（可能尚未分配）
+        self.parse_task_id = parse_task_id
+        # 创建时间（ISO 8601 带时区）
+        self.created_at = created_at
+
+    def validate(self):
+        self.validate_required(self.doc_id, 'doc_id')
+        self.validate_required(self.file_name, 'file_name')
+        self.validate_required(self.status, 'status')
+        self.validate_required(self.created_at, 'created_at')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.doc_id is not None:
+            result['doc_id'] = self.doc_id
+        if self.file_name is not None:
+            result['file_name'] = self.file_name
+        if self.file_type is not None:
+            result['file_type'] = self.file_type
+        if self.file_size is not None:
+            result['file_size'] = self.file_size
+        if self.status is not None:
+            result['status'] = self.status
+        if self.error_message is not None:
+            result['error_message'] = self.error_message
+        if self.parse_task_id is not None:
+            result['parse_task_id'] = self.parse_task_id
+        if self.created_at is not None:
+            result['created_at'] = self.created_at
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('doc_id') is not None:
+            self.doc_id = m.get('doc_id')
+        if m.get('file_name') is not None:
+            self.file_name = m.get('file_name')
+        if m.get('file_type') is not None:
+            self.file_type = m.get('file_type')
+        if m.get('file_size') is not None:
+            self.file_size = m.get('file_size')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('error_message') is not None:
+            self.error_message = m.get('error_message')
+        if m.get('parse_task_id') is not None:
+            self.parse_task_id = m.get('parse_task_id')
+        if m.get('created_at') is not None:
+            self.created_at = m.get('created_at')
+        return self
+
+
 class XrUserTicketInfo(TeaModel):
     def __init__(
         self,
@@ -28477,6 +28564,7 @@ class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
         content_count: int = None,
         paragraph_count: int = None,
         associated_product_keys: List[str] = None,
+        instance_id: str = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -28497,6 +28585,8 @@ class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
         self.paragraph_count = paragraph_count
         # 沿现有关联查询聚合；不新增版本账本
         self.associated_product_keys = associated_product_keys
+        # 归属实例ID（按实例创建的知识库）；租户范围库为 null
+        self.instance_id = instance_id
 
     def validate(self):
         self.validate_required(self.kb_id, 'kb_id')
@@ -28535,6 +28625,8 @@ class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
             result['paragraph_count'] = self.paragraph_count
         if self.associated_product_keys is not None:
             result['associated_product_keys'] = self.associated_product_keys
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
         return result
 
     def from_map(self, m: dict = None):
@@ -28561,6 +28653,8 @@ class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
             self.paragraph_count = m.get('paragraph_count')
         if m.get('associated_product_keys') is not None:
             self.associated_product_keys = m.get('associated_product_keys')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
         return self
 
 
@@ -28572,6 +28666,7 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest(TeaModel):
         page_index: int = None,
         page_size: int = None,
         name: str = None,
+        instance_id: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -28579,6 +28674,8 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest(TeaModel):
         self.page_index = page_index
         self.page_size = page_size
         self.name = name
+        # 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+        self.instance_id = instance_id
 
     def validate(self):
         pass
@@ -28599,6 +28696,8 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest(TeaModel):
             result['page_size'] = self.page_size
         if self.name is not None:
             result['name'] = self.name
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
         return result
 
     def from_map(self, m: dict = None):
@@ -28613,6 +28712,8 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest(TeaModel):
             self.page_size = m.get('page_size')
         if m.get('name') is not None:
             self.name = m.get('name')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
         return self
 
 
@@ -28748,6 +28849,7 @@ class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
         content_count: int = None,
         paragraph_count: int = None,
         associated_product_keys: List[str] = None,
+        instance_id: str = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -28768,6 +28870,8 @@ class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
         self.paragraph_count = paragraph_count
         # 沿现有关联查询聚合；不新增版本账本
         self.associated_product_keys = associated_product_keys
+        # 归属实例ID（按实例创建的知识库）；租户范围库为 null
+        self.instance_id = instance_id
 
     def validate(self):
         self.validate_required(self.kb_id, 'kb_id')
@@ -28806,6 +28910,8 @@ class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
             result['paragraph_count'] = self.paragraph_count
         if self.associated_product_keys is not None:
             result['associated_product_keys'] = self.associated_product_keys
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
         return result
 
     def from_map(self, m: dict = None):
@@ -28832,6 +28938,8 @@ class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse(TeaModel):
             self.paragraph_count = m.get('paragraph_count')
         if m.get('associated_product_keys') is not None:
             self.associated_product_keys = m.get('associated_product_keys')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
         return self
 
 
@@ -29239,6 +29347,11 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel)
         parse_task_id: str = None,
         status: str = None,
         error_message: str = None,
+        file_name: str = None,
+        file_type: str = None,
+        file_size: str = None,
+        parse_start_time: str = None,
+        created_at: str = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -29255,6 +29368,16 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel)
         self.status = status
         # 现有文档error_message，脱敏返回
         self.error_message = error_message
+        # 文件名
+        self.file_name = file_name
+        # 文件类型
+        self.file_type = file_type
+        # 文件大小（字节）
+        self.file_size = file_size
+        # 解析开始时间（ISO 8601 带时区；未开始为 null）
+        self.parse_start_time = parse_start_time
+        # 创建时间（ISO 8601 带时区）
+        self.created_at = created_at
 
     def validate(self):
         self.validate_required(self.kb_id, 'kb_id')
@@ -29262,6 +29385,8 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel)
         self.validate_required(self.parse_task_id, 'parse_task_id')
         self.validate_required(self.status, 'status')
         self.validate_required(self.error_message, 'error_message')
+        self.validate_required(self.file_name, 'file_name')
+        self.validate_required(self.created_at, 'created_at')
 
     def to_map(self):
         _map = super().to_map()
@@ -29285,6 +29410,16 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel)
             result['status'] = self.status
         if self.error_message is not None:
             result['error_message'] = self.error_message
+        if self.file_name is not None:
+            result['file_name'] = self.file_name
+        if self.file_type is not None:
+            result['file_type'] = self.file_type
+        if self.file_size is not None:
+            result['file_size'] = self.file_size
+        if self.parse_start_time is not None:
+            result['parse_start_time'] = self.parse_start_time
+        if self.created_at is not None:
+            result['created_at'] = self.created_at
         return result
 
     def from_map(self, m: dict = None):
@@ -29305,6 +29440,16 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel)
             self.status = m.get('status')
         if m.get('error_message') is not None:
             self.error_message = m.get('error_message')
+        if m.get('file_name') is not None:
+            self.file_name = m.get('file_name')
+        if m.get('file_type') is not None:
+            self.file_type = m.get('file_type')
+        if m.get('file_size') is not None:
+            self.file_size = m.get('file_size')
+        if m.get('parse_start_time') is not None:
+            self.parse_start_time = m.get('parse_start_time')
+        if m.get('created_at') is not None:
+            self.created_at = m.get('created_at')
         return self
 
 
@@ -30244,6 +30389,149 @@ class StatusBlockchainBotIoaProductDeviceImportResponse(TeaModel):
         if m.get('items') is not None:
             for k in m.get('items'):
                 temp_model = OpenApiDeviceImportStatusItem()
+                self.items.append(temp_model.from_map(k))
+        return self
+
+
+class ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        kb_id: str = None,
+        page_index: int = None,
+        page_size: int = None,
+        status: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 知识库ID
+        self.kb_id = kb_id
+        # 当前页码（从 1 起）
+        self.page_index = page_index
+        # 每页条数（最大 100）
+        self.page_size = page_size
+        # 按解析状态过滤：PENDING/PROCESSING/COMPLETED/FAILED（可选）
+        self.status = status
+
+    def validate(self):
+        self.validate_required(self.kb_id, 'kb_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.kb_id is not None:
+            result['kb_id'] = self.kb_id
+        if self.page_index is not None:
+            result['page_index'] = self.page_index
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        if self.status is not None:
+            result['status'] = self.status
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('kb_id') is not None:
+            self.kb_id = m.get('kb_id')
+        if m.get('page_index') is not None:
+            self.page_index = m.get('page_index')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        return self
+
+
+class ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        total: int = None,
+        page_index: int = None,
+        page_size: int = None,
+        items: List[OpenApiKbDocumentInfo] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 过滤后总条数
+        self.total = total
+        # 当前页码（从 1 起）
+        self.page_index = page_index
+        # 每页条数（最大 100）
+        self.page_size = page_size
+        self.items = items
+
+    def validate(self):
+        self.validate_required(self.total, 'total')
+        self.validate_required(self.page_index, 'page_index')
+        self.validate_required(self.page_size, 'page_size')
+        self.validate_required(self.items, 'items')
+        if self.items:
+            for k in self.items:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.total is not None:
+            result['total'] = self.total
+        if self.page_index is not None:
+            result['page_index'] = self.page_index
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        result['items'] = []
+        if self.items is not None:
+            for k in self.items:
+                result['items'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('total') is not None:
+            self.total = m.get('total')
+        if m.get('page_index') is not None:
+            self.page_index = m.get('page_index')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        self.items = []
+        if m.get('items') is not None:
+            for k in m.get('items'):
+                temp_model = OpenApiKbDocumentInfo()
                 self.items.append(temp_model.from_map(k))
         return self
 
