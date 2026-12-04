@@ -24,13 +24,13 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("id_number")
     public String idNumber;
 
-    // 授权生效时间（unix毫秒时间戳）
+    // 授权生效时间（yyyymmdd）
     @NameInMap("start_time")
-    public Long startTime;
+    public String startTime;
 
-    // 授权失效时间（unix毫秒时间戳）
+    // 授权失效时间（yyyymmdd）
     @NameInMap("end_time")
-    public Long endTime;
+    public String endTime;
 
     // 授权状态：1 进行中、2 成功、3 失败、4 取消
     @NameInMap("status")
@@ -85,19 +85,19 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
         return this.idNumber;
     }
 
-    public RecordquerySilentauthAuthResponse setStartTime(Long startTime) {
+    public RecordquerySilentauthAuthResponse setStartTime(String startTime) {
         this.startTime = startTime;
         return this;
     }
-    public Long getStartTime() {
+    public String getStartTime() {
         return this.startTime;
     }
 
-    public RecordquerySilentauthAuthResponse setEndTime(Long endTime) {
+    public RecordquerySilentauthAuthResponse setEndTime(String endTime) {
         this.endTime = endTime;
         return this;
     }
-    public Long getEndTime() {
+    public String getEndTime() {
         return this.endTime;
     }
 
