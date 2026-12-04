@@ -32,6 +32,14 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("end_time")
     public Long endTime;
 
+    // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权（auth_id定位时返回）
+    @NameInMap("status")
+    public Long status;
+
+    // 授权失败原因，status 为 3 时返回
+    @NameInMap("fail_reason")
+    public String failReason;
+
     public static RecordquerySilentauthAuthResponse build(java.util.Map<String, ?> map) throws Exception {
         RecordquerySilentauthAuthResponse self = new RecordquerySilentauthAuthResponse();
         return TeaModel.build(map, self);
@@ -91,6 +99,22 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     }
     public Long getEndTime() {
         return this.endTime;
+    }
+
+    public RecordquerySilentauthAuthResponse setStatus(Long status) {
+        this.status = status;
+        return this;
+    }
+    public Long getStatus() {
+        return this.status;
+    }
+
+    public RecordquerySilentauthAuthResponse setFailReason(String failReason) {
+        this.failReason = failReason;
+        return this;
+    }
+    public String getFailReason() {
+        return this.failReason;
     }
 
 }

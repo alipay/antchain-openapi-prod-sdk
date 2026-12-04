@@ -33,16 +33,6 @@ public class NotifySilentauthResultRequest extends TeaModel {
     @NameInMap("valid_end_time")
     public String validEndTime;
 
-    // 来源租户ID
-    @NameInMap("src_tenant_id")
-    @Validation(required = true)
-    public String srcTenantId;
-
-    // 来源商户统一社会信用代码
-    @NameInMap("src_merchant_id")
-    @Validation(required = true)
-    public String srcMerchantId;
-
     public static NotifySilentauthResultRequest build(java.util.Map<String, ?> map) throws Exception {
         NotifySilentauthResultRequest self = new NotifySilentauthResultRequest();
         return TeaModel.build(map, self);
@@ -102,22 +92,6 @@ public class NotifySilentauthResultRequest extends TeaModel {
     }
     public String getValidEndTime() {
         return this.validEndTime;
-    }
-
-    public NotifySilentauthResultRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public NotifySilentauthResultRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
     }
 
 }

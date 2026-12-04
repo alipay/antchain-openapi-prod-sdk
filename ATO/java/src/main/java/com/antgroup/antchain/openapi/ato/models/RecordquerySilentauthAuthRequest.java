@@ -31,6 +31,10 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     @Validation(required = true)
     public String merchantLegalIdNumber;
 
+    // 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
+    @NameInMap("auth_id")
+    public String authId;
+
     public static RecordquerySilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         RecordquerySilentauthAuthRequest self = new RecordquerySilentauthAuthRequest();
         return TeaModel.build(map, self);
@@ -82,6 +86,14 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     }
     public String getMerchantLegalIdNumber() {
         return this.merchantLegalIdNumber;
+    }
+
+    public RecordquerySilentauthAuthRequest setAuthId(String authId) {
+        this.authId = authId;
+        return this;
+    }
+    public String getAuthId() {
+        return this.authId;
     }
 
 }
