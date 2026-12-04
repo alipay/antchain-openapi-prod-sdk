@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.2.8',
+                    'sdk_version': '1.2.9',
                     '_prod_code': 'CREATIVE',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.2.8',
+                    'sdk_version': '1.2.9',
                     '_prod_code': 'CREATIVE',
                     '_prod_channel': 'default'
                 }
@@ -1841,4 +1841,60 @@ class Client:
         return TeaCore.from_map(
             creative_models.QueryVideogenerationTaskResponse(),
             await self.do_request_async('1.0', 'antdigital.creative.videogeneration.task.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def delete_videogeneration(
+        self,
+        request: creative_models.DeleteVideogenerationRequest,
+    ) -> creative_models.DeleteVideogenerationResponse:
+        """
+        Description: 视频任务取消接口
+        Summary: 视频任务取消接口
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.delete_videogeneration_ex(request, headers, runtime)
+
+    async def delete_videogeneration_async(
+        self,
+        request: creative_models.DeleteVideogenerationRequest,
+    ) -> creative_models.DeleteVideogenerationResponse:
+        """
+        Description: 视频任务取消接口
+        Summary: 视频任务取消接口
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.delete_videogeneration_ex_async(request, headers, runtime)
+
+    def delete_videogeneration_ex(
+        self,
+        request: creative_models.DeleteVideogenerationRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creative_models.DeleteVideogenerationResponse:
+        """
+        Description: 视频任务取消接口
+        Summary: 视频任务取消接口
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creative_models.DeleteVideogenerationResponse(),
+            self.do_request('1.0', 'antdigital.creative.videogeneration.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def delete_videogeneration_ex_async(
+        self,
+        request: creative_models.DeleteVideogenerationRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creative_models.DeleteVideogenerationResponse:
+        """
+        Description: 视频任务取消接口
+        Summary: 视频任务取消接口
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creative_models.DeleteVideogenerationResponse(),
+            await self.do_request_async('1.0', 'antdigital.creative.videogeneration.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )

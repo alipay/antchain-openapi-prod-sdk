@@ -4545,3 +4545,114 @@ class QueryVideogenerationTaskResponse(TeaModel):
         return self
 
 
+class DeleteVideogenerationRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        provider_task_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 供应商任务id
+        self.provider_task_id = provider_task_id
+
+    def validate(self):
+        self.validate_required(self.provider_task_id, 'provider_task_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.provider_task_id is not None:
+            result['provider_task_id'] = self.provider_task_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('provider_task_id') is not None:
+            self.provider_task_id = m.get('provider_task_id')
+        return self
+
+
+class DeleteVideogenerationResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        provider_task_id: str = None,
+        cancel_status: str = None,
+        error_code: str = None,
+        error_message: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 供应商任务id
+        self.provider_task_id = provider_task_id
+        # 已取消
+        self.cancel_status = cancel_status
+        # 错误编码
+        self.error_code = error_code
+        # 错误消息
+        self.error_message = error_message
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.provider_task_id is not None:
+            result['provider_task_id'] = self.provider_task_id
+        if self.cancel_status is not None:
+            result['cancel_status'] = self.cancel_status
+        if self.error_code is not None:
+            result['error_code'] = self.error_code
+        if self.error_message is not None:
+            result['error_message'] = self.error_message
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('provider_task_id') is not None:
+            self.provider_task_id = m.get('provider_task_id')
+        if m.get('cancel_status') is not None:
+            self.cancel_status = m.get('cancel_status')
+        if m.get('error_code') is not None:
+            self.error_code = m.get('error_code')
+        if m.get('error_message') is not None:
+            self.error_message = m.get('error_message')
+        return self
+
+
