@@ -20,6 +20,10 @@ public class ListIotsuccessProductKnowledgebaseRequest extends TeaModel {
     @NameInMap("name")
     public String name;
 
+    // 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+    @NameInMap("instance_id")
+    public String instanceId;
+
     public static ListIotsuccessProductKnowledgebaseRequest build(java.util.Map<String, ?> map) throws Exception {
         ListIotsuccessProductKnowledgebaseRequest self = new ListIotsuccessProductKnowledgebaseRequest();
         return TeaModel.build(map, self);
@@ -63,6 +67,14 @@ public class ListIotsuccessProductKnowledgebaseRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public ListIotsuccessProductKnowledgebaseRequest setInstanceId(String instanceId) {
+        this.instanceId = instanceId;
+        return this;
+    }
+    public String getInstanceId() {
+        return this.instanceId;
     }
 
 }

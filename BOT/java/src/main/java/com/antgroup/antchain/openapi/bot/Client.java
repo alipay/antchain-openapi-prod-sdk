@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.22.26"),
+                    new TeaPair("sdk_version", "1.22.27"),
                     new TeaPair("_prod_code", "BOT"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -6447,6 +6447,27 @@ public class Client {
     public StatusIoaProductDeviceImportResponse statusIoaProductDeviceImportEx(StatusIoaProductDeviceImportRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.ioa.product.device.import.status", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new StatusIoaProductDeviceImportResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: K10 按知识库分页查询文档列表（含解析状态）
+     * Summary: K10 按知识库分页查询文档列表（含解析状态）</p>
+     */
+    public ListIotsuccessProductKnowledgebaseContentResponse listIotsuccessProductKnowledgebaseContent(ListIotsuccessProductKnowledgebaseContentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listIotsuccessProductKnowledgebaseContentEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: K10 按知识库分页查询文档列表（含解析状态）
+     * Summary: K10 按知识库分页查询文档列表（含解析状态）</p>
+     */
+    public ListIotsuccessProductKnowledgebaseContentResponse listIotsuccessProductKnowledgebaseContentEx(ListIotsuccessProductKnowledgebaseContentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListIotsuccessProductKnowledgebaseContentResponse());
     }
 
     /**

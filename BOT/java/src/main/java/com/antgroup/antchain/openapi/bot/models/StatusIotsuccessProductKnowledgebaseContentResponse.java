@@ -40,6 +40,28 @@ public class StatusIotsuccessProductKnowledgebaseContentResponse extends TeaMode
     @Validation(required = true)
     public String errorMessage;
 
+    // 文件名
+    @NameInMap("file_name")
+    @Validation(required = true)
+    public String fileName;
+
+    // 文件类型
+    @NameInMap("file_type")
+    public String fileType;
+
+    // 文件大小（字节）
+    @NameInMap("file_size")
+    public String fileSize;
+
+    // 解析开始时间（ISO 8601 带时区；未开始为 null）
+    @NameInMap("parse_start_time")
+    public String parseStartTime;
+
+    // 创建时间（ISO 8601 带时区）
+    @NameInMap("created_at")
+    @Validation(required = true)
+    public String createdAt;
+
     public static StatusIotsuccessProductKnowledgebaseContentResponse build(java.util.Map<String, ?> map) throws Exception {
         StatusIotsuccessProductKnowledgebaseContentResponse self = new StatusIotsuccessProductKnowledgebaseContentResponse();
         return TeaModel.build(map, self);
@@ -107,6 +129,46 @@ public class StatusIotsuccessProductKnowledgebaseContentResponse extends TeaMode
     }
     public String getErrorMessage() {
         return this.errorMessage;
+    }
+
+    public StatusIotsuccessProductKnowledgebaseContentResponse setFileName(String fileName) {
+        this.fileName = fileName;
+        return this;
+    }
+    public String getFileName() {
+        return this.fileName;
+    }
+
+    public StatusIotsuccessProductKnowledgebaseContentResponse setFileType(String fileType) {
+        this.fileType = fileType;
+        return this;
+    }
+    public String getFileType() {
+        return this.fileType;
+    }
+
+    public StatusIotsuccessProductKnowledgebaseContentResponse setFileSize(String fileSize) {
+        this.fileSize = fileSize;
+        return this;
+    }
+    public String getFileSize() {
+        return this.fileSize;
+    }
+
+    public StatusIotsuccessProductKnowledgebaseContentResponse setParseStartTime(String parseStartTime) {
+        this.parseStartTime = parseStartTime;
+        return this;
+    }
+    public String getParseStartTime() {
+        return this.parseStartTime;
+    }
+
+    public StatusIotsuccessProductKnowledgebaseContentResponse setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+        return this;
+    }
+    public String getCreatedAt() {
+        return this.createdAt;
     }
 
 }

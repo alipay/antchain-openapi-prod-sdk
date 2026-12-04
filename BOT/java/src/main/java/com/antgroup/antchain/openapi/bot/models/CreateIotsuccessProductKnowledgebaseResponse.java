@@ -52,6 +52,10 @@ public class CreateIotsuccessProductKnowledgebaseResponse extends TeaModel {
     @Validation(required = true)
     public java.util.List<String> associatedProductKeys;
 
+    // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+    @NameInMap("instance_id")
+    public String instanceId;
+
     public static CreateIotsuccessProductKnowledgebaseResponse build(java.util.Map<String, ?> map) throws Exception {
         CreateIotsuccessProductKnowledgebaseResponse self = new CreateIotsuccessProductKnowledgebaseResponse();
         return TeaModel.build(map, self);
@@ -143,6 +147,14 @@ public class CreateIotsuccessProductKnowledgebaseResponse extends TeaModel {
     }
     public java.util.List<String> getAssociatedProductKeys() {
         return this.associatedProductKeys;
+    }
+
+    public CreateIotsuccessProductKnowledgebaseResponse setInstanceId(String instanceId) {
+        this.instanceId = instanceId;
+        return this;
+    }
+    public String getInstanceId() {
+        return this.instanceId;
     }
 
 }
