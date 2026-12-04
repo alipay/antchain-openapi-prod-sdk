@@ -16,17 +16,13 @@ public class QuerySilentauthAuthResponse extends TeaModel {
     @NameInMap("result_msg")
     public String resultMsg;
 
-    // 机构账号ID
-    @NameInMap("organization_id")
-    public String organizationId;
-
     // 企业名称
-    @NameInMap("name")
-    public String name;
+    @NameInMap("merchant_name")
+    public String merchantName;
 
     // 统一社会信用代码
-    @NameInMap("id_number")
-    public String idNumber;
+    @NameInMap("merchant_id")
+    public String merchantId;
 
     // 授权状态：1 进行中、2 成功、3 失败、4 取消
     @NameInMap("status")
@@ -37,16 +33,12 @@ public class QuerySilentauthAuthResponse extends TeaModel {
     public String failReason;
 
     // 授权生效时间，格式 yyyyMMdd
-    @NameInMap("valid_start_time")
-    public String validStartTime;
+    @NameInMap("start_time")
+    public String startTime;
 
     // 授权失效时间，格式 yyyyMMdd
-    @NameInMap("valid_end_time")
-    public String validEndTime;
-
-    // 授权书下载链接，仅成功时返回
-    @NameInMap("auth_download_url")
-    public String authDownloadUrl;
+    @NameInMap("end_time")
+    public String endTime;
 
     public static QuerySilentauthAuthResponse build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthAuthResponse self = new QuerySilentauthAuthResponse();
@@ -77,28 +69,20 @@ public class QuerySilentauthAuthResponse extends TeaModel {
         return this.resultMsg;
     }
 
-    public QuerySilentauthAuthResponse setOrganizationId(String organizationId) {
-        this.organizationId = organizationId;
+    public QuerySilentauthAuthResponse setMerchantName(String merchantName) {
+        this.merchantName = merchantName;
         return this;
     }
-    public String getOrganizationId() {
-        return this.organizationId;
+    public String getMerchantName() {
+        return this.merchantName;
     }
 
-    public QuerySilentauthAuthResponse setName(String name) {
-        this.name = name;
+    public QuerySilentauthAuthResponse setMerchantId(String merchantId) {
+        this.merchantId = merchantId;
         return this;
     }
-    public String getName() {
-        return this.name;
-    }
-
-    public QuerySilentauthAuthResponse setIdNumber(String idNumber) {
-        this.idNumber = idNumber;
-        return this;
-    }
-    public String getIdNumber() {
-        return this.idNumber;
+    public String getMerchantId() {
+        return this.merchantId;
     }
 
     public QuerySilentauthAuthResponse setStatus(Long status) {
@@ -117,28 +101,20 @@ public class QuerySilentauthAuthResponse extends TeaModel {
         return this.failReason;
     }
 
-    public QuerySilentauthAuthResponse setValidStartTime(String validStartTime) {
-        this.validStartTime = validStartTime;
+    public QuerySilentauthAuthResponse setStartTime(String startTime) {
+        this.startTime = startTime;
         return this;
     }
-    public String getValidStartTime() {
-        return this.validStartTime;
+    public String getStartTime() {
+        return this.startTime;
     }
 
-    public QuerySilentauthAuthResponse setValidEndTime(String validEndTime) {
-        this.validEndTime = validEndTime;
+    public QuerySilentauthAuthResponse setEndTime(String endTime) {
+        this.endTime = endTime;
         return this;
     }
-    public String getValidEndTime() {
-        return this.validEndTime;
-    }
-
-    public QuerySilentauthAuthResponse setAuthDownloadUrl(String authDownloadUrl) {
-        this.authDownloadUrl = authDownloadUrl;
-        return this;
-    }
-    public String getAuthDownloadUrl() {
-        return this.authDownloadUrl;
+    public String getEndTime() {
+        return this.endTime;
     }
 
 }

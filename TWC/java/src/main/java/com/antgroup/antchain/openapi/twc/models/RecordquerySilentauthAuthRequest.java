@@ -13,12 +13,10 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
 
     // 企业名称
     @NameInMap("name")
-    @Validation(required = true)
     public String name;
 
     // 统一社会信用代码
     @NameInMap("id_number")
-    @Validation(required = true)
     public String idNumber;
 
     // 法定代表人姓名（ATO已解密明文传入）
@@ -29,17 +27,13 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     @NameInMap("legal_person_id")
     public String legalPersonId;
 
-    // 来源租户ID，ATO 路径必填
-    @NameInMap("src_tenant_id")
-    public String srcTenantId;
-
-    // 来源商户统一社会信用代码，ATO 路径必填
-    @NameInMap("src_merchant_id")
-    public String srcMerchantId;
-
     // 企业账号，twc直连商户必传
     @NameInMap("organization_id")
     public String organizationId;
+
+    // 授权id
+    @NameInMap("auth_id")
+    public String authId;
 
     public static RecordquerySilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         RecordquerySilentauthAuthRequest self = new RecordquerySilentauthAuthRequest();
@@ -94,28 +88,20 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
         return this.legalPersonId;
     }
 
-    public RecordquerySilentauthAuthRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public RecordquerySilentauthAuthRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
-    }
-
     public RecordquerySilentauthAuthRequest setOrganizationId(String organizationId) {
         this.organizationId = organizationId;
         return this;
     }
     public String getOrganizationId() {
         return this.organizationId;
+    }
+
+    public RecordquerySilentauthAuthRequest setAuthId(String authId) {
+        this.authId = authId;
+        return this;
+    }
+    public String getAuthId() {
+        return this.authId;
     }
 
 }

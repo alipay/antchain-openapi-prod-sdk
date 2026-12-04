@@ -37,11 +37,11 @@ public class CommitSilentauthFileRequest extends TeaModel {
     @NameInMap("ca_agreement_file_id")
     public String caAgreementFileId;
 
-    // 来源租户ID，归属校验
+    // 来源租户ID，归属校验ato租户必传
     @NameInMap("src_tenant_id")
     public String srcTenantId;
 
-    // 来源商户，归属校验
+    // 来源商户，归属校验，ato租户必传
     @NameInMap("src_merchant_id")
     public String srcMerchantId;
 

@@ -25,11 +25,11 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     @Validation(required = true)
     public String idNumber;
 
-    // 法定代表人姓名，RSA解密后明文传入
+    // 法定代表人姓名，RSA加密传入
     @NameInMap("legal_person")
     public String legalPerson;
 
-    // 法定代表人证件号，RSA解密后明文传入
+    // 法定代表人证件号，RSA加密传入
     @NameInMap("legal_person_id")
     public String legalPersonId;
 
@@ -43,16 +43,8 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     public String returnUrl;
 
     // 经办人实名流程ID，OFFLINE 时必填
-    @NameInMap("user_flowid")
-    public String userFlowid;
-
-    // 来源租户ID，ATO 路径必填，TWC 直连留空
-    @NameInMap("src_tenant_id")
-    public String srcTenantId;
-
-    // 来源商户统一社会信用代码，ATO 路径必填，TWC 直连留空
-    @NameInMap("src_merchant_id")
-    public String srcMerchantId;
+    @NameInMap("user_flow_id")
+    public String userFlowId;
 
     public static CreateSilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateSilentauthAuthRequest self = new CreateSilentauthAuthRequest();
@@ -131,28 +123,12 @@ public class CreateSilentauthAuthRequest extends TeaModel {
         return this.returnUrl;
     }
 
-    public CreateSilentauthAuthRequest setUserFlowid(String userFlowid) {
-        this.userFlowid = userFlowid;
+    public CreateSilentauthAuthRequest setUserFlowId(String userFlowId) {
+        this.userFlowId = userFlowId;
         return this;
     }
-    public String getUserFlowid() {
-        return this.userFlowid;
-    }
-
-    public CreateSilentauthAuthRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public CreateSilentauthAuthRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
+    public String getUserFlowId() {
+        return this.userFlowId;
     }
 
 }

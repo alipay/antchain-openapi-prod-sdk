@@ -15,7 +15,7 @@ public class QuerySilentauthCaRequest extends TeaModel {
     @NameInMap("organization_id")
     public String organizationId;
 
-    // 企业名称
+    // 机构名称
     @NameInMap("name")
     @Validation(required = true)
     public String name;
@@ -32,14 +32,6 @@ public class QuerySilentauthCaRequest extends TeaModel {
     // 法定代表人证件号
     @NameInMap("legal_person_id")
     public String legalPersonId;
-
-    // 来源租户ID
-    @NameInMap("src_tenant_id")
-    public String srcTenantId;
-
-    // 来源商户统一社会信用代码
-    @NameInMap("src_merchant_id")
-    public String srcMerchantId;
 
     public static QuerySilentauthCaRequest build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthCaRequest self = new QuerySilentauthCaRequest();
@@ -100,22 +92,6 @@ public class QuerySilentauthCaRequest extends TeaModel {
     }
     public String getLegalPersonId() {
         return this.legalPersonId;
-    }
-
-    public QuerySilentauthCaRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public QuerySilentauthCaRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
     }
 
 }

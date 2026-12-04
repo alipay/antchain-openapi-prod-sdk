@@ -29,16 +29,12 @@ public class QuerySilentauthCaResponse extends TeaModel {
     public String name;
 
     // 证书有效期开始时间
-    @NameInMap("cert_start_time")
-    public String certStartTime;
+    @NameInMap("start_time")
+    public String startTime;
 
     // 证书有效期结束时间
-    @NameInMap("cert_end_time")
-    public String certEndTime;
-
-    // 证书等级：BASIC、ADVANCED
-    @NameInMap("cert_level")
-    public String certLevel;
+    @NameInMap("end_time")
+    public String endTime;
 
     public static QuerySilentauthCaResponse build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthCaResponse self = new QuerySilentauthCaResponse();
@@ -93,28 +89,20 @@ public class QuerySilentauthCaResponse extends TeaModel {
         return this.name;
     }
 
-    public QuerySilentauthCaResponse setCertStartTime(String certStartTime) {
-        this.certStartTime = certStartTime;
+    public QuerySilentauthCaResponse setStartTime(String startTime) {
+        this.startTime = startTime;
         return this;
     }
-    public String getCertStartTime() {
-        return this.certStartTime;
+    public String getStartTime() {
+        return this.startTime;
     }
 
-    public QuerySilentauthCaResponse setCertEndTime(String certEndTime) {
-        this.certEndTime = certEndTime;
+    public QuerySilentauthCaResponse setEndTime(String endTime) {
+        this.endTime = endTime;
         return this;
     }
-    public String getCertEndTime() {
-        return this.certEndTime;
-    }
-
-    public QuerySilentauthCaResponse setCertLevel(String certLevel) {
-        this.certLevel = certLevel;
-        return this;
-    }
-    public String getCertLevel() {
-        return this.certLevel;
+    public String getEndTime() {
+        return this.endTime;
     }
 
 }

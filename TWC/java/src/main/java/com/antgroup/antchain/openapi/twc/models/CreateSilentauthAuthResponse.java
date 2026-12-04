@@ -32,6 +32,18 @@ public class CreateSilentauthAuthResponse extends TeaModel {
     @NameInMap("file_url")
     public String fileUrl;
 
+    // 企业名
+    @NameInMap("merchant_name")
+    public String merchantName;
+
+    // 企业统一社会信用代码
+    @NameInMap("merchant_id")
+    public String merchantId;
+
+    // 机构号
+    @NameInMap("organization_id")
+    public String organizationId;
+
     public static CreateSilentauthAuthResponse build(java.util.Map<String, ?> map) throws Exception {
         CreateSilentauthAuthResponse self = new CreateSilentauthAuthResponse();
         return TeaModel.build(map, self);
@@ -91,6 +103,30 @@ public class CreateSilentauthAuthResponse extends TeaModel {
     }
     public String getFileUrl() {
         return this.fileUrl;
+    }
+
+    public CreateSilentauthAuthResponse setMerchantName(String merchantName) {
+        this.merchantName = merchantName;
+        return this;
+    }
+    public String getMerchantName() {
+        return this.merchantName;
+    }
+
+    public CreateSilentauthAuthResponse setMerchantId(String merchantId) {
+        this.merchantId = merchantId;
+        return this;
+    }
+    public String getMerchantId() {
+        return this.merchantId;
+    }
+
+    public CreateSilentauthAuthResponse setOrganizationId(String organizationId) {
+        this.organizationId = organizationId;
+        return this;
+    }
+    public String getOrganizationId() {
+        return this.organizationId;
     }
 
 }

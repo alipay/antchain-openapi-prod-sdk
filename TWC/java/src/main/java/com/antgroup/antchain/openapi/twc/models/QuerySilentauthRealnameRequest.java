@@ -12,17 +12,9 @@ public class QuerySilentauthRealnameRequest extends TeaModel {
     public String productInstanceId;
 
     // 实名认证流程ID
-    @NameInMap("flow_id")
+    @NameInMap("user_flow_id")
     @Validation(required = true)
-    public String flowId;
-
-    // 来源租户ID，归属校验
-    @NameInMap("src_tenant_id")
-    public String srcTenantId;
-
-    // 来源商户统一社会信用代码，归属校验
-    @NameInMap("src_merchant_id")
-    public String srcMerchantId;
+    public String userFlowId;
 
     public static QuerySilentauthRealnameRequest build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthRealnameRequest self = new QuerySilentauthRealnameRequest();
@@ -45,28 +37,12 @@ public class QuerySilentauthRealnameRequest extends TeaModel {
         return this.productInstanceId;
     }
 
-    public QuerySilentauthRealnameRequest setFlowId(String flowId) {
-        this.flowId = flowId;
+    public QuerySilentauthRealnameRequest setUserFlowId(String userFlowId) {
+        this.userFlowId = userFlowId;
         return this;
     }
-    public String getFlowId() {
-        return this.flowId;
-    }
-
-    public QuerySilentauthRealnameRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public QuerySilentauthRealnameRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
+    public String getUserFlowId() {
+        return this.userFlowId;
     }
 
 }

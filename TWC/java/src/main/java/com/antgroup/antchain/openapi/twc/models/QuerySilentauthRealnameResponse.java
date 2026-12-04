@@ -24,10 +24,6 @@ public class QuerySilentauthRealnameResponse extends TeaModel {
     @NameInMap("fail_reason")
     public String failReason;
 
-    // 认证方式
-    @NameInMap("auth_type")
-    public String authType;
-
     // 流程完成时间，30分钟窗口起点
     @NameInMap("end_time")
     public String endTime;
@@ -75,14 +71,6 @@ public class QuerySilentauthRealnameResponse extends TeaModel {
     }
     public String getFailReason() {
         return this.failReason;
-    }
-
-    public QuerySilentauthRealnameResponse setAuthType(String authType) {
-        this.authType = authType;
-        return this;
-    }
-    public String getAuthType() {
-        return this.authType;
     }
 
     public QuerySilentauthRealnameResponse setEndTime(String endTime) {

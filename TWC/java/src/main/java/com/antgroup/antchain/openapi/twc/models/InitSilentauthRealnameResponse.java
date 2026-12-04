@@ -17,16 +17,12 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     public String resultMsg;
 
     // 实名认证流程ID
-    @NameInMap("flow_id")
-    public String flowId;
+    @NameInMap("user_flow_id")
+    public String userFlowId;
 
     // 支付宝刷脸链接，23小时内有效
     @NameInMap("original_url")
     public String originalUrl;
-
-    // 链接失效时间，毫秒时间戳
-    @NameInMap("expire")
-    public Long expire;
 
     public static InitSilentauthRealnameResponse build(java.util.Map<String, ?> map) throws Exception {
         InitSilentauthRealnameResponse self = new InitSilentauthRealnameResponse();
@@ -57,12 +53,12 @@ public class InitSilentauthRealnameResponse extends TeaModel {
         return this.resultMsg;
     }
 
-    public InitSilentauthRealnameResponse setFlowId(String flowId) {
-        this.flowId = flowId;
+    public InitSilentauthRealnameResponse setUserFlowId(String userFlowId) {
+        this.userFlowId = userFlowId;
         return this;
     }
-    public String getFlowId() {
-        return this.flowId;
+    public String getUserFlowId() {
+        return this.userFlowId;
     }
 
     public InitSilentauthRealnameResponse setOriginalUrl(String originalUrl) {
@@ -71,14 +67,6 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     }
     public String getOriginalUrl() {
         return this.originalUrl;
-    }
-
-    public InitSilentauthRealnameResponse setExpire(Long expire) {
-        this.expire = expire;
-        return this;
-    }
-    public Long getExpire() {
-        return this.expire;
     }
 
 }
