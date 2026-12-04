@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.5.4',
+                    'sdk_version': '1.5.5',
                     '_prod_code': 'IOTAGENT',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.5.4',
+                    'sdk_version': '1.5.5',
                     '_prod_code': 'IOTAGENT',
                     '_prod_channel': 'undefined'
                 }
@@ -6281,6 +6281,62 @@ class Client:
         return TeaCore.from_map(
             iotagent_models.StatusBlockchainBotIoaProductDeviceImportResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.ioa.product.device.import.status', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def list_blockchain_bot_iotsuccess_product_knowledgebase_content(
+        self,
+        request: iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest,
+    ) -> iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.list_blockchain_bot_iotsuccess_product_knowledgebase_content_ex(request, headers, runtime)
+
+    async def list_blockchain_bot_iotsuccess_product_knowledgebase_content_async(
+        self,
+        request: iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest,
+    ) -> iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.list_blockchain_bot_iotsuccess_product_knowledgebase_content_ex_async(request, headers, runtime)
+
+    def list_blockchain_bot_iotsuccess_product_knowledgebase_content_ex(
+        self,
+        request: iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.product.knowledgebase.content.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def list_blockchain_bot_iotsuccess_product_knowledgebase_content_ex_async(
+        self,
+        request: iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            iotagent_models.ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.product.knowledgebase.content.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_antcloud_gatewayx_file_upload(
