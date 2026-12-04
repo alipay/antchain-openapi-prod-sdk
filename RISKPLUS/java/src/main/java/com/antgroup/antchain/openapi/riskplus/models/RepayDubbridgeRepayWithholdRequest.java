@@ -66,6 +66,30 @@ public class RepayDubbridgeRepayWithholdRequest extends TeaModel {
     @NameInMap("guarantee_fee")
     public String guaranteeFee;
 
+    // 平台商户号（母单商户号）
+    @NameInMap("merchant_no")
+    public String merchantNo;
+
+    // 平台交易流水号（母单订单号）
+    @NameInMap("platform_serial_no")
+    public String platformSerialNo;
+
+    // 还款银行卡-银行卡联行号
+    @NameInMap("bank_number")
+    public String bankNumber;
+
+    // 营销减免金额
+    @NameInMap("marketing_discount_amount")
+    public String marketingDiscountAmount;
+
+    // 营销账户号
+    @NameInMap("marketing_account")
+    public String marketingAccount;
+
+    // 拓展字段
+    @NameInMap("ext_info")
+    public String extInfo;
+
     public static RepayDubbridgeRepayWithholdRequest build(java.util.Map<String, ?> map) throws Exception {
         RepayDubbridgeRepayWithholdRequest self = new RepayDubbridgeRepayWithholdRequest();
         return TeaModel.build(map, self);
@@ -189,6 +213,54 @@ public class RepayDubbridgeRepayWithholdRequest extends TeaModel {
     }
     public String getGuaranteeFee() {
         return this.guaranteeFee;
+    }
+
+    public RepayDubbridgeRepayWithholdRequest setMerchantNo(String merchantNo) {
+        this.merchantNo = merchantNo;
+        return this;
+    }
+    public String getMerchantNo() {
+        return this.merchantNo;
+    }
+
+    public RepayDubbridgeRepayWithholdRequest setPlatformSerialNo(String platformSerialNo) {
+        this.platformSerialNo = platformSerialNo;
+        return this;
+    }
+    public String getPlatformSerialNo() {
+        return this.platformSerialNo;
+    }
+
+    public RepayDubbridgeRepayWithholdRequest setBankNumber(String bankNumber) {
+        this.bankNumber = bankNumber;
+        return this;
+    }
+    public String getBankNumber() {
+        return this.bankNumber;
+    }
+
+    public RepayDubbridgeRepayWithholdRequest setMarketingDiscountAmount(String marketingDiscountAmount) {
+        this.marketingDiscountAmount = marketingDiscountAmount;
+        return this;
+    }
+    public String getMarketingDiscountAmount() {
+        return this.marketingDiscountAmount;
+    }
+
+    public RepayDubbridgeRepayWithholdRequest setMarketingAccount(String marketingAccount) {
+        this.marketingAccount = marketingAccount;
+        return this;
+    }
+    public String getMarketingAccount() {
+        return this.marketingAccount;
+    }
+
+    public RepayDubbridgeRepayWithholdRequest setExtInfo(String extInfo) {
+        this.extInfo = extInfo;
+        return this;
+    }
+    public String getExtInfo() {
+        return this.extInfo;
     }
 
 }

@@ -23,7 +23,6 @@ public class ApplyDubbridgePetcashierGeneralRequest extends TeaModel {
 
     // 买家Id
     @NameInMap("buyer_id")
-    @Validation(required = true)
     public String buyerId;
 
     // 业务订单号

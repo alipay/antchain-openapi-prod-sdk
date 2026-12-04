@@ -60,6 +60,10 @@ public class QueryDubbridgePetorderResponse extends TeaModel {
     @NameInMap("service_fee")
     public String serviceFee;
 
+    // 支付工具编码
+    @NameInMap("pay_instrument_code")
+    public String payInstrumentCode;
+
     public static QueryDubbridgePetorderResponse build(java.util.Map<String, ?> map) throws Exception {
         QueryDubbridgePetorderResponse self = new QueryDubbridgePetorderResponse();
         return TeaModel.build(map, self);
@@ -175,6 +179,14 @@ public class QueryDubbridgePetorderResponse extends TeaModel {
     }
     public String getServiceFee() {
         return this.serviceFee;
+    }
+
+    public QueryDubbridgePetorderResponse setPayInstrumentCode(String payInstrumentCode) {
+        this.payInstrumentCode = payInstrumentCode;
+        return this;
+    }
+    public String getPayInstrumentCode() {
+        return this.payInstrumentCode;
     }
 
 }
