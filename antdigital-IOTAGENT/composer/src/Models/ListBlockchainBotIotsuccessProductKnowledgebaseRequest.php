@@ -12,6 +12,7 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends Model {
         'pageIndex' => 'page_index',
         'pageSize' => 'page_size',
         'name' => 'name',
+        'instanceId' => 'instance_id',
     ];
     public function validate() {}
     public function toMap() {
@@ -30,6 +31,9 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends Model {
         }
         if (null !== $this->name) {
             $res['name'] = $this->name;
+        }
+        if (null !== $this->instanceId) {
+            $res['instance_id'] = $this->instanceId;
         }
         return $res;
     }
@@ -53,6 +57,9 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends Model {
         }
         if(isset($map['name'])){
             $model->name = $map['name'];
+        }
+        if(isset($map['instance_id'])){
+            $model->instanceId = $map['instance_id'];
         }
         return $model;
     }
@@ -81,5 +88,11 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends Model {
      * @var string
      */
     public $name;
+
+    // 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+    /**
+     * @var string
+     */
+    public $instanceId;
 
 }

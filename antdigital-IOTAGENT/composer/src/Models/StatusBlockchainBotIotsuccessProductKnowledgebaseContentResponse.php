@@ -15,6 +15,11 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse extends M
         'parseTaskId' => 'parse_task_id',
         'status' => 'status',
         'errorMessage' => 'error_message',
+        'fileName' => 'file_name',
+        'fileType' => 'file_type',
+        'fileSize' => 'file_size',
+        'parseStartTime' => 'parse_start_time',
+        'createdAt' => 'created_at',
     ];
     public function validate() {
         Model::validateRequired('kbId', $this->kbId, true);
@@ -22,6 +27,8 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse extends M
         Model::validateRequired('parseTaskId', $this->parseTaskId, true);
         Model::validateRequired('status', $this->status, true);
         Model::validateRequired('errorMessage', $this->errorMessage, true);
+        Model::validateRequired('fileName', $this->fileName, true);
+        Model::validateRequired('createdAt', $this->createdAt, true);
     }
     public function toMap() {
         $res = [];
@@ -48,6 +55,21 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse extends M
         }
         if (null !== $this->errorMessage) {
             $res['error_message'] = $this->errorMessage;
+        }
+        if (null !== $this->fileName) {
+            $res['file_name'] = $this->fileName;
+        }
+        if (null !== $this->fileType) {
+            $res['file_type'] = $this->fileType;
+        }
+        if (null !== $this->fileSize) {
+            $res['file_size'] = $this->fileSize;
+        }
+        if (null !== $this->parseStartTime) {
+            $res['parse_start_time'] = $this->parseStartTime;
+        }
+        if (null !== $this->createdAt) {
+            $res['created_at'] = $this->createdAt;
         }
         return $res;
     }
@@ -80,6 +102,21 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse extends M
         }
         if(isset($map['error_message'])){
             $model->errorMessage = $map['error_message'];
+        }
+        if(isset($map['file_name'])){
+            $model->fileName = $map['file_name'];
+        }
+        if(isset($map['file_type'])){
+            $model->fileType = $map['file_type'];
+        }
+        if(isset($map['file_size'])){
+            $model->fileSize = $map['file_size'];
+        }
+        if(isset($map['parse_start_time'])){
+            $model->parseStartTime = $map['parse_start_time'];
+        }
+        if(isset($map['created_at'])){
+            $model->createdAt = $map['created_at'];
         }
         return $model;
     }
@@ -129,5 +166,35 @@ class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse extends M
      * @var string
      */
     public $errorMessage;
+
+    // 文件名
+    /**
+     * @var string
+     */
+    public $fileName;
+
+    // 文件类型
+    /**
+     * @var string
+     */
+    public $fileType;
+
+    // 文件大小（字节）
+    /**
+     * @var string
+     */
+    public $fileSize;
+
+    // 解析开始时间（ISO 8601 带时区；未开始为 null）
+    /**
+     * @var string
+     */
+    public $parseStartTime;
+
+    // 创建时间（ISO 8601 带时区）
+    /**
+     * @var string
+     */
+    public $createdAt;
 
 }

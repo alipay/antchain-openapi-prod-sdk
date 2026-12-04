@@ -15,6 +15,7 @@ class OpenApiKbInfo extends Model {
         'contentCount' => 'content_count',
         'paragraphCount' => 'paragraph_count',
         'associatedProductKeys' => 'associated_product_keys',
+        'instanceId' => 'instance_id',
     ];
     public function validate() {
         Model::validateRequired('kbId', $this->kbId, true);
@@ -51,6 +52,9 @@ class OpenApiKbInfo extends Model {
         if (null !== $this->associatedProductKeys) {
             $res['associated_product_keys'] = $this->associatedProductKeys;
         }
+        if (null !== $this->instanceId) {
+            $res['instance_id'] = $this->instanceId;
+        }
         return $res;
     }
     /**
@@ -84,6 +88,9 @@ class OpenApiKbInfo extends Model {
             if(!empty($map['associated_product_keys'])){
                 $model->associatedProductKeys = $map['associated_product_keys'];
             }
+        }
+        if(isset($map['instance_id'])){
+            $model->instanceId = $map['instance_id'];
         }
         return $model;
     }
@@ -139,5 +146,12 @@ class OpenApiKbInfo extends Model {
      * @var string[]
      */
     public $associatedProductKeys;
+
+    // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+    /**
+     * @example undefined
+     * @var string
+     */
+    public $instanceId;
 
 }

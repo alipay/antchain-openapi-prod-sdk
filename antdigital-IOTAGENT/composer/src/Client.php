@@ -226,6 +226,8 @@ use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessProductQuotaConsumptionR
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessProductQuotaConsumptionResponse;
 use AntChain\IOTAGENT\Models\StatusBlockchainBotIoaProductDeviceImportRequest;
 use AntChain\IOTAGENT\Models\StatusBlockchainBotIoaProductDeviceImportResponse;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse;
 use AntChain\IOTAGENT\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
@@ -363,7 +365,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.5.4",
+                    "sdk_version" => "1.5.5",
                     "_prod_code" => "IOTAGENT",
                     "_prod_channel" => "undefined"
                 ];
@@ -3096,6 +3098,31 @@ class Client {
     public function statusBlockchainBotIoaProductDeviceImportEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return StatusBlockchainBotIoaProductDeviceImportResponse::fromMap($this->doRequest("1.0", "blockchain.bot.ioa.product.device.import.status", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: K10 按知识库分页查询文档列表（含解析状态）
+     * Summary: K10 按知识库分页查询文档列表（含解析状态）
+     * @param ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest $request
+     * @return ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse
+     */
+    public function listBlockchainBotIotsuccessProductKnowledgebaseContent($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listBlockchainBotIotsuccessProductKnowledgebaseContentEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: K10 按知识库分页查询文档列表（含解析状态）
+     * Summary: K10 按知识库分页查询文档列表（含解析状态）
+     * @param ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse
+     */
+    public function listBlockchainBotIotsuccessProductKnowledgebaseContentEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
