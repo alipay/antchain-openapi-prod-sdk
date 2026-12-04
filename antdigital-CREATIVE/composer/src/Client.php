@@ -69,6 +69,8 @@ use AntChain\CREATIVE\Models\QueryArkassetvisualRequest;
 use AntChain\CREATIVE\Models\QueryArkassetvisualResponse;
 use AntChain\CREATIVE\Models\QueryVideogenerationTaskRequest;
 use AntChain\CREATIVE\Models\QueryVideogenerationTaskResponse;
+use AntChain\CREATIVE\Models\DeleteVideogenerationRequest;
+use AntChain\CREATIVE\Models\DeleteVideogenerationResponse;
 
 class Client {
     protected $_endpoint;
@@ -205,7 +207,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.2.8",
+                    "sdk_version" => "1.2.9",
                     "_prod_code" => "CREATIVE",
                     "_prod_channel" => "default"
                 ];
@@ -948,5 +950,30 @@ class Client {
     public function queryVideogenerationTaskEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return QueryVideogenerationTaskResponse::fromMap($this->doRequest("1.0", "antdigital.creative.videogeneration.task.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 视频任务取消接口
+     * Summary: 视频任务取消接口
+     * @param DeleteVideogenerationRequest $request
+     * @return DeleteVideogenerationResponse
+     */
+    public function deleteVideogeneration($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->deleteVideogenerationEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 视频任务取消接口
+     * Summary: 视频任务取消接口
+     * @param DeleteVideogenerationRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DeleteVideogenerationResponse
+     */
+    public function deleteVideogenerationEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DeleteVideogenerationResponse::fromMap($this->doRequest("1.0", "antdigital.creative.videogeneration.delete", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 }

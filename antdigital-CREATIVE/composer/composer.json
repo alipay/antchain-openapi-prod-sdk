@@ -22,7 +22,7 @@
 		"optimize-autoloader":true,
 		"preferred-install":"dist"
 	},
-	"version":"1.2.8",
+	"version":"1.2.9",
 	"authors":[
 		{
 			"name":"Ant Chain SDK",
