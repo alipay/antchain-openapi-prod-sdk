@@ -13,22 +13,18 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
 
     // 企业统一社会信用代码
     @NameInMap("merchant_id")
-    @Validation(required = true)
     public String merchantId;
 
     // 企业名称，须与工商登记一致
     @NameInMap("merchant_name")
-    @Validation(required = true)
     public String merchantName;
 
     // 法定代表人姓名，RSA公钥加密传输
     @NameInMap("merchant_legal_name")
-    @Validation(required = true)
     public String merchantLegalName;
 
     // 法定代表人证件号，RSA公钥加密传输
     @NameInMap("merchant_legal_id_number")
-    @Validation(required = true)
     public String merchantLegalIdNumber;
 
     // 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
