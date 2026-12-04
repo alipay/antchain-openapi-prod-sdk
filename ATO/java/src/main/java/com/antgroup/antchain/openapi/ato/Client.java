@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.20.46"),
+                    new TeaPair("sdk_version", "1.20.47"),
                     new TeaPair("_prod_code", "ATO"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -1290,6 +1290,69 @@ public class Client {
     public RecordquerySilentauthAuthResponse recordquerySilentauthAuthEx(RecordquerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new RecordquerySilentauthAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 签约单关闭
+     * Summary: 签约单关闭</p>
+     */
+    public CloseAcctOrderResponse closeAcctOrder(CloseAcctOrderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.closeAcctOrderEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 签约单关闭
+     * Summary: 签约单关闭</p>
+     */
+    public CloseAcctOrderResponse closeAcctOrderEx(CloseAcctOrderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.acct.order.close", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CloseAcctOrderResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 交易单违约撤销
+     * Summary: 交易单违约撤销</p>
+     */
+    public ResetAcctTradeorderbreachResponse resetAcctTradeorderbreach(ResetAcctTradeorderbreachRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.resetAcctTradeorderbreachEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 交易单违约撤销
+     * Summary: 交易单违约撤销</p>
+     */
+    public ResetAcctTradeorderbreachResponse resetAcctTradeorderbreachEx(ResetAcctTradeorderbreachRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.acct.tradeorderbreach.reset", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ResetAcctTradeorderbreachResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 交易订单关闭
+     * Summary: 交易订单关闭</p>
+     */
+    public CloseAcctTradeorderResponse closeAcctTradeorder(CloseAcctTradeorderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.closeAcctTradeorderEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 交易订单关闭
+     * Summary: 交易订单关闭</p>
+     */
+    public CloseAcctTradeorderResponse closeAcctTradeorderEx(CloseAcctTradeorderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.acct.tradeorder.close", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CloseAcctTradeorderResponse());
     }
 
     /**
