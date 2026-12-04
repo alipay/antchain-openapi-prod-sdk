@@ -24,17 +24,17 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("merchant_name")
     public String merchantName;
 
-    // 授权生效时间（unix毫秒时间戳，对齐e签宝官方出参）
+    // 授权生效时间（yyyymmdd）
     @NameInMap("start_time")
-    public Long startTime;
+    public String startTime;
 
-    // 授权失效时间（unix毫秒时间戳，对齐e签宝官方出参）
+    // 授权失效时间（yyyymmdd）
     @NameInMap("end_time")
-    public Long endTime;
+    public String endTime;
 
-    // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权（auth_id定位时返回）
+    // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
     @NameInMap("status")
-    public Long status;
+    public String status;
 
     // 授权失败原因，status 为 3 时返回
     @NameInMap("fail_reason")
@@ -85,27 +85,27 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
         return this.merchantName;
     }
 
-    public RecordquerySilentauthAuthResponse setStartTime(Long startTime) {
+    public RecordquerySilentauthAuthResponse setStartTime(String startTime) {
         this.startTime = startTime;
         return this;
     }
-    public Long getStartTime() {
+    public String getStartTime() {
         return this.startTime;
     }
 
-    public RecordquerySilentauthAuthResponse setEndTime(Long endTime) {
+    public RecordquerySilentauthAuthResponse setEndTime(String endTime) {
         this.endTime = endTime;
         return this;
     }
-    public Long getEndTime() {
+    public String getEndTime() {
         return this.endTime;
     }
 
-    public RecordquerySilentauthAuthResponse setStatus(Long status) {
+    public RecordquerySilentauthAuthResponse setStatus(String status) {
         this.status = status;
         return this;
     }
-    public Long getStatus() {
+    public String getStatus() {
         return this.status;
     }
 

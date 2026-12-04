@@ -19,7 +19,7 @@ public class NotifySilentauthResultRequest extends TeaModel {
     // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
     @NameInMap("status")
     @Validation(required = true)
-    public Long status;
+    public String status;
 
     // 授权失败原因，status 为 3 时返回
     @NameInMap("fail_reason")
@@ -62,11 +62,11 @@ public class NotifySilentauthResultRequest extends TeaModel {
         return this.authId;
     }
 
-    public NotifySilentauthResultRequest setStatus(Long status) {
+    public NotifySilentauthResultRequest setStatus(String status) {
         this.status = status;
         return this;
     }
-    public Long getStatus() {
+    public String getStatus() {
         return this.status;
     }
 
