@@ -12,9 +12,9 @@ public class QuerySilentauthRealnameRequest extends TeaModel {
     public String productInstanceId;
 
     // 实名认证流程ID（实名认证接口返回值）
-    @NameInMap("auth_flow_id")
+    @NameInMap("user_flow_id")
     @Validation(required = true)
-    public String authFlowId;
+    public String userFlowId;
 
     public static QuerySilentauthRealnameRequest build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthRealnameRequest self = new QuerySilentauthRealnameRequest();
@@ -37,12 +37,12 @@ public class QuerySilentauthRealnameRequest extends TeaModel {
         return this.productInstanceId;
     }
 
-    public QuerySilentauthRealnameRequest setAuthFlowId(String authFlowId) {
-        this.authFlowId = authFlowId;
+    public QuerySilentauthRealnameRequest setUserFlowId(String userFlowId) {
+        this.userFlowId = userFlowId;
         return this;
     }
-    public String getAuthFlowId() {
-        return this.authFlowId;
+    public String getUserFlowId() {
+        return this.userFlowId;
     }
 
 }

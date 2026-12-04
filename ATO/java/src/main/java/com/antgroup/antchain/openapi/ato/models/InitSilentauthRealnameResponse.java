@@ -17,8 +17,8 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     public String resultMsg;
 
     // 实名认证流程ID，线下授权发起时作为 user_flowid 传入
-    @NameInMap("auth_flow_id")
-    public String authFlowId;
+    @NameInMap("user_flow_id")
+    public String userFlowId;
 
     // 支付宝刷脸认证链接，23小时内有效
     @NameInMap("original_url")
@@ -31,14 +31,6 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     // 企业名
     @NameInMap("merchant_name")
     public String merchantName;
-
-    // 法人姓名
-    @NameInMap("merchant_legal_name")
-    public String merchantLegalName;
-
-    // 法人证件号
-    @NameInMap("merchant_legal_id_number")
-    public String merchantLegalIdNumber;
 
     public static InitSilentauthRealnameResponse build(java.util.Map<String, ?> map) throws Exception {
         InitSilentauthRealnameResponse self = new InitSilentauthRealnameResponse();
@@ -69,12 +61,12 @@ public class InitSilentauthRealnameResponse extends TeaModel {
         return this.resultMsg;
     }
 
-    public InitSilentauthRealnameResponse setAuthFlowId(String authFlowId) {
-        this.authFlowId = authFlowId;
+    public InitSilentauthRealnameResponse setUserFlowId(String userFlowId) {
+        this.userFlowId = userFlowId;
         return this;
     }
-    public String getAuthFlowId() {
-        return this.authFlowId;
+    public String getUserFlowId() {
+        return this.userFlowId;
     }
 
     public InitSilentauthRealnameResponse setOriginalUrl(String originalUrl) {
@@ -99,22 +91,6 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     }
     public String getMerchantName() {
         return this.merchantName;
-    }
-
-    public InitSilentauthRealnameResponse setMerchantLegalName(String merchantLegalName) {
-        this.merchantLegalName = merchantLegalName;
-        return this;
-    }
-    public String getMerchantLegalName() {
-        return this.merchantLegalName;
-    }
-
-    public InitSilentauthRealnameResponse setMerchantLegalIdNumber(String merchantLegalIdNumber) {
-        this.merchantLegalIdNumber = merchantLegalIdNumber;
-        return this;
-    }
-    public String getMerchantLegalIdNumber() {
-        return this.merchantLegalIdNumber;
     }
 
 }

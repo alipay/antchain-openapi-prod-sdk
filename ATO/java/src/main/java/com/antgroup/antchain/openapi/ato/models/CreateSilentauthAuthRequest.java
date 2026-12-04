@@ -41,8 +41,8 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     public String returnUrl;
 
     // 经办人实名认证流程ID，OFFLINE必填
-    @NameInMap("user_flowid")
-    public String userFlowid;
+    @NameInMap("user_flow_id")
+    public String userFlowId;
 
     public static CreateSilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateSilentauthAuthRequest self = new CreateSilentauthAuthRequest();
@@ -113,12 +113,12 @@ public class CreateSilentauthAuthRequest extends TeaModel {
         return this.returnUrl;
     }
 
-    public CreateSilentauthAuthRequest setUserFlowid(String userFlowid) {
-        this.userFlowid = userFlowid;
+    public CreateSilentauthAuthRequest setUserFlowId(String userFlowId) {
+        this.userFlowId = userFlowId;
         return this;
     }
-    public String getUserFlowid() {
-        return this.userFlowid;
+    public String getUserFlowId() {
+        return this.userFlowId;
     }
 
 }
