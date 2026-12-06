@@ -37,14 +37,6 @@ public class CommitSilentauthFileRequest extends TeaModel {
     @NameInMap("ca_agreement_file_id")
     public String caAgreementFileId;
 
-    // 来源租户ID，归属校验ato租户必传
-    @NameInMap("src_tenant_id")
-    public String srcTenantId;
-
-    // 来源商户，归属校验，ato租户必传
-    @NameInMap("src_merchant_id")
-    public String srcMerchantId;
-
     public static CommitSilentauthFileRequest build(java.util.Map<String, ?> map) throws Exception {
         CommitSilentauthFileRequest self = new CommitSilentauthFileRequest();
         return TeaModel.build(map, self);
@@ -104,22 +96,6 @@ public class CommitSilentauthFileRequest extends TeaModel {
     }
     public String getCaAgreementFileId() {
         return this.caAgreementFileId;
-    }
-
-    public CommitSilentauthFileRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public CommitSilentauthFileRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
     }
 
 }
