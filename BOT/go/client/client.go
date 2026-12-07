@@ -3779,6 +3779,11 @@ type OpenApiKbInfo struct {
 	//
 	// undefined
 	AssociatedProductKeys []*string `json:"associated_product_keys,omitempty" xml:"associated_product_keys,omitempty" require:"true" type:"Repeated"`
+	// 归属实例ID（按实例创建的知识库）；租户范围库为 null
+	// example:
+	//
+	// undefined
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s OpenApiKbInfo) String() string {
@@ -3826,6 +3831,11 @@ func (s *OpenApiKbInfo) SetParagraphCount(v int64) *OpenApiKbInfo {
 
 func (s *OpenApiKbInfo) SetAssociatedProductKeys(v []*string) *OpenApiKbInfo {
 	s.AssociatedProductKeys = v
+	return s
+}
+
+func (s *OpenApiKbInfo) SetInstanceId(v string) *OpenApiKbInfo {
+	s.InstanceId = &v
 	return s
 }
 
@@ -17243,6 +17253,98 @@ func (s *JtExtraData) SetAvgSpeed(v int64) *JtExtraData {
 	return s
 }
 
+// 知识库文档信息（I-0133 K10）
+type OpenApiKbDocumentInfo struct {
+	// 文档ID（K07 状态查询/K08 删除的入参）
+	// example:
+	//
+	// undefined
+	DocId *string `json:"doc_id,omitempty" xml:"doc_id,omitempty" require:"true"`
+	// 文件名
+	// example:
+	//
+	// undefined
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件类型（TXT/MD/JSON/CSV/XLSX/XLS/DOCX/DOC/PDF）
+	// example:
+	//
+	// undefined
+	FileType *string `json:"file_type,omitempty" xml:"file_type,omitempty"`
+	// 文件大小（字节）
+	// example:
+	//
+	// undefined
+	FileSize *string `json:"file_size,omitempty" xml:"file_size,omitempty"`
+	// 解析状态：PENDING/PROCESSING/COMPLETED/FAILED
+	// example:
+	//
+	// undefined
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 解析失败原因（脱敏；仅 FAILED 时有值）
+	// example:
+	//
+	// undefined
+	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
+	// 解析任务ID（可能尚未分配）
+	// example:
+	//
+	// undefined
+	ParseTaskId *string `json:"parse_task_id,omitempty" xml:"parse_task_id,omitempty"`
+	// 创建时间（ISO 8601 带时区）
+	// example:
+	//
+	// undefined
+	CreatedAt *string `json:"created_at,omitempty" xml:"created_at,omitempty" require:"true"`
+}
+
+func (s OpenApiKbDocumentInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiKbDocumentInfo) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiKbDocumentInfo) SetDocId(v string) *OpenApiKbDocumentInfo {
+	s.DocId = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetFileName(v string) *OpenApiKbDocumentInfo {
+	s.FileName = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetFileType(v string) *OpenApiKbDocumentInfo {
+	s.FileType = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetFileSize(v string) *OpenApiKbDocumentInfo {
+	s.FileSize = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetStatus(v string) *OpenApiKbDocumentInfo {
+	s.Status = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetErrorMessage(v string) *OpenApiKbDocumentInfo {
+	s.ErrorMessage = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetParseTaskId(v string) *OpenApiKbDocumentInfo {
+	s.ParseTaskId = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetCreatedAt(v string) *OpenApiKbDocumentInfo {
+	s.CreatedAt = &v
+	return s
+}
+
 // 用户通行证创建详情
 type XrUserTicketInfo struct {
 	// xr通行证资源池名称
@@ -24182,14 +24284,14 @@ type CreateIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体ID
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
-	// 用户ID
+	// 智能体ID；设备模式可省略，由 client_id 权威绑定解析唯一 Agent；存量模式保留必传；显式传入须与解析结果一致（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 用户ID；可省略；设备模式未传时由服务端分配会话级匿名身份并保存；后续从 Session 继承（I-0152）
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 客户端ID，可选；显式传时服务端按绑定记录恢复实际clientType，不传默认DEFAULT_IOA_API
+	// 设备标识（如 MAC/IMEI）；设备模式主入口：按权威绑定解析 Agent/业务实例；存量模式为可选绑定校验（I-0152）
 	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
-	// 实例ID
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 实例ID；设备绑定归属唯一时可省略，歧义时须补传；显式传入须与归属一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 客户端类型，可选；支持 DEFAULT_IOA_API（默认）、MOBILE_IOA_API（移动端 H5/App）、WEB_IOA_API（PC 网页端），不传默认走 DEFAULT_IOA_API
 	ClientType *string `json:"client_type,omitempty" xml:"client_type,omitempty"`
 }
@@ -24455,12 +24557,12 @@ type HistoryIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体Id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
 	// 会话id
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
-	// 实例id
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 用户id
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
 	// 页面大小
@@ -24588,12 +24690,14 @@ type ListIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
-	// 用户id
+	// 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 用户ID；仅作可选过滤，不作为授权依据（I-0152）
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 实例id
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
+	// 实例ID；设备模式可省略；存量模式保留（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 当前页
 	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
 	// 页面大小
@@ -24625,6 +24729,11 @@ func (s *ListIotagentSessionRequest) SetAgentId(v string) *ListIotagentSessionRe
 
 func (s *ListIotagentSessionRequest) SetUserId(v string) *ListIotagentSessionRequest {
 	s.UserId = &v
+	return s
+}
+
+func (s *ListIotagentSessionRequest) SetClientId(v string) *ListIotagentSessionRequest {
+	s.ClientId = &v
 	return s
 }
 
@@ -24714,14 +24823,14 @@ type ChatIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
 	// 会话id
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
-	// 用户ID
+	// 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 会话类型
-	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 	// 问题（新建模式必填；携 resume 续接时互斥不传）
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
 	// 附件
@@ -24734,6 +24843,8 @@ type ChatIotagentSessionRequest struct {
 	ModelKey *string `json:"model_key,omitempty" xml:"model_key,omitempty"`
 	// 用户侧思考等级选择（§8.1.2）：受控选项，须为选中模型目录声明 supported_efforts 内取值（model.list 返回），非法值拒绝；仅新建 Turn 可传，不得经 extra_params 携带
 	ReasoningEffort *string `json:"reasoning_effort,omitempty" xml:"reasoning_effort,omitempty"`
+	// 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+	Tools *string `json:"tools,omitempty" xml:"tools,omitempty"`
 }
 
 func (s ChatIotagentSessionRequest) String() string {
@@ -24804,6 +24915,11 @@ func (s *ChatIotagentSessionRequest) SetReasoningEffort(v string) *ChatIotagentS
 	return s
 }
 
+func (s *ChatIotagentSessionRequest) SetTools(v string) *ChatIotagentSessionRequest {
+	s.Tools = &v
+	return s
+}
+
 type ChatIotagentSessionResponse struct {
 	// 请求唯一ID，用于链路跟踪和问题排查
 	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
@@ -24847,14 +24963,14 @@ type InterruptIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体id
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
 	// 会话id
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
 	// 用户ID
 	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
-	// 实例ID
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s InterruptIotagentSessionRequest) String() string {
@@ -26766,10 +26882,10 @@ type UsageIotagentSessionRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 智能体ID
-	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
-	// ioa平台开通的实例ID
-	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 	// 会话ID
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
 	// 页码，从1开始，默认1
@@ -47962,6 +48078,8 @@ type CreateIotsuccessProductKnowledgebaseResponse struct {
 	ParagraphCount *int64 `json:"paragraph_count,omitempty" xml:"paragraph_count,omitempty" require:"true"`
 	// 沿现有关联查询聚合；不新增版本账本
 	AssociatedProductKeys []*string `json:"associated_product_keys,omitempty" xml:"associated_product_keys,omitempty" require:"true" type:"Repeated"`
+	// 归属实例ID（按实例创建的知识库）；租户范围库为 null
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s CreateIotsuccessProductKnowledgebaseResponse) String() string {
@@ -48027,6 +48145,11 @@ func (s *CreateIotsuccessProductKnowledgebaseResponse) SetAssociatedProductKeys(
 	return s
 }
 
+func (s *CreateIotsuccessProductKnowledgebaseResponse) SetInstanceId(v string) *CreateIotsuccessProductKnowledgebaseResponse {
+	s.InstanceId = &v
+	return s
+}
+
 type ListIotsuccessProductKnowledgebaseRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -48034,6 +48157,8 @@ type ListIotsuccessProductKnowledgebaseRequest struct {
 	PageIndex         *int64  `json:"page_index,omitempty" xml:"page_index,omitempty"`
 	PageSize          *int64  `json:"page_size,omitempty" xml:"page_size,omitempty"`
 	Name              *string `json:"name,omitempty" xml:"name,omitempty"`
+	// 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s ListIotsuccessProductKnowledgebaseRequest) String() string {
@@ -48066,6 +48191,11 @@ func (s *ListIotsuccessProductKnowledgebaseRequest) SetPageSize(v int64) *ListIo
 
 func (s *ListIotsuccessProductKnowledgebaseRequest) SetName(v string) *ListIotsuccessProductKnowledgebaseRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseRequest) SetInstanceId(v string) *ListIotsuccessProductKnowledgebaseRequest {
+	s.InstanceId = &v
 	return s
 }
 
@@ -48175,6 +48305,8 @@ type DetailIotsuccessProductKnowledgebaseResponse struct {
 	ParagraphCount *int64 `json:"paragraph_count,omitempty" xml:"paragraph_count,omitempty" require:"true"`
 	// 沿现有关联查询聚合；不新增版本账本
 	AssociatedProductKeys []*string `json:"associated_product_keys,omitempty" xml:"associated_product_keys,omitempty" require:"true" type:"Repeated"`
+	// 归属实例ID（按实例创建的知识库）；租户范围库为 null
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s DetailIotsuccessProductKnowledgebaseResponse) String() string {
@@ -48237,6 +48369,11 @@ func (s *DetailIotsuccessProductKnowledgebaseResponse) SetParagraphCount(v int64
 
 func (s *DetailIotsuccessProductKnowledgebaseResponse) SetAssociatedProductKeys(v []*string) *DetailIotsuccessProductKnowledgebaseResponse {
 	s.AssociatedProductKeys = v
+	return s
+}
+
+func (s *DetailIotsuccessProductKnowledgebaseResponse) SetInstanceId(v string) *DetailIotsuccessProductKnowledgebaseResponse {
+	s.InstanceId = &v
 	return s
 }
 
@@ -48569,6 +48706,16 @@ type StatusIotsuccessProductKnowledgebaseContentResponse struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
 	// 现有文档error_message，脱敏返回
 	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty" require:"true"`
+	// 文件名
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件类型
+	FileType *string `json:"file_type,omitempty" xml:"file_type,omitempty"`
+	// 文件大小（字节）
+	FileSize *string `json:"file_size,omitempty" xml:"file_size,omitempty"`
+	// 解析开始时间（ISO 8601 带时区；未开始为 null）
+	ParseStartTime *string `json:"parse_start_time,omitempty" xml:"parse_start_time,omitempty"`
+	// 创建时间（ISO 8601 带时区）
+	CreatedAt *string `json:"created_at,omitempty" xml:"created_at,omitempty" require:"true"`
 }
 
 func (s StatusIotsuccessProductKnowledgebaseContentResponse) String() string {
@@ -48616,6 +48763,31 @@ func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetStatus(v string
 
 func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetErrorMessage(v string) *StatusIotsuccessProductKnowledgebaseContentResponse {
 	s.ErrorMessage = &v
+	return s
+}
+
+func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetFileName(v string) *StatusIotsuccessProductKnowledgebaseContentResponse {
+	s.FileName = &v
+	return s
+}
+
+func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetFileType(v string) *StatusIotsuccessProductKnowledgebaseContentResponse {
+	s.FileType = &v
+	return s
+}
+
+func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetFileSize(v string) *StatusIotsuccessProductKnowledgebaseContentResponse {
+	s.FileSize = &v
+	return s
+}
+
+func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetParseStartTime(v string) *StatusIotsuccessProductKnowledgebaseContentResponse {
+	s.ParseStartTime = &v
+	return s
+}
+
+func (s *StatusIotsuccessProductKnowledgebaseContentResponse) SetCreatedAt(v string) *StatusIotsuccessProductKnowledgebaseContentResponse {
+	s.CreatedAt = &v
 	return s
 }
 
@@ -49348,6 +49520,117 @@ func (s *StatusIoaProductDeviceImportResponse) SetResultMsg(v string) *StatusIoa
 }
 
 func (s *StatusIoaProductDeviceImportResponse) SetItems(v []*OpenApiDeviceImportStatusItem) *StatusIoaProductDeviceImportResponse {
+	s.Items = v
+	return s
+}
+
+type ListIotsuccessProductKnowledgebaseContentRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 知识库ID
+	KbId *string `json:"kb_id,omitempty" xml:"kb_id,omitempty" require:"true"`
+	// 当前页码（从 1 起）
+	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty"`
+	// 每页条数（最大 100）
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+	// 按解析状态过滤：PENDING/PROCESSING/COMPLETED/FAILED（可选）
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ListIotsuccessProductKnowledgebaseContentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotsuccessProductKnowledgebaseContentRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentRequest) SetAuthToken(v string) *ListIotsuccessProductKnowledgebaseContentRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentRequest) SetProductInstanceId(v string) *ListIotsuccessProductKnowledgebaseContentRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentRequest) SetKbId(v string) *ListIotsuccessProductKnowledgebaseContentRequest {
+	s.KbId = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentRequest) SetPageIndex(v int64) *ListIotsuccessProductKnowledgebaseContentRequest {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentRequest) SetPageSize(v int64) *ListIotsuccessProductKnowledgebaseContentRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentRequest) SetStatus(v string) *ListIotsuccessProductKnowledgebaseContentRequest {
+	s.Status = &v
+	return s
+}
+
+type ListIotsuccessProductKnowledgebaseContentResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 过滤后总条数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 当前页码（从 1 起）
+	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
+	// 每页条数（最大 100）
+	PageSize *int64                   `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+	Items    []*OpenApiKbDocumentInfo `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ListIotsuccessProductKnowledgebaseContentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotsuccessProductKnowledgebaseContentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetReqMsgId(v string) *ListIotsuccessProductKnowledgebaseContentResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetResultCode(v string) *ListIotsuccessProductKnowledgebaseContentResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetResultMsg(v string) *ListIotsuccessProductKnowledgebaseContentResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetTotal(v int64) *ListIotsuccessProductKnowledgebaseContentResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetPageIndex(v int64) *ListIotsuccessProductKnowledgebaseContentResponse {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetPageSize(v int64) *ListIotsuccessProductKnowledgebaseContentResponse {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetItems(v []*OpenApiKbDocumentInfo) *ListIotsuccessProductKnowledgebaseContentResponse {
 	s.Items = v
 	return s
 }
@@ -64434,7 +64717,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.22.25"),
+				"sdk_version":      tea.String("1.22.27"),
 				"_prod_code":       tea.String("BOT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -75195,6 +75478,42 @@ func (client *Client) StatusIoaProductDeviceImportEx(request *StatusIoaProductDe
 	}
 	_result = &StatusIoaProductDeviceImportResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.ioa.product.device.import.status"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: K10 按知识库分页查询文档列表（含解析状态）
+//
+// Summary: K10 按知识库分页查询文档列表（含解析状态）
+func (client *Client) ListIotsuccessProductKnowledgebaseContent(request *ListIotsuccessProductKnowledgebaseContentRequest) (_result *ListIotsuccessProductKnowledgebaseContentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListIotsuccessProductKnowledgebaseContentResponse{}
+	_body, _err := client.ListIotsuccessProductKnowledgebaseContentEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: K10 按知识库分页查询文档列表（含解析状态）
+//
+// Summary: K10 按知识库分页查询文档列表（含解析状态）
+func (client *Client) ListIotsuccessProductKnowledgebaseContentEx(request *ListIotsuccessProductKnowledgebaseContentRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListIotsuccessProductKnowledgebaseContentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListIotsuccessProductKnowledgebaseContentResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.product.knowledgebase.content.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
