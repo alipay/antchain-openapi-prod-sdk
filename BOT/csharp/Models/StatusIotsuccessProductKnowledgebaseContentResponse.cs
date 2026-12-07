@@ -48,6 +48,31 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=true)]
         public string ErrorMessage { get; set; }
 
+        // 文件名
+        [NameInMap("file_name")]
+        [Validation(Required=true)]
+        public string FileName { get; set; }
+
+        // 文件类型
+        [NameInMap("file_type")]
+        [Validation(Required=false)]
+        public string FileType { get; set; }
+
+        // 文件大小（字节）
+        [NameInMap("file_size")]
+        [Validation(Required=false)]
+        public string FileSize { get; set; }
+
+        // 解析开始时间（ISO 8601 带时区；未开始为 null）
+        [NameInMap("parse_start_time")]
+        [Validation(Required=false)]
+        public string ParseStartTime { get; set; }
+
+        // 创建时间（ISO 8601 带时区）
+        [NameInMap("created_at")]
+        [Validation(Required=true)]
+        public string CreatedAt { get; set; }
+
     }
 
 }

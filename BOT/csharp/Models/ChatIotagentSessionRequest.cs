@@ -18,9 +18,9 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 智能体id
+        // 智能体ID；已有会话可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152 设备会话身份继承）
         [NameInMap("agent_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string AgentId { get; set; }
 
         // 会话id
@@ -28,14 +28,14 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=true)]
         public string SessionId { get; set; }
 
-        // 用户ID
+        // 用户ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
         [NameInMap("user_id")]
         [Validation(Required=false)]
         public string UserId { get; set; }
 
-        // 会话类型
+        // 会话类型；文本新建可省略，默认 text；不放宽非文本协议（I-0152）
         [NameInMap("type")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string Type { get; set; }
 
         // 问题（新建模式必填；携 resume 续接时互斥不传）
@@ -67,6 +67,11 @@ namespace AntChain.SDK.BOT.Models
         [NameInMap("reasoning_effort")]
         [Validation(Required=false)]
         public string ReasoningEffort { get; set; }
+
+        // 客户端工具定义（I-0152 第十一键）：OpenAI 风格 function 工具定义的 JSON 数组字符串；仅新建 Turn 可传，携 resume 时不得携带；省略或 [] 保持原授权工具链；非空与原授权插件工具增量合并，不能关闭或替换原工具；与原工具重名拒绝；extra_params 内出现 tools 作为执行配置将被拒绝
+        [NameInMap("tools")]
+        [Validation(Required=false)]
+        public string Tools { get; set; }
 
     }
 

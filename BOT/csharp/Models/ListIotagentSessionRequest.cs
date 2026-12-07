@@ -18,19 +18,24 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 智能体id
+        // 智能体ID；设备模式可省略（改传 client_id）；存量模式保留（I-0152）
         [NameInMap("agent_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string AgentId { get; set; }
 
-        // 用户id
+        // 用户ID；仅作可选过滤，不作为授权依据（I-0152）
         [NameInMap("user_id")]
         [Validation(Required=false)]
         public string UserId { get; set; }
 
-        // 实例id
+        // 设备标识（如 MAC/IMEI）；设备维度查会话列表（I-0152）：返回该设备绑定的会话，不因改绑把历史归到新 Agent
+        [NameInMap("client_id")]
+        [Validation(Required=false)]
+        public string ClientId { get; set; }
+
+        // 实例ID；设备模式可省略；存量模式保留（I-0152）
         [NameInMap("instance_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string InstanceId { get; set; }
 
         // 当前页

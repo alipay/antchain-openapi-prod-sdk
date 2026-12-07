@@ -18,9 +18,9 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 智能体id
+        // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         [NameInMap("agent_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string AgentId { get; set; }
 
         // 会话id
@@ -33,9 +33,9 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=false)]
         public string UserId { get; set; }
 
-        // 实例ID
+        // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         [NameInMap("instance_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string InstanceId { get; set; }
 
     }

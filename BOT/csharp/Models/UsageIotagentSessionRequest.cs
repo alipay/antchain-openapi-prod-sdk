@@ -18,14 +18,14 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 智能体ID
+        // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         [NameInMap("agent_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string AgentId { get; set; }
 
-        // ioa平台开通的实例ID
+        // 实例ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝（I-0152）
         [NameInMap("instance_id")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string InstanceId { get; set; }
 
         // 会话ID
