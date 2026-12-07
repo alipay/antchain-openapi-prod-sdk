@@ -138,6 +138,8 @@ use AntChain\IOTAGENT\Models\DeleteBlockchainBotIotagentTaskRequest;
 use AntChain\IOTAGENT\Models\DeleteBlockchainBotIotagentTaskResponse;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentTaskRequest;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentTaskResponse;
+use AntChain\IOTAGENT\Models\UsageBlockchainBotIotagentSessionTurnRequest;
+use AntChain\IOTAGENT\Models\UsageBlockchainBotIotagentSessionTurnResponse;
 use AntChain\IOTAGENT\Models\QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest;
 use AntChain\IOTAGENT\Models\QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantResponse;
 use AntChain\IOTAGENT\Models\SigncontractBlockchainBotAiotdatalinkAntfinanceassistantRequest;
@@ -365,7 +367,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.5.5",
+                    "sdk_version" => "1.5.6",
                     "_prod_code" => "IOTAGENT",
                     "_prod_channel" => "undefined"
                 ];
@@ -1998,6 +2000,31 @@ class Client {
     public function listBlockchainBotIotagentTaskEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ListBlockchainBotIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * @param UsageBlockchainBotIotagentSessionTurnRequest $request
+     * @return UsageBlockchainBotIotagentSessionTurnResponse
+     */
+    public function usageBlockchainBotIotagentSessionTurn($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->usageBlockchainBotIotagentSessionTurnEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * @param UsageBlockchainBotIotagentSessionTurnRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UsageBlockchainBotIotagentSessionTurnResponse
+     */
+    public function usageBlockchainBotIotagentSessionTurnEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UsageBlockchainBotIotagentSessionTurnResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
