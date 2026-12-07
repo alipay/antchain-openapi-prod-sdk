@@ -604,6 +604,8 @@ use AntChain\BOT\Models\ListIotsuccessProductQuotaConsumptionRequest;
 use AntChain\BOT\Models\ListIotsuccessProductQuotaConsumptionResponse;
 use AntChain\BOT\Models\StatusIoaProductDeviceImportRequest;
 use AntChain\BOT\Models\StatusIoaProductDeviceImportResponse;
+use AntChain\BOT\Models\ListIotsuccessProductKnowledgebaseContentRequest;
+use AntChain\BOT\Models\ListIotsuccessProductKnowledgebaseContentResponse;
 use AntChain\BOT\Models\CreateDeviceDatamodelRequest;
 use AntChain\BOT\Models\CreateDeviceDatamodelResponse;
 use AntChain\BOT\Models\GetDeviceDatamodelRequest;
@@ -1043,7 +1045,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.22.26",
+                    "sdk_version" => "1.22.27",
                     "_prod_code" => "BOT",
                     "_prod_channel" => "undefined"
                 ];
@@ -8521,6 +8523,31 @@ class Client {
     public function statusIoaProductDeviceImportEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return StatusIoaProductDeviceImportResponse::fromMap($this->doRequest("1.0", "blockchain.bot.ioa.product.device.import.status", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: K10 按知识库分页查询文档列表（含解析状态）
+     * Summary: K10 按知识库分页查询文档列表（含解析状态）
+     * @param ListIotsuccessProductKnowledgebaseContentRequest $request
+     * @return ListIotsuccessProductKnowledgebaseContentResponse
+     */
+    public function listIotsuccessProductKnowledgebaseContent($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listIotsuccessProductKnowledgebaseContentEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: K10 按知识库分页查询文档列表（含解析状态）
+     * Summary: K10 按知识库分页查询文档列表（含解析状态）
+     * @param ListIotsuccessProductKnowledgebaseContentRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListIotsuccessProductKnowledgebaseContentResponse
+     */
+    public function listIotsuccessProductKnowledgebaseContentEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListIotsuccessProductKnowledgebaseContentResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
