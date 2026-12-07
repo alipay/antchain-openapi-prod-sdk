@@ -11,6 +11,15 @@ public class PushTxtSfRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
+    // 22
+    @NameInMap("use")
+    @Validation(required = true)
+    public PreTestUse use;
+
+    // 3
+    @NameInMap("name")
+    public String name;
+
     public static PushTxtSfRequest build(java.util.Map<String, ?> map) throws Exception {
         PushTxtSfRequest self = new PushTxtSfRequest();
         return TeaModel.build(map, self);
@@ -30,6 +39,22 @@ public class PushTxtSfRequest extends TeaModel {
     }
     public String getProductInstanceId() {
         return this.productInstanceId;
+    }
+
+    public PushTxtSfRequest setUse(PreTestUse use) {
+        this.use = use;
+        return this;
+    }
+    public PreTestUse getUse() {
+        return this.use;
+    }
+
+    public PushTxtSfRequest setName(String name) {
+        this.name = name;
+        return this;
+    }
+    public String getName() {
+        return this.name;
     }
 
 }
