@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "3.19.1"),
+                    new TeaPair("sdk_version", "3.20.0"),
                     new TeaPair("_prod_code", "TRADE"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -443,7 +443,7 @@ public class Client {
     /**
      * <b>description</b> :
      * <p>Description: 单商品通用下单接口
-     * Summary: 通用下单接口</p>
+     * Summary: 单商品通用下单接口</p>
      */
     public CreateOrderResponse createOrder(CreateOrderRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -454,7 +454,7 @@ public class Client {
     /**
      * <b>description</b> :
      * <p>Description: 单商品通用下单接口
-     * Summary: 通用下单接口</p>
+     * Summary: 单商品通用下单接口</p>
      */
     public CreateOrderResponse createOrderEx(CreateOrderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -732,6 +732,27 @@ public class Client {
     public GetOrderResponse getOrderEx(GetOrderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.trade.order.get", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new GetOrderResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 取消自动续费
+     * Summary: 取消自动续费</p>
+     */
+    public CancelRenewAutorenewResponse cancelRenewAutorenew(CancelRenewAutorenewRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.cancelRenewAutorenewEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 取消自动续费
+     * Summary: 取消自动续费</p>
+     */
+    public CancelRenewAutorenewResponse cancelRenewAutorenewEx(CancelRenewAutorenewRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.trade.renew.autorenew.cancel", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CancelRenewAutorenewResponse());
     }
 
     /**
