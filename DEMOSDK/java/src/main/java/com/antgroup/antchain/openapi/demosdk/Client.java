@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.3.75"),
+                    new TeaPair("sdk_version", "1.3.76"),
                     new TeaPair("_prod_code", "DEMOSDK"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -232,8 +232,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: a_a_a
-     * Summary: a_a_a</p>
+     * <p>Description: 未发布的接口订正L4
+     * Summary: 未发布的接口订正L4</p>
      */
     public DfffAxxxDdccResponse dfffAxxxDdcc(DfffAxxxDdccRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -243,8 +243,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: a_a_a
-     * Summary: a_a_a</p>
+     * <p>Description: 未发布的接口订正L4
+     * Summary: 未发布的接口订正L4</p>
      */
     public DfffAxxxDdccResponse dfffAxxxDdccEx(DfffAxxxDdccRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -317,6 +317,111 @@ public class Client {
 
     /**
      * <b>description</b> :
+     * <p>Description: plugin创建接口C
+     * Summary: plugin创建接口C</p>
+     */
+    public ApicPluginCreateResponse apicPluginCreate(ApicPluginCreateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.apicPluginCreateEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: plugin创建接口C
+     * Summary: plugin创建接口C</p>
+     */
+    public ApicPluginCreateResponse apicPluginCreateEx(ApicPluginCreateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.demosdk.plugin.create.apic", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ApicPluginCreateResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: aaa
+     * Summary: aaa</p>
+     */
+    public AsdAsdwDdfResponse asdAsdwDdf(AsdAsdwDdfRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.asdAsdwDdfEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: aaa
+     * Summary: aaa</p>
+     */
+    public AsdAsdwDdfResponse asdAsdwDdfEx(AsdAsdwDdfRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.demosdk.asdw.ddf.asd", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new AsdAsdwDdfResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 已部署的接口订正L4
+     * Summary: 已部署的接口订正L4</p>
+     */
+    public BusinessDeployedEditResponse businessDeployedEdit(BusinessDeployedEditRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.businessDeployedEditEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 已部署的接口订正L4
+     * Summary: 已部署的接口订正L4</p>
+     */
+    public BusinessDeployedEditResponse businessDeployedEditEx(BusinessDeployedEditRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.demosdk.deployed.edit.business", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new BusinessDeployedEditResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: aaa
+     * Summary: aaa</p>
+     */
+    public SsdAaaSsdfResponse ssdAaaSsdf(SsdAaaSsdfRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.ssdAaaSsdfEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: aaa
+     * Summary: aaa</p>
+     */
+    public SsdAaaSsdfResponse ssdAaaSsdfEx(SsdAaaSsdfRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.demosdk.aaa.ssdf.ssd", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SsdAaaSsdfResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 未部署的接口订正L4
+     * Summary: 未部署的接口订正L4</p>
+     */
+    public CodingEidtBusinessResponse codingEidtBusiness(CodingEidtBusinessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.codingEidtBusinessEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 未部署的接口订正L4
+     * Summary: 未部署的接口订正L4</p>
+     */
+    public CodingEidtBusinessResponse codingEidtBusinessEx(CodingEidtBusinessRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.demosdk.eidt.business.coding", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CodingEidtBusinessResponse());
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Description: 用于结构体上线测试
      * Summary: 用于结构体上线测试</p>
      */
@@ -380,8 +485,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: l
-     * Summary: l</p>
+     * <p>Description: 已发布的接口订正L4
+     * Summary: 已发布的接口订正L4</p>
      */
     public QueryMultiCciuResponse queryMultiCciu(QueryMultiCciuRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -391,8 +496,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: l
-     * Summary: l</p>
+     * <p>Description: 已发布的接口订正L4
+     * Summary: 已发布的接口订正L4</p>
      */
     public QueryMultiCciuResponse queryMultiCciuEx(QueryMultiCciuRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
