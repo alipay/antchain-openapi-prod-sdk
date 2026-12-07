@@ -1224,6 +1224,101 @@ export class CallbackLvRobotcallResponse extends $tea.Model {
   }
 }
 
+export class QueryCustomerOutcallRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 客户号
+  customerAccount: string;
+  // 产品类型
+  productType: string;
+  // 本次计划拨打的手机号。多个号码时按号码逐个查询。
+  phone: string;
+  // 拨打号码与客户的关系：1=本人，0=非本人（联系人/三方）。传其他值服务端按非本人处理
+  relation: string;
+  // 本请求是否调用频次校验：默认 true（调用）；传 false 时本请求只查询逾期状态（原逻辑，不校验频次、不计数），不影响其他请求。频次校验实际生效需机构已在放开名单内（见 §5）
+  freqCheck?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      customerAccount: 'customer_account',
+      productType: 'product_type',
+      phone: 'phone',
+      relation: 'relation',
+      freqCheck: 'freq_check',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      customerAccount: 'string',
+      productType: 'string',
+      phone: 'string',
+      relation: 'string',
+      freqCheck: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryCustomerOutcallResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // S:成功,F:失败
+  flag?: string;
+  // 0:成功,1:失败
+  code?: number;
+  // 成功or失败
+  msg?: string;
+  // true : 逾期 false: 不逾期
+  data?: boolean;
+  // 是否可拨打
+  canCall?: boolean;
+  // 不可拨打原因枚举(canCall=true 时为空/OK),枚举结果码参考外部结果码展示信息
+  reason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      flag: 'flag',
+      code: 'code',
+      msg: 'msg',
+      data: 'data',
+      canCall: 'can_call',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      flag: 'string',
+      code: 'number',
+      msg: 'string',
+      data: 'boolean',
+      canCall: 'boolean',
+      reason: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 
 export default class Client {
   _endpoint: string;
@@ -1341,7 +1436,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.1.1",
+          sdk_version: "2.0.0",
           _prod_code: "RESOLVESERVICE",
           _prod_channel: "default",
         };
@@ -1576,6 +1671,27 @@ export default class Client {
   async callbackLvRobotcallEx(request: CallbackLvRobotcallRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CallbackLvRobotcallResponse> {
     Util.validateModel(request);
     return $tea.cast<CallbackLvRobotcallResponse>(await this.doRequest("1.0", "antdigital.resolveservice.lv.robotcall.callback", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CallbackLvRobotcallResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 查询360客户是否可外呼
+   * Summary: 查询360客户是否可外呼
+   */
+  async queryCustomerOutcall(request: QueryCustomerOutcallRequest): Promise<QueryCustomerOutcallResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryCustomerOutcallEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 查询360客户是否可外呼
+   * Summary: 查询360客户是否可外呼
+   */
+  async queryCustomerOutcallEx(request: QueryCustomerOutcallRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryCustomerOutcallResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryCustomerOutcallResponse>(await this.doRequest("1.0", "antdigital.resolveservice.customer.outcall.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryCustomerOutcallResponse({}));
   }
 
 }
