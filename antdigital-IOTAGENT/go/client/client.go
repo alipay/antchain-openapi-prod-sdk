@@ -817,6 +817,78 @@ func (s *SkillInfo) SetSkillId(v string) *SkillInfo {
 	return s
 }
 
+// Turn 级 token 汇总（首段与所有续接之和）；推理/缓存分项仅在可确认时返回
+type TurnUsageTotal struct {
+	// 输入 token 合计
+	// example:
+	//
+	// undefined
+	InputTokens *int64 `json:"input_tokens,omitempty" xml:"input_tokens,omitempty" require:"true"`
+	// 输出 token 合计
+	// example:
+	//
+	// undefined
+	OutputTokens *int64 `json:"output_tokens,omitempty" xml:"output_tokens,omitempty" require:"true"`
+	// token 总量合计
+	// example:
+	//
+	// undefined
+	TotalTokens *int64 `json:"total_tokens,omitempty" xml:"total_tokens,omitempty" require:"true"`
+	// 推理 token；口径未知时不返回，不代表 0
+	// example:
+	//
+	// undefined
+	ReasoningTokens *int64 `json:"reasoning_tokens,omitempty" xml:"reasoning_tokens,omitempty"`
+	// 缓存命中 token；口径未知时不返回
+	// example:
+	//
+	// undefined
+	CachedReadTokens *int64 `json:"cached_read_tokens,omitempty" xml:"cached_read_tokens,omitempty"`
+	// 缓存写入 token；口径未知时不返回
+	// example:
+	//
+	// undefined
+	CachedWriteTokens *int64 `json:"cached_write_tokens,omitempty" xml:"cached_write_tokens,omitempty"`
+}
+
+func (s TurnUsageTotal) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TurnUsageTotal) GoString() string {
+	return s.String()
+}
+
+func (s *TurnUsageTotal) SetInputTokens(v int64) *TurnUsageTotal {
+	s.InputTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetOutputTokens(v int64) *TurnUsageTotal {
+	s.OutputTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetTotalTokens(v int64) *TurnUsageTotal {
+	s.TotalTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetReasoningTokens(v int64) *TurnUsageTotal {
+	s.ReasoningTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetCachedReadTokens(v int64) *TurnUsageTotal {
+	s.CachedReadTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetCachedWriteTokens(v int64) *TurnUsageTotal {
+	s.CachedWriteTokens = &v
+	return s
+}
+
 // sdk信息
 type SdkModel struct {
 	// 主键id
@@ -3779,6 +3851,11 @@ type OpenApiKbInfo struct {
 	//
 	// undefined
 	AssociatedProductKeys []*string `json:"associated_product_keys,omitempty" xml:"associated_product_keys,omitempty" require:"true" type:"Repeated"`
+	// 归属实例ID（按实例创建的知识库）；租户范围库为 null
+	// example:
+	//
+	// undefined
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s OpenApiKbInfo) String() string {
@@ -3826,6 +3903,11 @@ func (s *OpenApiKbInfo) SetParagraphCount(v int64) *OpenApiKbInfo {
 
 func (s *OpenApiKbInfo) SetAssociatedProductKeys(v []*string) *OpenApiKbInfo {
 	s.AssociatedProductKeys = v
+	return s
+}
+
+func (s *OpenApiKbInfo) SetInstanceId(v string) *OpenApiKbInfo {
+	s.InstanceId = &v
 	return s
 }
 
@@ -5023,6 +5105,118 @@ func (s *Device) SetDeviceStatus(v string) *Device {
 
 func (s *Device) SetTrustiotDeviceId(v int64) *Device {
 	s.TrustiotDeviceId = &v
+	return s
+}
+
+// 一次真实模型调用的结算明细
+type TurnUsageModelCall struct {
+	// 模型调用唯一标识，用于对账
+	// example:
+	//
+	// undefined
+	ModelCallId *string `json:"model_call_id,omitempty" xml:"model_call_id,omitempty" require:"true"`
+	// 模型名
+	// example:
+	//
+	// undefined
+	Model *string `json:"model,omitempty" xml:"model,omitempty"`
+	// 调用执行状态：COMPLETED/FAILED/CANCELLED/UNKNOWN，不决定是否计费
+	// example:
+	//
+	// undefined
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 输入 token
+	// example:
+	//
+	// undefined
+	InputTokens *int64 `json:"input_tokens,omitempty" xml:"input_tokens,omitempty"`
+	// 输出 token
+	// example:
+	//
+	// undefined
+	OutputTokens *int64 `json:"output_tokens,omitempty" xml:"output_tokens,omitempty"`
+	// token 总量
+	// example:
+	//
+	// undefined
+	TotalTokens *int64 `json:"total_tokens,omitempty" xml:"total_tokens,omitempty"`
+	// 推理 token；未知不返回
+	// example:
+	//
+	// undefined
+	ReasoningTokens *int64 `json:"reasoning_tokens,omitempty" xml:"reasoning_tokens,omitempty"`
+	// 缓存命中 token；未知不返回
+	// example:
+	//
+	// undefined
+	CachedReadTokens *int64 `json:"cached_read_tokens,omitempty" xml:"cached_read_tokens,omitempty"`
+	// 缓存写入 token；未知不返回
+	// example:
+	//
+	// undefined
+	CachedWriteTokens *int64 `json:"cached_write_tokens,omitempty" xml:"cached_write_tokens,omitempty"`
+	// 本次模型调用耗时（毫秒）
+	// example:
+	//
+	// undefined
+	ModelDurationMs *int64 `json:"model_duration_ms,omitempty" xml:"model_duration_ms,omitempty"`
+}
+
+func (s TurnUsageModelCall) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TurnUsageModelCall) GoString() string {
+	return s.String()
+}
+
+func (s *TurnUsageModelCall) SetModelCallId(v string) *TurnUsageModelCall {
+	s.ModelCallId = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetModel(v string) *TurnUsageModelCall {
+	s.Model = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetStatus(v string) *TurnUsageModelCall {
+	s.Status = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetInputTokens(v int64) *TurnUsageModelCall {
+	s.InputTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetOutputTokens(v int64) *TurnUsageModelCall {
+	s.OutputTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetTotalTokens(v int64) *TurnUsageModelCall {
+	s.TotalTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetReasoningTokens(v int64) *TurnUsageModelCall {
+	s.ReasoningTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetCachedReadTokens(v int64) *TurnUsageModelCall {
+	s.CachedReadTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetCachedWriteTokens(v int64) *TurnUsageModelCall {
+	s.CachedWriteTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetModelDurationMs(v int64) *TurnUsageModelCall {
+	s.ModelDurationMs = &v
 	return s
 }
 
@@ -17243,6 +17437,140 @@ func (s *JtExtraData) SetAvgSpeed(v int64) *JtExtraData {
 	return s
 }
 
+// 知识库文档信息（I-0133 K10）
+type OpenApiKbDocumentInfo struct {
+	// 文档ID（K07 状态查询/K08 删除的入参）
+	// example:
+	//
+	// undefined
+	DocId *string `json:"doc_id,omitempty" xml:"doc_id,omitempty" require:"true"`
+	// 文件名
+	// example:
+	//
+	// undefined
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件类型（TXT/MD/JSON/CSV/XLSX/XLS/DOCX/DOC/PDF）
+	// example:
+	//
+	// undefined
+	FileType *string `json:"file_type,omitempty" xml:"file_type,omitempty"`
+	// 文件大小（字节）
+	// example:
+	//
+	// undefined
+	FileSize *string `json:"file_size,omitempty" xml:"file_size,omitempty"`
+	// 解析状态：PENDING/PROCESSING/COMPLETED/FAILED
+	// example:
+	//
+	// undefined
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 解析失败原因（脱敏；仅 FAILED 时有值）
+	// example:
+	//
+	// undefined
+	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
+	// 解析任务ID（可能尚未分配）
+	// example:
+	//
+	// undefined
+	ParseTaskId *string `json:"parse_task_id,omitempty" xml:"parse_task_id,omitempty"`
+	// 创建时间（ISO 8601 带时区）
+	// example:
+	//
+	// undefined
+	CreatedAt *string `json:"created_at,omitempty" xml:"created_at,omitempty" require:"true"`
+}
+
+func (s OpenApiKbDocumentInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiKbDocumentInfo) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiKbDocumentInfo) SetDocId(v string) *OpenApiKbDocumentInfo {
+	s.DocId = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetFileName(v string) *OpenApiKbDocumentInfo {
+	s.FileName = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetFileType(v string) *OpenApiKbDocumentInfo {
+	s.FileType = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetFileSize(v string) *OpenApiKbDocumentInfo {
+	s.FileSize = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetStatus(v string) *OpenApiKbDocumentInfo {
+	s.Status = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetErrorMessage(v string) *OpenApiKbDocumentInfo {
+	s.ErrorMessage = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetParseTaskId(v string) *OpenApiKbDocumentInfo {
+	s.ParseTaskId = &v
+	return s
+}
+
+func (s *OpenApiKbDocumentInfo) SetCreatedAt(v string) *OpenApiKbDocumentInfo {
+	s.CreatedAt = &v
+	return s
+}
+
+// 按计费口径分组的小计；仅存在不同计费口径时返回
+type TurnUsageBillingItem struct {
+	// 计费项标识
+	// example:
+	//
+	// undefined
+	BillingItemId *string `json:"billing_item_id,omitempty" xml:"billing_item_id,omitempty" require:"true"`
+	// 模型名
+	// example:
+	//
+	// undefined
+	Model *string `json:"model,omitempty" xml:"model,omitempty"`
+	// 该组汇总
+	// example:
+	//
+	// undefined
+	TotalUsage *TurnUsageTotal `json:"total_usage,omitempty" xml:"total_usage,omitempty" require:"true"`
+}
+
+func (s TurnUsageBillingItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TurnUsageBillingItem) GoString() string {
+	return s.String()
+}
+
+func (s *TurnUsageBillingItem) SetBillingItemId(v string) *TurnUsageBillingItem {
+	s.BillingItemId = &v
+	return s
+}
+
+func (s *TurnUsageBillingItem) SetModel(v string) *TurnUsageBillingItem {
+	s.Model = &v
+	return s
+}
+
+func (s *TurnUsageBillingItem) SetTotalUsage(v *TurnUsageTotal) *TurnUsageBillingItem {
+	s.TotalUsage = v
+	return s
+}
+
 // 用户通行证创建详情
 type XrUserTicketInfo struct {
 	// xr通行证资源池名称
@@ -24394,6 +24722,146 @@ func (s *ListBlockchainBotIotagentTaskResponse) SetItems(v []*OpenApiTaskItem) *
 	return s
 }
 
+type UsageBlockchainBotIotagentSessionTurnRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 会话ID
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
+	// 轮次ID（Chat 收流帧顶层 turnId）
+	TurnId *string `json:"turn_id,omitempty" xml:"turn_id,omitempty" require:"true"`
+}
+
+func (s UsageBlockchainBotIotagentSessionTurnRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UsageBlockchainBotIotagentSessionTurnRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnRequest) SetAuthToken(v string) *UsageBlockchainBotIotagentSessionTurnRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnRequest) SetProductInstanceId(v string) *UsageBlockchainBotIotagentSessionTurnRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnRequest) SetAgentId(v string) *UsageBlockchainBotIotagentSessionTurnRequest {
+	s.AgentId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnRequest) SetSessionId(v string) *UsageBlockchainBotIotagentSessionTurnRequest {
+	s.SessionId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnRequest) SetTurnId(v string) *UsageBlockchainBotIotagentSessionTurnRequest {
+	s.TurnId = &v
+	return s
+}
+
+type UsageBlockchainBotIotagentSessionTurnResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 会话ID
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+	// 轮次ID
+	TurnId *string `json:"turn_id,omitempty" xml:"turn_id,omitempty"`
+	// 结算状态：PENDING（运行中/等待输入/待核实，退避补查）或 FINAL
+	SettlementStatus *string `json:"settlement_status,omitempty" xml:"settlement_status,omitempty"`
+	// 结算凭证号，仅 FINAL 有值；与 Chat 收流帧一致，按此幂等落账
+	UsageId *string `json:"usage_id,omitempty" xml:"usage_id,omitempty"`
+	// 结算计量是否完整（不表示业务成功），仅 FINAL 有值
+	Complete *bool `json:"complete,omitempty" xml:"complete,omitempty"`
+	// Turn 开始至业务终态的墙钟耗时（毫秒），仅 FINAL 有值
+	TurnDurationMs *int64 `json:"turn_duration_ms,omitempty" xml:"turn_duration_ms,omitempty"`
+	// 整轮汇总，仅 FINAL 有值
+	TotalUsage *TurnUsageTotal `json:"total_usage,omitempty" xml:"total_usage,omitempty"`
+	// 逐次模型调用明细，仅 FINAL 有值
+	ModelCalls []*TurnUsageModelCall `json:"model_calls,omitempty" xml:"model_calls,omitempty" type:"Repeated"`
+	// 按计费口径分组小计，仅存在不同计费口径时返回
+	UsageByBillingItem []*TurnUsageBillingItem `json:"usage_by_billing_item,omitempty" xml:"usage_by_billing_item,omitempty" type:"Repeated"`
+}
+
+func (s UsageBlockchainBotIotagentSessionTurnResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UsageBlockchainBotIotagentSessionTurnResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetReqMsgId(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetResultCode(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetResultMsg(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetSessionId(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.SessionId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetTurnId(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.TurnId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetSettlementStatus(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.SettlementStatus = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetUsageId(v string) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.UsageId = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetComplete(v bool) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.Complete = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetTurnDurationMs(v int64) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.TurnDurationMs = &v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetTotalUsage(v *TurnUsageTotal) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.TotalUsage = v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetModelCalls(v []*TurnUsageModelCall) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.ModelCalls = v
+	return s
+}
+
+func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetUsageByBillingItem(v []*TurnUsageBillingItem) *UsageBlockchainBotIotagentSessionTurnResponse {
+	s.UsageByBillingItem = v
+	return s
+}
+
 type QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -27355,6 +27823,8 @@ type CreateBlockchainBotIotsuccessProductKnowledgebaseResponse struct {
 	ParagraphCount *int64 `json:"paragraph_count,omitempty" xml:"paragraph_count,omitempty" require:"true"`
 	// 沿现有关联查询聚合；不新增版本账本
 	AssociatedProductKeys []*string `json:"associated_product_keys,omitempty" xml:"associated_product_keys,omitempty" require:"true" type:"Repeated"`
+	// 归属实例ID（按实例创建的知识库）；租户范围库为 null
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s CreateBlockchainBotIotsuccessProductKnowledgebaseResponse) String() string {
@@ -27420,6 +27890,11 @@ func (s *CreateBlockchainBotIotsuccessProductKnowledgebaseResponse) SetAssociate
 	return s
 }
 
+func (s *CreateBlockchainBotIotsuccessProductKnowledgebaseResponse) SetInstanceId(v string) *CreateBlockchainBotIotsuccessProductKnowledgebaseResponse {
+	s.InstanceId = &v
+	return s
+}
+
 type ListBlockchainBotIotsuccessProductKnowledgebaseRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -27427,6 +27902,8 @@ type ListBlockchainBotIotsuccessProductKnowledgebaseRequest struct {
 	PageIndex         *int64  `json:"page_index,omitempty" xml:"page_index,omitempty"`
 	PageSize          *int64  `json:"page_size,omitempty" xml:"page_size,omitempty"`
 	Name              *string `json:"name,omitempty" xml:"name,omitempty"`
+	// 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s ListBlockchainBotIotsuccessProductKnowledgebaseRequest) String() string {
@@ -27459,6 +27936,11 @@ func (s *ListBlockchainBotIotsuccessProductKnowledgebaseRequest) SetPageSize(v i
 
 func (s *ListBlockchainBotIotsuccessProductKnowledgebaseRequest) SetName(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseRequest) SetInstanceId(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseRequest {
+	s.InstanceId = &v
 	return s
 }
 
@@ -27568,6 +28050,8 @@ type DetailBlockchainBotIotsuccessProductKnowledgebaseResponse struct {
 	ParagraphCount *int64 `json:"paragraph_count,omitempty" xml:"paragraph_count,omitempty" require:"true"`
 	// 沿现有关联查询聚合；不新增版本账本
 	AssociatedProductKeys []*string `json:"associated_product_keys,omitempty" xml:"associated_product_keys,omitempty" require:"true" type:"Repeated"`
+	// 归属实例ID（按实例创建的知识库）；租户范围库为 null
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
 }
 
 func (s DetailBlockchainBotIotsuccessProductKnowledgebaseResponse) String() string {
@@ -27630,6 +28114,11 @@ func (s *DetailBlockchainBotIotsuccessProductKnowledgebaseResponse) SetParagraph
 
 func (s *DetailBlockchainBotIotsuccessProductKnowledgebaseResponse) SetAssociatedProductKeys(v []*string) *DetailBlockchainBotIotsuccessProductKnowledgebaseResponse {
 	s.AssociatedProductKeys = v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessProductKnowledgebaseResponse) SetInstanceId(v string) *DetailBlockchainBotIotsuccessProductKnowledgebaseResponse {
+	s.InstanceId = &v
 	return s
 }
 
@@ -27962,6 +28451,16 @@ type StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
 	// 现有文档error_message，脱敏返回
 	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty" require:"true"`
+	// 文件名
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件类型
+	FileType *string `json:"file_type,omitempty" xml:"file_type,omitempty"`
+	// 文件大小（字节）
+	FileSize *string `json:"file_size,omitempty" xml:"file_size,omitempty"`
+	// 解析开始时间（ISO 8601 带时区；未开始为 null）
+	ParseStartTime *string `json:"parse_start_time,omitempty" xml:"parse_start_time,omitempty"`
+	// 创建时间（ISO 8601 带时区）
+	CreatedAt *string `json:"created_at,omitempty" xml:"created_at,omitempty" require:"true"`
 }
 
 func (s StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) String() string {
@@ -28009,6 +28508,31 @@ func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetSt
 
 func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetErrorMessage(v string) *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
 	s.ErrorMessage = &v
+	return s
+}
+
+func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetFileName(v string) *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.FileName = &v
+	return s
+}
+
+func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetFileType(v string) *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.FileType = &v
+	return s
+}
+
+func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetFileSize(v string) *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.FileSize = &v
+	return s
+}
+
+func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetParseStartTime(v string) *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.ParseStartTime = &v
+	return s
+}
+
+func (s *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetCreatedAt(v string) *StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.CreatedAt = &v
 	return s
 }
 
@@ -28745,6 +29269,117 @@ func (s *StatusBlockchainBotIoaProductDeviceImportResponse) SetItems(v []*OpenAp
 	return s
 }
 
+type ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 知识库ID
+	KbId *string `json:"kb_id,omitempty" xml:"kb_id,omitempty" require:"true"`
+	// 当前页码（从 1 起）
+	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty"`
+	// 每页条数（最大 100）
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+	// 按解析状态过滤：PENDING/PROCESSING/COMPLETED/FAILED（可选）
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) SetAuthToken(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) SetProductInstanceId(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) SetKbId(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest {
+	s.KbId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) SetPageIndex(v int64) *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) SetPageSize(v int64) *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) SetStatus(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest {
+	s.Status = &v
+	return s
+}
+
+type ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 过滤后总条数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 当前页码（从 1 起）
+	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
+	// 每页条数（最大 100）
+	PageSize *int64                   `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+	Items    []*OpenApiKbDocumentInfo `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetReqMsgId(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetResultCode(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetResultMsg(v string) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetTotal(v int64) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetPageIndex(v int64) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.PageIndex = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetPageSize(v int64) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetItems(v []*OpenApiKbDocumentInfo) *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse {
+	s.Items = v
+	return s
+}
+
 type CreateAntcloudGatewayxFileUploadRequest struct {
 	// OAuth模式下的授权token
 	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -28995,7 +29630,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.5.4"),
+				"sdk_version":      tea.String("1.5.6"),
 				"_prod_code":       tea.String("IOTAGENT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -31347,6 +31982,42 @@ func (client *Client) ListBlockchainBotIotagentTaskEx(request *ListBlockchainBot
 
 // Description:
 //
+// Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+//
+// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+func (client *Client) UsageBlockchainBotIotagentSessionTurn(request *UsageBlockchainBotIotagentSessionTurnRequest) (_result *UsageBlockchainBotIotagentSessionTurnResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UsageBlockchainBotIotagentSessionTurnResponse{}
+	_body, _err := client.UsageBlockchainBotIotagentSessionTurnEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+//
+// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+func (client *Client) UsageBlockchainBotIotagentSessionTurnEx(request *UsageBlockchainBotIotagentSessionTurnRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UsageBlockchainBotIotagentSessionTurnResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UsageBlockchainBotIotagentSessionTurnResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.session.turn.usage"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
 // Description: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
 //
 // Summary: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
@@ -32922,6 +33593,42 @@ func (client *Client) StatusBlockchainBotIoaProductDeviceImportEx(request *Statu
 	}
 	_result = &StatusBlockchainBotIoaProductDeviceImportResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.ioa.product.device.import.status"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: K10 按知识库分页查询文档列表（含解析状态）
+//
+// Summary: K10 按知识库分页查询文档列表（含解析状态）
+func (client *Client) ListBlockchainBotIotsuccessProductKnowledgebaseContent(request *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest) (_result *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse{}
+	_body, _err := client.ListBlockchainBotIotsuccessProductKnowledgebaseContentEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: K10 按知识库分页查询文档列表（含解析状态）
+//
+// Summary: K10 按知识库分页查询文档列表（含解析状态）
+func (client *Client) ListBlockchainBotIotsuccessProductKnowledgebaseContentEx(request *ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.product.knowledgebase.content.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
