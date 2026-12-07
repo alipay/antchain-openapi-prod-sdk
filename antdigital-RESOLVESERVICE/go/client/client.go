@@ -1642,6 +1642,139 @@ func (s *CallbackLvRobotcallResponse) SetMessage(v string) *CallbackLvRobotcallR
 	return s
 }
 
+type QueryCustomerOutcallRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 客户号
+	CustomerAccount *string `json:"customer_account,omitempty" xml:"customer_account,omitempty" require:"true"`
+	// 产品类型
+	ProductType *string `json:"product_type,omitempty" xml:"product_type,omitempty" require:"true"`
+	// 本次计划拨打的手机号。多个号码时按号码逐个查询。
+	Phone *string `json:"phone,omitempty" xml:"phone,omitempty" require:"true"`
+	// 拨打号码与客户的关系：1=本人，0=非本人（联系人/三方）。传其他值服务端按非本人处理
+	Relation *string `json:"relation,omitempty" xml:"relation,omitempty" require:"true"`
+	// 本请求是否调用频次校验：默认 true（调用）；传 false 时本请求只查询逾期状态（原逻辑，不校验频次、不计数），不影响其他请求。频次校验实际生效需机构已在放开名单内（见 §5）
+	FreqCheck *string `json:"freq_check,omitempty" xml:"freq_check,omitempty"`
+}
+
+func (s QueryCustomerOutcallRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCustomerOutcallRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCustomerOutcallRequest) SetAuthToken(v string) *QueryCustomerOutcallRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallRequest) SetProductInstanceId(v string) *QueryCustomerOutcallRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallRequest) SetCustomerAccount(v string) *QueryCustomerOutcallRequest {
+	s.CustomerAccount = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallRequest) SetProductType(v string) *QueryCustomerOutcallRequest {
+	s.ProductType = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallRequest) SetPhone(v string) *QueryCustomerOutcallRequest {
+	s.Phone = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallRequest) SetRelation(v string) *QueryCustomerOutcallRequest {
+	s.Relation = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallRequest) SetFreqCheck(v string) *QueryCustomerOutcallRequest {
+	s.FreqCheck = &v
+	return s
+}
+
+type QueryCustomerOutcallResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// S:成功,F:失败
+	Flag *string `json:"flag,omitempty" xml:"flag,omitempty"`
+	// 0:成功,1:失败
+	Code *int64 `json:"code,omitempty" xml:"code,omitempty"`
+	// 成功or失败
+	Msg *string `json:"msg,omitempty" xml:"msg,omitempty"`
+	// true : 逾期 false: 不逾期
+	Data *bool `json:"data,omitempty" xml:"data,omitempty"`
+	// 是否可拨打
+	CanCall *bool `json:"can_call,omitempty" xml:"can_call,omitempty"`
+	// 不可拨打原因枚举(canCall=true 时为空/OK),枚举结果码参考外部结果码展示信息
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
+}
+
+func (s QueryCustomerOutcallResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryCustomerOutcallResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryCustomerOutcallResponse) SetReqMsgId(v string) *QueryCustomerOutcallResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetResultCode(v string) *QueryCustomerOutcallResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetResultMsg(v string) *QueryCustomerOutcallResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetFlag(v string) *QueryCustomerOutcallResponse {
+	s.Flag = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetCode(v int64) *QueryCustomerOutcallResponse {
+	s.Code = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetMsg(v string) *QueryCustomerOutcallResponse {
+	s.Msg = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetData(v bool) *QueryCustomerOutcallResponse {
+	s.Data = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetCanCall(v bool) *QueryCustomerOutcallResponse {
+	s.CanCall = &v
+	return s
+}
+
+func (s *QueryCustomerOutcallResponse) SetReason(v string) *QueryCustomerOutcallResponse {
+	s.Reason = &v
+	return s
+}
+
 type Client struct {
 	Endpoint                *string
 	RegionId                *string
@@ -1772,7 +1905,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.1.1"),
+				"sdk_version":      tea.String("2.0.0"),
 				"_prod_code":       tea.String("RESOLVESERVICE"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -2147,6 +2280,42 @@ func (client *Client) CallbackLvRobotcallEx(request *CallbackLvRobotcallRequest,
 	}
 	_result = &CallbackLvRobotcallResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.resolveservice.lv.robotcall.callback"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询360客户是否可外呼
+//
+// Summary: 查询360客户是否可外呼
+func (client *Client) QueryCustomerOutcall(request *QueryCustomerOutcallRequest) (_result *QueryCustomerOutcallResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryCustomerOutcallResponse{}
+	_body, _err := client.QueryCustomerOutcallEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询360客户是否可外呼
+//
+// Summary: 查询360客户是否可外呼
+func (client *Client) QueryCustomerOutcallEx(request *QueryCustomerOutcallRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryCustomerOutcallResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryCustomerOutcallResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.resolveservice.customer.outcall.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
