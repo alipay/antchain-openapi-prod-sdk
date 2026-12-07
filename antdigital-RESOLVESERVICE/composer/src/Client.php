@@ -31,6 +31,8 @@ use AntChain\RESOLVESERVICE\Models\CallbackProviderRobotcallRequest;
 use AntChain\RESOLVESERVICE\Models\CallbackProviderRobotcallResponse;
 use AntChain\RESOLVESERVICE\Models\CallbackLvRobotcallRequest;
 use AntChain\RESOLVESERVICE\Models\CallbackLvRobotcallResponse;
+use AntChain\RESOLVESERVICE\Models\QueryCustomerOutcallRequest;
+use AntChain\RESOLVESERVICE\Models\QueryCustomerOutcallResponse;
 
 class Client {
     protected $_endpoint;
@@ -167,7 +169,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.1.1",
+                    "sdk_version" => "2.0.0",
                     "_prod_code" => "RESOLVESERVICE",
                     "_prod_channel" => "default"
                 ];
@@ -435,5 +437,30 @@ class Client {
     public function callbackLvRobotcallEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return CallbackLvRobotcallResponse::fromMap($this->doRequest("1.0", "antdigital.resolveservice.lv.robotcall.callback", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 查询360客户是否可外呼
+     * Summary: 查询360客户是否可外呼
+     * @param QueryCustomerOutcallRequest $request
+     * @return QueryCustomerOutcallResponse
+     */
+    public function queryCustomerOutcall($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryCustomerOutcallEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 查询360客户是否可外呼
+     * Summary: 查询360客户是否可外呼
+     * @param QueryCustomerOutcallRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryCustomerOutcallResponse
+     */
+    public function queryCustomerOutcallEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryCustomerOutcallResponse::fromMap($this->doRequest("1.0", "antdigital.resolveservice.customer.outcall.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 }
