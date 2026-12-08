@@ -82,6 +82,10 @@ public class ApplyDubbridgePetcashierGeneralRequest extends TeaModel {
     @NameInMap("ext_info")
     public String extInfo;
 
+    // 收银台模板渠道社信码
+    @NameInMap("template_scene_cert_no")
+    public String templateSceneCertNo;
+
     public static ApplyDubbridgePetcashierGeneralRequest build(java.util.Map<String, ?> map) throws Exception {
         ApplyDubbridgePetcashierGeneralRequest self = new ApplyDubbridgePetcashierGeneralRequest();
         return TeaModel.build(map, self);
@@ -221,6 +225,14 @@ public class ApplyDubbridgePetcashierGeneralRequest extends TeaModel {
     }
     public String getExtInfo() {
         return this.extInfo;
+    }
+
+    public ApplyDubbridgePetcashierGeneralRequest setTemplateSceneCertNo(String templateSceneCertNo) {
+        this.templateSceneCertNo = templateSceneCertNo;
+        return this;
+    }
+    public String getTemplateSceneCertNo() {
+        return this.templateSceneCertNo;
     }
 
 }
