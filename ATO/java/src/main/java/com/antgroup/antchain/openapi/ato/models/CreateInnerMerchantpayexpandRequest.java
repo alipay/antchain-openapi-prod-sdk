@@ -88,6 +88,10 @@ public class CreateInnerMerchantpayexpandRequest extends TeaModel {
     @NameInMap("need_pre_auth_pay")
     public Boolean needPreAuthPay;
 
+    // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+    @NameInMap("product_service")
+    public String productService;
+
     public static CreateInnerMerchantpayexpandRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateInnerMerchantpayexpandRequest self = new CreateInnerMerchantpayexpandRequest();
         return TeaModel.build(map, self);
@@ -235,6 +239,14 @@ public class CreateInnerMerchantpayexpandRequest extends TeaModel {
     }
     public Boolean getNeedPreAuthPay() {
         return this.needPreAuthPay;
+    }
+
+    public CreateInnerMerchantpayexpandRequest setProductService(String productService) {
+        this.productService = productService;
+        return this;
+    }
+    public String getProductService() {
+        return this.productService;
     }
 
 }

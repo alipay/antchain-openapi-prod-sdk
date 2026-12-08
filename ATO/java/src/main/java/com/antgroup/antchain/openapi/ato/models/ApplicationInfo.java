@@ -4,7 +4,7 @@ package com.antgroup.antchain.openapi.ato.models;
 import com.aliyun.tea.*;
 
 public class ApplicationInfo extends TeaModel {
-    // 应用场景（payChannel =JDPAY仅支持MINI_APP）
+    // 应用场景
     // MINI_APP 小程序
     // APP 自有app
     // ALL 两种都有
@@ -70,6 +70,15 @@ public class ApplicationInfo extends TeaModel {
     // 站点信息
     @NameInMap("site_info")
     public java.util.List<SiteInfo> siteInfo;
+
+    // 应用市场
+    // 当application_scene=APP且是京东进件，该字段必填
+    /**
+     * <strong>example:</strong>
+     * <p>应用市场</p>
+     */
+    @NameInMap("app_store")
+    public String appStore;
 
     public static ApplicationInfo build(java.util.Map<String, ?> map) throws Exception {
         ApplicationInfo self = new ApplicationInfo();
@@ -138,6 +147,14 @@ public class ApplicationInfo extends TeaModel {
     }
     public java.util.List<SiteInfo> getSiteInfo() {
         return this.siteInfo;
+    }
+
+    public ApplicationInfo setAppStore(String appStore) {
+        this.appStore = appStore;
+        return this;
+    }
+    public String getAppStore() {
+        return this.appStore;
     }
 
 }
