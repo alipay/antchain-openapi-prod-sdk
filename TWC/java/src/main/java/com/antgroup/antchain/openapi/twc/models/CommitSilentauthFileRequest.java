@@ -16,10 +16,10 @@ public class CommitSilentauthFileRequest extends TeaModel {
     @Validation(required = true)
     public String authId;
 
-    // 授权相关文件
-    @NameInMap("file_list")
+    // 授权文件id
+    @NameInMap("auth_file_id")
     @Validation(required = true)
-    public java.util.List<SilentAuthFile> fileList;
+    public String authFileId;
 
     public static CommitSilentauthFileRequest build(java.util.Map<String, ?> map) throws Exception {
         CommitSilentauthFileRequest self = new CommitSilentauthFileRequest();
@@ -50,12 +50,12 @@ public class CommitSilentauthFileRequest extends TeaModel {
         return this.authId;
     }
 
-    public CommitSilentauthFileRequest setFileList(java.util.List<SilentAuthFile> fileList) {
-        this.fileList = fileList;
+    public CommitSilentauthFileRequest setAuthFileId(String authFileId) {
+        this.authFileId = authFileId;
         return this;
     }
-    public java.util.List<SilentAuthFile> getFileList() {
-        return this.fileList;
+    public String getAuthFileId() {
+        return this.authFileId;
     }
 
 }
