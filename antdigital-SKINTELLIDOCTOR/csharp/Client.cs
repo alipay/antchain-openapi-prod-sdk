@@ -158,7 +158,7 @@ namespace AntChain.SDK.SKINTELLIDOCTOR
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.0.0"},
+                        {"sdk_version", "1.0.2"},
                         {"_prod_code", "SKINTELLIDOCTOR"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.SKINTELLIDOCTOR
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.0.0"},
+                        {"sdk_version", "1.0.2"},
                         {"_prod_code", "SKINTELLIDOCTOR"},
                         {"_prod_channel", "default"},
                     };
@@ -361,8 +361,8 @@ namespace AntChain.SDK.SKINTELLIDOCTOR
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 医学知识问答sse流式接口
-        /// Summary: 医学知识问答sse流式接口</para>
+        /// <para>Description: 医学知识问答sse流式接口（推送）
+        /// Summary: 医学知识问答sse流式接口（推送）</para>
         /// </description>
         public QueryAntdigitalIntellidoctorKnowledgeagentSseResponse QueryAntdigitalIntellidoctorKnowledgeagentSse(QueryAntdigitalIntellidoctorKnowledgeagentSseRequest request)
         {
@@ -373,8 +373,8 @@ namespace AntChain.SDK.SKINTELLIDOCTOR
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 医学知识问答sse流式接口
-        /// Summary: 医学知识问答sse流式接口</para>
+        /// <para>Description: 医学知识问答sse流式接口（推送）
+        /// Summary: 医学知识问答sse流式接口（推送）</para>
         /// </description>
         public async Task<QueryAntdigitalIntellidoctorKnowledgeagentSseResponse> QueryAntdigitalIntellidoctorKnowledgeagentSseAsync(QueryAntdigitalIntellidoctorKnowledgeagentSseRequest request)
         {
@@ -385,8 +385,8 @@ namespace AntChain.SDK.SKINTELLIDOCTOR
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 医学知识问答sse流式接口
-        /// Summary: 医学知识问答sse流式接口</para>
+        /// <para>Description: 医学知识问答sse流式接口（推送）
+        /// Summary: 医学知识问答sse流式接口（推送）</para>
         /// </description>
         public QueryAntdigitalIntellidoctorKnowledgeagentSseResponse QueryAntdigitalIntellidoctorKnowledgeagentSseEx(QueryAntdigitalIntellidoctorKnowledgeagentSseRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -396,13 +396,59 @@ namespace AntChain.SDK.SKINTELLIDOCTOR
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 医学知识问答sse流式接口
-        /// Summary: 医学知识问答sse流式接口</para>
+        /// <para>Description: 医学知识问答sse流式接口（推送）
+        /// Summary: 医学知识问答sse流式接口（推送）</para>
         /// </description>
         public async Task<QueryAntdigitalIntellidoctorKnowledgeagentSseResponse> QueryAntdigitalIntellidoctorKnowledgeagentSseExAsync(QueryAntdigitalIntellidoctorKnowledgeagentSseRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<QueryAntdigitalIntellidoctorKnowledgeagentSseResponse>(await DoRequestAsync("1.0", "antdigital.intellidoctor.knowledgeagent.sse.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 健康报告查询接口
+        /// Summary: 健康报告查询接口</para>
+        /// </description>
+        public QueryAntdigitalIntellidoctorReportHealthResponse QueryAntdigitalIntellidoctorReportHealth(QueryAntdigitalIntellidoctorReportHealthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryAntdigitalIntellidoctorReportHealthEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 健康报告查询接口
+        /// Summary: 健康报告查询接口</para>
+        /// </description>
+        public async Task<QueryAntdigitalIntellidoctorReportHealthResponse> QueryAntdigitalIntellidoctorReportHealthAsync(QueryAntdigitalIntellidoctorReportHealthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryAntdigitalIntellidoctorReportHealthExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 健康报告查询接口
+        /// Summary: 健康报告查询接口</para>
+        /// </description>
+        public QueryAntdigitalIntellidoctorReportHealthResponse QueryAntdigitalIntellidoctorReportHealthEx(QueryAntdigitalIntellidoctorReportHealthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryAntdigitalIntellidoctorReportHealthResponse>(DoRequest("1.0", "antdigital.intellidoctor.report.health.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 健康报告查询接口
+        /// Summary: 健康报告查询接口</para>
+        /// </description>
+        public async Task<QueryAntdigitalIntellidoctorReportHealthResponse> QueryAntdigitalIntellidoctorReportHealthExAsync(QueryAntdigitalIntellidoctorReportHealthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryAntdigitalIntellidoctorReportHealthResponse>(await DoRequestAsync("1.0", "antdigital.intellidoctor.report.health.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
     }
