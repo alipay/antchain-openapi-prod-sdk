@@ -13,6 +13,10 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends Model {
         'sessionId' => 'session_id',
         'msgId' => 'msg_id',
         'query' => 'query',
+        'customCode' => 'custom_code',
+        'deviceId' => 'device_id',
+        'fileIds' => 'file_ids',
+        'fileType' => 'file_type',
     ];
     public function validate() {
         Model::validateRequired('sessionId', $this->sessionId, true);
@@ -39,6 +43,18 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends Model {
         if (null !== $this->query) {
             $res['query'] = $this->query;
         }
+        if (null !== $this->customCode) {
+            $res['custom_code'] = $this->customCode;
+        }
+        if (null !== $this->deviceId) {
+            $res['device_id'] = $this->deviceId;
+        }
+        if (null !== $this->fileIds) {
+            $res['file_ids'] = $this->fileIds;
+        }
+        if (null !== $this->fileType) {
+            $res['file_type'] = $this->fileType;
+        }
         return $res;
     }
     /**
@@ -64,6 +80,18 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends Model {
         }
         if(isset($map['query'])){
             $model->query = $map['query'];
+        }
+        if(isset($map['custom_code'])){
+            $model->customCode = $map['custom_code'];
+        }
+        if(isset($map['device_id'])){
+            $model->deviceId = $map['device_id'];
+        }
+        if(isset($map['file_ids'])){
+            $model->fileIds = $map['file_ids'];
+        }
+        if(isset($map['file_type'])){
+            $model->fileType = $map['file_type'];
         }
         return $model;
     }
@@ -101,5 +129,29 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends Model {
      * @var string
      */
     public $query;
+
+    // 客户侧租户Code
+    /**
+     * @var string
+     */
+    public $customCode;
+
+    // 设备ID
+    /**
+     * @var string
+     */
+    public $deviceId;
+
+    // 文件ID集合
+    /**
+     * @var string
+     */
+    public $fileIds;
+
+    // 文件类型
+    /**
+     * @var string
+     */
+    public $fileType;
 
 }

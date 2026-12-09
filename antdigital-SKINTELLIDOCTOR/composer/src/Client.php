@@ -15,6 +15,8 @@ use AlibabaCloud\Tea\RpcUtils\RpcUtils;
 use AlibabaCloud\Tea\Utils\Utils\RuntimeOptions;
 use AntChain\SKINTELLIDOCTOR\Models\QueryAntdigitalIntellidoctorKnowledgeagentSseRequest;
 use AntChain\SKINTELLIDOCTOR\Models\QueryAntdigitalIntellidoctorKnowledgeagentSseResponse;
+use AntChain\SKINTELLIDOCTOR\Models\QueryAntdigitalIntellidoctorReportHealthRequest;
+use AntChain\SKINTELLIDOCTOR\Models\QueryAntdigitalIntellidoctorReportHealthResponse;
 
 class Client {
     protected $_endpoint;
@@ -123,7 +125,8 @@ class Client {
                 "policy" => Utils::defaultString($runtime->backoffPolicy, "no"),
                 "period" => Utils::defaultNumber($runtime->backoffPeriod, 1)
             ],
-            "ignoreSSL" => $runtime->ignoreSSL
+            "ignoreSSL" => $runtime->ignoreSSL,
+            // 拒绝明细列表（仅 rejected > 0 时返回）
         ];
         $_lastRequest = null;
         $_lastException = null;
@@ -150,7 +153,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.0.0",
+                    "sdk_version" => "1.0.2",
                     "_prod_code" => "SKINTELLIDOCTOR",
                     "_prod_channel" => "default"
                 ];
@@ -196,8 +199,8 @@ class Client {
     }
 
     /**
-     * Description: 医学知识问答sse流式接口
-     * Summary: 医学知识问答sse流式接口
+     * Description: 医学知识问答sse流式接口（推送）
+     * Summary: 医学知识问答sse流式接口（推送）
      * @param QueryAntdigitalIntellidoctorKnowledgeagentSseRequest $request
      * @return QueryAntdigitalIntellidoctorKnowledgeagentSseResponse
      */
@@ -208,8 +211,8 @@ class Client {
     }
 
     /**
-     * Description: 医学知识问答sse流式接口
-     * Summary: 医学知识问答sse流式接口
+     * Description: 医学知识问答sse流式接口（推送）
+     * Summary: 医学知识问答sse流式接口（推送）
      * @param QueryAntdigitalIntellidoctorKnowledgeagentSseRequest $request
      * @param string[] $headers
      * @param RuntimeOptions $runtime
@@ -218,5 +221,30 @@ class Client {
     public function queryAntdigitalIntellidoctorKnowledgeagentSseEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return QueryAntdigitalIntellidoctorKnowledgeagentSseResponse::fromMap($this->doRequest("1.0", "antdigital.intellidoctor.knowledgeagent.sse.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 健康报告查询接口
+     * Summary: 健康报告查询接口
+     * @param QueryAntdigitalIntellidoctorReportHealthRequest $request
+     * @return QueryAntdigitalIntellidoctorReportHealthResponse
+     */
+    public function queryAntdigitalIntellidoctorReportHealth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryAntdigitalIntellidoctorReportHealthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 健康报告查询接口
+     * Summary: 健康报告查询接口
+     * @param QueryAntdigitalIntellidoctorReportHealthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryAntdigitalIntellidoctorReportHealthResponse
+     */
+    public function queryAntdigitalIntellidoctorReportHealthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryAntdigitalIntellidoctorReportHealthResponse::fromMap($this->doRequest("1.0", "antdigital.intellidoctor.report.health.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 }
