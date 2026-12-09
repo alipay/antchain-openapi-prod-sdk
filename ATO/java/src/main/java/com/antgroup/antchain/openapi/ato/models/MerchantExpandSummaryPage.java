@@ -51,13 +51,13 @@ public class MerchantExpandSummaryPage extends TeaModel {
     @Validation(required = true)
     public String updateTime;
 
-    // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+    // 商户进件开通服务
     /**
      * <strong>example:</strong>
-     * <p>PROTOCOL_PAY</p>
+     * <p>[&quot;聚合支付&quot;]</p>
      */
-    @NameInMap("product_service")
-    public String productService;
+    @NameInMap("open_service_list")
+    public String openServiceList;
 
     public static MerchantExpandSummaryPage build(java.util.Map<String, ?> map) throws Exception {
         MerchantExpandSummaryPage self = new MerchantExpandSummaryPage();
@@ -104,12 +104,12 @@ public class MerchantExpandSummaryPage extends TeaModel {
         return this.updateTime;
     }
 
-    public MerchantExpandSummaryPage setProductService(String productService) {
-        this.productService = productService;
+    public MerchantExpandSummaryPage setOpenServiceList(String openServiceList) {
+        this.openServiceList = openServiceList;
         return this;
     }
-    public String getProductService() {
-        return this.productService;
+    public String getOpenServiceList() {
+        return this.openServiceList;
     }
 
 }

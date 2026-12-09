@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.20.59"),
+                    new TeaPair("sdk_version", "1.20.60"),
                     new TeaPair("_prod_code", "ATO"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -1353,6 +1353,31 @@ public class Client {
     public CloseAcctTradeorderResponse closeAcctTradeorderEx(CloseAcctTradeorderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.acct.tradeorder.close", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CloseAcctTradeorderResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+     * Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显</p>
+     */
+    public ReuseInnerMerchantexpandResponse reuseInnerMerchantexpand(ReuseInnerMerchantexpandRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.reuseInnerMerchantexpandEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+     * Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显</p>
+     */
+    public ReuseInnerMerchantexpandResponse reuseInnerMerchantexpandEx(ReuseInnerMerchantexpandRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.inner.merchantexpand.reuse", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ReuseInnerMerchantexpandResponse());
     }
 
     /**

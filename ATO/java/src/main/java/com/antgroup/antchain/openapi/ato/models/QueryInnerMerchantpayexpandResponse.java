@@ -71,13 +71,9 @@ public class QueryInnerMerchantpayexpandResponse extends TeaModel {
     @NameInMap("pay_channel")
     public String payChannel;
 
-    // 直付通开通服务
+    // 商户进件开通服务
     @NameInMap("open_service_list")
     public java.util.List<String> openServiceList;
-
-    // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
-    @NameInMap("product_service")
-    public String productService;
 
     public static QueryInnerMerchantpayexpandResponse build(java.util.Map<String, ?> map) throws Exception {
         QueryInnerMerchantpayexpandResponse self = new QueryInnerMerchantpayexpandResponse();
@@ -218,14 +214,6 @@ public class QueryInnerMerchantpayexpandResponse extends TeaModel {
     }
     public java.util.List<String> getOpenServiceList() {
         return this.openServiceList;
-    }
-
-    public QueryInnerMerchantpayexpandResponse setProductService(String productService) {
-        this.productService = productService;
-        return this;
-    }
-    public String getProductService() {
-        return this.productService;
     }
 
 }
