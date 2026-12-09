@@ -153,6 +153,94 @@ class Config(TeaModel):
         return self
 
 
+class Errors(TeaModel):
+    def __init__(
+        self,
+        index: int = None,
+        dataid: str = None,
+        reason: str = None,
+    ):
+        # 在 dataList 中的位置（0-based），方便定位是哪条数据出了问题
+        self.index = index
+        # 被拒绝数据的 dataId
+        self.dataid = dataid
+        # 拒绝原因
+        self.reason = reason
+
+    def validate(self):
+        self.validate_required(self.index, 'index')
+        self.validate_required(self.dataid, 'dataid')
+        self.validate_required(self.reason, 'reason')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.index is not None:
+            result['index'] = self.index
+        if self.dataid is not None:
+            result['dataid'] = self.dataid
+        if self.reason is not None:
+            result['reason'] = self.reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('index') is not None:
+            self.index = m.get('index')
+        if m.get('dataid') is not None:
+            self.dataid = m.get('dataid')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
+        return self
+
+
+class RejectDetail(TeaModel):
+    def __init__(
+        self,
+        index: int = None,
+        dataid: str = None,
+        reason: str = None,
+    ):
+        # 在 dataList 中的位置(0-based)
+        self.index = index
+        # 被拒绝数据的 dataId
+        self.dataid = dataid
+        # 拒绝原因
+        self.reason = reason
+
+    def validate(self):
+        self.validate_required(self.index, 'index')
+        self.validate_required(self.dataid, 'dataid')
+        self.validate_required(self.reason, 'reason')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.index is not None:
+            result['index'] = self.index
+        if self.dataid is not None:
+            result['dataid'] = self.dataid
+        if self.reason is not None:
+            result['reason'] = self.reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('index') is not None:
+            self.index = m.get('index')
+        if m.get('dataid') is not None:
+            self.dataid = m.get('dataid')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
+        return self
+
+
 class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest(TeaModel):
     def __init__(
         self,
@@ -162,6 +250,10 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest(TeaModel):
         session_id: str = None,
         msg_id: str = None,
         query: str = None,
+        custom_code: str = None,
+        device_id: str = None,
+        file_ids: str = None,
+        file_type: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -174,6 +266,14 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest(TeaModel):
         self.msg_id = msg_id
         # 问题
         self.query = query
+        # 客户侧租户Code
+        self.custom_code = custom_code
+        # 设备ID
+        self.device_id = device_id
+        # 文件ID集合
+        self.file_ids = file_ids
+        # 文件类型
+        self.file_type = file_type
 
     def validate(self):
         self.validate_required(self.session_id, 'session_id')
@@ -198,6 +298,14 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest(TeaModel):
             result['msg_id'] = self.msg_id
         if self.query is not None:
             result['query'] = self.query
+        if self.custom_code is not None:
+            result['custom_code'] = self.custom_code
+        if self.device_id is not None:
+            result['device_id'] = self.device_id
+        if self.file_ids is not None:
+            result['file_ids'] = self.file_ids
+        if self.file_type is not None:
+            result['file_type'] = self.file_type
         return result
 
     def from_map(self, m: dict = None):
@@ -214,6 +322,14 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest(TeaModel):
             self.msg_id = m.get('msg_id')
         if m.get('query') is not None:
             self.query = m.get('query')
+        if m.get('custom_code') is not None:
+            self.custom_code = m.get('custom_code')
+        if m.get('device_id') is not None:
+            self.device_id = m.get('device_id')
+        if m.get('file_ids') is not None:
+            self.file_ids = m.get('file_ids')
+        if m.get('file_type') is not None:
+            self.file_type = m.get('file_type')
         return self
 
 
@@ -263,6 +379,141 @@ class QueryAntdigitalIntellidoctorKnowledgeagentSseResponse(TeaModel):
             self.result_msg = m.get('result_msg')
         if m.get('message') is not None:
             self.message = m.get('message')
+        return self
+
+
+class QueryAntdigitalIntellidoctorReportHealthRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        report_date: str = None,
+        report_type: str = None,
+        user_id: str = None,
+        custom_code: str = None,
+        device_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 报告日期
+        self.report_date = report_date
+        # 报告类型
+        self.report_type = report_type
+        # 用户ID
+        self.user_id = user_id
+        # 客户租户code
+        self.custom_code = custom_code
+        # 设备ID
+        self.device_id = device_id
+
+    def validate(self):
+        self.validate_required(self.report_date, 'report_date')
+        self.validate_required(self.report_type, 'report_type')
+        self.validate_required(self.user_id, 'user_id')
+        self.validate_required(self.custom_code, 'custom_code')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.report_date is not None:
+            result['report_date'] = self.report_date
+        if self.report_type is not None:
+            result['report_type'] = self.report_type
+        if self.user_id is not None:
+            result['user_id'] = self.user_id
+        if self.custom_code is not None:
+            result['custom_code'] = self.custom_code
+        if self.device_id is not None:
+            result['device_id'] = self.device_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('report_date') is not None:
+            self.report_date = m.get('report_date')
+        if m.get('report_type') is not None:
+            self.report_type = m.get('report_type')
+        if m.get('user_id') is not None:
+            self.user_id = m.get('user_id')
+        if m.get('custom_code') is not None:
+            self.custom_code = m.get('custom_code')
+        if m.get('device_id') is not None:
+            self.device_id = m.get('device_id')
+        return self
+
+
+class QueryAntdigitalIntellidoctorReportHealthResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        success: bool = None,
+        code: int = None,
+        data: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 响应状态
+        self.success = success
+        # 响应码
+        self.code = code
+        # 数据包
+        self.data = data
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.success is not None:
+            result['success'] = self.success
+        if self.code is not None:
+            result['code'] = self.code
+        if self.data is not None:
+            result['data'] = self.data
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('success') is not None:
+            self.success = m.get('success')
+        if m.get('code') is not None:
+            self.code = m.get('code')
+        if m.get('data') is not None:
+            self.data = m.get('data')
         return self
 
 

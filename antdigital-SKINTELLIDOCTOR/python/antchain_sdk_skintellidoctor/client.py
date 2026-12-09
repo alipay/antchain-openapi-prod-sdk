@@ -109,7 +109,8 @@ class Client:
                 'policy': UtilClient.default_string(runtime.backoff_policy, 'no'),
                 'period': UtilClient.default_number(runtime.backoff_period, 1)
             },
-            'ignoreSSL': runtime.ignore_ssl
+            'ignoreSSL': runtime.ignore_ssl,
+            # 拒绝明细列表（仅 rejected > 0 时返回）
         }
         _last_request = None
         _last_exception = None
@@ -134,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.0.0',
+                    'sdk_version': '1.0.2',
                     '_prod_code': 'SKINTELLIDOCTOR',
                     '_prod_channel': 'default'
                 }
@@ -212,7 +213,8 @@ class Client:
                 'policy': UtilClient.default_string(runtime.backoff_policy, 'no'),
                 'period': UtilClient.default_number(runtime.backoff_period, 1)
             },
-            'ignoreSSL': runtime.ignore_ssl
+            'ignoreSSL': runtime.ignore_ssl,
+            # 拒绝明细列表（仅 rejected > 0 时返回）
         }
         _last_request = None
         _last_exception = None
@@ -237,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.0.0',
+                    'sdk_version': '1.0.2',
                     '_prod_code': 'SKINTELLIDOCTOR',
                     '_prod_channel': 'default'
                 }
@@ -278,8 +280,8 @@ class Client:
         request: skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseRequest,
     ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseResponse:
         """
-        Description: 医学知识问答sse流式接口
-        Summary: 医学知识问答sse流式接口
+        Description: 医学知识问答sse流式接口（推送）
+        Summary: 医学知识问答sse流式接口（推送）
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -290,8 +292,8 @@ class Client:
         request: skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseRequest,
     ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseResponse:
         """
-        Description: 医学知识问答sse流式接口
-        Summary: 医学知识问答sse流式接口
+        Description: 医学知识问答sse流式接口（推送）
+        Summary: 医学知识问答sse流式接口（推送）
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -304,8 +306,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseResponse:
         """
-        Description: 医学知识问答sse流式接口
-        Summary: 医学知识问答sse流式接口
+        Description: 医学知识问答sse流式接口（推送）
+        Summary: 医学知识问答sse流式接口（推送）
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -320,11 +322,67 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseResponse:
         """
-        Description: 医学知识问答sse流式接口
-        Summary: 医学知识问答sse流式接口
+        Description: 医学知识问答sse流式接口（推送）
+        Summary: 医学知识问答sse流式接口（推送）
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
             skintellidoctor_models.QueryAntdigitalIntellidoctorKnowledgeagentSseResponse(),
             await self.do_request_async('1.0', 'antdigital.intellidoctor.knowledgeagent.sse.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_antdigital_intellidoctor_report_health(
+        self,
+        request: skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthRequest,
+    ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthResponse:
+        """
+        Description: 健康报告查询接口
+        Summary: 健康报告查询接口
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_antdigital_intellidoctor_report_health_ex(request, headers, runtime)
+
+    async def query_antdigital_intellidoctor_report_health_async(
+        self,
+        request: skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthRequest,
+    ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthResponse:
+        """
+        Description: 健康报告查询接口
+        Summary: 健康报告查询接口
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_antdigital_intellidoctor_report_health_ex_async(request, headers, runtime)
+
+    def query_antdigital_intellidoctor_report_health_ex(
+        self,
+        request: skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthResponse:
+        """
+        Description: 健康报告查询接口
+        Summary: 健康报告查询接口
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthResponse(),
+            self.do_request('1.0', 'antdigital.intellidoctor.report.health.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_antdigital_intellidoctor_report_health_ex_async(
+        self,
+        request: skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthResponse:
+        """
+        Description: 健康报告查询接口
+        Summary: 健康报告查询接口
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            skintellidoctor_models.QueryAntdigitalIntellidoctorReportHealthResponse(),
+            await self.do_request_async('1.0', 'antdigital.intellidoctor.report.health.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
