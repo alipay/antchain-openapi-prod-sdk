@@ -743,6 +743,71 @@ export class SkillInfo extends $tea.Model {
   }
 }
 
+// Turn 级 token 汇总（首段与所有续接之和）；推理/缓存分项仅在可确认时返回
+export class TurnUsageTotal extends $tea.Model {
+  // 输入 token 合计
+  /**
+   * @example
+   * undefined
+   */
+  inputTokens: number;
+  // 输出 token 合计
+  /**
+   * @example
+   * undefined
+   */
+  outputTokens: number;
+  // token 总量合计
+  /**
+   * @example
+   * undefined
+   */
+  totalTokens: number;
+  // 推理 token；口径未知时不返回，不代表 0
+  /**
+   * @example
+   * undefined
+   */
+  reasoningTokens?: number;
+  // 缓存命中 token；口径未知时不返回
+  /**
+   * @example
+   * undefined
+   */
+  cachedReadTokens?: number;
+  // 缓存写入 token；口径未知时不返回
+  /**
+   * @example
+   * undefined
+   */
+  cachedWriteTokens?: number;
+  static names(): { [key: string]: string } {
+    return {
+      inputTokens: 'input_tokens',
+      outputTokens: 'output_tokens',
+      totalTokens: 'total_tokens',
+      reasoningTokens: 'reasoning_tokens',
+      cachedReadTokens: 'cached_read_tokens',
+      cachedWriteTokens: 'cached_write_tokens',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      inputTokens: 'number',
+      outputTokens: 'number',
+      totalTokens: 'number',
+      reasoningTokens: 'number',
+      cachedReadTokens: 'number',
+      cachedWriteTokens: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // sdk信息
 export class SdkModel extends $tea.Model {
   // 主键id
@@ -3415,6 +3480,12 @@ export class OpenApiKbInfo extends $tea.Model {
    * undefined
    */
   associatedProductKeys: string[];
+  // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+  /**
+   * @example
+   * undefined
+   */
+  instanceId?: string;
   static names(): { [key: string]: string } {
     return {
       kbId: 'kb_id',
@@ -3425,6 +3496,7 @@ export class OpenApiKbInfo extends $tea.Model {
       contentCount: 'content_count',
       paragraphCount: 'paragraph_count',
       associatedProductKeys: 'associated_product_keys',
+      instanceId: 'instance_id',
     };
   }
 
@@ -3438,6 +3510,7 @@ export class OpenApiKbInfo extends $tea.Model {
       contentCount: 'number',
       paragraphCount: 'number',
       associatedProductKeys: { 'type': 'array', 'itemType': 'string' },
+      instanceId: 'string',
     };
   }
 
@@ -4514,6 +4587,103 @@ export class Device extends $tea.Model {
       factoryTime: 'string',
       deviceStatus: 'string',
       trustiotDeviceId: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 一次真实模型调用的结算明细
+export class TurnUsageModelCall extends $tea.Model {
+  // 模型调用唯一标识，用于对账
+  /**
+   * @example
+   * undefined
+   */
+  modelCallId: string;
+  // 模型名
+  /**
+   * @example
+   * undefined
+   */
+  model?: string;
+  // 调用执行状态：COMPLETED/FAILED/CANCELLED/UNKNOWN，不决定是否计费
+  /**
+   * @example
+   * undefined
+   */
+  status: string;
+  // 输入 token
+  /**
+   * @example
+   * undefined
+   */
+  inputTokens?: number;
+  // 输出 token
+  /**
+   * @example
+   * undefined
+   */
+  outputTokens?: number;
+  // token 总量
+  /**
+   * @example
+   * undefined
+   */
+  totalTokens?: number;
+  // 推理 token；未知不返回
+  /**
+   * @example
+   * undefined
+   */
+  reasoningTokens?: number;
+  // 缓存命中 token；未知不返回
+  /**
+   * @example
+   * undefined
+   */
+  cachedReadTokens?: number;
+  // 缓存写入 token；未知不返回
+  /**
+   * @example
+   * undefined
+   */
+  cachedWriteTokens?: number;
+  // 本次模型调用耗时（毫秒）
+  /**
+   * @example
+   * undefined
+   */
+  modelDurationMs?: number;
+  static names(): { [key: string]: string } {
+    return {
+      modelCallId: 'model_call_id',
+      model: 'model',
+      status: 'status',
+      inputTokens: 'input_tokens',
+      outputTokens: 'output_tokens',
+      totalTokens: 'total_tokens',
+      reasoningTokens: 'reasoning_tokens',
+      cachedReadTokens: 'cached_read_tokens',
+      cachedWriteTokens: 'cached_write_tokens',
+      modelDurationMs: 'model_duration_ms',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      modelCallId: 'string',
+      model: 'string',
+      status: 'string',
+      inputTokens: 'number',
+      outputTokens: 'number',
+      totalTokens: 'number',
+      reasoningTokens: 'number',
+      cachedReadTokens: 'number',
+      cachedWriteTokens: 'number',
+      modelDurationMs: 'number',
     };
   }
 
@@ -14148,13 +14318,13 @@ export class SessionInfo extends $tea.Model {
   // 会话名称
   /**
    * @example
-   * 碳矩阵智能体
+   * undefined
    */
   sessionName: string;
   // 会话id
   /**
    * @example
-   * 会话id
+   * undefined
    */
   sessionId: string;
   static names(): { [key: string]: string } {
@@ -15469,6 +15639,128 @@ export class JtExtraData extends $tea.Model {
       deltaMileage: 'number',
       maxSpeed: 'number',
       avgSpeed: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 知识库文档信息（I-0133 K10）
+export class OpenApiKbDocumentInfo extends $tea.Model {
+  // 文档ID（K07 状态查询/K08 删除的入参）
+  /**
+   * @example
+   * undefined
+   */
+  docId: string;
+  // 文件名
+  /**
+   * @example
+   * undefined
+   */
+  fileName: string;
+  // 文件类型（TXT/MD/JSON/CSV/XLSX/XLS/DOCX/DOC/PDF）
+  /**
+   * @example
+   * undefined
+   */
+  fileType?: string;
+  // 文件大小（字节）
+  /**
+   * @example
+   * undefined
+   */
+  fileSize?: string;
+  // 解析状态：PENDING/PROCESSING/COMPLETED/FAILED
+  /**
+   * @example
+   * undefined
+   */
+  status: string;
+  // 解析失败原因（脱敏；仅 FAILED 时有值）
+  /**
+   * @example
+   * undefined
+   */
+  errorMessage?: string;
+  // 解析任务ID（可能尚未分配）
+  /**
+   * @example
+   * undefined
+   */
+  parseTaskId?: string;
+  // 创建时间（ISO 8601 带时区）
+  /**
+   * @example
+   * undefined
+   */
+  createdAt: string;
+  static names(): { [key: string]: string } {
+    return {
+      docId: 'doc_id',
+      fileName: 'file_name',
+      fileType: 'file_type',
+      fileSize: 'file_size',
+      status: 'status',
+      errorMessage: 'error_message',
+      parseTaskId: 'parse_task_id',
+      createdAt: 'created_at',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      docId: 'string',
+      fileName: 'string',
+      fileType: 'string',
+      fileSize: 'string',
+      status: 'string',
+      errorMessage: 'string',
+      parseTaskId: 'string',
+      createdAt: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 按计费口径分组的小计；仅存在不同计费口径时返回
+export class TurnUsageBillingItem extends $tea.Model {
+  // 计费项标识
+  /**
+   * @example
+   * undefined
+   */
+  billingItemId: string;
+  // 模型名
+  /**
+   * @example
+   * undefined
+   */
+  model?: string;
+  // 该组汇总
+  /**
+   * @example
+   * undefined
+   */
+  totalUsage: TurnUsageTotal;
+  static names(): { [key: string]: string } {
+    return {
+      billingItemId: 'billing_item_id',
+      model: 'model',
+      totalUsage: 'total_usage',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      billingItemId: 'string',
+      model: 'string',
+      totalUsage: TurnUsageTotal,
     };
   }
 
@@ -18012,6 +18304,10 @@ export class ListBlockchainBotIotagentSessionRequest extends $tea.Model {
   clientId?: string;
   // 实例ID；设备模式可省略；存量模式保留（I-0152）
   instanceId?: string;
+  // 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+  startTime?: number;
+  // 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+  endTime?: number;
   // 当前页
   pageIndex: number;
   // 页面大小
@@ -18024,6 +18320,8 @@ export class ListBlockchainBotIotagentSessionRequest extends $tea.Model {
       userId: 'user_id',
       clientId: 'client_id',
       instanceId: 'instance_id',
+      startTime: 'start_time',
+      endTime: 'end_time',
       pageIndex: 'page_index',
       pageSize: 'page_size',
     };
@@ -18037,6 +18335,8 @@ export class ListBlockchainBotIotagentSessionRequest extends $tea.Model {
       userId: 'string',
       clientId: 'string',
       instanceId: 'string',
+      startTime: 'number',
+      endTime: 'number',
       pageIndex: 'number',
       pageSize: 'number',
     };
@@ -20997,6 +21297,105 @@ export class ListBlockchainBotIotagentTaskResponse extends $tea.Model {
   }
 }
 
+export class UsageBlockchainBotIotagentSessionTurnRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
+  agentId?: string;
+  // 会话ID
+  sessionId: string;
+  // 轮次ID（Chat 收流帧顶层 turnId）
+  turnId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      agentId: 'agent_id',
+      sessionId: 'session_id',
+      turnId: 'turn_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      agentId: 'string',
+      sessionId: 'string',
+      turnId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UsageBlockchainBotIotagentSessionTurnResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 会话ID
+  sessionId?: string;
+  // 轮次ID
+  turnId?: string;
+  // 结算状态：PENDING（运行中/等待输入/待核实，退避补查）或 FINAL
+  settlementStatus?: string;
+  // 结算凭证号，仅 FINAL 有值；与 Chat 收流帧一致，按此幂等落账
+  usageId?: string;
+  // 结算计量是否完整（不表示业务成功），仅 FINAL 有值
+  complete?: boolean;
+  // Turn 开始至业务终态的墙钟耗时（毫秒），仅 FINAL 有值
+  turnDurationMs?: number;
+  // 整轮汇总，仅 FINAL 有值
+  totalUsage?: TurnUsageTotal;
+  // 逐次模型调用明细，仅 FINAL 有值
+  modelCalls?: TurnUsageModelCall[];
+  // 按计费口径分组小计，仅存在不同计费口径时返回
+  usageByBillingItem?: TurnUsageBillingItem[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      sessionId: 'session_id',
+      turnId: 'turn_id',
+      settlementStatus: 'settlement_status',
+      usageId: 'usage_id',
+      complete: 'complete',
+      turnDurationMs: 'turn_duration_ms',
+      totalUsage: 'total_usage',
+      modelCalls: 'model_calls',
+      usageByBillingItem: 'usage_by_billing_item',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      sessionId: 'string',
+      turnId: 'string',
+      settlementStatus: 'string',
+      usageId: 'string',
+      complete: 'boolean',
+      turnDurationMs: 'number',
+      totalUsage: TurnUsageTotal,
+      modelCalls: { 'type': 'array', 'itemType': TurnUsageModelCall },
+      usageByBillingItem: { 'type': 'array', 'itemType': TurnUsageBillingItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -23219,6 +23618,8 @@ export class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse extends $
   paragraphCount: number;
   // 沿现有关联查询聚合；不新增版本账本
   associatedProductKeys: string[];
+  // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+  instanceId?: string;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -23232,6 +23633,7 @@ export class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse extends $
       contentCount: 'content_count',
       paragraphCount: 'paragraph_count',
       associatedProductKeys: 'associated_product_keys',
+      instanceId: 'instance_id',
     };
   }
 
@@ -23248,6 +23650,7 @@ export class CreateBlockchainBotIotsuccessProductKnowledgebaseResponse extends $
       contentCount: 'number',
       paragraphCount: 'number',
       associatedProductKeys: { 'type': 'array', 'itemType': 'string' },
+      instanceId: 'string',
     };
   }
 
@@ -23263,6 +23666,8 @@ export class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends $tea
   pageIndex?: number;
   pageSize?: number;
   name?: string;
+  // 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+  instanceId?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -23270,6 +23675,7 @@ export class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends $tea
       pageIndex: 'page_index',
       pageSize: 'page_size',
       name: 'name',
+      instanceId: 'instance_id',
     };
   }
 
@@ -23280,6 +23686,7 @@ export class ListBlockchainBotIotsuccessProductKnowledgebaseRequest extends $tea
       pageIndex: 'number',
       pageSize: 'number',
       name: 'string',
+      instanceId: 'string',
     };
   }
 
@@ -23374,6 +23781,8 @@ export class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse extends $
   paragraphCount: number;
   // 沿现有关联查询聚合；不新增版本账本
   associatedProductKeys: string[];
+  // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+  instanceId?: string;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -23387,6 +23796,7 @@ export class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse extends $
       contentCount: 'content_count',
       paragraphCount: 'paragraph_count',
       associatedProductKeys: 'associated_product_keys',
+      instanceId: 'instance_id',
     };
   }
 
@@ -23403,6 +23813,7 @@ export class DetailBlockchainBotIotsuccessProductKnowledgebaseResponse extends $
       contentCount: 'number',
       paragraphCount: 'number',
       associatedProductKeys: { 'type': 'array', 'itemType': 'string' },
+      instanceId: 'string',
     };
   }
 
@@ -23667,6 +24078,16 @@ export class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse ex
   status: string;
   // 现有文档error_message，脱敏返回
   errorMessage: string;
+  // 文件名
+  fileName: string;
+  // 文件类型
+  fileType?: string;
+  // 文件大小（字节）
+  fileSize?: string;
+  // 解析开始时间（ISO 8601 带时区；未开始为 null）
+  parseStartTime?: string;
+  // 创建时间（ISO 8601 带时区）
+  createdAt: string;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -23677,6 +24098,11 @@ export class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse ex
       parseTaskId: 'parse_task_id',
       status: 'status',
       errorMessage: 'error_message',
+      fileName: 'file_name',
+      fileType: 'file_type',
+      fileSize: 'file_size',
+      parseStartTime: 'parse_start_time',
+      createdAt: 'created_at',
     };
   }
 
@@ -23690,6 +24116,11 @@ export class StatusBlockchainBotIotsuccessProductKnowledgebaseContentResponse ex
       parseTaskId: 'string',
       status: 'string',
       errorMessage: 'string',
+      fileName: 'string',
+      fileType: 'string',
+      fileSize: 'string',
+      parseStartTime: 'string',
+      createdAt: 'string',
     };
   }
 
@@ -24234,6 +24665,88 @@ export class StatusBlockchainBotIoaProductDeviceImportResponse extends $tea.Mode
   }
 }
 
+export class ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 知识库ID
+  kbId: string;
+  // 当前页码（从 1 起）
+  pageIndex?: number;
+  // 每页条数（最大 100）
+  pageSize?: number;
+  // 按解析状态过滤：PENDING/PROCESSING/COMPLETED/FAILED（可选）
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      kbId: 'kb_id',
+      pageIndex: 'page_index',
+      pageSize: 'page_size',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      kbId: 'string',
+      pageIndex: 'number',
+      pageSize: 'number',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 过滤后总条数
+  total: number;
+  // 当前页码（从 1 起）
+  pageIndex: number;
+  // 每页条数（最大 100）
+  pageSize: number;
+  items: OpenApiKbDocumentInfo[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      total: 'total',
+      pageIndex: 'page_index',
+      pageSize: 'page_size',
+      items: 'items',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      total: 'number',
+      pageIndex: 'number',
+      pageSize: 'number',
+      items: { 'type': 'array', 'itemType': OpenApiKbDocumentInfo },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAntcloudGatewayxFileUploadRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -24439,7 +24952,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.5.4",
+          sdk_version: "1.5.7",
           _prod_code: "IOTAGENT",
           _prod_channel: "undefined",
         };
@@ -25835,6 +26348,27 @@ export default class Client {
 
   /**
    * @remarks
+   * Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+   * Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+   */
+  async usageBlockchainBotIotagentSessionTurn(request: UsageBlockchainBotIotagentSessionTurnRequest): Promise<UsageBlockchainBotIotagentSessionTurnResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.usageBlockchainBotIotagentSessionTurnEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+   * Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+   */
+  async usageBlockchainBotIotagentSessionTurnEx(request: UsageBlockchainBotIotagentSessionTurnRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UsageBlockchainBotIotagentSessionTurnResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UsageBlockchainBotIotagentSessionTurnResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UsageBlockchainBotIotagentSessionTurnResponse({}));
+  }
+
+  /**
+   * @remarks
    * Description: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
    * Summary: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
    */
@@ -26755,6 +27289,27 @@ export default class Client {
   async statusBlockchainBotIoaProductDeviceImportEx(request: StatusBlockchainBotIoaProductDeviceImportRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<StatusBlockchainBotIoaProductDeviceImportResponse> {
     Util.validateModel(request);
     return $tea.cast<StatusBlockchainBotIoaProductDeviceImportResponse>(await this.doRequest("1.0", "blockchain.bot.ioa.product.device.import.status", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new StatusBlockchainBotIoaProductDeviceImportResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: K10 按知识库分页查询文档列表（含解析状态）
+   * Summary: K10 按知识库分页查询文档列表（含解析状态）
+   */
+  async listBlockchainBotIotsuccessProductKnowledgebaseContent(request: ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest): Promise<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listBlockchainBotIotsuccessProductKnowledgebaseContentEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: K10 按知识库分页查询文档列表（含解析状态）
+   * Summary: K10 按知识库分页查询文档列表（含解析状态）
+   */
+  async listBlockchainBotIotsuccessProductKnowledgebaseContentEx(request: ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse({}));
   }
 
   /**
