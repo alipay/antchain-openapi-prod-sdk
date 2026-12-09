@@ -226,6 +226,8 @@ use AntChain\BOT\Models\DeleteIotagentTaskRequest;
 use AntChain\BOT\Models\DeleteIotagentTaskResponse;
 use AntChain\BOT\Models\ListIotagentTaskRequest;
 use AntChain\BOT\Models\ListIotagentTaskResponse;
+use AntChain\BOT\Models\UsageIotagentSessionTurnRequest;
+use AntChain\BOT\Models\UsageIotagentSessionTurnResponse;
 use AntChain\BOT\Models\CreateAcsDeviceRequest;
 use AntChain\BOT\Models\CreateAcsDeviceResponse;
 use AntChain\BOT\Models\SendAcsCollectorRequest;
@@ -1045,7 +1047,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.22.27",
+                    "sdk_version" => "1.22.29",
                     "_prod_code" => "BOT",
                     "_prod_channel" => "undefined"
                 ];
@@ -3778,6 +3780,31 @@ class Client {
     public function listIotagentTaskEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ListIotagentTaskResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.task.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * @param UsageIotagentSessionTurnRequest $request
+     * @return UsageIotagentSessionTurnResponse
+     */
+    public function usageIotagentSessionTurn($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->usageIotagentSessionTurnEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+     * @param UsageIotagentSessionTurnRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UsageIotagentSessionTurnResponse
+     */
+    public function usageIotagentSessionTurnEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UsageIotagentSessionTurnResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**

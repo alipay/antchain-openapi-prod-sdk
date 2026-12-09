@@ -40,14 +40,14 @@ class SessionInfo extends Model {
     }
     // 会话名称
     /**
-     * @example 碳矩阵智能体
+     * @example undefined
      * @var string
      */
     public $sessionName;
 
     // 会话id
     /**
-     * @example 会话id
+     * @example undefined
      * @var string
      */
     public $sessionId;
