@@ -13,6 +13,8 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
         'userId' => 'user_id',
         'clientId' => 'client_id',
         'instanceId' => 'instance_id',
+        'startTime' => 'start_time',
+        'endTime' => 'end_time',
         'pageIndex' => 'page_index',
         'pageSize' => 'page_size',
     ];
@@ -39,6 +41,12 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
         }
         if (null !== $this->instanceId) {
             $res['instance_id'] = $this->instanceId;
+        }
+        if (null !== $this->startTime) {
+            $res['start_time'] = $this->startTime;
+        }
+        if (null !== $this->endTime) {
+            $res['end_time'] = $this->endTime;
         }
         if (null !== $this->pageIndex) {
             $res['page_index'] = $this->pageIndex;
@@ -71,6 +79,12 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
         }
         if(isset($map['instance_id'])){
             $model->instanceId = $map['instance_id'];
+        }
+        if(isset($map['start_time'])){
+            $model->startTime = $map['start_time'];
+        }
+        if(isset($map['end_time'])){
+            $model->endTime = $map['end_time'];
         }
         if(isset($map['page_index'])){
             $model->pageIndex = $map['page_index'];
@@ -114,6 +128,18 @@ class ListBlockchainBotIotagentSessionRequest extends Model {
      * @var string
      */
     public $instanceId;
+
+    // 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+    /**
+     * @var int
+     */
+    public $startTime;
+
+    // 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+    /**
+     * @var int
+     */
+    public $endTime;
 
     // 当前页
     /**
