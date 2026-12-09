@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for antchain_bot.
 
-Created on 02/12/2026
+Created on 09/12/2026
 
 @author: Ant Chain SDK
 """

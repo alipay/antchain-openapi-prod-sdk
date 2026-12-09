@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.22.26',
+                    'sdk_version': '1.22.29',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.22.26',
+                    'sdk_version': '1.22.29',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -6281,6 +6281,62 @@ class Client:
         return TeaCore.from_map(
             bot_models.ListIotagentTaskResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.iotagent.task.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def usage_iotagent_session_turn(
+        self,
+        request: bot_models.UsageIotagentSessionTurnRequest,
+    ) -> bot_models.UsageIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.usage_iotagent_session_turn_ex(request, headers, runtime)
+
+    async def usage_iotagent_session_turn_async(
+        self,
+        request: bot_models.UsageIotagentSessionTurnRequest,
+    ) -> bot_models.UsageIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.usage_iotagent_session_turn_ex_async(request, headers, runtime)
+
+    def usage_iotagent_session_turn_ex(
+        self,
+        request: bot_models.UsageIotagentSessionTurnRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UsageIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UsageIotagentSessionTurnResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.session.turn.usage', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def usage_iotagent_session_turn_ex_async(
+        self,
+        request: bot_models.UsageIotagentSessionTurnRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UsageIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UsageIotagentSessionTurnResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.session.turn.usage', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_acs_device(
@@ -16901,6 +16957,62 @@ class Client:
         return TeaCore.from_map(
             bot_models.StatusIoaProductDeviceImportResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.ioa.product.device.import.status', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def list_iotsuccess_product_knowledgebase_content(
+        self,
+        request: bot_models.ListIotsuccessProductKnowledgebaseContentRequest,
+    ) -> bot_models.ListIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.list_iotsuccess_product_knowledgebase_content_ex(request, headers, runtime)
+
+    async def list_iotsuccess_product_knowledgebase_content_async(
+        self,
+        request: bot_models.ListIotsuccessProductKnowledgebaseContentRequest,
+    ) -> bot_models.ListIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.list_iotsuccess_product_knowledgebase_content_ex_async(request, headers, runtime)
+
+    def list_iotsuccess_product_knowledgebase_content_ex(
+        self,
+        request: bot_models.ListIotsuccessProductKnowledgebaseContentRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotsuccessProductKnowledgebaseContentResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.product.knowledgebase.content.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def list_iotsuccess_product_knowledgebase_content_ex_async(
+        self,
+        request: bot_models.ListIotsuccessProductKnowledgebaseContentRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotsuccessProductKnowledgebaseContentResponse:
+        """
+        Description: K10 按知识库分页查询文档列表（含解析状态）
+        Summary: K10 按知识库分页查询文档列表（含解析状态）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotsuccessProductKnowledgebaseContentResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.product.knowledgebase.content.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_device_datamodel(
