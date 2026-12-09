@@ -30,6 +30,11 @@ namespace AntChain.SDK.IOTAGENT.Models
         [Validation(Required=false)]
         public string Name { get; set; }
 
+        // 实例ID：按实例严格过滤（instance_id = 该值，不包含租户范围库）；不传=租户全量
+        [NameInMap("instance_id")]
+        [Validation(Required=false)]
+        public string InstanceId { get; set; }
+
     }
 
 }

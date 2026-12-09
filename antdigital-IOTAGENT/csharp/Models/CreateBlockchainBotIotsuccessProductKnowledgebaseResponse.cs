@@ -61,6 +61,11 @@ namespace AntChain.SDK.IOTAGENT.Models
         [Validation(Required=true)]
         public List<string> AssociatedProductKeys { get; set; }
 
+        // 归属实例ID（按实例创建的知识库）；租户范围库为 null
+        [NameInMap("instance_id")]
+        [Validation(Required=false)]
+        public string InstanceId { get; set; }
+
     }
 
 }

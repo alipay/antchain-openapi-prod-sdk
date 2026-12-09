@@ -158,7 +158,7 @@ namespace AntChain.SDK.IOTAGENT
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.5.4"},
+                        {"sdk_version", "1.5.7"},
                         {"_prod_code", "IOTAGENT"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.IOTAGENT
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.5.4"},
+                        {"sdk_version", "1.5.7"},
                         {"_prod_code", "IOTAGENT"},
                         {"_prod_channel", "undefined"},
                     };
@@ -3309,6 +3309,52 @@ namespace AntChain.SDK.IOTAGENT
 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        /// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据</para>
+        /// </description>
+        public UsageBlockchainBotIotagentSessionTurnResponse UsageBlockchainBotIotagentSessionTurn(UsageBlockchainBotIotagentSessionTurnRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UsageBlockchainBotIotagentSessionTurnEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        /// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据</para>
+        /// </description>
+        public async Task<UsageBlockchainBotIotagentSessionTurnResponse> UsageBlockchainBotIotagentSessionTurnAsync(UsageBlockchainBotIotagentSessionTurnRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UsageBlockchainBotIotagentSessionTurnExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        /// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据</para>
+        /// </description>
+        public UsageBlockchainBotIotagentSessionTurnResponse UsageBlockchainBotIotagentSessionTurnEx(UsageBlockchainBotIotagentSessionTurnRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UsageBlockchainBotIotagentSessionTurnResponse>(DoRequest("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        /// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据</para>
+        /// </description>
+        public async Task<UsageBlockchainBotIotagentSessionTurnResponse> UsageBlockchainBotIotagentSessionTurnExAsync(UsageBlockchainBotIotagentSessionTurnRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UsageBlockchainBotIotagentSessionTurnResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
         /// <para>Description: 蚂小财签约状态查询，参考RPC接口文档：<a href="https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp">https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp</a>
         /// Summary: 蚂小财签约状态查询，参考RPC接口文档：<a href="https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp">https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp</a></para>
         /// </description>
@@ -5329,6 +5375,52 @@ namespace AntChain.SDK.IOTAGENT
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<StatusBlockchainBotIoaProductDeviceImportResponse>(await DoRequestAsync("1.0", "blockchain.bot.ioa.product.device.import.status", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: K10 按知识库分页查询文档列表（含解析状态）
+        /// Summary: K10 按知识库分页查询文档列表（含解析状态）</para>
+        /// </description>
+        public ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse ListBlockchainBotIotsuccessProductKnowledgebaseContent(ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListBlockchainBotIotsuccessProductKnowledgebaseContentEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: K10 按知识库分页查询文档列表（含解析状态）
+        /// Summary: K10 按知识库分页查询文档列表（含解析状态）</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse> ListBlockchainBotIotsuccessProductKnowledgebaseContentAsync(ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListBlockchainBotIotsuccessProductKnowledgebaseContentExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: K10 按知识库分页查询文档列表（含解析状态）
+        /// Summary: K10 按知识库分页查询文档列表（含解析状态）</para>
+        /// </description>
+        public ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse ListBlockchainBotIotsuccessProductKnowledgebaseContentEx(ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: K10 按知识库分页查询文档列表（含解析状态）
+        /// Summary: K10 按知识库分页查询文档列表（含解析状态）</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse> ListBlockchainBotIotsuccessProductKnowledgebaseContentExAsync(ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>

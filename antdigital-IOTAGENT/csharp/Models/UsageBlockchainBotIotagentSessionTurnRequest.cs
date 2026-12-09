@@ -1,0 +1,38 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AntChain.SDK.IOTAGENT.Models
+{
+    public class UsageBlockchainBotIotagentSessionTurnRequest : TeaModel {
+        // OAuth模式下的授权token
+        [NameInMap("auth_token")]
+        [Validation(Required=false)]
+        public string AuthToken { get; set; }
+
+        [NameInMap("product_instance_id")]
+        [Validation(Required=false)]
+        public string ProductInstanceId { get; set; }
+
+        // 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
+        [NameInMap("agent_id")]
+        [Validation(Required=false)]
+        public string AgentId { get; set; }
+
+        // 会话ID
+        [NameInMap("session_id")]
+        [Validation(Required=true)]
+        public string SessionId { get; set; }
+
+        // 轮次ID（Chat 收流帧顶层 turnId）
+        [NameInMap("turn_id")]
+        [Validation(Required=true)]
+        public string TurnId { get; set; }
+
+    }
+
+}
