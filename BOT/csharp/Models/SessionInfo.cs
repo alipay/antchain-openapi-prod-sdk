@@ -13,7 +13,7 @@ namespace AntChain.SDK.BOT.Models
         // 会话名称
         /// <summary>
         /// <b>Example:</b>
-        /// <para>碳矩阵智能体</para>
+        /// <para>undefined</para>
         /// </summary>
         [NameInMap("session_name")]
         [Validation(Required=true)]
@@ -22,7 +22,7 @@ namespace AntChain.SDK.BOT.Models
         // 会话id
         /// <summary>
         /// <b>Example:</b>
-        /// <para>会话id</para>
+        /// <para>undefined</para>
         /// </summary>
         [NameInMap("session_id")]
         [Validation(Required=true)]
