@@ -188,6 +188,90 @@ func (s *Config) SetMaxRequestsPerHost(v int) *Config {
 	return s
 }
 
+// 拒绝明细列表（仅 rejected > 0 时返回）
+type Errors struct {
+	// 在 dataList 中的位置（0-based），方便定位是哪条数据出了问题
+	// example:
+	//
+	// 1
+	Index *int64 `json:"index,omitempty" xml:"index,omitempty" require:"true"`
+	// 被拒绝数据的 dataId
+	// example:
+	//
+	// xxx
+	Dataid *string `json:"dataid,omitempty" xml:"dataid,omitempty" require:"true"`
+	// 拒绝原因
+	// example:
+	//
+	// xxx
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty" require:"true"`
+}
+
+func (s Errors) String() string {
+	return tea.Prettify(s)
+}
+
+func (s Errors) GoString() string {
+	return s.String()
+}
+
+func (s *Errors) SetIndex(v int64) *Errors {
+	s.Index = &v
+	return s
+}
+
+func (s *Errors) SetDataid(v string) *Errors {
+	s.Dataid = &v
+	return s
+}
+
+func (s *Errors) SetReason(v string) *Errors {
+	s.Reason = &v
+	return s
+}
+
+// 拒绝明细
+type RejectDetail struct {
+	// 在 dataList 中的位置(0-based)
+	// example:
+	//
+	// 1
+	Index *int64 `json:"index,omitempty" xml:"index,omitempty" require:"true"`
+	// 被拒绝数据的 dataId
+	// example:
+	//
+	// xxx
+	Dataid *string `json:"dataid,omitempty" xml:"dataid,omitempty" require:"true"`
+	// 拒绝原因
+	// example:
+	//
+	// xxxx
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty" require:"true"`
+}
+
+func (s RejectDetail) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RejectDetail) GoString() string {
+	return s.String()
+}
+
+func (s *RejectDetail) SetIndex(v int64) *RejectDetail {
+	s.Index = &v
+	return s
+}
+
+func (s *RejectDetail) SetDataid(v string) *RejectDetail {
+	s.Dataid = &v
+	return s
+}
+
+func (s *RejectDetail) SetReason(v string) *RejectDetail {
+	s.Reason = &v
+	return s
+}
+
 type QueryAntdigitalIntellidoctorKnowledgeagentSseRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -200,6 +284,14 @@ type QueryAntdigitalIntellidoctorKnowledgeagentSseRequest struct {
 	MsgId *string `json:"msg_id,omitempty" xml:"msg_id,omitempty" require:"true"`
 	// 问题
 	Query *string `json:"query,omitempty" xml:"query,omitempty" require:"true"`
+	// 客户侧租户Code
+	CustomCode *string `json:"custom_code,omitempty" xml:"custom_code,omitempty"`
+	// 设备ID
+	DeviceId *string `json:"device_id,omitempty" xml:"device_id,omitempty"`
+	// 文件ID集合
+	FileIds *string `json:"file_ids,omitempty" xml:"file_ids,omitempty"`
+	// 文件类型
+	FileType *string `json:"file_type,omitempty" xml:"file_type,omitempty"`
 }
 
 func (s QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) String() string {
@@ -240,6 +332,26 @@ func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) SetQuery(v string
 	return s
 }
 
+func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) SetCustomCode(v string) *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest {
+	s.CustomCode = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) SetDeviceId(v string) *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) SetFileIds(v string) *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest {
+	s.FileIds = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) SetFileType(v string) *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest {
+	s.FileType = &v
+	return s
+}
+
 type QueryAntdigitalIntellidoctorKnowledgeagentSseResponse struct {
 	// 请求唯一ID，用于链路跟踪和问题排查
 	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
@@ -276,6 +388,118 @@ func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseResponse) SetResultMsg(v s
 
 func (s *QueryAntdigitalIntellidoctorKnowledgeagentSseResponse) SetMessage(v string) *QueryAntdigitalIntellidoctorKnowledgeagentSseResponse {
 	s.Message = &v
+	return s
+}
+
+type QueryAntdigitalIntellidoctorReportHealthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 报告日期
+	ReportDate *string `json:"report_date,omitempty" xml:"report_date,omitempty" require:"true"`
+	// 报告类型
+	ReportType *string `json:"report_type,omitempty" xml:"report_type,omitempty" require:"true"`
+	// 用户ID
+	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty" require:"true"`
+	// 客户租户code
+	CustomCode *string `json:"custom_code,omitempty" xml:"custom_code,omitempty" require:"true"`
+	// 设备ID
+	DeviceId *string `json:"device_id,omitempty" xml:"device_id,omitempty"`
+}
+
+func (s QueryAntdigitalIntellidoctorReportHealthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntdigitalIntellidoctorReportHealthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetAuthToken(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetProductInstanceId(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetReportDate(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.ReportDate = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetReportType(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.ReportType = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetUserId(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.UserId = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetCustomCode(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.CustomCode = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthRequest) SetDeviceId(v string) *QueryAntdigitalIntellidoctorReportHealthRequest {
+	s.DeviceId = &v
+	return s
+}
+
+type QueryAntdigitalIntellidoctorReportHealthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 响应状态
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+	// 响应码
+	Code *int64 `json:"code,omitempty" xml:"code,omitempty"`
+	// 数据包
+	Data *string `json:"data,omitempty" xml:"data,omitempty"`
+}
+
+func (s QueryAntdigitalIntellidoctorReportHealthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntdigitalIntellidoctorReportHealthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthResponse) SetReqMsgId(v string) *QueryAntdigitalIntellidoctorReportHealthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthResponse) SetResultCode(v string) *QueryAntdigitalIntellidoctorReportHealthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthResponse) SetResultMsg(v string) *QueryAntdigitalIntellidoctorReportHealthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthResponse) SetSuccess(v bool) *QueryAntdigitalIntellidoctorReportHealthResponse {
+	s.Success = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthResponse) SetCode(v int64) *QueryAntdigitalIntellidoctorReportHealthResponse {
+	s.Code = &v
+	return s
+}
+
+func (s *QueryAntdigitalIntellidoctorReportHealthResponse) SetData(v string) *QueryAntdigitalIntellidoctorReportHealthResponse {
+	s.Data = &v
 	return s
 }
 
@@ -409,7 +633,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.0.0"),
+				"sdk_version":      tea.String("1.0.2"),
 				"_prod_code":       tea.String("SKINTELLIDOCTOR"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -469,9 +693,9 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 
 // Description:
 //
-// Description: 医学知识问答sse流式接口
+// Description: 医学知识问答sse流式接口（推送）
 //
-// Summary: 医学知识问答sse流式接口
+// Summary: 医学知识问答sse流式接口（推送）
 func (client *Client) QueryAntdigitalIntellidoctorKnowledgeagentSse(request *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest) (_result *QueryAntdigitalIntellidoctorKnowledgeagentSseResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -486,9 +710,9 @@ func (client *Client) QueryAntdigitalIntellidoctorKnowledgeagentSse(request *Que
 
 // Description:
 //
-// Description: 医学知识问答sse流式接口
+// Description: 医学知识问答sse流式接口（推送）
 //
-// Summary: 医学知识问答sse流式接口
+// Summary: 医学知识问答sse流式接口（推送）
 func (client *Client) QueryAntdigitalIntellidoctorKnowledgeagentSseEx(request *QueryAntdigitalIntellidoctorKnowledgeagentSseRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryAntdigitalIntellidoctorKnowledgeagentSseResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -496,6 +720,42 @@ func (client *Client) QueryAntdigitalIntellidoctorKnowledgeagentSseEx(request *Q
 	}
 	_result = &QueryAntdigitalIntellidoctorKnowledgeagentSseResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.intellidoctor.knowledgeagent.sse.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 健康报告查询接口
+//
+// Summary: 健康报告查询接口
+func (client *Client) QueryAntdigitalIntellidoctorReportHealth(request *QueryAntdigitalIntellidoctorReportHealthRequest) (_result *QueryAntdigitalIntellidoctorReportHealthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryAntdigitalIntellidoctorReportHealthResponse{}
+	_body, _err := client.QueryAntdigitalIntellidoctorReportHealthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 健康报告查询接口
+//
+// Summary: 健康报告查询接口
+func (client *Client) QueryAntdigitalIntellidoctorReportHealthEx(request *QueryAntdigitalIntellidoctorReportHealthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryAntdigitalIntellidoctorReportHealthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryAntdigitalIntellidoctorReportHealthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.intellidoctor.report.health.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
