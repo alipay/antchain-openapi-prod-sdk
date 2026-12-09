@@ -180,6 +180,88 @@ export class Config extends $tea.Model {
   }
 }
 
+// 拒绝明细列表（仅 rejected > 0 时返回）
+export class Errors extends $tea.Model {
+  // 在 dataList 中的位置（0-based），方便定位是哪条数据出了问题
+  /**
+   * @example
+   * 1
+   */
+  index: number;
+  // 被拒绝数据的 dataId
+  /**
+   * @example
+   * xxx
+   */
+  dataid: string;
+  // 拒绝原因
+  /**
+   * @example
+   * xxx
+   */
+  reason: string;
+  static names(): { [key: string]: string } {
+    return {
+      index: 'index',
+      dataid: 'dataid',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      index: 'number',
+      dataid: 'string',
+      reason: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 拒绝明细
+export class RejectDetail extends $tea.Model {
+  // 在 dataList 中的位置(0-based)
+  /**
+   * @example
+   * 1
+   */
+  index: number;
+  // 被拒绝数据的 dataId
+  /**
+   * @example
+   * xxx
+   */
+  dataid: string;
+  // 拒绝原因
+  /**
+   * @example
+   * xxxx
+   */
+  reason: string;
+  static names(): { [key: string]: string } {
+    return {
+      index: 'index',
+      dataid: 'dataid',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      index: 'number',
+      dataid: 'string',
+      reason: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -192,6 +274,14 @@ export class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends $tea.M
   msgId: string;
   // 问题
   query: string;
+  // 客户侧租户Code
+  customCode?: string;
+  // 设备ID
+  deviceId?: string;
+  // 文件ID集合
+  fileIds?: string;
+  // 文件类型
+  fileType?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -200,6 +290,10 @@ export class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends $tea.M
       sessionId: 'session_id',
       msgId: 'msg_id',
       query: 'query',
+      customCode: 'custom_code',
+      deviceId: 'device_id',
+      fileIds: 'file_ids',
+      fileType: 'file_type',
     };
   }
 
@@ -211,6 +305,10 @@ export class QueryAntdigitalIntellidoctorKnowledgeagentSseRequest extends $tea.M
       sessionId: 'string',
       msgId: 'string',
       query: 'string',
+      customCode: 'string',
+      deviceId: 'string',
+      fileIds: 'string',
+      fileType: 'string',
     };
   }
 
@@ -243,6 +341,89 @@ export class QueryAntdigitalIntellidoctorKnowledgeagentSseResponse extends $tea.
       resultCode: 'string',
       resultMsg: 'string',
       message: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntdigitalIntellidoctorReportHealthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 报告日期
+  reportDate: string;
+  // 报告类型
+  reportType: string;
+  // 用户ID
+  userId: string;
+  // 客户租户code
+  customCode: string;
+  // 设备ID
+  deviceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      reportDate: 'report_date',
+      reportType: 'report_type',
+      userId: 'user_id',
+      customCode: 'custom_code',
+      deviceId: 'device_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      reportDate: 'string',
+      reportType: 'string',
+      userId: 'string',
+      customCode: 'string',
+      deviceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntdigitalIntellidoctorReportHealthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 响应状态
+  success?: boolean;
+  // 响应码
+  code?: number;
+  // 数据包
+  data?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      success: 'success',
+      code: 'code',
+      data: 'data',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      success: 'boolean',
+      code: 'number',
+      data: 'string',
     };
   }
 
@@ -368,7 +549,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.0.0",
+          sdk_version: "1.0.2",
           _prod_code: "SKINTELLIDOCTOR",
           _prod_channel: "default",
         };
@@ -418,8 +599,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 医学知识问答sse流式接口
-   * Summary: 医学知识问答sse流式接口
+   * Description: 医学知识问答sse流式接口（推送）
+   * Summary: 医学知识问答sse流式接口（推送）
    */
   async queryAntdigitalIntellidoctorKnowledgeagentSse(request: QueryAntdigitalIntellidoctorKnowledgeagentSseRequest): Promise<QueryAntdigitalIntellidoctorKnowledgeagentSseResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -429,12 +610,33 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 医学知识问答sse流式接口
-   * Summary: 医学知识问答sse流式接口
+   * Description: 医学知识问答sse流式接口（推送）
+   * Summary: 医学知识问答sse流式接口（推送）
    */
   async queryAntdigitalIntellidoctorKnowledgeagentSseEx(request: QueryAntdigitalIntellidoctorKnowledgeagentSseRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntdigitalIntellidoctorKnowledgeagentSseResponse> {
     Util.validateModel(request);
     return $tea.cast<QueryAntdigitalIntellidoctorKnowledgeagentSseResponse>(await this.doRequest("1.0", "antdigital.intellidoctor.knowledgeagent.sse.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntdigitalIntellidoctorKnowledgeagentSseResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 健康报告查询接口
+   * Summary: 健康报告查询接口
+   */
+  async queryAntdigitalIntellidoctorReportHealth(request: QueryAntdigitalIntellidoctorReportHealthRequest): Promise<QueryAntdigitalIntellidoctorReportHealthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryAntdigitalIntellidoctorReportHealthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 健康报告查询接口
+   * Summary: 健康报告查询接口
+   */
+  async queryAntdigitalIntellidoctorReportHealthEx(request: QueryAntdigitalIntellidoctorReportHealthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntdigitalIntellidoctorReportHealthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryAntdigitalIntellidoctorReportHealthResponse>(await this.doRequest("1.0", "antdigital.intellidoctor.report.health.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntdigitalIntellidoctorReportHealthResponse({}));
   }
 
 }
