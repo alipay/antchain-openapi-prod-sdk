@@ -817,6 +817,78 @@ func (s *SkillInfo) SetSkillId(v string) *SkillInfo {
 	return s
 }
 
+// Turn 级 token 汇总（首段与所有续接之和）；推理/缓存分项仅在可确认时返回
+type TurnUsageTotal struct {
+	// 输入 token 合计
+	// example:
+	//
+	// undefined
+	InputTokens *int64 `json:"input_tokens,omitempty" xml:"input_tokens,omitempty" require:"true"`
+	// 输出 token 合计
+	// example:
+	//
+	// undefined
+	OutputTokens *int64 `json:"output_tokens,omitempty" xml:"output_tokens,omitempty" require:"true"`
+	// token 总量合计
+	// example:
+	//
+	// undefined
+	TotalTokens *int64 `json:"total_tokens,omitempty" xml:"total_tokens,omitempty" require:"true"`
+	// 推理 token；口径未知时不返回，不代表 0
+	// example:
+	//
+	// undefined
+	ReasoningTokens *int64 `json:"reasoning_tokens,omitempty" xml:"reasoning_tokens,omitempty"`
+	// 缓存命中 token；口径未知时不返回
+	// example:
+	//
+	// undefined
+	CachedReadTokens *int64 `json:"cached_read_tokens,omitempty" xml:"cached_read_tokens,omitempty"`
+	// 缓存写入 token；口径未知时不返回
+	// example:
+	//
+	// undefined
+	CachedWriteTokens *int64 `json:"cached_write_tokens,omitempty" xml:"cached_write_tokens,omitempty"`
+}
+
+func (s TurnUsageTotal) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TurnUsageTotal) GoString() string {
+	return s.String()
+}
+
+func (s *TurnUsageTotal) SetInputTokens(v int64) *TurnUsageTotal {
+	s.InputTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetOutputTokens(v int64) *TurnUsageTotal {
+	s.OutputTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetTotalTokens(v int64) *TurnUsageTotal {
+	s.TotalTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetReasoningTokens(v int64) *TurnUsageTotal {
+	s.ReasoningTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetCachedReadTokens(v int64) *TurnUsageTotal {
+	s.CachedReadTokens = &v
+	return s
+}
+
+func (s *TurnUsageTotal) SetCachedWriteTokens(v int64) *TurnUsageTotal {
+	s.CachedWriteTokens = &v
+	return s
+}
+
 // sdk信息
 type SdkModel struct {
 	// 主键id
@@ -5033,6 +5105,118 @@ func (s *Device) SetDeviceStatus(v string) *Device {
 
 func (s *Device) SetTrustiotDeviceId(v int64) *Device {
 	s.TrustiotDeviceId = &v
+	return s
+}
+
+// 一次真实模型调用的结算明细
+type TurnUsageModelCall struct {
+	// 模型调用唯一标识，用于对账
+	// example:
+	//
+	// undefined
+	ModelCallId *string `json:"model_call_id,omitempty" xml:"model_call_id,omitempty" require:"true"`
+	// 模型名
+	// example:
+	//
+	// undefined
+	Model *string `json:"model,omitempty" xml:"model,omitempty"`
+	// 调用执行状态：COMPLETED/FAILED/CANCELLED/UNKNOWN，不决定是否计费
+	// example:
+	//
+	// undefined
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 输入 token
+	// example:
+	//
+	// undefined
+	InputTokens *int64 `json:"input_tokens,omitempty" xml:"input_tokens,omitempty"`
+	// 输出 token
+	// example:
+	//
+	// undefined
+	OutputTokens *int64 `json:"output_tokens,omitempty" xml:"output_tokens,omitempty"`
+	// token 总量
+	// example:
+	//
+	// undefined
+	TotalTokens *int64 `json:"total_tokens,omitempty" xml:"total_tokens,omitempty"`
+	// 推理 token；未知不返回
+	// example:
+	//
+	// undefined
+	ReasoningTokens *int64 `json:"reasoning_tokens,omitempty" xml:"reasoning_tokens,omitempty"`
+	// 缓存命中 token；未知不返回
+	// example:
+	//
+	// undefined
+	CachedReadTokens *int64 `json:"cached_read_tokens,omitempty" xml:"cached_read_tokens,omitempty"`
+	// 缓存写入 token；未知不返回
+	// example:
+	//
+	// undefined
+	CachedWriteTokens *int64 `json:"cached_write_tokens,omitempty" xml:"cached_write_tokens,omitempty"`
+	// 本次模型调用耗时（毫秒）
+	// example:
+	//
+	// undefined
+	ModelDurationMs *int64 `json:"model_duration_ms,omitempty" xml:"model_duration_ms,omitempty"`
+}
+
+func (s TurnUsageModelCall) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TurnUsageModelCall) GoString() string {
+	return s.String()
+}
+
+func (s *TurnUsageModelCall) SetModelCallId(v string) *TurnUsageModelCall {
+	s.ModelCallId = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetModel(v string) *TurnUsageModelCall {
+	s.Model = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetStatus(v string) *TurnUsageModelCall {
+	s.Status = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetInputTokens(v int64) *TurnUsageModelCall {
+	s.InputTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetOutputTokens(v int64) *TurnUsageModelCall {
+	s.OutputTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetTotalTokens(v int64) *TurnUsageModelCall {
+	s.TotalTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetReasoningTokens(v int64) *TurnUsageModelCall {
+	s.ReasoningTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetCachedReadTokens(v int64) *TurnUsageModelCall {
+	s.CachedReadTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetCachedWriteTokens(v int64) *TurnUsageModelCall {
+	s.CachedWriteTokens = &v
+	return s
+}
+
+func (s *TurnUsageModelCall) SetModelDurationMs(v int64) *TurnUsageModelCall {
+	s.ModelDurationMs = &v
 	return s
 }
 
@@ -15778,12 +15962,12 @@ type SessionInfo struct {
 	// 会话名称
 	// example:
 	//
-	// 碳矩阵智能体
+	// undefined
 	SessionName *string `json:"session_name,omitempty" xml:"session_name,omitempty" require:"true"`
 	// 会话id
 	// example:
 	//
-	// 会话id
+	// undefined
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
 }
 
@@ -17342,6 +17526,48 @@ func (s *OpenApiKbDocumentInfo) SetParseTaskId(v string) *OpenApiKbDocumentInfo 
 
 func (s *OpenApiKbDocumentInfo) SetCreatedAt(v string) *OpenApiKbDocumentInfo {
 	s.CreatedAt = &v
+	return s
+}
+
+// 按计费口径分组的小计；仅存在不同计费口径时返回
+type TurnUsageBillingItem struct {
+	// 计费项标识
+	// example:
+	//
+	// undefined
+	BillingItemId *string `json:"billing_item_id,omitempty" xml:"billing_item_id,omitempty" require:"true"`
+	// 模型名
+	// example:
+	//
+	// undefined
+	Model *string `json:"model,omitempty" xml:"model,omitempty"`
+	// 该组汇总
+	// example:
+	//
+	// undefined
+	TotalUsage *TurnUsageTotal `json:"total_usage,omitempty" xml:"total_usage,omitempty" require:"true"`
+}
+
+func (s TurnUsageBillingItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s TurnUsageBillingItem) GoString() string {
+	return s.String()
+}
+
+func (s *TurnUsageBillingItem) SetBillingItemId(v string) *TurnUsageBillingItem {
+	s.BillingItemId = &v
+	return s
+}
+
+func (s *TurnUsageBillingItem) SetModel(v string) *TurnUsageBillingItem {
+	s.Model = &v
+	return s
+}
+
+func (s *TurnUsageBillingItem) SetTotalUsage(v *TurnUsageTotal) *TurnUsageBillingItem {
+	s.TotalUsage = v
 	return s
 }
 
@@ -24698,6 +24924,10 @@ type ListIotagentSessionRequest struct {
 	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
 	// 实例ID；设备模式可省略；存量模式保留（I-0152）
 	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
+	// 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+	StartTime *int64 `json:"start_time,omitempty" xml:"start_time,omitempty"`
+	// 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+	EndTime *int64 `json:"end_time,omitempty" xml:"end_time,omitempty"`
 	// 当前页
 	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
 	// 页面大小
@@ -24739,6 +24969,16 @@ func (s *ListIotagentSessionRequest) SetClientId(v string) *ListIotagentSessionR
 
 func (s *ListIotagentSessionRequest) SetInstanceId(v string) *ListIotagentSessionRequest {
 	s.InstanceId = &v
+	return s
+}
+
+func (s *ListIotagentSessionRequest) SetStartTime(v int64) *ListIotagentSessionRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *ListIotagentSessionRequest) SetEndTime(v int64) *ListIotagentSessionRequest {
+	s.EndTime = &v
 	return s
 }
 
@@ -28835,6 +29075,146 @@ func (s *ListIotagentTaskResponse) SetPageSize(v int64) *ListIotagentTaskRespons
 
 func (s *ListIotagentTaskResponse) SetItems(v []*OpenApiTaskItem) *ListIotagentTaskResponse {
 	s.Items = v
+	return s
+}
+
+type UsageIotagentSessionTurnRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty"`
+	// 会话ID
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
+	// 轮次ID（Chat 收流帧顶层 turnId）
+	TurnId *string `json:"turn_id,omitempty" xml:"turn_id,omitempty" require:"true"`
+}
+
+func (s UsageIotagentSessionTurnRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UsageIotagentSessionTurnRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UsageIotagentSessionTurnRequest) SetAuthToken(v string) *UsageIotagentSessionTurnRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnRequest) SetProductInstanceId(v string) *UsageIotagentSessionTurnRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnRequest) SetAgentId(v string) *UsageIotagentSessionTurnRequest {
+	s.AgentId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnRequest) SetSessionId(v string) *UsageIotagentSessionTurnRequest {
+	s.SessionId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnRequest) SetTurnId(v string) *UsageIotagentSessionTurnRequest {
+	s.TurnId = &v
+	return s
+}
+
+type UsageIotagentSessionTurnResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 会话ID
+	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty"`
+	// 轮次ID
+	TurnId *string `json:"turn_id,omitempty" xml:"turn_id,omitempty"`
+	// 结算状态：PENDING（运行中/等待输入/待核实，退避补查）或 FINAL
+	SettlementStatus *string `json:"settlement_status,omitempty" xml:"settlement_status,omitempty"`
+	// 结算凭证号，仅 FINAL 有值；与 Chat 收流帧一致，按此幂等落账
+	UsageId *string `json:"usage_id,omitempty" xml:"usage_id,omitempty"`
+	// 结算计量是否完整（不表示业务成功），仅 FINAL 有值
+	Complete *bool `json:"complete,omitempty" xml:"complete,omitempty"`
+	// Turn 开始至业务终态的墙钟耗时（毫秒），仅 FINAL 有值
+	TurnDurationMs *int64 `json:"turn_duration_ms,omitempty" xml:"turn_duration_ms,omitempty"`
+	// 整轮汇总，仅 FINAL 有值
+	TotalUsage *TurnUsageTotal `json:"total_usage,omitempty" xml:"total_usage,omitempty"`
+	// 逐次模型调用明细，仅 FINAL 有值
+	ModelCalls []*TurnUsageModelCall `json:"model_calls,omitempty" xml:"model_calls,omitempty" type:"Repeated"`
+	// 按计费口径分组小计，仅存在不同计费口径时返回
+	UsageByBillingItem []*TurnUsageBillingItem `json:"usage_by_billing_item,omitempty" xml:"usage_by_billing_item,omitempty" type:"Repeated"`
+}
+
+func (s UsageIotagentSessionTurnResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UsageIotagentSessionTurnResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetReqMsgId(v string) *UsageIotagentSessionTurnResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetResultCode(v string) *UsageIotagentSessionTurnResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetResultMsg(v string) *UsageIotagentSessionTurnResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetSessionId(v string) *UsageIotagentSessionTurnResponse {
+	s.SessionId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetTurnId(v string) *UsageIotagentSessionTurnResponse {
+	s.TurnId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetSettlementStatus(v string) *UsageIotagentSessionTurnResponse {
+	s.SettlementStatus = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetUsageId(v string) *UsageIotagentSessionTurnResponse {
+	s.UsageId = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetComplete(v bool) *UsageIotagentSessionTurnResponse {
+	s.Complete = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetTurnDurationMs(v int64) *UsageIotagentSessionTurnResponse {
+	s.TurnDurationMs = &v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetTotalUsage(v *TurnUsageTotal) *UsageIotagentSessionTurnResponse {
+	s.TotalUsage = v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetModelCalls(v []*TurnUsageModelCall) *UsageIotagentSessionTurnResponse {
+	s.ModelCalls = v
+	return s
+}
+
+func (s *UsageIotagentSessionTurnResponse) SetUsageByBillingItem(v []*TurnUsageBillingItem) *UsageIotagentSessionTurnResponse {
+	s.UsageByBillingItem = v
 	return s
 }
 
@@ -64717,7 +65097,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.22.27"),
+				"sdk_version":      tea.String("1.22.29"),
 				"_prod_code":       tea.String("BOT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -68644,6 +69024,42 @@ func (client *Client) ListIotagentTaskEx(request *ListIotagentTaskRequest, heade
 	}
 	_result = &ListIotagentTaskResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.task.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+//
+// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+func (client *Client) UsageIotagentSessionTurn(request *UsageIotagentSessionTurnRequest) (_result *UsageIotagentSessionTurnResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UsageIotagentSessionTurnResponse{}
+	_body, _err := client.UsageIotagentSessionTurnEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+//
+// Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+func (client *Client) UsageIotagentSessionTurnEx(request *UsageIotagentSessionTurnRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UsageIotagentSessionTurnResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UsageIotagentSessionTurnResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.session.turn.usage"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
