@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.23.7"),
+                    new TeaPair("sdk_version", "1.23.8"),
                     new TeaPair("_prod_code", "REALPERSON"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -2169,6 +2169,27 @@ public class Client {
     public QueryCredentialVpResponse queryCredentialVpEx(QueryCredentialVpRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "di.realperson.credential.vp.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryCredentialVpResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 个人手机号归属地查询
+     * Summary: 个人手机号归属地查询</p>
+     */
+    public QueryMobileAttributionResponse queryMobileAttribution(QueryMobileAttributionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryMobileAttributionEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 个人手机号归属地查询
+     * Summary: 个人手机号归属地查询</p>
+     */
+    public QueryMobileAttributionResponse queryMobileAttributionEx(QueryMobileAttributionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "di.realperson.mobile.attribution.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryMobileAttributionResponse());
     }
 
     /**
