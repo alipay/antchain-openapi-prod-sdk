@@ -38,6 +38,16 @@ namespace AntChain.SDK.BOT.Models
         [Validation(Required=false)]
         public string InstanceId { get; set; }
 
+        // 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+        [NameInMap("start_time")]
+        [Validation(Required=false)]
+        public long? StartTime { get; set; }
+
+        // 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+        [NameInMap("end_time")]
+        [Validation(Required=false)]
+        public long? EndTime { get; set; }
+
         // 当前页
         [NameInMap("page_index")]
         [Validation(Required=true)]
