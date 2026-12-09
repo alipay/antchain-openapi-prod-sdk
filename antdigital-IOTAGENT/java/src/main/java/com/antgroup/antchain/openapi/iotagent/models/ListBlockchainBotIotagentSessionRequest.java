@@ -27,6 +27,14 @@ public class ListBlockchainBotIotagentSessionRequest extends TeaModel {
     @NameInMap("instance_id")
     public String instanceId;
 
+    // 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+    @NameInMap("start_time")
+    public Long startTime;
+
+    // 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+    @NameInMap("end_time")
+    public Long endTime;
+
     // 当前页
     @NameInMap("page_index")
     @Validation(required = true)
@@ -88,6 +96,22 @@ public class ListBlockchainBotIotagentSessionRequest extends TeaModel {
     }
     public String getInstanceId() {
         return this.instanceId;
+    }
+
+    public ListBlockchainBotIotagentSessionRequest setStartTime(Long startTime) {
+        this.startTime = startTime;
+        return this;
+    }
+    public Long getStartTime() {
+        return this.startTime;
+    }
+
+    public ListBlockchainBotIotagentSessionRequest setEndTime(Long endTime) {
+        this.endTime = endTime;
+        return this;
+    }
+    public Long getEndTime() {
+        return this.endTime;
     }
 
     public ListBlockchainBotIotagentSessionRequest setPageIndex(Long pageIndex) {

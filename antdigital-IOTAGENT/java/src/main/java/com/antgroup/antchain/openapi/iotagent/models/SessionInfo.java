@@ -7,7 +7,7 @@ public class SessionInfo extends TeaModel {
     // 会话名称
     /**
      * <strong>example:</strong>
-     * <p>碳矩阵智能体</p>
+     * <p>undefined</p>
      */
     @NameInMap("session_name")
     @Validation(required = true)
@@ -16,7 +16,7 @@ public class SessionInfo extends TeaModel {
     // 会话id
     /**
      * <strong>example:</strong>
-     * <p>会话id</p>
+     * <p>undefined</p>
      */
     @NameInMap("session_id")
     @Validation(required = true)
