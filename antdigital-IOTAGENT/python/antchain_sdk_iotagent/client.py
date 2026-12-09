@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.5.5',
+                    'sdk_version': '1.5.7',
                     '_prod_code': 'IOTAGENT',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.5.5',
+                    'sdk_version': '1.5.7',
                     '_prod_code': 'IOTAGENT',
                     '_prod_channel': 'undefined'
                 }
@@ -3817,6 +3817,62 @@ class Client:
         return TeaCore.from_map(
             iotagent_models.ListBlockchainBotIotagentTaskResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.iotagent.task.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def usage_blockchain_bot_iotagent_session_turn(
+        self,
+        request: iotagent_models.UsageBlockchainBotIotagentSessionTurnRequest,
+    ) -> iotagent_models.UsageBlockchainBotIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.usage_blockchain_bot_iotagent_session_turn_ex(request, headers, runtime)
+
+    async def usage_blockchain_bot_iotagent_session_turn_async(
+        self,
+        request: iotagent_models.UsageBlockchainBotIotagentSessionTurnRequest,
+    ) -> iotagent_models.UsageBlockchainBotIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.usage_blockchain_bot_iotagent_session_turn_ex_async(request, headers, runtime)
+
+    def usage_blockchain_bot_iotagent_session_turn_ex(
+        self,
+        request: iotagent_models.UsageBlockchainBotIotagentSessionTurnRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> iotagent_models.UsageBlockchainBotIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            iotagent_models.UsageBlockchainBotIotagentSessionTurnResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.session.turn.usage', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def usage_blockchain_bot_iotagent_session_turn_ex_async(
+        self,
+        request: iotagent_models.UsageBlockchainBotIotagentSessionTurnRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> iotagent_models.UsageBlockchainBotIotagentSessionTurnResponse:
+        """
+        Description: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        Summary: 按 Turn 查询用量结算：返回与 Chat 收流帧同一份 totalUsage 及逐次模型调用明细；结算未完成时 settlement_status=PENDING 且不含可结算数据
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            iotagent_models.UsageBlockchainBotIotagentSessionTurnResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.session.turn.usage', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def querycontract_blockchain_bot_aiotdatalink_antfinanceassistant(

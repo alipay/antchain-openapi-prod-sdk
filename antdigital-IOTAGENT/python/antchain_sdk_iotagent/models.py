@@ -715,6 +715,71 @@ class SkillInfo(TeaModel):
         return self
 
 
+class TurnUsageTotal(TeaModel):
+    def __init__(
+        self,
+        input_tokens: int = None,
+        output_tokens: int = None,
+        total_tokens: int = None,
+        reasoning_tokens: int = None,
+        cached_read_tokens: int = None,
+        cached_write_tokens: int = None,
+    ):
+        # 输入 token 合计
+        self.input_tokens = input_tokens
+        # 输出 token 合计
+        self.output_tokens = output_tokens
+        # token 总量合计
+        self.total_tokens = total_tokens
+        # 推理 token；口径未知时不返回，不代表 0
+        self.reasoning_tokens = reasoning_tokens
+        # 缓存命中 token；口径未知时不返回
+        self.cached_read_tokens = cached_read_tokens
+        # 缓存写入 token；口径未知时不返回
+        self.cached_write_tokens = cached_write_tokens
+
+    def validate(self):
+        self.validate_required(self.input_tokens, 'input_tokens')
+        self.validate_required(self.output_tokens, 'output_tokens')
+        self.validate_required(self.total_tokens, 'total_tokens')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.input_tokens is not None:
+            result['input_tokens'] = self.input_tokens
+        if self.output_tokens is not None:
+            result['output_tokens'] = self.output_tokens
+        if self.total_tokens is not None:
+            result['total_tokens'] = self.total_tokens
+        if self.reasoning_tokens is not None:
+            result['reasoning_tokens'] = self.reasoning_tokens
+        if self.cached_read_tokens is not None:
+            result['cached_read_tokens'] = self.cached_read_tokens
+        if self.cached_write_tokens is not None:
+            result['cached_write_tokens'] = self.cached_write_tokens
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('input_tokens') is not None:
+            self.input_tokens = m.get('input_tokens')
+        if m.get('output_tokens') is not None:
+            self.output_tokens = m.get('output_tokens')
+        if m.get('total_tokens') is not None:
+            self.total_tokens = m.get('total_tokens')
+        if m.get('reasoning_tokens') is not None:
+            self.reasoning_tokens = m.get('reasoning_tokens')
+        if m.get('cached_read_tokens') is not None:
+            self.cached_read_tokens = m.get('cached_read_tokens')
+        if m.get('cached_write_tokens') is not None:
+            self.cached_write_tokens = m.get('cached_write_tokens')
+        return self
+
+
 class SdkModel(TeaModel):
     def __init__(
         self,
@@ -4702,6 +4767,98 @@ class Device(TeaModel):
             self.device_status = m.get('device_status')
         if m.get('trustiot_device_id') is not None:
             self.trustiot_device_id = m.get('trustiot_device_id')
+        return self
+
+
+class TurnUsageModelCall(TeaModel):
+    def __init__(
+        self,
+        model_call_id: str = None,
+        model: str = None,
+        status: str = None,
+        input_tokens: int = None,
+        output_tokens: int = None,
+        total_tokens: int = None,
+        reasoning_tokens: int = None,
+        cached_read_tokens: int = None,
+        cached_write_tokens: int = None,
+        model_duration_ms: int = None,
+    ):
+        # 模型调用唯一标识，用于对账
+        self.model_call_id = model_call_id
+        # 模型名
+        self.model = model
+        # 调用执行状态：COMPLETED/FAILED/CANCELLED/UNKNOWN，不决定是否计费
+        self.status = status
+        # 输入 token
+        self.input_tokens = input_tokens
+        # 输出 token
+        self.output_tokens = output_tokens
+        # token 总量
+        self.total_tokens = total_tokens
+        # 推理 token；未知不返回
+        self.reasoning_tokens = reasoning_tokens
+        # 缓存命中 token；未知不返回
+        self.cached_read_tokens = cached_read_tokens
+        # 缓存写入 token；未知不返回
+        self.cached_write_tokens = cached_write_tokens
+        # 本次模型调用耗时（毫秒）
+        self.model_duration_ms = model_duration_ms
+
+    def validate(self):
+        self.validate_required(self.model_call_id, 'model_call_id')
+        self.validate_required(self.status, 'status')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.model_call_id is not None:
+            result['model_call_id'] = self.model_call_id
+        if self.model is not None:
+            result['model'] = self.model
+        if self.status is not None:
+            result['status'] = self.status
+        if self.input_tokens is not None:
+            result['input_tokens'] = self.input_tokens
+        if self.output_tokens is not None:
+            result['output_tokens'] = self.output_tokens
+        if self.total_tokens is not None:
+            result['total_tokens'] = self.total_tokens
+        if self.reasoning_tokens is not None:
+            result['reasoning_tokens'] = self.reasoning_tokens
+        if self.cached_read_tokens is not None:
+            result['cached_read_tokens'] = self.cached_read_tokens
+        if self.cached_write_tokens is not None:
+            result['cached_write_tokens'] = self.cached_write_tokens
+        if self.model_duration_ms is not None:
+            result['model_duration_ms'] = self.model_duration_ms
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('model_call_id') is not None:
+            self.model_call_id = m.get('model_call_id')
+        if m.get('model') is not None:
+            self.model = m.get('model')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('input_tokens') is not None:
+            self.input_tokens = m.get('input_tokens')
+        if m.get('output_tokens') is not None:
+            self.output_tokens = m.get('output_tokens')
+        if m.get('total_tokens') is not None:
+            self.total_tokens = m.get('total_tokens')
+        if m.get('reasoning_tokens') is not None:
+            self.reasoning_tokens = m.get('reasoning_tokens')
+        if m.get('cached_read_tokens') is not None:
+            self.cached_read_tokens = m.get('cached_read_tokens')
+        if m.get('cached_write_tokens') is not None:
+            self.cached_write_tokens = m.get('cached_write_tokens')
+        if m.get('model_duration_ms') is not None:
+            self.model_duration_ms = m.get('model_duration_ms')
         return self
 
 
@@ -16157,6 +16314,52 @@ class OpenApiKbDocumentInfo(TeaModel):
         return self
 
 
+class TurnUsageBillingItem(TeaModel):
+    def __init__(
+        self,
+        billing_item_id: str = None,
+        model: str = None,
+        total_usage: TurnUsageTotal = None,
+    ):
+        # 计费项标识
+        self.billing_item_id = billing_item_id
+        # 模型名
+        self.model = model
+        # 该组汇总
+        self.total_usage = total_usage
+
+    def validate(self):
+        self.validate_required(self.billing_item_id, 'billing_item_id')
+        self.validate_required(self.total_usage, 'total_usage')
+        if self.total_usage:
+            self.total_usage.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.billing_item_id is not None:
+            result['billing_item_id'] = self.billing_item_id
+        if self.model is not None:
+            result['model'] = self.model
+        if self.total_usage is not None:
+            result['total_usage'] = self.total_usage.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('billing_item_id') is not None:
+            self.billing_item_id = m.get('billing_item_id')
+        if m.get('model') is not None:
+            self.model = m.get('model')
+        if m.get('total_usage') is not None:
+            temp_model = TurnUsageTotal()
+            self.total_usage = temp_model.from_map(m['total_usage'])
+        return self
+
+
 class XrUserTicketInfo(TeaModel):
     def __init__(
         self,
@@ -19937,6 +20140,8 @@ class ListBlockchainBotIotagentSessionRequest(TeaModel):
         user_id: str = None,
         client_id: str = None,
         instance_id: str = None,
+        start_time: int = None,
+        end_time: int = None,
         page_index: int = None,
         page_size: int = None,
     ):
@@ -19951,6 +20156,10 @@ class ListBlockchainBotIotagentSessionRequest(TeaModel):
         self.client_id = client_id
         # 实例ID；设备模式可省略；存量模式保留（I-0152）
         self.instance_id = instance_id
+        # 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+        self.start_time = start_time
+        # 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+        self.end_time = end_time
         # 当前页
         self.page_index = page_index
         # 页面大小
@@ -19978,6 +20187,10 @@ class ListBlockchainBotIotagentSessionRequest(TeaModel):
             result['client_id'] = self.client_id
         if self.instance_id is not None:
             result['instance_id'] = self.instance_id
+        if self.start_time is not None:
+            result['start_time'] = self.start_time
+        if self.end_time is not None:
+            result['end_time'] = self.end_time
         if self.page_index is not None:
             result['page_index'] = self.page_index
         if self.page_size is not None:
@@ -19998,6 +20211,10 @@ class ListBlockchainBotIotagentSessionRequest(TeaModel):
             self.client_id = m.get('client_id')
         if m.get('instance_id') is not None:
             self.instance_id = m.get('instance_id')
+        if m.get('start_time') is not None:
+            self.start_time = m.get('start_time')
+        if m.get('end_time') is not None:
+            self.end_time = m.get('end_time')
         if m.get('page_index') is not None:
             self.page_index = m.get('page_index')
         if m.get('page_size') is not None:
@@ -24795,6 +25012,187 @@ class ListBlockchainBotIotagentTaskResponse(TeaModel):
             for k in m.get('items'):
                 temp_model = OpenApiTaskItem()
                 self.items.append(temp_model.from_map(k))
+        return self
+
+
+class UsageBlockchainBotIotagentSessionTurnRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        agent_id: str = None,
+        session_id: str = None,
+        turn_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 智能体ID；可省略，由 Session 继承；显式传入须与 Session 一致否则拒绝
+        self.agent_id = agent_id
+        # 会话ID
+        self.session_id = session_id
+        # 轮次ID（Chat 收流帧顶层 turnId）
+        self.turn_id = turn_id
+
+    def validate(self):
+        self.validate_required(self.session_id, 'session_id')
+        self.validate_required(self.turn_id, 'turn_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.agent_id is not None:
+            result['agent_id'] = self.agent_id
+        if self.session_id is not None:
+            result['session_id'] = self.session_id
+        if self.turn_id is not None:
+            result['turn_id'] = self.turn_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('agent_id') is not None:
+            self.agent_id = m.get('agent_id')
+        if m.get('session_id') is not None:
+            self.session_id = m.get('session_id')
+        if m.get('turn_id') is not None:
+            self.turn_id = m.get('turn_id')
+        return self
+
+
+class UsageBlockchainBotIotagentSessionTurnResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        session_id: str = None,
+        turn_id: str = None,
+        settlement_status: str = None,
+        usage_id: str = None,
+        complete: bool = None,
+        turn_duration_ms: int = None,
+        total_usage: TurnUsageTotal = None,
+        model_calls: List[TurnUsageModelCall] = None,
+        usage_by_billing_item: List[TurnUsageBillingItem] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 会话ID
+        self.session_id = session_id
+        # 轮次ID
+        self.turn_id = turn_id
+        # 结算状态：PENDING（运行中/等待输入/待核实，退避补查）或 FINAL
+        self.settlement_status = settlement_status
+        # 结算凭证号，仅 FINAL 有值；与 Chat 收流帧一致，按此幂等落账
+        self.usage_id = usage_id
+        # 结算计量是否完整（不表示业务成功），仅 FINAL 有值
+        self.complete = complete
+        # Turn 开始至业务终态的墙钟耗时（毫秒），仅 FINAL 有值
+        self.turn_duration_ms = turn_duration_ms
+        # 整轮汇总，仅 FINAL 有值
+        self.total_usage = total_usage
+        # 逐次模型调用明细，仅 FINAL 有值
+        self.model_calls = model_calls
+        # 按计费口径分组小计，仅存在不同计费口径时返回
+        self.usage_by_billing_item = usage_by_billing_item
+
+    def validate(self):
+        if self.total_usage:
+            self.total_usage.validate()
+        if self.model_calls:
+            for k in self.model_calls:
+                if k:
+                    k.validate()
+        if self.usage_by_billing_item:
+            for k in self.usage_by_billing_item:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.session_id is not None:
+            result['session_id'] = self.session_id
+        if self.turn_id is not None:
+            result['turn_id'] = self.turn_id
+        if self.settlement_status is not None:
+            result['settlement_status'] = self.settlement_status
+        if self.usage_id is not None:
+            result['usage_id'] = self.usage_id
+        if self.complete is not None:
+            result['complete'] = self.complete
+        if self.turn_duration_ms is not None:
+            result['turn_duration_ms'] = self.turn_duration_ms
+        if self.total_usage is not None:
+            result['total_usage'] = self.total_usage.to_map()
+        result['model_calls'] = []
+        if self.model_calls is not None:
+            for k in self.model_calls:
+                result['model_calls'].append(k.to_map() if k else None)
+        result['usage_by_billing_item'] = []
+        if self.usage_by_billing_item is not None:
+            for k in self.usage_by_billing_item:
+                result['usage_by_billing_item'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('session_id') is not None:
+            self.session_id = m.get('session_id')
+        if m.get('turn_id') is not None:
+            self.turn_id = m.get('turn_id')
+        if m.get('settlement_status') is not None:
+            self.settlement_status = m.get('settlement_status')
+        if m.get('usage_id') is not None:
+            self.usage_id = m.get('usage_id')
+        if m.get('complete') is not None:
+            self.complete = m.get('complete')
+        if m.get('turn_duration_ms') is not None:
+            self.turn_duration_ms = m.get('turn_duration_ms')
+        if m.get('total_usage') is not None:
+            temp_model = TurnUsageTotal()
+            self.total_usage = temp_model.from_map(m['total_usage'])
+        self.model_calls = []
+        if m.get('model_calls') is not None:
+            for k in m.get('model_calls'):
+                temp_model = TurnUsageModelCall()
+                self.model_calls.append(temp_model.from_map(k))
+        self.usage_by_billing_item = []
+        if m.get('usage_by_billing_item') is not None:
+            for k in m.get('usage_by_billing_item'):
+                temp_model = TurnUsageBillingItem()
+                self.usage_by_billing_item.append(temp_model.from_map(k))
         return self
 
 
