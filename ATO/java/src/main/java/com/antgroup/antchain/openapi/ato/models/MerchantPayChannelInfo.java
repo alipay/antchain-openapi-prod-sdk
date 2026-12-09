@@ -81,6 +81,14 @@ public class MerchantPayChannelInfo extends TeaModel {
     @NameInMap("pay_expand_id")
     public String payExpandId;
 
+    // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+    /**
+     * <strong>example:</strong>
+     * <p>PROTOCOL_PAY</p>
+     */
+    @NameInMap("product_service")
+    public String productService;
+
     public static MerchantPayChannelInfo build(java.util.Map<String, ?> map) throws Exception {
         MerchantPayChannelInfo self = new MerchantPayChannelInfo();
         return TeaModel.build(map, self);
@@ -156,6 +164,14 @@ public class MerchantPayChannelInfo extends TeaModel {
     }
     public String getPayExpandId() {
         return this.payExpandId;
+    }
+
+    public MerchantPayChannelInfo setProductService(String productService) {
+        this.productService = productService;
+        return this;
+    }
+    public String getProductService() {
+        return this.productService;
     }
 
 }
