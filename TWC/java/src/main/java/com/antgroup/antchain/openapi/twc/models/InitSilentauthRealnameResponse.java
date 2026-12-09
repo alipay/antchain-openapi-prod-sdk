@@ -24,6 +24,14 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     @NameInMap("original_url")
     public String originalUrl;
 
+    // 机构账号
+    @NameInMap("organization_id")
+    public String organizationId;
+
+    // 经办人账号
+    @NameInMap("user_id")
+    public String userId;
+
     public static InitSilentauthRealnameResponse build(java.util.Map<String, ?> map) throws Exception {
         InitSilentauthRealnameResponse self = new InitSilentauthRealnameResponse();
         return TeaModel.build(map, self);
@@ -67,6 +75,22 @@ public class InitSilentauthRealnameResponse extends TeaModel {
     }
     public String getOriginalUrl() {
         return this.originalUrl;
+    }
+
+    public InitSilentauthRealnameResponse setOrganizationId(String organizationId) {
+        this.organizationId = organizationId;
+        return this;
+    }
+    public String getOrganizationId() {
+        return this.organizationId;
+    }
+
+    public InitSilentauthRealnameResponse setUserId(String userId) {
+        this.userId = userId;
+        return this;
+    }
+    public String getUserId() {
+        return this.userId;
     }
 
 }

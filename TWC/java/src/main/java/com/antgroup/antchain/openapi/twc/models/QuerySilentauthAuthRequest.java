@@ -16,14 +16,6 @@ public class QuerySilentauthAuthRequest extends TeaModel {
     @Validation(required = true)
     public String authId;
 
-    // 来源租户ID，ATO 路径必填
-    @NameInMap("src_tenant_id")
-    public String srcTenantId;
-
-    // 来源商户统一社会信用代码，ATO 路径必填
-    @NameInMap("src_merchant_id")
-    public String srcMerchantId;
-
     public static QuerySilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         QuerySilentauthAuthRequest self = new QuerySilentauthAuthRequest();
         return TeaModel.build(map, self);
@@ -51,22 +43,6 @@ public class QuerySilentauthAuthRequest extends TeaModel {
     }
     public String getAuthId() {
         return this.authId;
-    }
-
-    public QuerySilentauthAuthRequest setSrcTenantId(String srcTenantId) {
-        this.srcTenantId = srcTenantId;
-        return this;
-    }
-    public String getSrcTenantId() {
-        return this.srcTenantId;
-    }
-
-    public QuerySilentauthAuthRequest setSrcMerchantId(String srcMerchantId) {
-        this.srcMerchantId = srcMerchantId;
-        return this;
-    }
-    public String getSrcMerchantId() {
-        return this.srcMerchantId;
     }
 
 }

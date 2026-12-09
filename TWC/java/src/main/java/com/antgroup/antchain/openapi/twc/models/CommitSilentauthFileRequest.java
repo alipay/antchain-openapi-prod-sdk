@@ -16,26 +16,10 @@ public class CommitSilentauthFileRequest extends TeaModel {
     @Validation(required = true)
     public String authId;
 
-    // 授权书文件ID
-    /**
-     * <p>待上传文件</p>
-     */
-    @NameInMap("fileObject")
-    public java.io.InputStream fileObject;
-
-    /**
-     * <p>待上传文件名</p>
-     */
-    @NameInMap("fileObjectName")
-    public String fileObjectName;
-
-    @NameInMap("file_id")
+    // 授权相关文件
+    @NameInMap("file_list")
     @Validation(required = true)
-    public String fileId;
-
-    // 电子认证服务协议文件ID，拆分模式必填
-    @NameInMap("ca_agreement_file_id")
-    public String caAgreementFileId;
+    public java.util.List<SilentAuthFile> fileList;
 
     public static CommitSilentauthFileRequest build(java.util.Map<String, ?> map) throws Exception {
         CommitSilentauthFileRequest self = new CommitSilentauthFileRequest();
@@ -66,36 +50,12 @@ public class CommitSilentauthFileRequest extends TeaModel {
         return this.authId;
     }
 
-    public CommitSilentauthFileRequest setFileObject(java.io.InputStream fileObject) {
-        this.fileObject = fileObject;
+    public CommitSilentauthFileRequest setFileList(java.util.List<SilentAuthFile> fileList) {
+        this.fileList = fileList;
         return this;
     }
-    public java.io.InputStream getFileObject() {
-        return this.fileObject;
-    }
-
-    public CommitSilentauthFileRequest setFileObjectName(String fileObjectName) {
-        this.fileObjectName = fileObjectName;
-        return this;
-    }
-    public String getFileObjectName() {
-        return this.fileObjectName;
-    }
-
-    public CommitSilentauthFileRequest setFileId(String fileId) {
-        this.fileId = fileId;
-        return this;
-    }
-    public String getFileId() {
-        return this.fileId;
-    }
-
-    public CommitSilentauthFileRequest setCaAgreementFileId(String caAgreementFileId) {
-        this.caAgreementFileId = caAgreementFileId;
-        return this;
-    }
-    public String getCaAgreementFileId() {
-        return this.caAgreementFileId;
+    public java.util.List<SilentAuthFile> getFileList() {
+        return this.fileList;
     }
 
 }
