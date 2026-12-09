@@ -15962,12 +15962,12 @@ type SessionInfo struct {
 	// 会话名称
 	// example:
 	//
-	// 碳矩阵智能体
+	// undefined
 	SessionName *string `json:"session_name,omitempty" xml:"session_name,omitempty" require:"true"`
 	// 会话id
 	// example:
 	//
-	// 会话id
+	// undefined
 	SessionId *string `json:"session_id,omitempty" xml:"session_id,omitempty" require:"true"`
 }
 
@@ -20757,6 +20757,10 @@ type ListBlockchainBotIotagentSessionRequest struct {
 	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
 	// 实例ID；设备模式可省略；存量模式保留（I-0152）
 	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty"`
+	// 会话更新时间筛选区间起点（毫秒时间戳，闭区间）；上游按日期加载时传当天 00:00:00.000；与 end_time 可只传其一，不传则该侧不限
+	StartTime *int64 `json:"start_time,omitempty" xml:"start_time,omitempty"`
+	// 会话更新时间筛选区间终点（毫秒时间戳，闭区间）；上游按日期加载时传当天 23:59:59.999；与 start_time 可只传其一，不传则该侧不限
+	EndTime *int64 `json:"end_time,omitempty" xml:"end_time,omitempty"`
 	// 当前页
 	PageIndex *int64 `json:"page_index,omitempty" xml:"page_index,omitempty" require:"true"`
 	// 页面大小
@@ -20798,6 +20802,16 @@ func (s *ListBlockchainBotIotagentSessionRequest) SetClientId(v string) *ListBlo
 
 func (s *ListBlockchainBotIotagentSessionRequest) SetInstanceId(v string) *ListBlockchainBotIotagentSessionRequest {
 	s.InstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentSessionRequest) SetStartTime(v int64) *ListBlockchainBotIotagentSessionRequest {
+	s.StartTime = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentSessionRequest) SetEndTime(v int64) *ListBlockchainBotIotagentSessionRequest {
+	s.EndTime = &v
 	return s
 }
 
@@ -29630,7 +29644,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.5.6"),
+				"sdk_version":      tea.String("1.5.7"),
 				"_prod_code":       tea.String("IOTAGENT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
