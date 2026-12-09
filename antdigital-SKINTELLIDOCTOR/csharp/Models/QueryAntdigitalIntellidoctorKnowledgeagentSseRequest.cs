@@ -38,6 +38,26 @@ namespace AntChain.SDK.SKINTELLIDOCTOR.Models
         [Validation(Required=true)]
         public string Query { get; set; }
 
+        // 客户侧租户Code
+        [NameInMap("custom_code")]
+        [Validation(Required=false)]
+        public string CustomCode { get; set; }
+
+        // 设备ID
+        [NameInMap("device_id")]
+        [Validation(Required=false)]
+        public string DeviceId { get; set; }
+
+        // 文件ID集合
+        [NameInMap("file_ids")]
+        [Validation(Required=false)]
+        public string FileIds { get; set; }
+
+        // 文件类型
+        [NameInMap("file_type")]
+        [Validation(Required=false)]
+        public string FileType { get; set; }
+
     }
 
 }
