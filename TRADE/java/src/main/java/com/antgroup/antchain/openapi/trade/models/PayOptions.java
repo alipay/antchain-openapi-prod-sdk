@@ -20,14 +20,6 @@ public class PayOptions extends TeaModel {
     @NameInMap("payment_method")
     public String paymentMethod;
 
-    // 是否自动续费
-    /**
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
-    @NameInMap("auto_renew")
-    public Boolean autoRenew;
-
     public static PayOptions build(java.util.Map<String, ?> map) throws Exception {
         PayOptions self = new PayOptions();
         return TeaModel.build(map, self);
@@ -47,14 +39,6 @@ public class PayOptions extends TeaModel {
     }
     public String getPaymentMethod() {
         return this.paymentMethod;
-    }
-
-    public PayOptions setAutoRenew(Boolean autoRenew) {
-        this.autoRenew = autoRenew;
-        return this;
-    }
-    public Boolean getAutoRenew() {
-        return this.autoRenew;
     }
 
 }
