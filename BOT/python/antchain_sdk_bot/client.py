@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.22.29',
+                    'sdk_version': '1.23.1',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.22.29',
+                    'sdk_version': '1.23.1',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -24609,6 +24609,118 @@ class Client:
         return TeaCore.from_map(
             bot_models.ResultDatalinkExportResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.datalink.export.result', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def reset_aidevice_batch(
+        self,
+        request: bot_models.ResetAideviceBatchRequest,
+    ) -> bot_models.ResetAideviceBatchResponse:
+        """
+        Description: AI设备批次重置
+        Summary: AI设备批次重置
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.reset_aidevice_batch_ex(request, headers, runtime)
+
+    async def reset_aidevice_batch_async(
+        self,
+        request: bot_models.ResetAideviceBatchRequest,
+    ) -> bot_models.ResetAideviceBatchResponse:
+        """
+        Description: AI设备批次重置
+        Summary: AI设备批次重置
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.reset_aidevice_batch_ex_async(request, headers, runtime)
+
+    def reset_aidevice_batch_ex(
+        self,
+        request: bot_models.ResetAideviceBatchRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ResetAideviceBatchResponse:
+        """
+        Description: AI设备批次重置
+        Summary: AI设备批次重置
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ResetAideviceBatchResponse(),
+            self.do_request('1.0', 'blockchain.bot.aidevice.batch.reset', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def reset_aidevice_batch_ex_async(
+        self,
+        request: bot_models.ResetAideviceBatchRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ResetAideviceBatchResponse:
+        """
+        Description: AI设备批次重置
+        Summary: AI设备批次重置
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ResetAideviceBatchResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.aidevice.batch.reset', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_aidevice_batchreset(
+        self,
+        request: bot_models.QueryAideviceBatchresetRequest,
+    ) -> bot_models.QueryAideviceBatchresetResponse:
+        """
+        Description: AI设备批次重置状态查询
+        Summary: AI设备批次重置状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_aidevice_batchreset_ex(request, headers, runtime)
+
+    async def query_aidevice_batchreset_async(
+        self,
+        request: bot_models.QueryAideviceBatchresetRequest,
+    ) -> bot_models.QueryAideviceBatchresetResponse:
+        """
+        Description: AI设备批次重置状态查询
+        Summary: AI设备批次重置状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_aidevice_batchreset_ex_async(request, headers, runtime)
+
+    def query_aidevice_batchreset_ex(
+        self,
+        request: bot_models.QueryAideviceBatchresetRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.QueryAideviceBatchresetResponse:
+        """
+        Description: AI设备批次重置状态查询
+        Summary: AI设备批次重置状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.QueryAideviceBatchresetResponse(),
+            self.do_request('1.0', 'blockchain.bot.aidevice.batchreset.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_aidevice_batchreset_ex_async(
+        self,
+        request: bot_models.QueryAideviceBatchresetRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.QueryAideviceBatchresetResponse:
+        """
+        Description: AI设备批次重置状态查询
+        Summary: AI设备批次重置状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.QueryAideviceBatchresetResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.aidevice.batchreset.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def exec_thingsdid_oneapi(
