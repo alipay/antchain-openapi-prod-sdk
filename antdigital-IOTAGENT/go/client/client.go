@@ -3571,6 +3571,58 @@ func (s *XrUserTicketResultInfo) SetXrTicketCode(v string) *XrUserTicketResultIn
 	return s
 }
 
+// 设备重置结果
+type AiDeviceResetResult struct {
+	// 重置id
+	// example:
+	//
+	// 11223344556778899
+	ResetId *string `json:"reset_id,omitempty" xml:"reset_id,omitempty" require:"true"`
+	// 终态/受理状态：CLOUD_CLEARED / PENDING_PUSH / FAILED
+	// example:
+	//
+	// CLOUD_CLEARED
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 设备id
+	// example:
+	//
+	// 11223344556778899
+	DeviceId *string `json:"device_id,omitempty" xml:"device_id,omitempty" require:"true"`
+	// 处理信息描述
+	// example:
+	//
+	// 处理信息描述
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+}
+
+func (s AiDeviceResetResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AiDeviceResetResult) GoString() string {
+	return s.String()
+}
+
+func (s *AiDeviceResetResult) SetResetId(v string) *AiDeviceResetResult {
+	s.ResetId = &v
+	return s
+}
+
+func (s *AiDeviceResetResult) SetStatus(v string) *AiDeviceResetResult {
+	s.Status = &v
+	return s
+}
+
+func (s *AiDeviceResetResult) SetDeviceId(v string) *AiDeviceResetResult {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *AiDeviceResetResult) SetMessage(v string) *AiDeviceResetResult {
+	s.Message = &v
+	return s
+}
+
 // PurchaseOrderInfoDetail
 type PurchaseOrderInfoDetail struct {
 	// 租赁订单号
@@ -8154,6 +8206,38 @@ func (s *IotbasicReleaseDeviceInfo) SetReleaseTime(v string) *IotbasicReleaseDev
 
 func (s *IotbasicReleaseDeviceInfo) SetUpgradeTime(v string) *IotbasicReleaseDeviceInfo {
 	s.UpgradeTime = &v
+	return s
+}
+
+// 设备批次重置状态查询
+type AiDeviceBatchResetStatusQuery struct {
+	// 设备Id
+	// example:
+	//
+	// 11223344556778899
+	DeviceId *string `json:"device_id,omitempty" xml:"device_id,omitempty" require:"true"`
+	// 重置id
+	// example:
+	//
+	// 重置id
+	ResetId *string `json:"reset_id,omitempty" xml:"reset_id,omitempty" require:"true"`
+}
+
+func (s AiDeviceBatchResetStatusQuery) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AiDeviceBatchResetStatusQuery) GoString() string {
+	return s.String()
+}
+
+func (s *AiDeviceBatchResetStatusQuery) SetDeviceId(v string) *AiDeviceBatchResetStatusQuery {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *AiDeviceBatchResetStatusQuery) SetResetId(v string) *AiDeviceBatchResetStatusQuery {
+	s.ResetId = &v
 	return s
 }
 
@@ -29644,7 +29728,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.5.7"),
+				"sdk_version":      tea.String("1.5.8"),
 				"_prod_code":       tea.String("IOTAGENT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
