@@ -3571,6 +3571,58 @@ func (s *XrUserTicketResultInfo) SetXrTicketCode(v string) *XrUserTicketResultIn
 	return s
 }
 
+// 设备重置结果
+type AiDeviceResetResult struct {
+	// 重置id
+	// example:
+	//
+	// 11223344556778899
+	ResetId *string `json:"reset_id,omitempty" xml:"reset_id,omitempty" require:"true"`
+	// 终态/受理状态：CLOUD_CLEARED / PENDING_PUSH / FAILED
+	// example:
+	//
+	// CLOUD_CLEARED
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 设备id
+	// example:
+	//
+	// 11223344556778899
+	DeviceId *string `json:"device_id,omitempty" xml:"device_id,omitempty" require:"true"`
+	// 处理信息描述
+	// example:
+	//
+	// 处理信息描述
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+}
+
+func (s AiDeviceResetResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AiDeviceResetResult) GoString() string {
+	return s.String()
+}
+
+func (s *AiDeviceResetResult) SetResetId(v string) *AiDeviceResetResult {
+	s.ResetId = &v
+	return s
+}
+
+func (s *AiDeviceResetResult) SetStatus(v string) *AiDeviceResetResult {
+	s.Status = &v
+	return s
+}
+
+func (s *AiDeviceResetResult) SetDeviceId(v string) *AiDeviceResetResult {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *AiDeviceResetResult) SetMessage(v string) *AiDeviceResetResult {
+	s.Message = &v
+	return s
+}
+
 // PurchaseOrderInfoDetail
 type PurchaseOrderInfoDetail struct {
 	// 租赁订单号
@@ -8154,6 +8206,38 @@ func (s *IotbasicReleaseDeviceInfo) SetReleaseTime(v string) *IotbasicReleaseDev
 
 func (s *IotbasicReleaseDeviceInfo) SetUpgradeTime(v string) *IotbasicReleaseDeviceInfo {
 	s.UpgradeTime = &v
+	return s
+}
+
+// 设备批次重置状态查询
+type AiDeviceBatchResetStatusQuery struct {
+	// 设备Id
+	// example:
+	//
+	// 11223344556778899
+	DeviceId *string `json:"device_id,omitempty" xml:"device_id,omitempty" require:"true"`
+	// 重置id
+	// example:
+	//
+	// 重置id
+	ResetId *string `json:"reset_id,omitempty" xml:"reset_id,omitempty" require:"true"`
+}
+
+func (s AiDeviceBatchResetStatusQuery) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AiDeviceBatchResetStatusQuery) GoString() string {
+	return s.String()
+}
+
+func (s *AiDeviceBatchResetStatusQuery) SetDeviceId(v string) *AiDeviceBatchResetStatusQuery {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *AiDeviceBatchResetStatusQuery) SetResetId(v string) *AiDeviceBatchResetStatusQuery {
+	s.ResetId = &v
 	return s
 }
 
@@ -63319,6 +63403,167 @@ func (s *ResultDatalinkExportResponse) SetErrorMessage(v string) *ResultDatalink
 	return s
 }
 
+type ResetAideviceBatchRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 需要重置的设备Id集合
+	DeviceIds []*string `json:"device_ids,omitempty" xml:"device_ids,omitempty" require:"true" type:"Repeated"`
+	// 重置类型：CLOUD_ONLY / CLOUD_AND_HARDWARE
+	ResetType *string `json:"reset_type,omitempty" xml:"reset_type,omitempty" require:"true"`
+}
+
+func (s ResetAideviceBatchRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ResetAideviceBatchRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ResetAideviceBatchRequest) SetAuthToken(v string) *ResetAideviceBatchRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ResetAideviceBatchRequest) SetProductInstanceId(v string) *ResetAideviceBatchRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ResetAideviceBatchRequest) SetDeviceIds(v []*string) *ResetAideviceBatchRequest {
+	s.DeviceIds = v
+	return s
+}
+
+func (s *ResetAideviceBatchRequest) SetResetType(v string) *ResetAideviceBatchRequest {
+	s.ResetType = &v
+	return s
+}
+
+type ResetAideviceBatchResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 设备重置结果
+	DeviceBatchResetResult []*AiDeviceResetResult `json:"device_batch_reset_result,omitempty" xml:"device_batch_reset_result,omitempty" type:"Repeated"`
+	// 成功的设备id
+	SuccessDeviceList []*string `json:"success_device_list,omitempty" xml:"success_device_list,omitempty" type:"Repeated"`
+	// 失败的设备集合
+	FailDeviceList []*string `json:"fail_device_list,omitempty" xml:"fail_device_list,omitempty" type:"Repeated"`
+}
+
+func (s ResetAideviceBatchResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ResetAideviceBatchResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ResetAideviceBatchResponse) SetReqMsgId(v string) *ResetAideviceBatchResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ResetAideviceBatchResponse) SetResultCode(v string) *ResetAideviceBatchResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ResetAideviceBatchResponse) SetResultMsg(v string) *ResetAideviceBatchResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ResetAideviceBatchResponse) SetDeviceBatchResetResult(v []*AiDeviceResetResult) *ResetAideviceBatchResponse {
+	s.DeviceBatchResetResult = v
+	return s
+}
+
+func (s *ResetAideviceBatchResponse) SetSuccessDeviceList(v []*string) *ResetAideviceBatchResponse {
+	s.SuccessDeviceList = v
+	return s
+}
+
+func (s *ResetAideviceBatchResponse) SetFailDeviceList(v []*string) *ResetAideviceBatchResponse {
+	s.FailDeviceList = v
+	return s
+}
+
+type QueryAideviceBatchresetRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 设备id
+	DeviceIds []*string `json:"device_ids,omitempty" xml:"device_ids,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s QueryAideviceBatchresetRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAideviceBatchresetRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAideviceBatchresetRequest) SetAuthToken(v string) *QueryAideviceBatchresetRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryAideviceBatchresetRequest) SetProductInstanceId(v string) *QueryAideviceBatchresetRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryAideviceBatchresetRequest) SetDeviceIds(v []*string) *QueryAideviceBatchresetRequest {
+	s.DeviceIds = v
+	return s
+}
+
+type QueryAideviceBatchresetResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// []
+	AiDeviceBatchResetResult []*AiDeviceResetResult `json:"ai_device_batch_reset_result,omitempty" xml:"ai_device_batch_reset_result,omitempty" type:"Repeated"`
+}
+
+func (s QueryAideviceBatchresetResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAideviceBatchresetResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAideviceBatchresetResponse) SetReqMsgId(v string) *QueryAideviceBatchresetResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryAideviceBatchresetResponse) SetResultCode(v string) *QueryAideviceBatchresetResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryAideviceBatchresetResponse) SetResultMsg(v string) *QueryAideviceBatchresetResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryAideviceBatchresetResponse) SetAiDeviceBatchResetResult(v []*AiDeviceResetResult) *QueryAideviceBatchresetResponse {
+	s.AiDeviceBatchResetResult = v
+	return s
+}
+
 type ExecThingsdidOneapiRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -65097,7 +65342,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.22.29"),
+				"sdk_version":      tea.String("1.23.1"),
 				"_prod_code":       tea.String("BOT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -80820,6 +81065,78 @@ func (client *Client) ResultDatalinkExportEx(request *ResultDatalinkExportReques
 	}
 	_result = &ResultDatalinkExportResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.datalink.export.result"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: AI设备批次重置
+//
+// Summary: AI设备批次重置
+func (client *Client) ResetAideviceBatch(request *ResetAideviceBatchRequest) (_result *ResetAideviceBatchResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ResetAideviceBatchResponse{}
+	_body, _err := client.ResetAideviceBatchEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: AI设备批次重置
+//
+// Summary: AI设备批次重置
+func (client *Client) ResetAideviceBatchEx(request *ResetAideviceBatchRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ResetAideviceBatchResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ResetAideviceBatchResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.aidevice.batch.reset"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: AI设备批次重置状态查询
+//
+// Summary: AI设备批次重置状态查询
+func (client *Client) QueryAideviceBatchreset(request *QueryAideviceBatchresetRequest) (_result *QueryAideviceBatchresetResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryAideviceBatchresetResponse{}
+	_body, _err := client.QueryAideviceBatchresetEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: AI设备批次重置状态查询
+//
+// Summary: AI设备批次重置状态查询
+func (client *Client) QueryAideviceBatchresetEx(request *QueryAideviceBatchresetRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryAideviceBatchresetResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryAideviceBatchresetResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.aidevice.batchreset.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
