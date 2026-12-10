@@ -878,6 +878,10 @@ use AntChain\BOT\Models\SubmitDatalinkExportRequest;
 use AntChain\BOT\Models\SubmitDatalinkExportResponse;
 use AntChain\BOT\Models\ResultDatalinkExportRequest;
 use AntChain\BOT\Models\ResultDatalinkExportResponse;
+use AntChain\BOT\Models\ResetAideviceBatchRequest;
+use AntChain\BOT\Models\ResetAideviceBatchResponse;
+use AntChain\BOT\Models\QueryAideviceBatchresetRequest;
+use AntChain\BOT\Models\QueryAideviceBatchresetResponse;
 use AntChain\BOT\Models\ExecThingsdidOneapiRequest;
 use AntChain\BOT\Models\ExecThingsdidOneapiResponse;
 use AntChain\BOT\Models\StartEvidenceStoreRequest;
@@ -1047,7 +1051,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.22.29",
+                    "sdk_version" => "1.23.1",
                     "_prod_code" => "BOT",
                     "_prod_channel" => "undefined"
                 ];
@@ -11970,6 +11974,56 @@ class Client {
     public function resultDatalinkExportEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ResultDatalinkExportResponse::fromMap($this->doRequest("1.0", "blockchain.bot.datalink.export.result", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: AI设备批次重置
+     * Summary: AI设备批次重置
+     * @param ResetAideviceBatchRequest $request
+     * @return ResetAideviceBatchResponse
+     */
+    public function resetAideviceBatch($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->resetAideviceBatchEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: AI设备批次重置
+     * Summary: AI设备批次重置
+     * @param ResetAideviceBatchRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ResetAideviceBatchResponse
+     */
+    public function resetAideviceBatchEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ResetAideviceBatchResponse::fromMap($this->doRequest("1.0", "blockchain.bot.aidevice.batch.reset", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: AI设备批次重置状态查询
+     * Summary: AI设备批次重置状态查询
+     * @param QueryAideviceBatchresetRequest $request
+     * @return QueryAideviceBatchresetResponse
+     */
+    public function queryAideviceBatchreset($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryAideviceBatchresetEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: AI设备批次重置状态查询
+     * Summary: AI设备批次重置状态查询
+     * @param QueryAideviceBatchresetRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryAideviceBatchresetResponse
+     */
+    public function queryAideviceBatchresetEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryAideviceBatchresetResponse::fromMap($this->doRequest("1.0", "blockchain.bot.aidevice.batchreset.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
