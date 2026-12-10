@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.0.18"),
+                    new TeaPair("sdk_version", "1.0.19"),
                     new TeaPair("_prod_code", "FINMATERIAL"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -291,5 +291,26 @@ public class Client {
     public QueryAntsearchProsearchResponse queryAntsearchProsearchEx(QueryAntsearchProsearchRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antdigital.finmaterial.antsearch.prosearch.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntsearchProsearchResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: Fetch API 增强接口，适用于搜索结果补全、网页阅读、知识入库、引用核验和 Agent 工具调用。
+     * Summary: Fetch API 增强接口，适用于搜索结果补全、网页阅读、知识入库、引用核验和 Agent 工具调用。</p>
+     */
+    public QueryAntsearchEnhancefetchResponse queryAntsearchEnhancefetch(QueryAntsearchEnhancefetchRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryAntsearchEnhancefetchEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: Fetch API 增强接口，适用于搜索结果补全、网页阅读、知识入库、引用核验和 Agent 工具调用。
+     * Summary: Fetch API 增强接口，适用于搜索结果补全、网页阅读、知识入库、引用核验和 Agent 工具调用。</p>
+     */
+    public QueryAntsearchEnhancefetchResponse queryAntsearchEnhancefetchEx(QueryAntsearchEnhancefetchRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.finmaterial.antsearch.enhancefetch.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntsearchEnhancefetchResponse());
     }
 }
