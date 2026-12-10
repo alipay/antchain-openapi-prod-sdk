@@ -40,6 +40,14 @@ public class UpdateAntcloudDtcallagentRobotagentpromptRequest extends TeaModel {
     @NameInMap("opening_content")
     public String openingContent;
 
+    // 音色
+    @NameInMap("voice_code")
+    public String voiceCode;
+
+    // 语速
+    @NameInMap("speech_rate")
+    public Long speechRate;
+
     public static UpdateAntcloudDtcallagentRobotagentpromptRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateAntcloudDtcallagentRobotagentpromptRequest self = new UpdateAntcloudDtcallagentRobotagentpromptRequest();
         return TeaModel.build(map, self);
@@ -107,6 +115,22 @@ public class UpdateAntcloudDtcallagentRobotagentpromptRequest extends TeaModel {
     }
     public String getOpeningContent() {
         return this.openingContent;
+    }
+
+    public UpdateAntcloudDtcallagentRobotagentpromptRequest setVoiceCode(String voiceCode) {
+        this.voiceCode = voiceCode;
+        return this;
+    }
+    public String getVoiceCode() {
+        return this.voiceCode;
+    }
+
+    public UpdateAntcloudDtcallagentRobotagentpromptRequest setSpeechRate(Long speechRate) {
+        this.speechRate = speechRate;
+        return this;
+    }
+    public Long getSpeechRate() {
+        return this.speechRate;
     }
 
 }
