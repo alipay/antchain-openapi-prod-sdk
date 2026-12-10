@@ -3220,6 +3220,55 @@ export class XrUserTicketResultInfo extends $tea.Model {
   }
 }
 
+// 设备重置结果
+export class AiDeviceResetResult extends $tea.Model {
+  // 重置id
+  /**
+   * @example
+   * 11223344556778899
+   */
+  resetId: string;
+  // 终态/受理状态：CLOUD_CLEARED / PENDING_PUSH / FAILED
+  /**
+   * @example
+   * CLOUD_CLEARED
+   */
+  status: string;
+  // 设备id
+  /**
+   * @example
+   * 11223344556778899
+   */
+  deviceId: string;
+  // 处理信息描述
+  /**
+   * @example
+   * 处理信息描述
+   */
+  message?: string;
+  static names(): { [key: string]: string } {
+    return {
+      resetId: 'reset_id',
+      status: 'status',
+      deviceId: 'device_id',
+      message: 'message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      resetId: 'string',
+      status: 'string',
+      deviceId: 'string',
+      message: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // PurchaseOrderInfoDetail 
 export class PurchaseOrderInfoDetail extends $tea.Model {
   // 租赁订单号
@@ -7278,6 +7327,39 @@ export class IotbasicReleaseDeviceInfo extends $tea.Model {
       status: 'string',
       releaseTime: 'string',
       upgradeTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 设备批次重置状态查询
+export class AiDeviceBatchResetStatusQuery extends $tea.Model {
+  // 设备Id
+  /**
+   * @example
+   * 11223344556778899
+   */
+  deviceId: string;
+  // 重置id
+  /**
+   * @example
+   * 重置id
+   */
+  resetId: string;
+  static names(): { [key: string]: string } {
+    return {
+      deviceId: 'device_id',
+      resetId: 'reset_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      deviceId: 'string',
+      resetId: 'string',
     };
   }
 
@@ -50500,6 +50582,136 @@ export class ResultDatalinkExportResponse extends $tea.Model {
   }
 }
 
+export class ResetAideviceBatchRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 需要重置的设备Id集合
+  deviceIds: string[];
+  // 重置类型：CLOUD_ONLY / CLOUD_AND_HARDWARE
+  resetType: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      deviceIds: 'device_ids',
+      resetType: 'reset_type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      deviceIds: { 'type': 'array', 'itemType': 'string' },
+      resetType: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ResetAideviceBatchResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 设备重置结果
+  deviceBatchResetResult?: AiDeviceResetResult[];
+  // 成功的设备id
+  successDeviceList?: string[];
+  // 失败的设备集合
+  failDeviceList?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      deviceBatchResetResult: 'device_batch_reset_result',
+      successDeviceList: 'success_device_list',
+      failDeviceList: 'fail_device_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      deviceBatchResetResult: { 'type': 'array', 'itemType': AiDeviceResetResult },
+      successDeviceList: { 'type': 'array', 'itemType': 'string' },
+      failDeviceList: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAideviceBatchresetRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 设备id
+  deviceIds: string[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      deviceIds: 'device_ids',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      deviceIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAideviceBatchresetResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // []
+  aiDeviceBatchResetResult?: AiDeviceResetResult[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      aiDeviceBatchResetResult: 'ai_device_batch_reset_result',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      aiDeviceBatchResetResult: { 'type': 'array', 'itemType': AiDeviceResetResult },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ExecThingsdidOneapiRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -51886,7 +52098,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.22.29",
+          sdk_version: "1.23.1",
           _prod_code: "BOT",
           _prod_channel: "undefined",
         };
@@ -61092,6 +61304,48 @@ export default class Client {
   async resultDatalinkExportEx(request: ResultDatalinkExportRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ResultDatalinkExportResponse> {
     Util.validateModel(request);
     return $tea.cast<ResultDatalinkExportResponse>(await this.doRequest("1.0", "blockchain.bot.datalink.export.result", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ResultDatalinkExportResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: AI设备批次重置
+   * Summary: AI设备批次重置
+   */
+  async resetAideviceBatch(request: ResetAideviceBatchRequest): Promise<ResetAideviceBatchResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.resetAideviceBatchEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: AI设备批次重置
+   * Summary: AI设备批次重置
+   */
+  async resetAideviceBatchEx(request: ResetAideviceBatchRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ResetAideviceBatchResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ResetAideviceBatchResponse>(await this.doRequest("1.0", "blockchain.bot.aidevice.batch.reset", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ResetAideviceBatchResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: AI设备批次重置状态查询
+   * Summary: AI设备批次重置状态查询
+   */
+  async queryAideviceBatchreset(request: QueryAideviceBatchresetRequest): Promise<QueryAideviceBatchresetResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryAideviceBatchresetEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: AI设备批次重置状态查询
+   * Summary: AI设备批次重置状态查询
+   */
+  async queryAideviceBatchresetEx(request: QueryAideviceBatchresetRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAideviceBatchresetResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryAideviceBatchresetResponse>(await this.doRequest("1.0", "blockchain.bot.aidevice.batchreset.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAideviceBatchresetResponse({}));
   }
 
   /**
