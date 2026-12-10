@@ -158,7 +158,7 @@ namespace AntChain.SDK.BOT
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.22.29"},
+                        {"sdk_version", "1.23.1"},
                         {"_prod_code", "BOT"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.BOT
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.22.29"},
+                        {"sdk_version", "1.23.1"},
                         {"_prod_code", "BOT"},
                         {"_prod_channel", "undefined"},
                     };
@@ -20421,6 +20421,98 @@ namespace AntChain.SDK.BOT
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<ResultDatalinkExportResponse>(await DoRequestAsync("1.0", "blockchain.bot.datalink.export.result", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置
+        /// Summary: AI设备批次重置</para>
+        /// </description>
+        public ResetAideviceBatchResponse ResetAideviceBatch(ResetAideviceBatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ResetAideviceBatchEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置
+        /// Summary: AI设备批次重置</para>
+        /// </description>
+        public async Task<ResetAideviceBatchResponse> ResetAideviceBatchAsync(ResetAideviceBatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ResetAideviceBatchExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置
+        /// Summary: AI设备批次重置</para>
+        /// </description>
+        public ResetAideviceBatchResponse ResetAideviceBatchEx(ResetAideviceBatchRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ResetAideviceBatchResponse>(DoRequest("1.0", "blockchain.bot.aidevice.batch.reset", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置
+        /// Summary: AI设备批次重置</para>
+        /// </description>
+        public async Task<ResetAideviceBatchResponse> ResetAideviceBatchExAsync(ResetAideviceBatchRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ResetAideviceBatchResponse>(await DoRequestAsync("1.0", "blockchain.bot.aidevice.batch.reset", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置状态查询
+        /// Summary: AI设备批次重置状态查询</para>
+        /// </description>
+        public QueryAideviceBatchresetResponse QueryAideviceBatchreset(QueryAideviceBatchresetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryAideviceBatchresetEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置状态查询
+        /// Summary: AI设备批次重置状态查询</para>
+        /// </description>
+        public async Task<QueryAideviceBatchresetResponse> QueryAideviceBatchresetAsync(QueryAideviceBatchresetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryAideviceBatchresetExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置状态查询
+        /// Summary: AI设备批次重置状态查询</para>
+        /// </description>
+        public QueryAideviceBatchresetResponse QueryAideviceBatchresetEx(QueryAideviceBatchresetRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryAideviceBatchresetResponse>(DoRequest("1.0", "blockchain.bot.aidevice.batchreset.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: AI设备批次重置状态查询
+        /// Summary: AI设备批次重置状态查询</para>
+        /// </description>
+        public async Task<QueryAideviceBatchresetResponse> QueryAideviceBatchresetExAsync(QueryAideviceBatchresetRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryAideviceBatchresetResponse>(await DoRequestAsync("1.0", "blockchain.bot.aidevice.batchreset.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
