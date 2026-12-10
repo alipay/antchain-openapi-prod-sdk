@@ -3220,6 +3220,55 @@ export class XrUserTicketResultInfo extends $tea.Model {
   }
 }
 
+// 设备重置结果
+export class AiDeviceResetResult extends $tea.Model {
+  // 重置id
+  /**
+   * @example
+   * 11223344556778899
+   */
+  resetId: string;
+  // 终态/受理状态：CLOUD_CLEARED / PENDING_PUSH / FAILED
+  /**
+   * @example
+   * CLOUD_CLEARED
+   */
+  status: string;
+  // 设备id
+  /**
+   * @example
+   * 11223344556778899
+   */
+  deviceId: string;
+  // 处理信息描述
+  /**
+   * @example
+   * 处理信息描述
+   */
+  message?: string;
+  static names(): { [key: string]: string } {
+    return {
+      resetId: 'reset_id',
+      status: 'status',
+      deviceId: 'device_id',
+      message: 'message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      resetId: 'string',
+      status: 'string',
+      deviceId: 'string',
+      message: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // PurchaseOrderInfoDetail 
 export class PurchaseOrderInfoDetail extends $tea.Model {
   // 租赁订单号
@@ -7278,6 +7327,39 @@ export class IotbasicReleaseDeviceInfo extends $tea.Model {
       status: 'string',
       releaseTime: 'string',
       upgradeTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 设备批次重置状态查询
+export class AiDeviceBatchResetStatusQuery extends $tea.Model {
+  // 设备Id
+  /**
+   * @example
+   * 11223344556778899
+   */
+  deviceId: string;
+  // 重置id
+  /**
+   * @example
+   * 重置id
+   */
+  resetId: string;
+  static names(): { [key: string]: string } {
+    return {
+      deviceId: 'device_id',
+      resetId: 'reset_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      deviceId: 'string',
+      resetId: 'string',
     };
   }
 
@@ -24952,7 +25034,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.5.7",
+          sdk_version: "1.5.8",
           _prod_code: "IOTAGENT",
           _prod_channel: "undefined",
         };
