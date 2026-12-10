@@ -3279,6 +3279,57 @@ class XrUserTicketResultInfo(TeaModel):
         return self
 
 
+class AiDeviceResetResult(TeaModel):
+    def __init__(
+        self,
+        reset_id: str = None,
+        status: str = None,
+        device_id: str = None,
+        message: str = None,
+    ):
+        # 重置id
+        self.reset_id = reset_id
+        # 终态/受理状态：CLOUD_CLEARED / PENDING_PUSH / FAILED
+        self.status = status
+        # 设备id
+        self.device_id = device_id
+        # 处理信息描述
+        self.message = message
+
+    def validate(self):
+        self.validate_required(self.reset_id, 'reset_id')
+        self.validate_required(self.status, 'status')
+        self.validate_required(self.device_id, 'device_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.reset_id is not None:
+            result['reset_id'] = self.reset_id
+        if self.status is not None:
+            result['status'] = self.status
+        if self.device_id is not None:
+            result['device_id'] = self.device_id
+        if self.message is not None:
+            result['message'] = self.message
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('reset_id') is not None:
+            self.reset_id = m.get('reset_id')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('device_id') is not None:
+            self.device_id = m.get('device_id')
+        if m.get('message') is not None:
+            self.message = m.get('message')
+        return self
+
+
 class PurchaseOrderInfoDetail(TeaModel):
     def __init__(
         self,
@@ -7515,6 +7566,42 @@ class IotbasicReleaseDeviceInfo(TeaModel):
             self.release_time = m.get('release_time')
         if m.get('upgrade_time') is not None:
             self.upgrade_time = m.get('upgrade_time')
+        return self
+
+
+class AiDeviceBatchResetStatusQuery(TeaModel):
+    def __init__(
+        self,
+        device_id: str = None,
+        reset_id: str = None,
+    ):
+        # 设备Id
+        self.device_id = device_id
+        # 重置id
+        self.reset_id = reset_id
+
+    def validate(self):
+        self.validate_required(self.device_id, 'device_id')
+        self.validate_required(self.reset_id, 'reset_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.device_id is not None:
+            result['device_id'] = self.device_id
+        if self.reset_id is not None:
+            result['reset_id'] = self.reset_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('device_id') is not None:
+            self.device_id = m.get('device_id')
+        if m.get('reset_id') is not None:
+            self.reset_id = m.get('reset_id')
         return self
 
 
