@@ -27,7 +27,7 @@ public class ExecAntcloudMarketingagentCreativeChatRequest extends TeaModel {
 
     // 输入元素
     @NameInMap("input_elements")
-    public java.util.List<AssistantExtra> inputElements;
+    public java.util.List<CreativeAssetRef> inputElements;
 
     // 使用场景
     @NameInMap("scene")
@@ -94,11 +94,11 @@ public class ExecAntcloudMarketingagentCreativeChatRequest extends TeaModel {
         return this.referenceStyle;
     }
 
-    public ExecAntcloudMarketingagentCreativeChatRequest setInputElements(java.util.List<AssistantExtra> inputElements) {
+    public ExecAntcloudMarketingagentCreativeChatRequest setInputElements(java.util.List<CreativeAssetRef> inputElements) {
         this.inputElements = inputElements;
         return this;
     }
-    public java.util.List<AssistantExtra> getInputElements() {
+    public java.util.List<CreativeAssetRef> getInputElements() {
         return this.inputElements;
     }
 

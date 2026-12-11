@@ -37,6 +37,15 @@ public class CreativeAssetRef extends TeaModel {
     @NameInMap("usage_hint")
     public String usageHint;
 
+    // 实体id
+    /**
+     * <strong>example:</strong>
+     * <p>e_xxx</p>
+     */
+    @NameInMap("entity_id")
+    @Validation(required = true)
+    public String entityId;
+
     public static CreativeAssetRef build(java.util.Map<String, ?> map) throws Exception {
         CreativeAssetRef self = new CreativeAssetRef();
         return TeaModel.build(map, self);
@@ -72,6 +81,14 @@ public class CreativeAssetRef extends TeaModel {
     }
     public String getUsageHint() {
         return this.usageHint;
+    }
+
+    public CreativeAssetRef setEntityId(String entityId) {
+        this.entityId = entityId;
+        return this;
+    }
+    public String getEntityId() {
+        return this.entityId;
     }
 
 }
