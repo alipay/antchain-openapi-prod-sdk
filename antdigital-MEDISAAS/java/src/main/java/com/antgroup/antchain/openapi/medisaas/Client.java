@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.2.4"),
+                    new TeaPair("sdk_version", "1.2.5"),
                     new TeaPair("_prod_code", "MEDISAAS"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -313,6 +313,27 @@ public class Client {
     public QueryAntdigitalIntellidoctorKnowledgeOcrResponse queryAntdigitalIntellidoctorKnowledgeOcrEx(QueryAntdigitalIntellidoctorKnowledgeOcrRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antdigital.intellidoctor.knowledge.ocr.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntdigitalIntellidoctorKnowledgeOcrResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 获取ticket鉴权校验
+     * Summary: 获取ticket鉴权校验</p>
+     */
+    public QueryAntdigitalIntellidoctorHealthTicketResponse queryAntdigitalIntellidoctorHealthTicket(QueryAntdigitalIntellidoctorHealthTicketRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryAntdigitalIntellidoctorHealthTicketEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 获取ticket鉴权校验
+     * Summary: 获取ticket鉴权校验</p>
+     */
+    public QueryAntdigitalIntellidoctorHealthTicketResponse queryAntdigitalIntellidoctorHealthTicketEx(QueryAntdigitalIntellidoctorHealthTicketRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.intellidoctor.health.ticket.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntdigitalIntellidoctorHealthTicketResponse());
     }
 
     /**
