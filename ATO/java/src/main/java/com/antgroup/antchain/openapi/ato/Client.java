@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.20.60"),
+                    new TeaPair("sdk_version", "1.20.61"),
                     new TeaPair("_prod_code", "ATO"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -1126,8 +1126,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: e签宝静默授权状态查询（authId维度）
-     * Summary: e签宝静默授权状态查询（authId维度）</p>
+     * <p>Description: e签宝静默授权状态查询（authId维度）----已废弃
+     * Summary: e签宝静默授权状态查询（authId维度）----已废弃</p>
      */
     public QuerySilentauthAuthResponse querySilentauthAuth(QuerySilentauthAuthRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -1137,8 +1137,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: e签宝静默授权状态查询（authId维度）
-     * Summary: e签宝静默授权状态查询（authId维度）</p>
+     * <p>Description: e签宝静默授权状态查询（authId维度）----已废弃
+     * Summary: e签宝静默授权状态查询（authId维度）----已废弃</p>
      */
     public QuerySilentauthAuthResponse querySilentauthAuthEx(QuerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -1378,6 +1378,49 @@ public class Client {
     public ReuseInnerMerchantexpandResponse reuseInnerMerchantexpandEx(ReuseInnerMerchantexpandRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.inner.merchantexpand.reuse", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ReuseInnerMerchantexpandResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 线下授权书提交
+     * Summary: 线下授权书提交</p>
+     */
+    public SubmitSilentauthFileResponse submitSilentauthFile(SubmitSilentauthFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.submitSilentauthFileEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 线下授权书提交
+     * Summary: 线下授权书提交</p>
+     */
+    public SubmitSilentauthFileResponse submitSilentauthFileEx(SubmitSilentauthFileRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        if (!com.aliyun.teautil.Common.isUnset(request.fileObject)) {
+            CreateAntcloudGatewayxFileUploadRequest uploadReq = CreateAntcloudGatewayxFileUploadRequest.build(TeaConverter.buildMap(
+                new TeaPair("authToken", request.authToken),
+                new TeaPair("apiCode", "antchain.ato.silentauth.file.submit"),
+                new TeaPair("fileName", request.fileObjectName)
+            ));
+            CreateAntcloudGatewayxFileUploadResponse uploadResp = this.createAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+            if (!com.antgroup.antchain.openapi.antchain.util.AntchainUtils.isSuccess(uploadResp.resultCode, "ok")) {
+                SubmitSilentauthFileResponse submitSilentauthFileResponse = SubmitSilentauthFileResponse.build(TeaConverter.buildMap(
+                    new TeaPair("reqMsgId", uploadResp.reqMsgId),
+                    new TeaPair("resultCode", uploadResp.resultCode),
+                    new TeaPair("resultMsg", uploadResp.resultMsg)
+                ));
+                return submitSilentauthFileResponse;
+            }
+
+            java.util.Map<String, String> uploadHeaders = com.antgroup.antchain.openapi.antchain.util.AntchainUtils.parseUploadHeaders(uploadResp.uploadHeaders);
+            com.antgroup.antchain.openapi.antchain.util.AntchainUtils.putObject(request.fileObject, uploadHeaders, uploadResp.uploadUrl);
+            request.fileId = uploadResp.fileId;
+            request.fileObject = null;
+        }
+
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.silentauth.file.submit", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SubmitSilentauthFileResponse());
     }
 
     /**
