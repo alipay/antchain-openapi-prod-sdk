@@ -13,7 +13,6 @@ public class QuerySilentauthAuthRequest extends TeaModel {
 
     // 授权流程ID（auth.create 的返回值）
     @NameInMap("auth_id")
-    @Validation(required = true)
     public String authId;
 
     // 企业统一社会信用代码
