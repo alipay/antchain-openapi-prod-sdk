@@ -86,6 +86,14 @@ public class ApplyDubbridgePetcashierGeneralRequest extends TeaModel {
     @NameInMap("template_scene_cert_no")
     public String templateSceneCertNo;
 
+    // 支付方式标识：ALIPAY-支付宝（缺省） WECHAT-微信
+    @NameInMap("pay_type")
+    public String payType;
+
+    // 支付渠道
+    @NameInMap("payment_channel_code")
+    public String paymentChannelCode;
+
     public static ApplyDubbridgePetcashierGeneralRequest build(java.util.Map<String, ?> map) throws Exception {
         ApplyDubbridgePetcashierGeneralRequest self = new ApplyDubbridgePetcashierGeneralRequest();
         return TeaModel.build(map, self);
@@ -233,6 +241,22 @@ public class ApplyDubbridgePetcashierGeneralRequest extends TeaModel {
     }
     public String getTemplateSceneCertNo() {
         return this.templateSceneCertNo;
+    }
+
+    public ApplyDubbridgePetcashierGeneralRequest setPayType(String payType) {
+        this.payType = payType;
+        return this;
+    }
+    public String getPayType() {
+        return this.payType;
+    }
+
+    public ApplyDubbridgePetcashierGeneralRequest setPaymentChannelCode(String paymentChannelCode) {
+        this.paymentChannelCode = paymentChannelCode;
+        return this;
+    }
+    public String getPaymentChannelCode() {
+        return this.paymentChannelCode;
     }
 
 }
