@@ -4196,7 +4196,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.2.13"),
+				"sdk_version":      tea.String("1.2.14"),
 				"_prod_code":       tea.String("CREATIVE"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -5300,9 +5300,9 @@ func (client *Client) DeleteVideogenerationEx(request *DeleteVideogenerationRequ
 
 // Description:
 //
-// Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
+// Description: 获取审核结果
 //
-// Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+// Summary: 获取审核结果
 func (client *Client) QueryArkdirectModerationresult(request *QueryArkdirectModerationresultRequest) (_result *QueryArkdirectModerationresultResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -5317,9 +5317,9 @@ func (client *Client) QueryArkdirectModerationresult(request *QueryArkdirectMode
 
 // Description:
 //
-// Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
+// Description: 获取审核结果
 //
-// Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+// Summary: 获取审核结果
 func (client *Client) QueryArkdirectModerationresultEx(request *QueryArkdirectModerationresultRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryArkdirectModerationresultResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
