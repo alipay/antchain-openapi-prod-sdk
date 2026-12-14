@@ -158,7 +158,7 @@ namespace AntChain.SDK.CREATIVE
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.2.8"},
+                        {"sdk_version", "1.2.10"},
                         {"_prod_code", "CREATIVE"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.CREATIVE
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.2.8"},
+                        {"sdk_version", "1.2.10"},
                         {"_prod_code", "CREATIVE"},
                         {"_prod_channel", "default"},
                     };
@@ -1645,6 +1645,98 @@ namespace AntChain.SDK.CREATIVE
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<QueryVideogenerationTaskResponse>(await DoRequestAsync("1.0", "antdigital.creative.videogeneration.task.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 视频任务取消接口
+        /// Summary: 视频任务取消接口</para>
+        /// </description>
+        public DeleteVideogenerationResponse DeleteVideogeneration(DeleteVideogenerationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteVideogenerationEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 视频任务取消接口
+        /// Summary: 视频任务取消接口</para>
+        /// </description>
+        public async Task<DeleteVideogenerationResponse> DeleteVideogenerationAsync(DeleteVideogenerationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteVideogenerationExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 视频任务取消接口
+        /// Summary: 视频任务取消接口</para>
+        /// </description>
+        public DeleteVideogenerationResponse DeleteVideogenerationEx(DeleteVideogenerationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DeleteVideogenerationResponse>(DoRequest("1.0", "antdigital.creative.videogeneration.delete", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 视频任务取消接口
+        /// Summary: 视频任务取消接口</para>
+        /// </description>
+        public async Task<DeleteVideogenerationResponse> DeleteVideogenerationExAsync(DeleteVideogenerationRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DeleteVideogenerationResponse>(await DoRequestAsync("1.0", "antdigital.creative.videogeneration.delete", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        /// Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）</para>
+        /// </description>
+        public QueryArkdirectModerationresultResponse QueryArkdirectModerationresult(QueryArkdirectModerationresultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryArkdirectModerationresultEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        /// Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）</para>
+        /// </description>
+        public async Task<QueryArkdirectModerationresultResponse> QueryArkdirectModerationresultAsync(QueryArkdirectModerationresultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryArkdirectModerationresultExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        /// Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）</para>
+        /// </description>
+        public QueryArkdirectModerationresultResponse QueryArkdirectModerationresultEx(QueryArkdirectModerationresultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryArkdirectModerationresultResponse>(DoRequest("1.0", "antdigital.creative.arkdirect.moderationresult.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        /// Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）</para>
+        /// </description>
+        public async Task<QueryArkdirectModerationresultResponse> QueryArkdirectModerationresultExAsync(QueryArkdirectModerationresultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryArkdirectModerationresultResponse>(await DoRequestAsync("1.0", "antdigital.creative.arkdirect.moderationresult.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
     }
