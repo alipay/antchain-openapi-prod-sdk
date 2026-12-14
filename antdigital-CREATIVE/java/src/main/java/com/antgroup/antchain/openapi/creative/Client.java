@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.2.9"),
+                    new TeaPair("sdk_version", "1.2.10"),
                     new TeaPair("_prod_code", "CREATIVE"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -795,5 +795,26 @@ public class Client {
     public DeleteVideogenerationResponse deleteVideogenerationEx(DeleteVideogenerationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antdigital.creative.videogeneration.delete", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DeleteVideogenerationResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）</p>
+     */
+    public QueryArkdirectModerationresultResponse queryArkdirectModerationresult(QueryArkdirectModerationresultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryArkdirectModerationresultEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）</p>
+     */
+    public QueryArkdirectModerationresultResponse queryArkdirectModerationresultEx(QueryArkdirectModerationresultRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.creative.arkdirect.moderationresult.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryArkdirectModerationresultResponse());
     }
 }
