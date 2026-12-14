@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.2.13',
+                    'sdk_version': '1.2.14',
                     '_prod_code': 'CREATIVE',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.2.13',
+                    'sdk_version': '1.2.14',
                     '_prod_code': 'CREATIVE',
                     '_prod_channel': 'default'
                 }
@@ -1904,8 +1904,8 @@ class Client:
         request: creative_models.QueryArkdirectModerationresultRequest,
     ) -> creative_models.QueryArkdirectModerationresultResponse:
         """
-        Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
-        Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+        Description: 获取审核结果
+        Summary: 获取审核结果
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -1916,8 +1916,8 @@ class Client:
         request: creative_models.QueryArkdirectModerationresultRequest,
     ) -> creative_models.QueryArkdirectModerationresultResponse:
         """
-        Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
-        Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+        Description: 获取审核结果
+        Summary: 获取审核结果
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -1930,8 +1930,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> creative_models.QueryArkdirectModerationresultResponse:
         """
-        Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
-        Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+        Description: 获取审核结果
+        Summary: 获取审核结果
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -1946,8 +1946,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> creative_models.QueryArkdirectModerationresultResponse:
         """
-        Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
-        Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+        Description: 获取审核结果
+        Summary: 获取审核结果
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
