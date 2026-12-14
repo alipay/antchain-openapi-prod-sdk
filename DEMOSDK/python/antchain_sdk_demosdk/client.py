@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.3.73',
+                    'sdk_version': '1.3.77',
                     '_prod_code': 'DEMOSDK',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.3.73',
+                    'sdk_version': '1.3.77',
                     '_prod_code': 'DEMOSDK',
                     '_prod_channel': 'default'
                 }
@@ -385,6 +385,490 @@ class Client:
         return TeaCore.from_map(
             demosdk_models.TypeMcpResponseResponse(),
             await self.do_request_async('1.0', 'antchain.demosdk.mcp.response.type', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def dfff_axxx_ddcc(
+        self,
+        request: demosdk_models.DfffAxxxDdccRequest,
+    ) -> demosdk_models.DfffAxxxDdccResponse:
+        """
+        Description: 未发布的接口订正L4
+        Summary: 未发布的接口订正L4
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.dfff_axxx_ddcc_ex(request, headers, runtime)
+
+    async def dfff_axxx_ddcc_async(
+        self,
+        request: demosdk_models.DfffAxxxDdccRequest,
+    ) -> demosdk_models.DfffAxxxDdccResponse:
+        """
+        Description: 未发布的接口订正L4
+        Summary: 未发布的接口订正L4
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.dfff_axxx_ddcc_ex_async(request, headers, runtime)
+
+    def dfff_axxx_ddcc_ex(
+        self,
+        request: demosdk_models.DfffAxxxDdccRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.DfffAxxxDdccResponse:
+        """
+        Description: 未发布的接口订正L4
+        Summary: 未发布的接口订正L4
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.DfffAxxxDdccResponse(),
+            self.do_request('1.0', 'antchain.demosdk.axxx.ddcc.dfff', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def dfff_axxx_ddcc_ex_async(
+        self,
+        request: demosdk_models.DfffAxxxDdccRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.DfffAxxxDdccResponse:
+        """
+        Description: 未发布的接口订正L4
+        Summary: 未发布的接口订正L4
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.DfffAxxxDdccResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.axxx.ddcc.dfff', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def apia_plugin_create(
+        self,
+        request: demosdk_models.ApiaPluginCreateRequest,
+    ) -> demosdk_models.ApiaPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口A
+        Summary: 这是plugin创建的接口A
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.apia_plugin_create_ex(request, headers, runtime)
+
+    async def apia_plugin_create_async(
+        self,
+        request: demosdk_models.ApiaPluginCreateRequest,
+    ) -> demosdk_models.ApiaPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口A
+        Summary: 这是plugin创建的接口A
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.apia_plugin_create_ex_async(request, headers, runtime)
+
+    def apia_plugin_create_ex(
+        self,
+        request: demosdk_models.ApiaPluginCreateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.ApiaPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口A
+        Summary: 这是plugin创建的接口A
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.ApiaPluginCreateResponse(),
+            self.do_request('1.0', 'antchain.demosdk.plugin.create.apia', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def apia_plugin_create_ex_async(
+        self,
+        request: demosdk_models.ApiaPluginCreateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.ApiaPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口A
+        Summary: 这是plugin创建的接口A
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.ApiaPluginCreateResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.plugin.create.apia', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def apib_plugin_create(
+        self,
+        request: demosdk_models.ApibPluginCreateRequest,
+    ) -> demosdk_models.ApibPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口B
+        Summary: 这是plugin创建的接口B
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.apib_plugin_create_ex(request, headers, runtime)
+
+    async def apib_plugin_create_async(
+        self,
+        request: demosdk_models.ApibPluginCreateRequest,
+    ) -> demosdk_models.ApibPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口B
+        Summary: 这是plugin创建的接口B
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.apib_plugin_create_ex_async(request, headers, runtime)
+
+    def apib_plugin_create_ex(
+        self,
+        request: demosdk_models.ApibPluginCreateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.ApibPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口B
+        Summary: 这是plugin创建的接口B
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = demosdk_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antchain.demosdk.plugin.create.apib',
+                file_name=request.file_object_name
+            )
+            upload_resp = self.create_antcloud_gatewayx_file_upload_ex(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                apib_plugin_create_response = demosdk_models.ApibPluginCreateResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return apib_plugin_create_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            AntchainUtils.put_object(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.ApibPluginCreateResponse(),
+            self.do_request('1.0', 'antchain.demosdk.plugin.create.apib', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def apib_plugin_create_ex_async(
+        self,
+        request: demosdk_models.ApibPluginCreateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.ApibPluginCreateResponse:
+        """
+        Description: 这是plugin创建的接口B
+        Summary: 这是plugin创建的接口B
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = demosdk_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antchain.demosdk.plugin.create.apib',
+                file_name=request.file_object_name
+            )
+            upload_resp = await self.create_antcloud_gatewayx_file_upload_ex_async(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                apib_plugin_create_response = demosdk_models.ApibPluginCreateResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return apib_plugin_create_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            await AntchainUtils.put_object_async(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.ApibPluginCreateResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.plugin.create.apib', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def apic_plugin_create(
+        self,
+        request: demosdk_models.ApicPluginCreateRequest,
+    ) -> demosdk_models.ApicPluginCreateResponse:
+        """
+        Description: plugin创建接口C
+        Summary: plugin创建接口C
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.apic_plugin_create_ex(request, headers, runtime)
+
+    async def apic_plugin_create_async(
+        self,
+        request: demosdk_models.ApicPluginCreateRequest,
+    ) -> demosdk_models.ApicPluginCreateResponse:
+        """
+        Description: plugin创建接口C
+        Summary: plugin创建接口C
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.apic_plugin_create_ex_async(request, headers, runtime)
+
+    def apic_plugin_create_ex(
+        self,
+        request: demosdk_models.ApicPluginCreateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.ApicPluginCreateResponse:
+        """
+        Description: plugin创建接口C
+        Summary: plugin创建接口C
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.ApicPluginCreateResponse(),
+            self.do_request('1.0', 'antchain.demosdk.plugin.create.apic', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def apic_plugin_create_ex_async(
+        self,
+        request: demosdk_models.ApicPluginCreateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.ApicPluginCreateResponse:
+        """
+        Description: plugin创建接口C
+        Summary: plugin创建接口C
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.ApicPluginCreateResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.plugin.create.apic', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def asd_asdw_ddf(
+        self,
+        request: demosdk_models.AsdAsdwDdfRequest,
+    ) -> demosdk_models.AsdAsdwDdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.asd_asdw_ddf_ex(request, headers, runtime)
+
+    async def asd_asdw_ddf_async(
+        self,
+        request: demosdk_models.AsdAsdwDdfRequest,
+    ) -> demosdk_models.AsdAsdwDdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.asd_asdw_ddf_ex_async(request, headers, runtime)
+
+    def asd_asdw_ddf_ex(
+        self,
+        request: demosdk_models.AsdAsdwDdfRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.AsdAsdwDdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.AsdAsdwDdfResponse(),
+            self.do_request('1.0', 'antchain.demosdk.asdw.ddf.asd', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def asd_asdw_ddf_ex_async(
+        self,
+        request: demosdk_models.AsdAsdwDdfRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.AsdAsdwDdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.AsdAsdwDdfResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.asdw.ddf.asd', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def business_deployed_edit(
+        self,
+        request: demosdk_models.BusinessDeployedEditRequest,
+    ) -> demosdk_models.BusinessDeployedEditResponse:
+        """
+        Description: 已部署的接口订正L4
+        Summary: 已部署的接口订正L4
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.business_deployed_edit_ex(request, headers, runtime)
+
+    async def business_deployed_edit_async(
+        self,
+        request: demosdk_models.BusinessDeployedEditRequest,
+    ) -> demosdk_models.BusinessDeployedEditResponse:
+        """
+        Description: 已部署的接口订正L4
+        Summary: 已部署的接口订正L4
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.business_deployed_edit_ex_async(request, headers, runtime)
+
+    def business_deployed_edit_ex(
+        self,
+        request: demosdk_models.BusinessDeployedEditRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.BusinessDeployedEditResponse:
+        """
+        Description: 已部署的接口订正L4
+        Summary: 已部署的接口订正L4
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.BusinessDeployedEditResponse(),
+            self.do_request('1.0', 'antchain.demosdk.deployed.edit.business', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def business_deployed_edit_ex_async(
+        self,
+        request: demosdk_models.BusinessDeployedEditRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.BusinessDeployedEditResponse:
+        """
+        Description: 已部署的接口订正L4
+        Summary: 已部署的接口订正L4
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.BusinessDeployedEditResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.deployed.edit.business', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def ssd_aaa_ssdf(
+        self,
+        request: demosdk_models.SsdAaaSsdfRequest,
+    ) -> demosdk_models.SsdAaaSsdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.ssd_aaa_ssdf_ex(request, headers, runtime)
+
+    async def ssd_aaa_ssdf_async(
+        self,
+        request: demosdk_models.SsdAaaSsdfRequest,
+    ) -> demosdk_models.SsdAaaSsdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.ssd_aaa_ssdf_ex_async(request, headers, runtime)
+
+    def ssd_aaa_ssdf_ex(
+        self,
+        request: demosdk_models.SsdAaaSsdfRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.SsdAaaSsdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.SsdAaaSsdfResponse(),
+            self.do_request('1.0', 'antchain.demosdk.aaa.ssdf.ssd', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def ssd_aaa_ssdf_ex_async(
+        self,
+        request: demosdk_models.SsdAaaSsdfRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.SsdAaaSsdfResponse:
+        """
+        Description: aaa
+        Summary: aaa
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.SsdAaaSsdfResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.aaa.ssdf.ssd', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def coding_eidt_business(
+        self,
+        request: demosdk_models.CodingEidtBusinessRequest,
+    ) -> demosdk_models.CodingEidtBusinessResponse:
+        """
+        Description: 未部署的接口订正L4
+        Summary: 未部署的接口订正L4
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.coding_eidt_business_ex(request, headers, runtime)
+
+    async def coding_eidt_business_async(
+        self,
+        request: demosdk_models.CodingEidtBusinessRequest,
+    ) -> demosdk_models.CodingEidtBusinessResponse:
+        """
+        Description: 未部署的接口订正L4
+        Summary: 未部署的接口订正L4
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.coding_eidt_business_ex_async(request, headers, runtime)
+
+    def coding_eidt_business_ex(
+        self,
+        request: demosdk_models.CodingEidtBusinessRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.CodingEidtBusinessResponse:
+        """
+        Description: 未部署的接口订正L4
+        Summary: 未部署的接口订正L4
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.CodingEidtBusinessResponse(),
+            self.do_request('1.0', 'antchain.demosdk.eidt.business.coding', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def coding_eidt_business_ex_async(
+        self,
+        request: demosdk_models.CodingEidtBusinessRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.CodingEidtBusinessResponse:
+        """
+        Description: 未部署的接口订正L4
+        Summary: 未部署的接口订正L4
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.CodingEidtBusinessResponse(),
+            await self.do_request_async('1.0', 'antchain.demosdk.eidt.business.coding', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def test_struct_online(
@@ -560,8 +1044,8 @@ class Client:
         request: demosdk_models.QueryMultiCciuRequest,
     ) -> demosdk_models.QueryMultiCciuResponse:
         """
-        Description: l
-        Summary: l
+        Description: 已发布的接口订正L4
+        Summary: 已发布的接口订正L4
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -572,8 +1056,8 @@ class Client:
         request: demosdk_models.QueryMultiCciuRequest,
     ) -> demosdk_models.QueryMultiCciuResponse:
         """
-        Description: l
-        Summary: l
+        Description: 已发布的接口订正L4
+        Summary: 已发布的接口订正L4
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -586,8 +1070,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> demosdk_models.QueryMultiCciuResponse:
         """
-        Description: l
-        Summary: l
+        Description: 已发布的接口订正L4
+        Summary: 已发布的接口订正L4
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -602,8 +1086,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> demosdk_models.QueryMultiCciuResponse:
         """
-        Description: l
-        Summary: l
+        Description: 已发布的接口订正L4
+        Summary: 已发布的接口订正L4
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -2177,4 +2661,60 @@ class Client:
         return TeaCore.from_map(
             demosdk_models.ZhongyipretestbZhongyipretestbZhongyipretestbResponse(),
             await self.do_request_async('1.0', 'antchain.demosdk.zhongyipretestb.zhongyipretestb.zhongyipretestb', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_antcloud_gatewayx_file_upload(
+        self,
+        request: demosdk_models.CreateAntcloudGatewayxFileUploadRequest,
+    ) -> demosdk_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_antcloud_gatewayx_file_upload_ex(request, headers, runtime)
+
+    async def create_antcloud_gatewayx_file_upload_async(
+        self,
+        request: demosdk_models.CreateAntcloudGatewayxFileUploadRequest,
+    ) -> demosdk_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_antcloud_gatewayx_file_upload_ex_async(request, headers, runtime)
+
+    def create_antcloud_gatewayx_file_upload_ex(
+        self,
+        request: demosdk_models.CreateAntcloudGatewayxFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.CreateAntcloudGatewayxFileUploadResponse(),
+            self.do_request('1.0', 'antcloud.gatewayx.file.upload.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_antcloud_gatewayx_file_upload_ex_async(
+        self,
+        request: demosdk_models.CreateAntcloudGatewayxFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> demosdk_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            demosdk_models.CreateAntcloudGatewayxFileUploadResponse(),
+            await self.do_request_async('1.0', 'antcloud.gatewayx.file.upload.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
