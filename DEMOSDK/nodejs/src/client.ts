@@ -2,6 +2,7 @@
 import AntchainUtil from '@antchain/alipay-util';
 import Util, * as $Util from '@alicloud/tea-util';
 import RPCUtil from '@alicloud/rpc-util';
+import { Readable } from 'stream';
 import * as $tea from '@alicloud/tea-typescript';
 
 /**
@@ -729,6 +730,39 @@ export class DemosdkStructA extends $tea.Model {
   }
 }
 
+// 键值对
+export class XNameValuePair extends $tea.Model {
+  // 键名
+  /**
+   * @example
+   * key
+   */
+  name: string;
+  // 键值
+  /**
+   * @example
+   * value
+   */
+  value: string;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'name',
+      value: 'value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      value: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class QueryAlltestApiRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -859,6 +893,480 @@ export class TypeMcpResponseResponse extends $tea.Model {
       resultMsg: 'string',
       stauts: 'string',
       msg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DfffAxxxDdccRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 超时时间
+  timeout?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      timeout: 'timeout',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      timeout: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DfffAxxxDdccResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 状态描述
+  msg?: string;
+  // 状态码
+  stauts?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      msg: 'msg',
+      stauts: 'stauts',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      msg: 'string',
+      stauts: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ApiaPluginCreateRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 超时时间
+  timeout: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      timeout: 'timeout',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      timeout: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ApiaPluginCreateResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 结果码
+  status?: string;
+  // 结果描述
+  msg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      msg: 'msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      msg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ApibPluginCreateRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 超时时间
+  timeout: string;
+  // string
+  /**
+   * @remarks
+   * 待上传文件
+   */
+  fileObject?: Readable;
+  /**
+   * @remarks
+   * 待上传文件名
+   */
+  fileObjectName?: string;
+  fileId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      timeout: 'timeout',
+      fileObject: 'fileObject',
+      fileObjectName: 'fileObjectName',
+      fileId: 'file_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      timeout: 'string',
+      fileObject: 'Readable',
+      fileObjectName: 'string',
+      fileId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ApibPluginCreateResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 结果码
+  status?: string;
+  // 结果描述
+  msg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      msg: 'msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      msg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ApicPluginCreateRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 超时时间
+  timeout: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      timeout: 'timeout',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      timeout: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ApicPluginCreateResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 结果码
+  status?: string;
+  // 结果描述
+  msg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      msg: 'msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      msg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class AsdAsdwDdfRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class AsdAsdwDdfResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class BusinessDeployedEditRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class BusinessDeployedEditResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SsdAaaSsdfRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SsdAaaSsdfResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CodingEidtBusinessRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CodingEidtBusinessResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
     };
   }
 
@@ -2803,6 +3311,94 @@ export class ZhongyipretestbZhongyipretestbZhongyipretestbResponse extends $tea.
   }
 }
 
+export class CreateAntcloudGatewayxFileUploadRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 上传文件作用的openapi method
+  apiCode: string;
+  // 文件标签，多个标签;分割
+  fileLabel?: string;
+  // 自定义的文件元数据
+  fileMetadata?: string;
+  // 文件名，不传则随机生成文件名
+  fileName?: string;
+  // 文件的多媒体类型
+  mimeType?: string;
+  // 产品方的api归属集群，即productInstanceId
+  apiCluster?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      apiCode: 'api_code',
+      fileLabel: 'file_label',
+      fileMetadata: 'file_metadata',
+      fileName: 'file_name',
+      mimeType: 'mime_type',
+      apiCluster: 'api_cluster',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      apiCode: 'string',
+      fileLabel: 'string',
+      fileMetadata: 'string',
+      fileName: 'string',
+      mimeType: 'string',
+      apiCluster: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateAntcloudGatewayxFileUploadResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 上传有效期
+  expiredTime?: string;
+  // 32位文件唯一id
+  fileId?: string;
+  // 放入http请求头里
+  uploadHeaders?: XNameValuePair[];
+  // 文件上传地址
+  uploadUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      expiredTime: 'expired_time',
+      fileId: 'file_id',
+      uploadHeaders: 'upload_headers',
+      uploadUrl: 'upload_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      expiredTime: 'string',
+      fileId: 'string',
+      uploadHeaders: { 'type': 'array', 'itemType': XNameValuePair },
+      uploadUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 
 export default class Client {
   _endpoint: string;
@@ -2920,7 +3516,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.3.73",
+          sdk_version: "1.3.77",
           _prod_code: "DEMOSDK",
           _prod_channel: "default",
         };
@@ -3012,6 +3608,196 @@ export default class Client {
 
   /**
    * @remarks
+   * Description: 未发布的接口订正L4
+   * Summary: 未发布的接口订正L4
+   */
+  async dfffAxxxDdcc(request: DfffAxxxDdccRequest): Promise<DfffAxxxDdccResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.dfffAxxxDdccEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 未发布的接口订正L4
+   * Summary: 未发布的接口订正L4
+   */
+  async dfffAxxxDdccEx(request: DfffAxxxDdccRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<DfffAxxxDdccResponse> {
+    Util.validateModel(request);
+    return $tea.cast<DfffAxxxDdccResponse>(await this.doRequest("1.0", "antchain.demosdk.axxx.ddcc.dfff", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new DfffAxxxDdccResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 这是plugin创建的接口A
+   * Summary: 这是plugin创建的接口A
+   */
+  async apiaPluginCreate(request: ApiaPluginCreateRequest): Promise<ApiaPluginCreateResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.apiaPluginCreateEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 这是plugin创建的接口A
+   * Summary: 这是plugin创建的接口A
+   */
+  async apiaPluginCreateEx(request: ApiaPluginCreateRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ApiaPluginCreateResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ApiaPluginCreateResponse>(await this.doRequest("1.0", "antchain.demosdk.plugin.create.apia", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ApiaPluginCreateResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 这是plugin创建的接口B
+   * Summary: 这是plugin创建的接口B
+   */
+  async apibPluginCreate(request: ApibPluginCreateRequest): Promise<ApibPluginCreateResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.apibPluginCreateEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 这是plugin创建的接口B
+   * Summary: 这是plugin创建的接口B
+   */
+  async apibPluginCreateEx(request: ApibPluginCreateRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ApibPluginCreateResponse> {
+    if (!Util.isUnset(request.fileObject)) {
+      let uploadReq = new CreateAntcloudGatewayxFileUploadRequest({
+        authToken: request.authToken,
+        apiCode: "antchain.demosdk.plugin.create.apib",
+        fileName: request.fileObjectName,
+      });
+      let uploadResp = await this.createAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+      if (!AntchainUtil.isSuccess(uploadResp.resultCode, "ok")) {
+        let apibPluginCreateResponse = new ApibPluginCreateResponse({
+          reqMsgId: uploadResp.reqMsgId,
+          resultCode: uploadResp.resultCode,
+          resultMsg: uploadResp.resultMsg,
+        });
+        return apibPluginCreateResponse;
+      }
+
+      let uploadHeaders = AntchainUtil.parseUploadHeaders(uploadResp.uploadHeaders);
+      await AntchainUtil.putObject(request.fileObject, uploadHeaders, uploadResp.uploadUrl);
+      request.fileId = uploadResp.fileId;
+      request.fileObject = null;
+    }
+
+    Util.validateModel(request);
+    return $tea.cast<ApibPluginCreateResponse>(await this.doRequest("1.0", "antchain.demosdk.plugin.create.apib", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ApibPluginCreateResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: plugin创建接口C
+   * Summary: plugin创建接口C
+   */
+  async apicPluginCreate(request: ApicPluginCreateRequest): Promise<ApicPluginCreateResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.apicPluginCreateEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: plugin创建接口C
+   * Summary: plugin创建接口C
+   */
+  async apicPluginCreateEx(request: ApicPluginCreateRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ApicPluginCreateResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ApicPluginCreateResponse>(await this.doRequest("1.0", "antchain.demosdk.plugin.create.apic", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ApicPluginCreateResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: aaa
+   * Summary: aaa
+   */
+  async asdAsdwDdf(request: AsdAsdwDdfRequest): Promise<AsdAsdwDdfResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.asdAsdwDdfEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: aaa
+   * Summary: aaa
+   */
+  async asdAsdwDdfEx(request: AsdAsdwDdfRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<AsdAsdwDdfResponse> {
+    Util.validateModel(request);
+    return $tea.cast<AsdAsdwDdfResponse>(await this.doRequest("1.0", "antchain.demosdk.asdw.ddf.asd", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new AsdAsdwDdfResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 已部署的接口订正L4
+   * Summary: 已部署的接口订正L4
+   */
+  async businessDeployedEdit(request: BusinessDeployedEditRequest): Promise<BusinessDeployedEditResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.businessDeployedEditEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 已部署的接口订正L4
+   * Summary: 已部署的接口订正L4
+   */
+  async businessDeployedEditEx(request: BusinessDeployedEditRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<BusinessDeployedEditResponse> {
+    Util.validateModel(request);
+    return $tea.cast<BusinessDeployedEditResponse>(await this.doRequest("1.0", "antchain.demosdk.deployed.edit.business", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new BusinessDeployedEditResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: aaa
+   * Summary: aaa
+   */
+  async ssdAaaSsdf(request: SsdAaaSsdfRequest): Promise<SsdAaaSsdfResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.ssdAaaSsdfEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: aaa
+   * Summary: aaa
+   */
+  async ssdAaaSsdfEx(request: SsdAaaSsdfRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SsdAaaSsdfResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SsdAaaSsdfResponse>(await this.doRequest("1.0", "antchain.demosdk.aaa.ssdf.ssd", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SsdAaaSsdfResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 未部署的接口订正L4
+   * Summary: 未部署的接口订正L4
+   */
+  async codingEidtBusiness(request: CodingEidtBusinessRequest): Promise<CodingEidtBusinessResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.codingEidtBusinessEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 未部署的接口订正L4
+   * Summary: 未部署的接口订正L4
+   */
+  async codingEidtBusinessEx(request: CodingEidtBusinessRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CodingEidtBusinessResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CodingEidtBusinessResponse>(await this.doRequest("1.0", "antchain.demosdk.eidt.business.coding", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CodingEidtBusinessResponse({}));
+  }
+
+  /**
+   * @remarks
    * Description: 用于结构体上线测试
    * Summary: 用于结构体上线测试
    */
@@ -3075,8 +3861,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: l
-   * Summary: l
+   * Description: 已发布的接口订正L4
+   * Summary: 已发布的接口订正L4
    */
   async queryMultiCciu(request: QueryMultiCciuRequest): Promise<QueryMultiCciuResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -3086,8 +3872,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: l
-   * Summary: l
+   * Description: 已发布的接口订正L4
+   * Summary: 已发布的接口订正L4
    */
   async queryMultiCciuEx(request: QueryMultiCciuRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryMultiCciuResponse> {
     Util.validateModel(request);
@@ -3680,6 +4466,27 @@ export default class Client {
   async zhongyipretestbZhongyipretestbZhongyipretestbEx(request: ZhongyipretestbZhongyipretestbZhongyipretestbRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ZhongyipretestbZhongyipretestbZhongyipretestbResponse> {
     Util.validateModel(request);
     return $tea.cast<ZhongyipretestbZhongyipretestbZhongyipretestbResponse>(await this.doRequest("1.0", "antchain.demosdk.zhongyipretestb.zhongyipretestb.zhongyipretestb", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ZhongyipretestbZhongyipretestbZhongyipretestbResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 创建HTTP PUT提交的文件上传
+   * Summary: 文件上传创建
+   */
+  async createAntcloudGatewayxFileUpload(request: CreateAntcloudGatewayxFileUploadRequest): Promise<CreateAntcloudGatewayxFileUploadResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createAntcloudGatewayxFileUploadEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 创建HTTP PUT提交的文件上传
+   * Summary: 文件上传创建
+   */
+  async createAntcloudGatewayxFileUploadEx(request: CreateAntcloudGatewayxFileUploadRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CreateAntcloudGatewayxFileUploadResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CreateAntcloudGatewayxFileUploadResponse>(await this.doRequest("1.0", "antcloud.gatewayx.file.upload.create", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CreateAntcloudGatewayxFileUploadResponse({}));
   }
 
 }
