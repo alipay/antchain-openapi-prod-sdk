@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.13.5"),
+                    new TeaPair("sdk_version", "1.13.6"),
                     new TeaPair("_prod_code", "INSURANCE_SAAS"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -629,6 +629,69 @@ public class Client {
     public CallbackMktLifeeffectResponse callbackMktLifeeffectEx(CallbackMktLifeeffectRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.insurance.mkt.lifeeffect.callback", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CallbackMktLifeeffectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记</p>
+     */
+    public NotifyMktLifeleadResponse notifyMktLifelead(NotifyMktLifeleadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.notifyMktLifeleadEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记</p>
+     */
+    public NotifyMktLifeleadResponse notifyMktLifeleadEx(NotifyMktLifeleadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.insurance.mkt.lifelead.notify", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new NotifyMktLifeleadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 接收外部服务商外呼回执
+     * Summary: 接收外部服务商外呼回执</p>
+     */
+    public ReceiptMktLifeleadResponse receiptMktLifelead(ReceiptMktLifeleadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.receiptMktLifeleadEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 接收外部服务商外呼回执
+     * Summary: 接收外部服务商外呼回执</p>
+     */
+    public ReceiptMktLifeleadResponse receiptMktLifeleadEx(ReceiptMktLifeleadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.insurance.mkt.lifelead.receipt", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ReceiptMktLifeleadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记</p>
+     */
+    public RegisterMktLifeleadResponse registerMktLifelead(RegisterMktLifeleadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.registerMktLifeleadEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记</p>
+     */
+    public RegisterMktLifeleadResponse registerMktLifeleadEx(RegisterMktLifeleadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.insurance.mkt.lifelead.register", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new RegisterMktLifeleadResponse());
     }
 
     /**
