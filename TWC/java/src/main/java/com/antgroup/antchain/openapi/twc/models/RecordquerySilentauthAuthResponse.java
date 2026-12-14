@@ -40,6 +40,14 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("fail_reason")
     public String failReason;
 
+    // 授权资料下载地址
+    @NameInMap("file_url")
+    public String fileUrl;
+
+    // 授权流程签署链接，链接90天内有效
+    @NameInMap("sign_url")
+    public String signUrl;
+
     public static RecordquerySilentauthAuthResponse build(java.util.Map<String, ?> map) throws Exception {
         RecordquerySilentauthAuthResponse self = new RecordquerySilentauthAuthResponse();
         return TeaModel.build(map, self);
@@ -115,6 +123,22 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     }
     public String getFailReason() {
         return this.failReason;
+    }
+
+    public RecordquerySilentauthAuthResponse setFileUrl(String fileUrl) {
+        this.fileUrl = fileUrl;
+        return this;
+    }
+    public String getFileUrl() {
+        return this.fileUrl;
+    }
+
+    public RecordquerySilentauthAuthResponse setSignUrl(String signUrl) {
+        this.signUrl = signUrl;
+        return this;
+    }
+    public String getSignUrl() {
+        return this.signUrl;
     }
 
 }
