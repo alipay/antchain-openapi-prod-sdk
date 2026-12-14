@@ -18,10 +18,6 @@ public class CallbackMktLifeeffectRequest extends TeaModel {
     @Validation(required = true)
     public String projectId;
 
-    // 投保特征短链，挂短模式必填
-    @NameInMap("insure_short_url")
-    public String insureShortUrl;
-
     // 加密类型：MD5，32位[小]
     @NameInMap("encryption_type")
     public String encryptionType;
@@ -29,11 +25,6 @@ public class CallbackMktLifeeffectRequest extends TeaModel {
     // 加密用户标识，lead_id为空时必填
     @NameInMap("encrypted_user_id")
     public String encryptedUserId;
-
-    // 用以识别当前用户点击投保页面的唯一标识
-    @NameInMap("landing_visit_id")
-    @Validation(required = true)
-    public String landingVisitId;
 
     // 事件类型（节点类：LIVE_STREAMING_START/LIVE_STREAMING_END/FORM_SUBMIT/POLICY_ISSUE/PREMIUM_PAYMENT/UNDERWRITING/WECHAT_ADDED/FIRST_TOUCH/PLAN_DELIVERED；标签类：LABEL_SMS_SEND/LABEL_ADD/LABEL_RENEWAL_M2/LABEL_RENEWAL_M3/LABEL_INTENTION）
     @NameInMap("node_type")
@@ -91,14 +82,6 @@ public class CallbackMktLifeeffectRequest extends TeaModel {
         return this.projectId;
     }
 
-    public CallbackMktLifeeffectRequest setInsureShortUrl(String insureShortUrl) {
-        this.insureShortUrl = insureShortUrl;
-        return this;
-    }
-    public String getInsureShortUrl() {
-        return this.insureShortUrl;
-    }
-
     public CallbackMktLifeeffectRequest setEncryptionType(String encryptionType) {
         this.encryptionType = encryptionType;
         return this;
@@ -113,14 +96,6 @@ public class CallbackMktLifeeffectRequest extends TeaModel {
     }
     public String getEncryptedUserId() {
         return this.encryptedUserId;
-    }
-
-    public CallbackMktLifeeffectRequest setLandingVisitId(String landingVisitId) {
-        this.landingVisitId = landingVisitId;
-        return this;
-    }
-    public String getLandingVisitId() {
-        return this.landingVisitId;
     }
 
     public CallbackMktLifeeffectRequest setNodeType(String nodeType) {
