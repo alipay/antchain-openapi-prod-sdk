@@ -71,6 +71,8 @@ use AntChain\CREATIVE\Models\QueryVideogenerationTaskRequest;
 use AntChain\CREATIVE\Models\QueryVideogenerationTaskResponse;
 use AntChain\CREATIVE\Models\DeleteVideogenerationRequest;
 use AntChain\CREATIVE\Models\DeleteVideogenerationResponse;
+use AntChain\CREATIVE\Models\QueryArkdirectModerationresultRequest;
+use AntChain\CREATIVE\Models\QueryArkdirectModerationresultResponse;
 
 class Client {
     protected $_endpoint;
@@ -207,7 +209,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.2.9",
+                    "sdk_version" => "1.2.10",
                     "_prod_code" => "CREATIVE",
                     "_prod_channel" => "default"
                 ];
@@ -975,5 +977,30 @@ class Client {
     public function deleteVideogenerationEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return DeleteVideogenerationResponse::fromMap($this->doRequest("1.0", "antdigital.creative.videogeneration.delete", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * @param QueryArkdirectModerationresultRequest $request
+     * @return QueryArkdirectModerationresultResponse
+     */
+    public function queryArkdirectModerationresult($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryArkdirectModerationresultEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * @param QueryArkdirectModerationresultRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryArkdirectModerationresultResponse
+     */
+    public function queryArkdirectModerationresultEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryArkdirectModerationresultResponse::fromMap($this->doRequest("1.0", "antdigital.creative.arkdirect.moderationresult.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 }
