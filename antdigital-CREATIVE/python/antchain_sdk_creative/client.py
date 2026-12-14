@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.2.9',
+                    'sdk_version': '1.2.10',
                     '_prod_code': 'CREATIVE',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.2.9',
+                    'sdk_version': '1.2.10',
                     '_prod_code': 'CREATIVE',
                     '_prod_channel': 'default'
                 }
@@ -1897,4 +1897,60 @@ class Client:
         return TeaCore.from_map(
             creative_models.DeleteVideogenerationResponse(),
             await self.do_request_async('1.0', 'antdigital.creative.videogeneration.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_arkdirect_moderationresult(
+        self,
+        request: creative_models.QueryArkdirectModerationresultRequest,
+    ) -> creative_models.QueryArkdirectModerationresultResponse:
+        """
+        Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_arkdirect_moderationresult_ex(request, headers, runtime)
+
+    async def query_arkdirect_moderationresult_async(
+        self,
+        request: creative_models.QueryArkdirectModerationresultRequest,
+    ) -> creative_models.QueryArkdirectModerationresultResponse:
+        """
+        Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_arkdirect_moderationresult_ex_async(request, headers, runtime)
+
+    def query_arkdirect_moderationresult_ex(
+        self,
+        request: creative_models.QueryArkdirectModerationresultRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creative_models.QueryArkdirectModerationresultResponse:
+        """
+        Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creative_models.QueryArkdirectModerationresultResponse(),
+            self.do_request('1.0', 'antdigital.creative.arkdirect.moderationresult.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_arkdirect_moderationresult_ex_async(
+        self,
+        request: creative_models.QueryArkdirectModerationresultRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creative_models.QueryArkdirectModerationresultResponse:
+        """
+        Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creative_models.QueryArkdirectModerationresultResponse(),
+            await self.do_request_async('1.0', 'antdigital.creative.arkdirect.moderationresult.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
