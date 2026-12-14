@@ -3157,6 +3157,136 @@ export class QueryVideogenerationTaskResponse extends $tea.Model {
   }
 }
 
+export class DeleteVideogenerationRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 供应商任务id
+  providerTaskId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      providerTaskId: 'provider_task_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      providerTaskId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteVideogenerationResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 供应商任务id
+  providerTaskId?: string;
+  // 已取消
+  cancelStatus?: string;
+  // 错误编码
+  errorCode?: string;
+  // 错误消息
+  errorMessage?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      providerTaskId: 'provider_task_id',
+      cancelStatus: 'cancel_status',
+      errorCode: 'error_code',
+      errorMessage: 'error_message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      providerTaskId: 'string',
+      cancelStatus: 'string',
+      errorCode: 'string',
+      errorMessage: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryArkdirectModerationresultRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 请求参数
+  requestBody: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      requestBody: 'request_body',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      requestBody: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryArkdirectModerationresultResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 响应参数
+  responseBody?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      responseBody: 'response_body',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      responseBody: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 
 export default class Client {
   _endpoint: string;
@@ -3274,7 +3404,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.2.8",
+          sdk_version: "1.2.10",
           _prod_code: "CREATIVE",
           _prod_channel: "default",
         };
@@ -3908,6 +4038,48 @@ export default class Client {
   async queryVideogenerationTaskEx(request: QueryVideogenerationTaskRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryVideogenerationTaskResponse> {
     Util.validateModel(request);
     return $tea.cast<QueryVideogenerationTaskResponse>(await this.doRequest("1.0", "antdigital.creative.videogeneration.task.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryVideogenerationTaskResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 视频任务取消接口
+   * Summary: 视频任务取消接口
+   */
+  async deleteVideogeneration(request: DeleteVideogenerationRequest): Promise<DeleteVideogenerationResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteVideogenerationEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 视频任务取消接口
+   * Summary: 视频任务取消接口
+   */
+  async deleteVideogenerationEx(request: DeleteVideogenerationRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<DeleteVideogenerationResponse> {
+    Util.validateModel(request);
+    return $tea.cast<DeleteVideogenerationResponse>(await this.doRequest("1.0", "antdigital.creative.videogeneration.delete", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new DeleteVideogenerationResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+   * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+   */
+  async queryArkdirectModerationresult(request: QueryArkdirectModerationresultRequest): Promise<QueryArkdirectModerationresultResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryArkdirectModerationresultEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+   * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+   */
+  async queryArkdirectModerationresultEx(request: QueryArkdirectModerationresultRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryArkdirectModerationresultResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryArkdirectModerationresultResponse>(await this.doRequest("1.0", "antdigital.creative.arkdirect.moderationresult.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryArkdirectModerationresultResponse({}));
   }
 
 }
