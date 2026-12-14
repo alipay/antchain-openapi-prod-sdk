@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.20.63"),
+                    new TeaPair("sdk_version", "1.20.64"),
                     new TeaPair("_prod_code", "ATO"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -1421,6 +1421,69 @@ public class Client {
 
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.silentauth.file.submit", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SubmitSilentauthFileResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询合同签署能力开关
+     * Summary: 查询合同签署能力开关</p>
+     */
+    public QueryInnerSigncapabilityResponse queryInnerSigncapability(QueryInnerSigncapabilityRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryInnerSigncapabilityEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询合同签署能力开关
+     * Summary: 查询合同签署能力开关</p>
+     */
+    public QueryInnerSigncapabilityResponse queryInnerSigncapabilityEx(QueryInnerSigncapabilityRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.inner.signcapability.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryInnerSigncapabilityResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 创建合并签署实人认证核验
+     * Summary: 创建合并签署实人认证核验</p>
+     */
+    public CreateInnerIdentitymatchResponse createInnerIdentitymatch(CreateInnerIdentitymatchRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createInnerIdentitymatchEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 创建合并签署实人认证核验
+     * Summary: 创建合并签署实人认证核验</p>
+     */
+    public CreateInnerIdentitymatchResponse createInnerIdentitymatchEx(CreateInnerIdentitymatchRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.inner.identitymatch.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateInnerIdentitymatchResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 校验合并签署实人认证核验结果
+     * Summary: 校验合并签署实人认证核验结果</p>
+     */
+    public CheckInnerIdentitymatchResponse checkInnerIdentitymatch(CheckInnerIdentitymatchRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.checkInnerIdentitymatchEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 校验合并签署实人认证核验结果
+     * Summary: 校验合并签署实人认证核验结果</p>
+     */
+    public CheckInnerIdentitymatchResponse checkInnerIdentitymatchEx(CheckInnerIdentitymatchRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antchain.ato.inner.identitymatch.check", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CheckInnerIdentitymatchResponse());
     }
 
     /**
