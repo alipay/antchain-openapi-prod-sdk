@@ -17,6 +17,23 @@ use AntChain\DEMOSDK\Models\QueryAlltestApiRequest;
 use AntChain\DEMOSDK\Models\QueryAlltestApiResponse;
 use AntChain\DEMOSDK\Models\TypeMcpResponseRequest;
 use AntChain\DEMOSDK\Models\TypeMcpResponseResponse;
+use AntChain\DEMOSDK\Models\DfffAxxxDdccRequest;
+use AntChain\DEMOSDK\Models\DfffAxxxDdccResponse;
+use AntChain\DEMOSDK\Models\ApiaPluginCreateRequest;
+use AntChain\DEMOSDK\Models\ApiaPluginCreateResponse;
+use AntChain\DEMOSDK\Models\ApibPluginCreateRequest;
+use AntChain\DEMOSDK\Models\ApibPluginCreateResponse;
+use AntChain\DEMOSDK\Models\CreateAntcloudGatewayxFileUploadRequest;
+use AntChain\DEMOSDK\Models\ApicPluginCreateRequest;
+use AntChain\DEMOSDK\Models\ApicPluginCreateResponse;
+use AntChain\DEMOSDK\Models\AsdAsdwDdfRequest;
+use AntChain\DEMOSDK\Models\AsdAsdwDdfResponse;
+use AntChain\DEMOSDK\Models\BusinessDeployedEditRequest;
+use AntChain\DEMOSDK\Models\BusinessDeployedEditResponse;
+use AntChain\DEMOSDK\Models\SsdAaaSsdfRequest;
+use AntChain\DEMOSDK\Models\SsdAaaSsdfResponse;
+use AntChain\DEMOSDK\Models\CodingEidtBusinessRequest;
+use AntChain\DEMOSDK\Models\CodingEidtBusinessResponse;
 use AntChain\DEMOSDK\Models\TestStructOnlineRequest;
 use AntChain\DEMOSDK\Models\TestStructOnlineResponse;
 use AntChain\DEMOSDK\Models\TestaStructCreateRequest;
@@ -81,6 +98,7 @@ use AntChain\DEMOSDK\Models\ApiAutotestCreateRequest;
 use AntChain\DEMOSDK\Models\ApiAutotestCreateResponse;
 use AntChain\DEMOSDK\Models\ZhongyipretestbZhongyipretestbZhongyipretestbRequest;
 use AntChain\DEMOSDK\Models\ZhongyipretestbZhongyipretestbZhongyipretestbResponse;
+use AntChain\DEMOSDK\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
     protected $_endpoint;
@@ -217,7 +235,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.3.73",
+                    "sdk_version" => "1.3.77",
                     "_prod_code" => "DEMOSDK",
                     "_prod_channel" => "default"
                 ];
@@ -313,6 +331,226 @@ class Client {
     }
 
     /**
+     * Description: 未发布的接口订正L4
+     * Summary: 未发布的接口订正L4
+     * @param DfffAxxxDdccRequest $request
+     * @return DfffAxxxDdccResponse
+     */
+    public function dfffAxxxDdcc($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->dfffAxxxDdccEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 未发布的接口订正L4
+     * Summary: 未发布的接口订正L4
+     * @param DfffAxxxDdccRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DfffAxxxDdccResponse
+     */
+    public function dfffAxxxDdccEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DfffAxxxDdccResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.axxx.ddcc.dfff", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 这是plugin创建的接口A
+     * Summary: 这是plugin创建的接口A
+     * @param ApiaPluginCreateRequest $request
+     * @return ApiaPluginCreateResponse
+     */
+    public function apiaPluginCreate($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->apiaPluginCreateEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 这是plugin创建的接口A
+     * Summary: 这是plugin创建的接口A
+     * @param ApiaPluginCreateRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ApiaPluginCreateResponse
+     */
+    public function apiaPluginCreateEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ApiaPluginCreateResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.plugin.create.apia", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 这是plugin创建的接口B
+     * Summary: 这是plugin创建的接口B
+     * @param ApibPluginCreateRequest $request
+     * @return ApibPluginCreateResponse
+     */
+    public function apibPluginCreate($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->apibPluginCreateEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 这是plugin创建的接口B
+     * Summary: 这是plugin创建的接口B
+     * @param ApibPluginCreateRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ApibPluginCreateResponse
+     */
+    public function apibPluginCreateEx($request, $headers, $runtime){
+        if (!Utils::isUnset($request->fileObject)) {
+            $uploadReq = new CreateAntcloudGatewayxFileUploadRequest([
+                "authToken" => $request->authToken,
+                "apiCode" => "antchain.demosdk.plugin.create.apib",
+                "fileName" => $request->fileObjectName
+            ]);
+            $uploadResp = $this->createAntcloudGatewayxFileUploadEx($uploadReq, $headers, $runtime);
+            if (!UtilClient::isSuccess($uploadResp->resultCode, "ok")) {
+                $apibPluginCreateResponse = new ApibPluginCreateResponse([
+                    "reqMsgId" => $uploadResp->reqMsgId,
+                    "resultCode" => $uploadResp->resultCode,
+                    "resultMsg" => $uploadResp->resultMsg
+                ]);
+                return $apibPluginCreateResponse;
+            }
+            $uploadHeaders = UtilClient::parseUploadHeaders($uploadResp->uploadHeaders);
+            UtilClient::putObject($request->fileObject, $uploadHeaders, $uploadResp->uploadUrl);
+            $request->fileId = $uploadResp->fileId;
+            $request->fileObject = null;
+        }
+        Utils::validateModel($request);
+        return ApibPluginCreateResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.plugin.create.apib", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: plugin创建接口C
+     * Summary: plugin创建接口C
+     * @param ApicPluginCreateRequest $request
+     * @return ApicPluginCreateResponse
+     */
+    public function apicPluginCreate($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->apicPluginCreateEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: plugin创建接口C
+     * Summary: plugin创建接口C
+     * @param ApicPluginCreateRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ApicPluginCreateResponse
+     */
+    public function apicPluginCreateEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ApicPluginCreateResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.plugin.create.apic", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: aaa
+     * Summary: aaa
+     * @param AsdAsdwDdfRequest $request
+     * @return AsdAsdwDdfResponse
+     */
+    public function asdAsdwDdf($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->asdAsdwDdfEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: aaa
+     * Summary: aaa
+     * @param AsdAsdwDdfRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return AsdAsdwDdfResponse
+     */
+    public function asdAsdwDdfEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return AsdAsdwDdfResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.asdw.ddf.asd", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 已部署的接口订正L4
+     * Summary: 已部署的接口订正L4
+     * @param BusinessDeployedEditRequest $request
+     * @return BusinessDeployedEditResponse
+     */
+    public function businessDeployedEdit($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->businessDeployedEditEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 已部署的接口订正L4
+     * Summary: 已部署的接口订正L4
+     * @param BusinessDeployedEditRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return BusinessDeployedEditResponse
+     */
+    public function businessDeployedEditEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return BusinessDeployedEditResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.deployed.edit.business", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: aaa
+     * Summary: aaa
+     * @param SsdAaaSsdfRequest $request
+     * @return SsdAaaSsdfResponse
+     */
+    public function ssdAaaSsdf($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->ssdAaaSsdfEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: aaa
+     * Summary: aaa
+     * @param SsdAaaSsdfRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SsdAaaSsdfResponse
+     */
+    public function ssdAaaSsdfEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SsdAaaSsdfResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.aaa.ssdf.ssd", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 未部署的接口订正L4
+     * Summary: 未部署的接口订正L4
+     * @param CodingEidtBusinessRequest $request
+     * @return CodingEidtBusinessResponse
+     */
+    public function codingEidtBusiness($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->codingEidtBusinessEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 未部署的接口订正L4
+     * Summary: 未部署的接口订正L4
+     * @param CodingEidtBusinessRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CodingEidtBusinessResponse
+     */
+    public function codingEidtBusinessEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CodingEidtBusinessResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.eidt.business.coding", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
      * Description: 用于结构体上线测试
      * Summary: 用于结构体上线测试
      * @param TestStructOnlineRequest $request
@@ -388,8 +626,8 @@ class Client {
     }
 
     /**
-     * Description: l
-     * Summary: l
+     * Description: 已发布的接口订正L4
+     * Summary: 已发布的接口订正L4
      * @param QueryMultiCciuRequest $request
      * @return QueryMultiCciuResponse
      */
@@ -400,8 +638,8 @@ class Client {
     }
 
     /**
-     * Description: l
-     * Summary: l
+     * Description: 已发布的接口订正L4
+     * Summary: 已发布的接口订正L4
      * @param QueryMultiCciuRequest $request
      * @param string[] $headers
      * @param RuntimeOptions $runtime
@@ -1110,5 +1348,30 @@ class Client {
     public function zhongyipretestbZhongyipretestbZhongyipretestbEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ZhongyipretestbZhongyipretestbZhongyipretestbResponse::fromMap($this->doRequest("1.0", "antchain.demosdk.zhongyipretestb.zhongyipretestb.zhongyipretestb", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 创建HTTP PUT提交的文件上传
+     * Summary: 文件上传创建
+     * @param CreateAntcloudGatewayxFileUploadRequest $request
+     * @return CreateAntcloudGatewayxFileUploadResponse
+     */
+    public function createAntcloudGatewayxFileUpload($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createAntcloudGatewayxFileUploadEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 创建HTTP PUT提交的文件上传
+     * Summary: 文件上传创建
+     * @param CreateAntcloudGatewayxFileUploadRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateAntcloudGatewayxFileUploadResponse
+     */
+    public function createAntcloudGatewayxFileUploadEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateAntcloudGatewayxFileUploadResponse::fromMap($this->doRequest("1.0", "antcloud.gatewayx.file.upload.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 }
