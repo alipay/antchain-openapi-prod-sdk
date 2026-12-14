@@ -158,7 +158,7 @@ namespace AntChain.SDK.CREATIVE
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.2.14"},
+                        {"sdk_version", "1.2.16"},
                         {"_prod_code", "CREATIVE"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.CREATIVE
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.2.14"},
+                        {"sdk_version", "1.2.16"},
                         {"_prod_code", "CREATIVE"},
                         {"_prod_channel", "default"},
                     };
@@ -1695,8 +1695,8 @@ namespace AntChain.SDK.CREATIVE
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 获取审核结果
-        /// Summary: 获取审核结果</para>
+        /// <para>Description: 直连火山获取审核结果
+        /// Summary: 直连火山获取审核结果</para>
         /// </description>
         public QueryArkdirectModerationresultResponse QueryArkdirectModerationresult(QueryArkdirectModerationresultRequest request)
         {
@@ -1707,8 +1707,8 @@ namespace AntChain.SDK.CREATIVE
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 获取审核结果
-        /// Summary: 获取审核结果</para>
+        /// <para>Description: 直连火山获取审核结果
+        /// Summary: 直连火山获取审核结果</para>
         /// </description>
         public async Task<QueryArkdirectModerationresultResponse> QueryArkdirectModerationresultAsync(QueryArkdirectModerationresultRequest request)
         {
@@ -1719,8 +1719,8 @@ namespace AntChain.SDK.CREATIVE
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 获取审核结果
-        /// Summary: 获取审核结果</para>
+        /// <para>Description: 直连火山获取审核结果
+        /// Summary: 直连火山获取审核结果</para>
         /// </description>
         public QueryArkdirectModerationresultResponse QueryArkdirectModerationresultEx(QueryArkdirectModerationresultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -1730,8 +1730,8 @@ namespace AntChain.SDK.CREATIVE
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 获取审核结果
-        /// Summary: 获取审核结果</para>
+        /// <para>Description: 直连火山获取审核结果
+        /// Summary: 直连火山获取审核结果</para>
         /// </description>
         public async Task<QueryArkdirectModerationresultResponse> QueryArkdirectModerationresultExAsync(QueryArkdirectModerationresultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
