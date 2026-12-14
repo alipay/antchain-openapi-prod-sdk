@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.2.14"),
+                    new TeaPair("sdk_version", "1.2.15"),
                     new TeaPair("_prod_code", "CREATIVE"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -799,8 +799,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 获取审核结果
-     * Summary: 获取审核结果</p>
+     * <p>Description: 直连火山获取审核结果
+     * Summary: 直连火山获取审核结果</p>
      */
     public QueryArkdirectModerationresultResponse queryArkdirectModerationresult(QueryArkdirectModerationresultRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -810,8 +810,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 获取审核结果
-     * Summary: 获取审核结果</p>
+     * <p>Description: 直连火山获取审核结果
+     * Summary: 直连火山获取审核结果</p>
      */
     public QueryArkdirectModerationresultResponse queryArkdirectModerationresultEx(QueryArkdirectModerationresultRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
