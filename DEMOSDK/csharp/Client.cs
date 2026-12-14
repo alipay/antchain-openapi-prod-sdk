@@ -158,7 +158,7 @@ namespace AntChain.SDK.DEMOSDK
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.3.73"},
+                        {"sdk_version", "1.3.77"},
                         {"_prod_code", "DEMOSDK"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.DEMOSDK
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.3.73"},
+                        {"sdk_version", "1.3.77"},
                         {"_prod_code", "DEMOSDK"},
                         {"_prod_channel", "default"},
                     };
@@ -453,6 +453,422 @@ namespace AntChain.SDK.DEMOSDK
 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Description: 未发布的接口订正L4
+        /// Summary: 未发布的接口订正L4</para>
+        /// </description>
+        public DfffAxxxDdccResponse DfffAxxxDdcc(DfffAxxxDdccRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DfffAxxxDdccEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未发布的接口订正L4
+        /// Summary: 未发布的接口订正L4</para>
+        /// </description>
+        public async Task<DfffAxxxDdccResponse> DfffAxxxDdccAsync(DfffAxxxDdccRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DfffAxxxDdccExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未发布的接口订正L4
+        /// Summary: 未发布的接口订正L4</para>
+        /// </description>
+        public DfffAxxxDdccResponse DfffAxxxDdccEx(DfffAxxxDdccRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DfffAxxxDdccResponse>(DoRequest("1.0", "antchain.demosdk.axxx.ddcc.dfff", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未发布的接口订正L4
+        /// Summary: 未发布的接口订正L4</para>
+        /// </description>
+        public async Task<DfffAxxxDdccResponse> DfffAxxxDdccExAsync(DfffAxxxDdccRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DfffAxxxDdccResponse>(await DoRequestAsync("1.0", "antchain.demosdk.axxx.ddcc.dfff", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口A
+        /// Summary: 这是plugin创建的接口A</para>
+        /// </description>
+        public ApiaPluginCreateResponse ApiaPluginCreate(ApiaPluginCreateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ApiaPluginCreateEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口A
+        /// Summary: 这是plugin创建的接口A</para>
+        /// </description>
+        public async Task<ApiaPluginCreateResponse> ApiaPluginCreateAsync(ApiaPluginCreateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ApiaPluginCreateExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口A
+        /// Summary: 这是plugin创建的接口A</para>
+        /// </description>
+        public ApiaPluginCreateResponse ApiaPluginCreateEx(ApiaPluginCreateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ApiaPluginCreateResponse>(DoRequest("1.0", "antchain.demosdk.plugin.create.apia", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口A
+        /// Summary: 这是plugin创建的接口A</para>
+        /// </description>
+        public async Task<ApiaPluginCreateResponse> ApiaPluginCreateExAsync(ApiaPluginCreateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ApiaPluginCreateResponse>(await DoRequestAsync("1.0", "antchain.demosdk.plugin.create.apia", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口B
+        /// Summary: 这是plugin创建的接口B</para>
+        /// </description>
+        public ApibPluginCreateResponse ApibPluginCreate(ApibPluginCreateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ApibPluginCreateEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口B
+        /// Summary: 这是plugin创建的接口B</para>
+        /// </description>
+        public async Task<ApibPluginCreateResponse> ApibPluginCreateAsync(ApibPluginCreateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ApibPluginCreateExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口B
+        /// Summary: 这是plugin创建的接口B</para>
+        /// </description>
+        public ApibPluginCreateResponse ApibPluginCreateEx(ApibPluginCreateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileObject))
+            {
+                CreateAntcloudGatewayxFileUploadRequest uploadReq = new CreateAntcloudGatewayxFileUploadRequest
+                {
+                    AuthToken = request.AuthToken,
+                    ApiCode = "antchain.demosdk.plugin.create.apib",
+                    FileName = request.FileObjectName,
+                };
+                CreateAntcloudGatewayxFileUploadResponse uploadResp = CreateAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+                if (!AntChain.AlipayUtil.AntchainUtils.IsSuccess(uploadResp.ResultCode, "ok"))
+                {
+                    ApibPluginCreateResponse apibPluginCreateResponse = new ApibPluginCreateResponse
+                    {
+                        ReqMsgId = uploadResp.ReqMsgId,
+                        ResultCode = uploadResp.ResultCode,
+                        ResultMsg = uploadResp.ResultMsg,
+                    };
+                    return apibPluginCreateResponse;
+                }
+                Dictionary<string, string> uploadHeaders = AntChain.AlipayUtil.AntchainUtils.ParseUploadHeaders(uploadResp.UploadHeaders);
+                AntChain.AlipayUtil.AntchainUtils.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl);
+                request.FileId = uploadResp.FileId;
+                request.FileObject = null;
+            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ApibPluginCreateResponse>(DoRequest("1.0", "antchain.demosdk.plugin.create.apib", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 这是plugin创建的接口B
+        /// Summary: 这是plugin创建的接口B</para>
+        /// </description>
+        public async Task<ApibPluginCreateResponse> ApibPluginCreateExAsync(ApibPluginCreateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileObject))
+            {
+                CreateAntcloudGatewayxFileUploadRequest uploadReq = new CreateAntcloudGatewayxFileUploadRequest
+                {
+                    AuthToken = request.AuthToken,
+                    ApiCode = "antchain.demosdk.plugin.create.apib",
+                    FileName = request.FileObjectName,
+                };
+                CreateAntcloudGatewayxFileUploadResponse uploadResp = await CreateAntcloudGatewayxFileUploadExAsync(uploadReq, headers, runtime);
+                if (!AntChain.AlipayUtil.AntchainUtils.IsSuccess(uploadResp.ResultCode, "ok"))
+                {
+                    ApibPluginCreateResponse apibPluginCreateResponse = new ApibPluginCreateResponse
+                    {
+                        ReqMsgId = uploadResp.ReqMsgId,
+                        ResultCode = uploadResp.ResultCode,
+                        ResultMsg = uploadResp.ResultMsg,
+                    };
+                    return apibPluginCreateResponse;
+                }
+                Dictionary<string, string> uploadHeaders = AntChain.AlipayUtil.AntchainUtils.ParseUploadHeaders(uploadResp.UploadHeaders);
+                AntChain.AlipayUtil.AntchainUtils.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl);
+                request.FileId = uploadResp.FileId;
+                request.FileObject = null;
+            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ApibPluginCreateResponse>(await DoRequestAsync("1.0", "antchain.demosdk.plugin.create.apib", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: plugin创建接口C
+        /// Summary: plugin创建接口C</para>
+        /// </description>
+        public ApicPluginCreateResponse ApicPluginCreate(ApicPluginCreateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ApicPluginCreateEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: plugin创建接口C
+        /// Summary: plugin创建接口C</para>
+        /// </description>
+        public async Task<ApicPluginCreateResponse> ApicPluginCreateAsync(ApicPluginCreateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ApicPluginCreateExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: plugin创建接口C
+        /// Summary: plugin创建接口C</para>
+        /// </description>
+        public ApicPluginCreateResponse ApicPluginCreateEx(ApicPluginCreateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ApicPluginCreateResponse>(DoRequest("1.0", "antchain.demosdk.plugin.create.apic", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: plugin创建接口C
+        /// Summary: plugin创建接口C</para>
+        /// </description>
+        public async Task<ApicPluginCreateResponse> ApicPluginCreateExAsync(ApicPluginCreateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ApicPluginCreateResponse>(await DoRequestAsync("1.0", "antchain.demosdk.plugin.create.apic", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public AsdAsdwDdfResponse AsdAsdwDdf(AsdAsdwDdfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return AsdAsdwDdfEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public async Task<AsdAsdwDdfResponse> AsdAsdwDdfAsync(AsdAsdwDdfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await AsdAsdwDdfExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public AsdAsdwDdfResponse AsdAsdwDdfEx(AsdAsdwDdfRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<AsdAsdwDdfResponse>(DoRequest("1.0", "antchain.demosdk.asdw.ddf.asd", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public async Task<AsdAsdwDdfResponse> AsdAsdwDdfExAsync(AsdAsdwDdfRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<AsdAsdwDdfResponse>(await DoRequestAsync("1.0", "antchain.demosdk.asdw.ddf.asd", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 已部署的接口订正L4
+        /// Summary: 已部署的接口订正L4</para>
+        /// </description>
+        public BusinessDeployedEditResponse BusinessDeployedEdit(BusinessDeployedEditRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return BusinessDeployedEditEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 已部署的接口订正L4
+        /// Summary: 已部署的接口订正L4</para>
+        /// </description>
+        public async Task<BusinessDeployedEditResponse> BusinessDeployedEditAsync(BusinessDeployedEditRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await BusinessDeployedEditExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 已部署的接口订正L4
+        /// Summary: 已部署的接口订正L4</para>
+        /// </description>
+        public BusinessDeployedEditResponse BusinessDeployedEditEx(BusinessDeployedEditRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<BusinessDeployedEditResponse>(DoRequest("1.0", "antchain.demosdk.deployed.edit.business", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 已部署的接口订正L4
+        /// Summary: 已部署的接口订正L4</para>
+        /// </description>
+        public async Task<BusinessDeployedEditResponse> BusinessDeployedEditExAsync(BusinessDeployedEditRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<BusinessDeployedEditResponse>(await DoRequestAsync("1.0", "antchain.demosdk.deployed.edit.business", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public SsdAaaSsdfResponse SsdAaaSsdf(SsdAaaSsdfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SsdAaaSsdfEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public async Task<SsdAaaSsdfResponse> SsdAaaSsdfAsync(SsdAaaSsdfRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SsdAaaSsdfExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public SsdAaaSsdfResponse SsdAaaSsdfEx(SsdAaaSsdfRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SsdAaaSsdfResponse>(DoRequest("1.0", "antchain.demosdk.aaa.ssdf.ssd", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: aaa
+        /// Summary: aaa</para>
+        /// </description>
+        public async Task<SsdAaaSsdfResponse> SsdAaaSsdfExAsync(SsdAaaSsdfRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SsdAaaSsdfResponse>(await DoRequestAsync("1.0", "antchain.demosdk.aaa.ssdf.ssd", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未部署的接口订正L4
+        /// Summary: 未部署的接口订正L4</para>
+        /// </description>
+        public CodingEidtBusinessResponse CodingEidtBusiness(CodingEidtBusinessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CodingEidtBusinessEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未部署的接口订正L4
+        /// Summary: 未部署的接口订正L4</para>
+        /// </description>
+        public async Task<CodingEidtBusinessResponse> CodingEidtBusinessAsync(CodingEidtBusinessRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CodingEidtBusinessExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未部署的接口订正L4
+        /// Summary: 未部署的接口订正L4</para>
+        /// </description>
+        public CodingEidtBusinessResponse CodingEidtBusinessEx(CodingEidtBusinessRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CodingEidtBusinessResponse>(DoRequest("1.0", "antchain.demosdk.eidt.business.coding", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 未部署的接口订正L4
+        /// Summary: 未部署的接口订正L4</para>
+        /// </description>
+        public async Task<CodingEidtBusinessResponse> CodingEidtBusinessExAsync(CodingEidtBusinessRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CodingEidtBusinessResponse>(await DoRequestAsync("1.0", "antchain.demosdk.eidt.business.coding", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
         /// <para>Description: 用于结构体上线测试
         /// Summary: 用于结构体上线测试</para>
         /// </description>
@@ -591,8 +1007,8 @@ namespace AntChain.SDK.DEMOSDK
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: l
-        /// Summary: l</para>
+        /// <para>Description: 已发布的接口订正L4
+        /// Summary: 已发布的接口订正L4</para>
         /// </description>
         public QueryMultiCciuResponse QueryMultiCciu(QueryMultiCciuRequest request)
         {
@@ -603,8 +1019,8 @@ namespace AntChain.SDK.DEMOSDK
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: l
-        /// Summary: l</para>
+        /// <para>Description: 已发布的接口订正L4
+        /// Summary: 已发布的接口订正L4</para>
         /// </description>
         public async Task<QueryMultiCciuResponse> QueryMultiCciuAsync(QueryMultiCciuRequest request)
         {
@@ -615,8 +1031,8 @@ namespace AntChain.SDK.DEMOSDK
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: l
-        /// Summary: l</para>
+        /// <para>Description: 已发布的接口订正L4
+        /// Summary: 已发布的接口订正L4</para>
         /// </description>
         public QueryMultiCciuResponse QueryMultiCciuEx(QueryMultiCciuRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -626,8 +1042,8 @@ namespace AntChain.SDK.DEMOSDK
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: l
-        /// Summary: l</para>
+        /// <para>Description: 已发布的接口订正L4
+        /// Summary: 已发布的接口订正L4</para>
         /// </description>
         public async Task<QueryMultiCciuResponse> QueryMultiCciuExAsync(QueryMultiCciuRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -1921,6 +2337,52 @@ namespace AntChain.SDK.DEMOSDK
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<ZhongyipretestbZhongyipretestbZhongyipretestbResponse>(await DoRequestAsync("1.0", "antchain.demosdk.zhongyipretestb.zhongyipretestb.zhongyipretestb", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建HTTP PUT提交的文件上传
+        /// Summary: 文件上传创建</para>
+        /// </description>
+        public CreateAntcloudGatewayxFileUploadResponse CreateAntcloudGatewayxFileUpload(CreateAntcloudGatewayxFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateAntcloudGatewayxFileUploadEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建HTTP PUT提交的文件上传
+        /// Summary: 文件上传创建</para>
+        /// </description>
+        public async Task<CreateAntcloudGatewayxFileUploadResponse> CreateAntcloudGatewayxFileUploadAsync(CreateAntcloudGatewayxFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateAntcloudGatewayxFileUploadExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建HTTP PUT提交的文件上传
+        /// Summary: 文件上传创建</para>
+        /// </description>
+        public CreateAntcloudGatewayxFileUploadResponse CreateAntcloudGatewayxFileUploadEx(CreateAntcloudGatewayxFileUploadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateAntcloudGatewayxFileUploadResponse>(DoRequest("1.0", "antcloud.gatewayx.file.upload.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建HTTP PUT提交的文件上传
+        /// Summary: 文件上传创建</para>
+        /// </description>
+        public async Task<CreateAntcloudGatewayxFileUploadResponse> CreateAntcloudGatewayxFileUploadExAsync(CreateAntcloudGatewayxFileUploadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateAntcloudGatewayxFileUploadResponse>(await DoRequestAsync("1.0", "antcloud.gatewayx.file.upload.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
     }
