@@ -209,7 +209,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.2.10",
+                    "sdk_version" => "1.2.11",
                     "_prod_code" => "CREATIVE",
                     "_prod_channel" => "default"
                 ];
@@ -980,8 +980,8 @@ class Client {
     }
 
     /**
-     * Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
-     * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * Description: 直连火山 GetModerationResult—获取审核结果(拦截原因)
+     * Summary: 直连火山 GetModerationResult—获取审核结果(拦截原因)
      * @param QueryArkdirectModerationresultRequest $request
      * @return QueryArkdirectModerationresultResponse
      */
@@ -992,8 +992,8 @@ class Client {
     }
 
     /**
-     * Description: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
-     * Summary: 直连火山 GetModerationResult — 获取审核结果（拦截原因）
+     * Description: 直连火山 GetModerationResult—获取审核结果(拦截原因)
+     * Summary: 直连火山 GetModerationResult—获取审核结果(拦截原因)
      * @param QueryArkdirectModerationresultRequest $request
      * @param string[] $headers
      * @param RuntimeOptions $runtime
