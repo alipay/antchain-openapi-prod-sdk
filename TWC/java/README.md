@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>twc</artifactId>
-   <version>1.13.47</version>
+   <version>1.13.48</version>
 </dependency>
 ```
 

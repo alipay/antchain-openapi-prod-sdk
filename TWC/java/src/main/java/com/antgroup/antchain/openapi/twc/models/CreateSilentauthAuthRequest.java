@@ -46,6 +46,10 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     @NameInMap("user_flow_id")
     public String userFlowId;
 
+    // 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+    @NameInMap("mobile")
+    public String mobile;
+
     public static CreateSilentauthAuthRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateSilentauthAuthRequest self = new CreateSilentauthAuthRequest();
         return TeaModel.build(map, self);
@@ -129,6 +133,14 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     }
     public String getUserFlowId() {
         return this.userFlowId;
+    }
+
+    public CreateSilentauthAuthRequest setMobile(String mobile) {
+        this.mobile = mobile;
+        return this;
+    }
+    public String getMobile() {
+        return this.mobile;
     }
 
 }
