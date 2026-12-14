@@ -3404,7 +3404,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.2.13",
+          sdk_version: "1.2.16",
           _prod_code: "CREATIVE",
           _prod_channel: "default",
         };
@@ -4063,8 +4063,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
-   * Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+   * Description: 直连火山获取审核结果
+   * Summary: 直连火山获取审核结果
    */
   async queryArkdirectModerationresult(request: QueryArkdirectModerationresultRequest): Promise<QueryArkdirectModerationresultResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -4074,8 +4074,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 直连火山GetModerationResult,获取审核结果(拦截原因)
-   * Summary: 直连火山GetModerationResult,获取审核结果(拦截原因)
+   * Description: 直连火山获取审核结果
+   * Summary: 直连火山获取审核结果
    */
   async queryArkdirectModerationresultEx(request: QueryArkdirectModerationresultRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryArkdirectModerationresultResponse> {
     Util.validateModel(request);
