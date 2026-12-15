@@ -31,6 +31,14 @@ public class GetOrderResponse extends TeaModel {
     @NameInMap("fulfill_status")
     public String fulfillStatus;
 
+    // 订购段开始时间
+    @NameInMap("start_time")
+    public String startTime;
+
+    // 订购段结束时间
+    @NameInMap("end_time")
+    public String endTime;
+
     public static GetOrderResponse build(java.util.Map<String, ?> map) throws Exception {
         GetOrderResponse self = new GetOrderResponse();
         return TeaModel.build(map, self);
@@ -82,6 +90,22 @@ public class GetOrderResponse extends TeaModel {
     }
     public String getFulfillStatus() {
         return this.fulfillStatus;
+    }
+
+    public GetOrderResponse setStartTime(String startTime) {
+        this.startTime = startTime;
+        return this;
+    }
+    public String getStartTime() {
+        return this.startTime;
+    }
+
+    public GetOrderResponse setEndTime(String endTime) {
+        this.endTime = endTime;
+        return this;
+    }
+    public String getEndTime() {
+        return this.endTime;
     }
 
 }
