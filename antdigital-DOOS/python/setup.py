@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for antchain_doos.
 
-Created on 14/12/2026
+Created on 15/12/2026
 
 @author: Ant Chain SDK
 """
