@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "3.20.1"),
+                    new TeaPair("sdk_version", "3.21.0"),
                     new TeaPair("_prod_code", "TRADE"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -753,6 +753,27 @@ public class Client {
     public CancelRenewAutorenewResponse cancelRenewAutorenewEx(CancelRenewAutorenewRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.trade.renew.autorenew.cancel", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CancelRenewAutorenewResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询最近一笔续费任务
+     * Summary: 查询最近一笔续费任务</p>
+     */
+    public QueryRenewAutorenewResponse queryRenewAutorenew(QueryRenewAutorenewRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryRenewAutorenewEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询最近一笔续费任务
+     * Summary: 查询最近一笔续费任务</p>
+     */
+    public QueryRenewAutorenewResponse queryRenewAutorenewEx(QueryRenewAutorenewRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.trade.renew.autorenew.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryRenewAutorenewResponse());
     }
 
     /**
