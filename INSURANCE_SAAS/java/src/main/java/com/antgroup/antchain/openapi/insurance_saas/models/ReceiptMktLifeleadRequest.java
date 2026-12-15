@@ -19,9 +19,9 @@ public class ReceiptMktLifeleadRequest extends TeaModel {
     public String projectId;
 
     // 线索接收请求时的请求id，用于命中线索批次
-    @NameInMap("notify_request_id")
+    @NameInMap("register_request_id")
     @Validation(required = true)
-    public String notifyRequestId;
+    public String registerRequestId;
 
     // 统一线索ID，须与该批次通知时一致
     @NameInMap("lead_id")
@@ -75,12 +75,12 @@ public class ReceiptMktLifeleadRequest extends TeaModel {
         return this.projectId;
     }
 
-    public ReceiptMktLifeleadRequest setNotifyRequestId(String notifyRequestId) {
-        this.notifyRequestId = notifyRequestId;
+    public ReceiptMktLifeleadRequest setRegisterRequestId(String registerRequestId) {
+        this.registerRequestId = registerRequestId;
         return this;
     }
-    public String getNotifyRequestId() {
-        return this.notifyRequestId;
+    public String getRegisterRequestId() {
+        return this.registerRequestId;
     }
 
     public ReceiptMktLifeleadRequest setLeadId(String leadId) {
