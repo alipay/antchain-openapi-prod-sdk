@@ -45,8 +45,9 @@ public class CallbackMktLifeeffectRequest extends TeaModel {
     @NameInMap("ext_info")
     public String extInfo;
 
-    // 统一线索ID，encrypted_user_id为空时必填
+    // 统一线索ID
     @NameInMap("lead_id")
+    @Validation(required = true)
     public String leadId;
 
     // 加V链路，可选类型：LANDING_PAGE_ADD、WECHAT_LINK_ADD、SMS_VERIFY_CODE_ADD、SEAT_DIRECT_ADD
