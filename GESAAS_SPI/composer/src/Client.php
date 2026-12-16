@@ -17,6 +17,10 @@ use AntChain\GESAAS_SPI\Models\CallbackOrderSettlementRequest;
 use AntChain\GESAAS_SPI\Models\CallbackOrderSettlementResponse;
 use AntChain\GESAAS_SPI\Models\CallbackGesaasOrderRequest;
 use AntChain\GESAAS_SPI\Models\CallbackGesaasOrderResponse;
+use AntChain\GESAAS_SPI\Models\SyncOmngParkingorderRequest;
+use AntChain\GESAAS_SPI\Models\SyncOmngParkingorderResponse;
+use AntChain\GESAAS_SPI\Models\SyncOmngParkingstatusRequest;
+use AntChain\GESAAS_SPI\Models\SyncOmngParkingstatusResponse;
 use AntChain\GESAAS_SPI\Models\PushRightsprodVoucherRequest;
 use AntChain\GESAAS_SPI\Models\PushRightsprodVoucherResponse;
 use AntChain\GESAAS_SPI\Models\CallbackRightsprodStatusRequest;
@@ -138,7 +142,7 @@ class Client {
                 "period" => Utils::defaultNumber($runtime->backoffPeriod, 1)
             ],
             "ignoreSSL" => $runtime->ignoreSSL,
-            // 分账通知明细
+            // 失败订单详情
         ];
         $_lastRequest = null;
         $_lastException = null;
@@ -165,7 +169,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.1.12",
+                    "sdk_version" => "1.2.0",
                     "_prod_code" => "GESAAS_SPI",
                     "_prod_channel" => "default"
                 ];
@@ -258,6 +262,56 @@ class Client {
     public function callbackGesaasOrderEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return CallbackGesaasOrderResponse::fromMap($this->doRequest("1.0", "antdigital.gesaasspi.gesaas.order.callback", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 停车缴费订单同步外部商家
+     * Summary: 停车缴费订单同步外部商家
+     * @param SyncOmngParkingorderRequest $request
+     * @return SyncOmngParkingorderResponse
+     */
+    public function syncOmngParkingorder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->syncOmngParkingorderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 停车缴费订单同步外部商家
+     * Summary: 停车缴费订单同步外部商家
+     * @param SyncOmngParkingorderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SyncOmngParkingorderResponse
+     */
+    public function syncOmngParkingorderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SyncOmngParkingorderResponse::fromMap($this->doRequest("1.0", "antdigital.gesaasspi.omng.parkingorder.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 停车缴费订单状态同步
+     * Summary: 停车缴费订单状态同步
+     * @param SyncOmngParkingstatusRequest $request
+     * @return SyncOmngParkingstatusResponse
+     */
+    public function syncOmngParkingstatus($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->syncOmngParkingstatusEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 停车缴费订单状态同步
+     * Summary: 停车缴费订单状态同步
+     * @param SyncOmngParkingstatusRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SyncOmngParkingstatusResponse
+     */
+    public function syncOmngParkingstatusEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SyncOmngParkingstatusResponse::fromMap($this->doRequest("1.0", "antdigital.gesaasspi.omng.parkingstatus.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**

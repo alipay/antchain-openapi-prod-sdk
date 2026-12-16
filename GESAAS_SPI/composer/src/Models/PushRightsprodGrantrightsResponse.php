@@ -16,6 +16,7 @@ class PushRightsprodGrantrightsResponse extends Model {
         'expireTime' => 'expire_time',
         'effectTime' => 'effect_time',
         'orderDetails' => 'order_details',
+        'failMsg' => 'fail_msg',
     ];
     public function validate() {
         Model::validatePattern('expireTime', $this->expireTime, '\\d{4}[-]\\d{1,2}[-]\\d{1,2}[T]\\d{2}:\\d{2}:\\d{2}([Z]|([\\.]\\d{1,9})?[\\+]\\d{2}[\\:]?\\d{2})');
@@ -49,6 +50,9 @@ class PushRightsprodGrantrightsResponse extends Model {
                     $res['order_details'][$n++] = null !== $item ? $item->toMap() : $item;
                 }
             }
+        }
+        if (null !== $this->failMsg) {
+            $res['fail_msg'] = $this->failMsg;
         }
         return $res;
     }
@@ -84,6 +88,9 @@ class PushRightsprodGrantrightsResponse extends Model {
                     $model->orderDetails[$n++] = null !== $item ? GrantOrderDetail::fromMap($item) : $item;
                 }
             }
+        }
+        if(isset($map['fail_msg'])){
+            $model->failMsg = $map['fail_msg'];
         }
         return $model;
     }
@@ -129,5 +136,11 @@ class PushRightsprodGrantrightsResponse extends Model {
      * @var GrantOrderDetail[]
      */
     public $orderDetails;
+
+    // 失败原因
+    /**
+     * @var string
+     */
+    public $failMsg;
 
 }
