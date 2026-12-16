@@ -110,7 +110,7 @@ class Client:
                 'period': UtilClient.default_number(runtime.backoff_period, 1)
             },
             'ignoreSSL': runtime.ignore_ssl,
-            # 分账通知明细
+            # 失败订单详情
         }
         _last_request = None
         _last_exception = None
@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.1.13',
+                    'sdk_version': '1.2.0',
                     '_prod_code': 'GESAAS_SPI',
                     '_prod_channel': 'default'
                 }
@@ -214,7 +214,7 @@ class Client:
                 'period': UtilClient.default_number(runtime.backoff_period, 1)
             },
             'ignoreSSL': runtime.ignore_ssl,
-            # 分账通知明细
+            # 失败订单详情
         }
         _last_request = None
         _last_exception = None
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.1.13',
+                    'sdk_version': '1.2.0',
                     '_prod_code': 'GESAAS_SPI',
                     '_prod_channel': 'default'
                 }
@@ -385,6 +385,118 @@ class Client:
         return TeaCore.from_map(
             gesaas__spi_models.CallbackGesaasOrderResponse(),
             await self.do_request_async('1.0', 'antdigital.gesaasspi.gesaas.order.callback', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def sync_omng_parkingorder(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingorderRequest,
+    ) -> gesaas__spi_models.SyncOmngParkingorderResponse:
+        """
+        Description: 停车缴费订单同步外部商家
+        Summary: 停车缴费订单同步外部商家
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.sync_omng_parkingorder_ex(request, headers, runtime)
+
+    async def sync_omng_parkingorder_async(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingorderRequest,
+    ) -> gesaas__spi_models.SyncOmngParkingorderResponse:
+        """
+        Description: 停车缴费订单同步外部商家
+        Summary: 停车缴费订单同步外部商家
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.sync_omng_parkingorder_ex_async(request, headers, runtime)
+
+    def sync_omng_parkingorder_ex(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> gesaas__spi_models.SyncOmngParkingorderResponse:
+        """
+        Description: 停车缴费订单同步外部商家
+        Summary: 停车缴费订单同步外部商家
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            gesaas__spi_models.SyncOmngParkingorderResponse(),
+            self.do_request('1.0', 'antdigital.gesaasspi.omng.parkingorder.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def sync_omng_parkingorder_ex_async(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> gesaas__spi_models.SyncOmngParkingorderResponse:
+        """
+        Description: 停车缴费订单同步外部商家
+        Summary: 停车缴费订单同步外部商家
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            gesaas__spi_models.SyncOmngParkingorderResponse(),
+            await self.do_request_async('1.0', 'antdigital.gesaasspi.omng.parkingorder.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def sync_omng_parkingstatus(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingstatusRequest,
+    ) -> gesaas__spi_models.SyncOmngParkingstatusResponse:
+        """
+        Description: 停车缴费订单状态同步
+        Summary: 停车缴费订单状态同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.sync_omng_parkingstatus_ex(request, headers, runtime)
+
+    async def sync_omng_parkingstatus_async(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingstatusRequest,
+    ) -> gesaas__spi_models.SyncOmngParkingstatusResponse:
+        """
+        Description: 停车缴费订单状态同步
+        Summary: 停车缴费订单状态同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.sync_omng_parkingstatus_ex_async(request, headers, runtime)
+
+    def sync_omng_parkingstatus_ex(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingstatusRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> gesaas__spi_models.SyncOmngParkingstatusResponse:
+        """
+        Description: 停车缴费订单状态同步
+        Summary: 停车缴费订单状态同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            gesaas__spi_models.SyncOmngParkingstatusResponse(),
+            self.do_request('1.0', 'antdigital.gesaasspi.omng.parkingstatus.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def sync_omng_parkingstatus_ex_async(
+        self,
+        request: gesaas__spi_models.SyncOmngParkingstatusRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> gesaas__spi_models.SyncOmngParkingstatusResponse:
+        """
+        Description: 停车缴费订单状态同步
+        Summary: 停车缴费订单状态同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            gesaas__spi_models.SyncOmngParkingstatusResponse(),
+            await self.do_request_async('1.0', 'antdigital.gesaasspi.omng.parkingstatus.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def push_rightsprod_voucher(

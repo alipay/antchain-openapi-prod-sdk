@@ -154,6 +154,41 @@ class Config(TeaModel):
         return self
 
 
+class FailOrderDetail(TeaModel):
+    def __init__(
+        self,
+        order_no: str = None,
+        reason: str = None,
+    ):
+        # 订单号
+        self.order_no = order_no
+        # 失败原因
+        self.reason = reason
+
+    def validate(self):
+        self.validate_required(self.order_no, 'order_no')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.order_no is not None:
+            result['order_no'] = self.order_no
+        if self.reason is not None:
+            result['reason'] = self.reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('order_no') is not None:
+            self.order_no = m.get('order_no')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
+        return self
+
+
 class SettleOrderRoyaltyDetail(TeaModel):
     def __init__(
         self,
@@ -238,6 +273,259 @@ class GrantOrderDetail(TeaModel):
             self.voucher_code = m.get('voucher_code')
         if m.get('ext_info') is not None:
             self.ext_info = m.get('ext_info')
+        return self
+
+
+class OrderSyncResult(TeaModel):
+    def __init__(
+        self,
+        total_count: int = None,
+        success_count: int = None,
+        fail_count: int = None,
+        fail_list: List[FailOrderDetail] = None,
+    ):
+        # 订单总数
+        self.total_count = total_count
+        # 成功数量
+        self.success_count = success_count
+        # 失败数量
+        self.fail_count = fail_count
+        # 失败订单列表
+        self.fail_list = fail_list
+
+    def validate(self):
+        self.validate_required(self.total_count, 'total_count')
+        self.validate_required(self.success_count, 'success_count')
+        if self.fail_list:
+            for k in self.fail_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.total_count is not None:
+            result['total_count'] = self.total_count
+        if self.success_count is not None:
+            result['success_count'] = self.success_count
+        if self.fail_count is not None:
+            result['fail_count'] = self.fail_count
+        result['fail_list'] = []
+        if self.fail_list is not None:
+            for k in self.fail_list:
+                result['fail_list'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('total_count') is not None:
+            self.total_count = m.get('total_count')
+        if m.get('success_count') is not None:
+            self.success_count = m.get('success_count')
+        if m.get('fail_count') is not None:
+            self.fail_count = m.get('fail_count')
+        self.fail_list = []
+        if m.get('fail_list') is not None:
+            for k in m.get('fail_list'):
+                temp_model = FailOrderDetail()
+                self.fail_list.append(temp_model.from_map(k))
+        return self
+
+
+class ParkingOrder(TeaModel):
+    def __init__(
+        self,
+        order_no: str = None,
+        channel: str = None,
+        parking_lot_code: str = None,
+        parking_lot_type: int = None,
+        parking_lot_name: str = None,
+        parking_location: str = None,
+        plate_color: str = None,
+        plate_number: str = None,
+        plate_phone: str = None,
+        exit_time: str = None,
+        order_amount: str = None,
+        order_create_time: str = None,
+        minutes: str = None,
+        into_time: str = None,
+    ):
+        # 订单编码
+        self.order_no = order_no
+        # 数据来源渠道
+        self.channel = channel
+        # 车场编号
+        self.parking_lot_code = parking_lot_code
+        # 车场类型 1-路侧 2-路外
+        self.parking_lot_type = parking_lot_type
+        # 车场名称
+        self.parking_lot_name = parking_lot_name
+        # 实际停车位置
+        self.parking_location = parking_location
+        # 车牌颜色 01.黄底黑字 02.蓝底白字 06.黑底白字07.黄绿双色66.新能源 23.白底黑字 99.其他
+        self.plate_color = plate_color
+        # 车牌号
+        self.plate_number = plate_number
+        # 车牌关联手机号
+        self.plate_phone = plate_phone
+        # 离场时间
+        self.exit_time = exit_time
+        # 订单金额
+        self.order_amount = order_amount
+        # 订单创建时间
+        self.order_create_time = order_create_time
+        # 停车时长（分钟）
+        self.minutes = minutes
+        # 入场时间
+        self.into_time = into_time
+
+    def validate(self):
+        self.validate_required(self.order_no, 'order_no')
+        self.validate_required(self.channel, 'channel')
+        self.validate_required(self.parking_lot_code, 'parking_lot_code')
+        self.validate_required(self.parking_lot_name, 'parking_lot_name')
+        self.validate_required(self.plate_color, 'plate_color')
+        self.validate_required(self.plate_number, 'plate_number')
+        self.validate_required(self.exit_time, 'exit_time')
+        self.validate_required(self.order_amount, 'order_amount')
+        self.validate_required(self.order_create_time, 'order_create_time')
+        self.validate_required(self.minutes, 'minutes')
+        self.validate_required(self.into_time, 'into_time')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.order_no is not None:
+            result['order_no'] = self.order_no
+        if self.channel is not None:
+            result['channel'] = self.channel
+        if self.parking_lot_code is not None:
+            result['parking_lot_code'] = self.parking_lot_code
+        if self.parking_lot_type is not None:
+            result['parking_lot_type'] = self.parking_lot_type
+        if self.parking_lot_name is not None:
+            result['parking_lot_name'] = self.parking_lot_name
+        if self.parking_location is not None:
+            result['parking_location'] = self.parking_location
+        if self.plate_color is not None:
+            result['plate_color'] = self.plate_color
+        if self.plate_number is not None:
+            result['plate_number'] = self.plate_number
+        if self.plate_phone is not None:
+            result['plate_phone'] = self.plate_phone
+        if self.exit_time is not None:
+            result['exit_time'] = self.exit_time
+        if self.order_amount is not None:
+            result['order_amount'] = self.order_amount
+        if self.order_create_time is not None:
+            result['order_create_time'] = self.order_create_time
+        if self.minutes is not None:
+            result['minutes'] = self.minutes
+        if self.into_time is not None:
+            result['into_time'] = self.into_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('order_no') is not None:
+            self.order_no = m.get('order_no')
+        if m.get('channel') is not None:
+            self.channel = m.get('channel')
+        if m.get('parking_lot_code') is not None:
+            self.parking_lot_code = m.get('parking_lot_code')
+        if m.get('parking_lot_type') is not None:
+            self.parking_lot_type = m.get('parking_lot_type')
+        if m.get('parking_lot_name') is not None:
+            self.parking_lot_name = m.get('parking_lot_name')
+        if m.get('parking_location') is not None:
+            self.parking_location = m.get('parking_location')
+        if m.get('plate_color') is not None:
+            self.plate_color = m.get('plate_color')
+        if m.get('plate_number') is not None:
+            self.plate_number = m.get('plate_number')
+        if m.get('plate_phone') is not None:
+            self.plate_phone = m.get('plate_phone')
+        if m.get('exit_time') is not None:
+            self.exit_time = m.get('exit_time')
+        if m.get('order_amount') is not None:
+            self.order_amount = m.get('order_amount')
+        if m.get('order_create_time') is not None:
+            self.order_create_time = m.get('order_create_time')
+        if m.get('minutes') is not None:
+            self.minutes = m.get('minutes')
+        if m.get('into_time') is not None:
+            self.into_time = m.get('into_time')
+        return self
+
+
+class ParkingOrderStatusInfo(TeaModel):
+    def __init__(
+        self,
+        order_no: str = None,
+        status: int = None,
+        plate_color: str = None,
+        plate_number: str = None,
+        pay_amount: str = None,
+        pay_time: str = None,
+    ):
+        # 订单编码
+        self.order_no = order_no
+        # 订单状态 0-待支付 1-支付中 2-已支付 3-作废 4-支付失败
+        self.status = status
+        # 车牌颜色
+        self.plate_color = plate_color
+        # 车牌号
+        self.plate_number = plate_number
+        # 支付金额
+        self.pay_amount = pay_amount
+        # 支付时间
+        self.pay_time = pay_time
+
+    def validate(self):
+        self.validate_required(self.order_no, 'order_no')
+        self.validate_required(self.status, 'status')
+        self.validate_required(self.pay_amount, 'pay_amount')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.order_no is not None:
+            result['order_no'] = self.order_no
+        if self.status is not None:
+            result['status'] = self.status
+        if self.plate_color is not None:
+            result['plate_color'] = self.plate_color
+        if self.plate_number is not None:
+            result['plate_number'] = self.plate_number
+        if self.pay_amount is not None:
+            result['pay_amount'] = self.pay_amount
+        if self.pay_time is not None:
+            result['pay_time'] = self.pay_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('order_no') is not None:
+            self.order_no = m.get('order_no')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('plate_color') is not None:
+            self.plate_color = m.get('plate_color')
+        if m.get('plate_number') is not None:
+            self.plate_number = m.get('plate_number')
+        if m.get('pay_amount') is not None:
+            self.pay_amount = m.get('pay_amount')
+        if m.get('pay_time') is not None:
+            self.pay_time = m.get('pay_time')
         return self
 
 
@@ -442,6 +730,235 @@ class CallbackGesaasOrderResponse(TeaModel):
             self.result_msg = m.get('result_msg')
         if m.get('result') is not None:
             self.result = m.get('result')
+        return self
+
+
+class SyncOmngParkingorderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        request_id: str = None,
+        order_list: List[ParkingOrder] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 请求ID
+        self.request_id = request_id
+        # 订单信息
+        self.order_list = order_list
+
+    def validate(self):
+        self.validate_required(self.request_id, 'request_id')
+        self.validate_required(self.order_list, 'order_list')
+        if self.order_list:
+            for k in self.order_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        result['order_list'] = []
+        if self.order_list is not None:
+            for k in self.order_list:
+                result['order_list'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        self.order_list = []
+        if m.get('order_list') is not None:
+            for k in m.get('order_list'):
+                temp_model = ParkingOrder()
+                self.order_list.append(temp_model.from_map(k))
+        return self
+
+
+class SyncOmngParkingorderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        sync_result: List[OrderSyncResult] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 订单同步结果
+        self.sync_result = sync_result
+
+    def validate(self):
+        if self.sync_result:
+            for k in self.sync_result:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        result['sync_result'] = []
+        if self.sync_result is not None:
+            for k in self.sync_result:
+                result['sync_result'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        self.sync_result = []
+        if m.get('sync_result') is not None:
+            for k in m.get('sync_result'):
+                temp_model = OrderSyncResult()
+                self.sync_result.append(temp_model.from_map(k))
+        return self
+
+
+class SyncOmngParkingstatusRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        request_id: str = None,
+        order_list: List[ParkingOrderStatusInfo] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 请求ID
+        self.request_id = request_id
+        # 停车缴费订单状态信息
+        self.order_list = order_list
+
+    def validate(self):
+        self.validate_required(self.request_id, 'request_id')
+        self.validate_required(self.order_list, 'order_list')
+        if self.order_list:
+            for k in self.order_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        result['order_list'] = []
+        if self.order_list is not None:
+            for k in self.order_list:
+                result['order_list'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        self.order_list = []
+        if m.get('order_list') is not None:
+            for k in m.get('order_list'):
+                temp_model = ParkingOrderStatusInfo()
+                self.order_list.append(temp_model.from_map(k))
+        return self
+
+
+class SyncOmngParkingstatusResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        result: str = None,
+        fail_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 同步结果
+        self.result = result
+        # 失败原因
+        self.fail_msg = fail_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.result is not None:
+            result['result'] = self.result
+        if self.fail_msg is not None:
+            result['fail_msg'] = self.fail_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('result') is not None:
+            self.result = m.get('result')
+        if m.get('fail_msg') is not None:
+            self.fail_msg = m.get('fail_msg')
         return self
 
 
