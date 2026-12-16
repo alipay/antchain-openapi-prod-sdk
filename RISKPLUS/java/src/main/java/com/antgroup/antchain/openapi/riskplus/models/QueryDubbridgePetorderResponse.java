@@ -64,6 +64,10 @@ public class QueryDubbridgePetorderResponse extends TeaModel {
     @NameInMap("pay_instrument_code")
     public String payInstrumentCode;
 
+    // 支付渠道侧请求单号
+    @NameInMap("pay_channel_request_no")
+    public String payChannelRequestNo;
+
     public static QueryDubbridgePetorderResponse build(java.util.Map<String, ?> map) throws Exception {
         QueryDubbridgePetorderResponse self = new QueryDubbridgePetorderResponse();
         return TeaModel.build(map, self);
@@ -187,6 +191,14 @@ public class QueryDubbridgePetorderResponse extends TeaModel {
     }
     public String getPayInstrumentCode() {
         return this.payInstrumentCode;
+    }
+
+    public QueryDubbridgePetorderResponse setPayChannelRequestNo(String payChannelRequestNo) {
+        this.payChannelRequestNo = payChannelRequestNo;
+        return this;
+    }
+    public String getPayChannelRequestNo() {
+        return this.payChannelRequestNo;
     }
 
 }
