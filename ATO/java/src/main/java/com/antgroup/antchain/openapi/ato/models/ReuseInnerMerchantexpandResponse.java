@@ -34,6 +34,14 @@ public class ReuseInnerMerchantexpandResponse extends TeaModel {
     @NameInMap("pay_channel")
     public String payChannel;
 
+    // 开户许可证
+    @NameInMap("bank_opening_license_file")
+    public FileInfo bankOpeningLicenseFile;
+
+    // 商户和租赁平台合作协议图片
+    @NameInMap("cooperation_agreement_file")
+    public FileInfo cooperationAgreementFile;
+
     public static ReuseInnerMerchantexpandResponse build(java.util.Map<String, ?> map) throws Exception {
         ReuseInnerMerchantexpandResponse self = new ReuseInnerMerchantexpandResponse();
         return TeaModel.build(map, self);
@@ -93,6 +101,22 @@ public class ReuseInnerMerchantexpandResponse extends TeaModel {
     }
     public String getPayChannel() {
         return this.payChannel;
+    }
+
+    public ReuseInnerMerchantexpandResponse setBankOpeningLicenseFile(FileInfo bankOpeningLicenseFile) {
+        this.bankOpeningLicenseFile = bankOpeningLicenseFile;
+        return this;
+    }
+    public FileInfo getBankOpeningLicenseFile() {
+        return this.bankOpeningLicenseFile;
+    }
+
+    public ReuseInnerMerchantexpandResponse setCooperationAgreementFile(FileInfo cooperationAgreementFile) {
+        this.cooperationAgreementFile = cooperationAgreementFile;
+        return this;
+    }
+    public FileInfo getCooperationAgreementFile() {
+        return this.cooperationAgreementFile;
     }
 
 }
