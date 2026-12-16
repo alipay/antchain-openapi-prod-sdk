@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.1.13"),
+                    new TeaPair("sdk_version", "1.2.0"),
                     new TeaPair("_prod_code", "GESAAS_SPI"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -228,6 +228,48 @@ public class Client {
     public CallbackGesaasOrderResponse callbackGesaasOrderEx(CallbackGesaasOrderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antdigital.gesaasspi.gesaas.order.callback", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CallbackGesaasOrderResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 停车缴费订单同步外部商家
+     * Summary: 停车缴费订单同步外部商家</p>
+     */
+    public SyncOmngParkingorderResponse syncOmngParkingorder(SyncOmngParkingorderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.syncOmngParkingorderEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 停车缴费订单同步外部商家
+     * Summary: 停车缴费订单同步外部商家</p>
+     */
+    public SyncOmngParkingorderResponse syncOmngParkingorderEx(SyncOmngParkingorderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.gesaasspi.omng.parkingorder.sync", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SyncOmngParkingorderResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 停车缴费订单状态同步
+     * Summary: 停车缴费订单状态同步</p>
+     */
+    public SyncOmngParkingstatusResponse syncOmngParkingstatus(SyncOmngParkingstatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.syncOmngParkingstatusEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 停车缴费订单状态同步
+     * Summary: 停车缴费订单状态同步</p>
+     */
+    public SyncOmngParkingstatusResponse syncOmngParkingstatusEx(SyncOmngParkingstatusRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.gesaasspi.omng.parkingstatus.sync", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SyncOmngParkingstatusResponse());
     }
 
     /**
