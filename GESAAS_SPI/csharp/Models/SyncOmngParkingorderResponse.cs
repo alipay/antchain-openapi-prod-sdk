@@ -27,7 +27,7 @@ namespace AntChain.SDK.GESAAS_SPI.Models
         // 订单同步结果
         [NameInMap("sync_result")]
         [Validation(Required=false)]
-        public List<OrderSyncResult> SyncResult { get; set; }
+        public OrderSyncResult SyncResult { get; set; }
 
     }
 
