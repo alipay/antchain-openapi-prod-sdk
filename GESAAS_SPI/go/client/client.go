@@ -188,6 +188,38 @@ func (s *Config) SetMaxRequestsPerHost(v int) *Config {
 	return s
 }
 
+// 失败订单详情
+type FailOrderDetail struct {
+	// 订单号
+	// example:
+	//
+	// 1798234932684395
+	OrderNo *string `json:"order_no,omitempty" xml:"order_no,omitempty" require:"true"`
+	// 失败原因
+	// example:
+	//
+	// 订单处理失败
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
+}
+
+func (s FailOrderDetail) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FailOrderDetail) GoString() string {
+	return s.String()
+}
+
+func (s *FailOrderDetail) SetOrderNo(v string) *FailOrderDetail {
+	s.OrderNo = &v
+	return s
+}
+
+func (s *FailOrderDetail) SetReason(v string) *FailOrderDetail {
+	s.Reason = &v
+	return s
+}
+
 // 分账通知明细
 type SettleOrderRoyaltyDetail struct {
 	// 分账金额，单位：分
@@ -269,6 +301,282 @@ func (s *GrantOrderDetail) SetVoucherCode(v string) *GrantOrderDetail {
 
 func (s *GrantOrderDetail) SetExtInfo(v string) *GrantOrderDetail {
 	s.ExtInfo = &v
+	return s
+}
+
+// 订单同步结果
+type OrderSyncResult struct {
+	// 订单总数
+	// example:
+	//
+	// 20
+	TotalCount *int64 `json:"total_count,omitempty" xml:"total_count,omitempty" require:"true"`
+	// 成功数量
+	// example:
+	//
+	// 12
+	SuccessCount *int64 `json:"success_count,omitempty" xml:"success_count,omitempty" require:"true"`
+	// 失败数量
+	// example:
+	//
+	// 8
+	FailCount *int64 `json:"fail_count,omitempty" xml:"fail_count,omitempty"`
+	// 失败订单列表
+	// example:
+	//
+	// undefined
+	FailList []*FailOrderDetail `json:"fail_list,omitempty" xml:"fail_list,omitempty" type:"Repeated"`
+}
+
+func (s OrderSyncResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OrderSyncResult) GoString() string {
+	return s.String()
+}
+
+func (s *OrderSyncResult) SetTotalCount(v int64) *OrderSyncResult {
+	s.TotalCount = &v
+	return s
+}
+
+func (s *OrderSyncResult) SetSuccessCount(v int64) *OrderSyncResult {
+	s.SuccessCount = &v
+	return s
+}
+
+func (s *OrderSyncResult) SetFailCount(v int64) *OrderSyncResult {
+	s.FailCount = &v
+	return s
+}
+
+func (s *OrderSyncResult) SetFailList(v []*FailOrderDetail) *OrderSyncResult {
+	s.FailList = v
+	return s
+}
+
+// 停车缴费订单信息
+type ParkingOrder struct {
+	// 订单编码
+	// example:
+	//
+	// ORC1798234932684395
+	OrderNo *string `json:"order_no,omitempty" xml:"order_no,omitempty" require:"true"`
+	// 数据来源渠道
+	// example:
+	//
+	// huitingche
+	Channel *string `json:"channel,omitempty" xml:"channel,omitempty" require:"true"`
+	// 车场编号
+	// example:
+	//
+	// 1798234932684395
+	ParkingLotCode *string `json:"parking_lot_code,omitempty" xml:"parking_lot_code,omitempty" require:"true"`
+	// 车场类型 1-路侧 2-路外
+	// example:
+	//
+	// 1
+	ParkingLotType *int64 `json:"parking_lot_type,omitempty" xml:"parking_lot_type,omitempty"`
+	// 车场名称
+	// example:
+	//
+	// xxx地下停车场
+	ParkingLotName *string `json:"parking_lot_name,omitempty" xml:"parking_lot_name,omitempty" require:"true"`
+	// 实际停车位置
+	// example:
+	//
+	// xx市xx区xx街 x停车场
+	ParkingLocation *string `json:"parking_location,omitempty" xml:"parking_location,omitempty"`
+	// 车牌颜色 01.黄底黑字 02.蓝底白字 06.黑底白字07.黄绿双色66.新能源 23.白底黑字 99.其他
+	// example:
+	//
+	// 02
+	PlateColor *string `json:"plate_color,omitempty" xml:"plate_color,omitempty" require:"true"`
+	// 车牌号
+	// example:
+	//
+	// 鲁B01C01
+	PlateNumber *string `json:"plate_number,omitempty" xml:"plate_number,omitempty" require:"true"`
+	// 车牌关联手机号
+	// example:
+	//
+	// 15770010001
+	PlatePhone *string `json:"plate_phone,omitempty" xml:"plate_phone,omitempty"`
+	// 离场时间
+	// example:
+	//
+	// 2026-06-10 10:09:01
+	ExitTime *string `json:"exit_time,omitempty" xml:"exit_time,omitempty" require:"true"`
+	// 订单金额
+	// example:
+	//
+	// 20.01
+	OrderAmount *string `json:"order_amount,omitempty" xml:"order_amount,omitempty" require:"true"`
+	// 订单创建时间
+	// example:
+	//
+	// 2026-06-10 10:09:01
+	OrderCreateTime *string `json:"order_create_time,omitempty" xml:"order_create_time,omitempty" require:"true"`
+	// 停车时长（分钟）
+	// example:
+	//
+	// 32.6
+	Minutes *string `json:"minutes,omitempty" xml:"minutes,omitempty" require:"true"`
+	// 入场时间
+	// example:
+	//
+	// 2026-06-10 08:09:01
+	IntoTime *string `json:"into_time,omitempty" xml:"into_time,omitempty" require:"true"`
+}
+
+func (s ParkingOrder) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ParkingOrder) GoString() string {
+	return s.String()
+}
+
+func (s *ParkingOrder) SetOrderNo(v string) *ParkingOrder {
+	s.OrderNo = &v
+	return s
+}
+
+func (s *ParkingOrder) SetChannel(v string) *ParkingOrder {
+	s.Channel = &v
+	return s
+}
+
+func (s *ParkingOrder) SetParkingLotCode(v string) *ParkingOrder {
+	s.ParkingLotCode = &v
+	return s
+}
+
+func (s *ParkingOrder) SetParkingLotType(v int64) *ParkingOrder {
+	s.ParkingLotType = &v
+	return s
+}
+
+func (s *ParkingOrder) SetParkingLotName(v string) *ParkingOrder {
+	s.ParkingLotName = &v
+	return s
+}
+
+func (s *ParkingOrder) SetParkingLocation(v string) *ParkingOrder {
+	s.ParkingLocation = &v
+	return s
+}
+
+func (s *ParkingOrder) SetPlateColor(v string) *ParkingOrder {
+	s.PlateColor = &v
+	return s
+}
+
+func (s *ParkingOrder) SetPlateNumber(v string) *ParkingOrder {
+	s.PlateNumber = &v
+	return s
+}
+
+func (s *ParkingOrder) SetPlatePhone(v string) *ParkingOrder {
+	s.PlatePhone = &v
+	return s
+}
+
+func (s *ParkingOrder) SetExitTime(v string) *ParkingOrder {
+	s.ExitTime = &v
+	return s
+}
+
+func (s *ParkingOrder) SetOrderAmount(v string) *ParkingOrder {
+	s.OrderAmount = &v
+	return s
+}
+
+func (s *ParkingOrder) SetOrderCreateTime(v string) *ParkingOrder {
+	s.OrderCreateTime = &v
+	return s
+}
+
+func (s *ParkingOrder) SetMinutes(v string) *ParkingOrder {
+	s.Minutes = &v
+	return s
+}
+
+func (s *ParkingOrder) SetIntoTime(v string) *ParkingOrder {
+	s.IntoTime = &v
+	return s
+}
+
+// 停车缴费订单状态信息
+type ParkingOrderStatusInfo struct {
+	// 订单编码
+	// example:
+	//
+	// 1798234932684395
+	OrderNo *string `json:"order_no,omitempty" xml:"order_no,omitempty" require:"true"`
+	// 订单状态 0-待支付 1-支付中 2-已支付 3-作废 4-支付失败
+	// example:
+	//
+	// 1
+	Status *int64 `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 车牌颜色
+	// example:
+	//
+	// 01
+	PlateColor *string `json:"plate_color,omitempty" xml:"plate_color,omitempty"`
+	// 车牌号
+	// example:
+	//
+	// 鲁B01C01
+	PlateNumber *string `json:"plate_number,omitempty" xml:"plate_number,omitempty"`
+	// 支付金额
+	// example:
+	//
+	// 23.89
+	PayAmount *string `json:"pay_amount,omitempty" xml:"pay_amount,omitempty" require:"true"`
+	// 支付时间
+	// example:
+	//
+	// 2026-06-10 10:09:01
+	PayTime *string `json:"pay_time,omitempty" xml:"pay_time,omitempty"`
+}
+
+func (s ParkingOrderStatusInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ParkingOrderStatusInfo) GoString() string {
+	return s.String()
+}
+
+func (s *ParkingOrderStatusInfo) SetOrderNo(v string) *ParkingOrderStatusInfo {
+	s.OrderNo = &v
+	return s
+}
+
+func (s *ParkingOrderStatusInfo) SetStatus(v int64) *ParkingOrderStatusInfo {
+	s.Status = &v
+	return s
+}
+
+func (s *ParkingOrderStatusInfo) SetPlateColor(v string) *ParkingOrderStatusInfo {
+	s.PlateColor = &v
+	return s
+}
+
+func (s *ParkingOrderStatusInfo) SetPlateNumber(v string) *ParkingOrderStatusInfo {
+	s.PlateNumber = &v
+	return s
+}
+
+func (s *ParkingOrderStatusInfo) SetPayAmount(v string) *ParkingOrderStatusInfo {
+	s.PayAmount = &v
+	return s
+}
+
+func (s *ParkingOrderStatusInfo) SetPayTime(v string) *ParkingOrderStatusInfo {
+	s.PayTime = &v
 	return s
 }
 
@@ -429,6 +737,167 @@ func (s *CallbackGesaasOrderResponse) SetResultMsg(v string) *CallbackGesaasOrde
 
 func (s *CallbackGesaasOrderResponse) SetResult(v string) *CallbackGesaasOrderResponse {
 	s.Result = &v
+	return s
+}
+
+type SyncOmngParkingorderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 请求ID
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 订单信息
+	OrderList []*ParkingOrder `json:"order_list,omitempty" xml:"order_list,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s SyncOmngParkingorderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncOmngParkingorderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SyncOmngParkingorderRequest) SetAuthToken(v string) *SyncOmngParkingorderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SyncOmngParkingorderRequest) SetProductInstanceId(v string) *SyncOmngParkingorderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SyncOmngParkingorderRequest) SetRequestId(v string) *SyncOmngParkingorderRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *SyncOmngParkingorderRequest) SetOrderList(v []*ParkingOrder) *SyncOmngParkingorderRequest {
+	s.OrderList = v
+	return s
+}
+
+type SyncOmngParkingorderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 订单同步结果
+	SyncResult []*OrderSyncResult `json:"sync_result,omitempty" xml:"sync_result,omitempty" type:"Repeated"`
+}
+
+func (s SyncOmngParkingorderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncOmngParkingorderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SyncOmngParkingorderResponse) SetReqMsgId(v string) *SyncOmngParkingorderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SyncOmngParkingorderResponse) SetResultCode(v string) *SyncOmngParkingorderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SyncOmngParkingorderResponse) SetResultMsg(v string) *SyncOmngParkingorderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *SyncOmngParkingorderResponse) SetSyncResult(v []*OrderSyncResult) *SyncOmngParkingorderResponse {
+	s.SyncResult = v
+	return s
+}
+
+type SyncOmngParkingstatusRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 请求ID
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 停车缴费订单状态信息
+	OrderList []*ParkingOrderStatusInfo `json:"order_list,omitempty" xml:"order_list,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s SyncOmngParkingstatusRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncOmngParkingstatusRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SyncOmngParkingstatusRequest) SetAuthToken(v string) *SyncOmngParkingstatusRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusRequest) SetProductInstanceId(v string) *SyncOmngParkingstatusRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusRequest) SetRequestId(v string) *SyncOmngParkingstatusRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusRequest) SetOrderList(v []*ParkingOrderStatusInfo) *SyncOmngParkingstatusRequest {
+	s.OrderList = v
+	return s
+}
+
+type SyncOmngParkingstatusResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 同步结果
+	Result *string `json:"result,omitempty" xml:"result,omitempty"`
+	// 失败原因
+	FailMsg *string `json:"fail_msg,omitempty" xml:"fail_msg,omitempty"`
+}
+
+func (s SyncOmngParkingstatusResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncOmngParkingstatusResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SyncOmngParkingstatusResponse) SetReqMsgId(v string) *SyncOmngParkingstatusResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusResponse) SetResultCode(v string) *SyncOmngParkingstatusResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusResponse) SetResultMsg(v string) *SyncOmngParkingstatusResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusResponse) SetResult(v string) *SyncOmngParkingstatusResponse {
+	s.Result = &v
+	return s
+}
+
+func (s *SyncOmngParkingstatusResponse) SetFailMsg(v string) *SyncOmngParkingstatusResponse {
+	s.FailMsg = &v
 	return s
 }
 
@@ -1398,7 +1867,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.1.13"),
+				"sdk_version":      tea.String("1.2.0"),
 				"_prod_code":       tea.String("GESAAS_SPI"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -1521,6 +1990,78 @@ func (client *Client) CallbackGesaasOrderEx(request *CallbackGesaasOrderRequest,
 	}
 	_result = &CallbackGesaasOrderResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.gesaas.order.callback"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 停车缴费订单同步外部商家
+//
+// Summary: 停车缴费订单同步外部商家
+func (client *Client) SyncOmngParkingorder(request *SyncOmngParkingorderRequest) (_result *SyncOmngParkingorderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncOmngParkingorderResponse{}
+	_body, _err := client.SyncOmngParkingorderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 停车缴费订单同步外部商家
+//
+// Summary: 停车缴费订单同步外部商家
+func (client *Client) SyncOmngParkingorderEx(request *SyncOmngParkingorderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SyncOmngParkingorderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SyncOmngParkingorderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.omng.parkingorder.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 停车缴费订单状态同步
+//
+// Summary: 停车缴费订单状态同步
+func (client *Client) SyncOmngParkingstatus(request *SyncOmngParkingstatusRequest) (_result *SyncOmngParkingstatusResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncOmngParkingstatusResponse{}
+	_body, _err := client.SyncOmngParkingstatusEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 停车缴费订单状态同步
+//
+// Summary: 停车缴费订单状态同步
+func (client *Client) SyncOmngParkingstatusEx(request *SyncOmngParkingstatusRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SyncOmngParkingstatusResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SyncOmngParkingstatusResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.omng.parkingstatus.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
