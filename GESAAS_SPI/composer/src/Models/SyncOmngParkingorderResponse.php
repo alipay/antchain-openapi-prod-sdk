@@ -27,13 +27,7 @@ class SyncOmngParkingorderResponse extends Model {
             $res['result_msg'] = $this->resultMsg;
         }
         if (null !== $this->syncResult) {
-            $res['sync_result'] = [];
-            if(null !== $this->syncResult && is_array($this->syncResult)){
-                $n = 0;
-                foreach($this->syncResult as $item){
-                    $res['sync_result'][$n++] = null !== $item ? $item->toMap() : $item;
-                }
-            }
+            $res['sync_result'] = null !== $this->syncResult ? $this->syncResult->toMap() : null;
         }
         return $res;
     }
@@ -53,13 +47,7 @@ class SyncOmngParkingorderResponse extends Model {
             $model->resultMsg = $map['result_msg'];
         }
         if(isset($map['sync_result'])){
-            if(!empty($map['sync_result'])){
-                $model->syncResult = [];
-                $n = 0;
-                foreach($map['sync_result'] as $item) {
-                    $model->syncResult[$n++] = null !== $item ? OrderSyncResult::fromMap($item) : $item;
-                }
-            }
+            $model->syncResult = OrderSyncResult::fromMap($map['sync_result']);
         }
         return $model;
     }
@@ -83,7 +71,7 @@ class SyncOmngParkingorderResponse extends Model {
 
     // 订单同步结果
     /**
-     * @var OrderSyncResult[]
+     * @var OrderSyncResult
      */
     public $syncResult;
 
