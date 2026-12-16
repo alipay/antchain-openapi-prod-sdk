@@ -709,7 +709,7 @@ export class SyncOmngParkingorderResponse extends $tea.Model {
   // 异常信息的文本描述
   resultMsg?: string;
   // 订单同步结果
-  syncResult?: OrderSyncResult[];
+  syncResult?: OrderSyncResult;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -724,7 +724,7 @@ export class SyncOmngParkingorderResponse extends $tea.Model {
       reqMsgId: 'string',
       resultCode: 'string',
       resultMsg: 'string',
-      syncResult: { 'type': 'array', 'itemType': OrderSyncResult },
+      syncResult: OrderSyncResult,
     };
   }
 
@@ -1519,7 +1519,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.2.0",
+          sdk_version: "1.2.1",
           _prod_code: "GESAAS_SPI",
           _prod_channel: "default",
         };
