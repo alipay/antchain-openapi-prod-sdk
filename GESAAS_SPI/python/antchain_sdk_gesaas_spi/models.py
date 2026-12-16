@@ -797,7 +797,7 @@ class SyncOmngParkingorderResponse(TeaModel):
         req_msg_id: str = None,
         result_code: str = None,
         result_msg: str = None,
-        sync_result: List[OrderSyncResult] = None,
+        sync_result: OrderSyncResult = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -810,9 +810,7 @@ class SyncOmngParkingorderResponse(TeaModel):
 
     def validate(self):
         if self.sync_result:
-            for k in self.sync_result:
-                if k:
-                    k.validate()
+            self.sync_result.validate()
 
     def to_map(self):
         _map = super().to_map()
@@ -826,10 +824,8 @@ class SyncOmngParkingorderResponse(TeaModel):
             result['result_code'] = self.result_code
         if self.result_msg is not None:
             result['result_msg'] = self.result_msg
-        result['sync_result'] = []
         if self.sync_result is not None:
-            for k in self.sync_result:
-                result['sync_result'].append(k.to_map() if k else None)
+            result['sync_result'] = self.sync_result.to_map()
         return result
 
     def from_map(self, m: dict = None):
@@ -840,11 +836,9 @@ class SyncOmngParkingorderResponse(TeaModel):
             self.result_code = m.get('result_code')
         if m.get('result_msg') is not None:
             self.result_msg = m.get('result_msg')
-        self.sync_result = []
         if m.get('sync_result') is not None:
-            for k in m.get('sync_result'):
-                temp_model = OrderSyncResult()
-                self.sync_result.append(temp_model.from_map(k))
+            temp_model = OrderSyncResult()
+            self.sync_result = temp_model.from_map(m['sync_result'])
         return self
 
 
