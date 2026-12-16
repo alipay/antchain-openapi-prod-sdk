@@ -158,7 +158,7 @@ namespace AntChain.SDK.GESAAS_SPI
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.1.13"},
+                        {"sdk_version", "1.2.0"},
                         {"_prod_code", "GESAAS_SPI"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.GESAAS_SPI
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.1.13"},
+                        {"sdk_version", "1.2.0"},
                         {"_prod_code", "GESAAS_SPI"},
                         {"_prod_channel", "default"},
                     };
@@ -449,6 +449,98 @@ namespace AntChain.SDK.GESAAS_SPI
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<CallbackGesaasOrderResponse>(await DoRequestAsync("1.0", "antdigital.gesaasspi.gesaas.order.callback", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单同步外部商家
+        /// Summary: 停车缴费订单同步外部商家</para>
+        /// </description>
+        public SyncOmngParkingorderResponse SyncOmngParkingorder(SyncOmngParkingorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SyncOmngParkingorderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单同步外部商家
+        /// Summary: 停车缴费订单同步外部商家</para>
+        /// </description>
+        public async Task<SyncOmngParkingorderResponse> SyncOmngParkingorderAsync(SyncOmngParkingorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SyncOmngParkingorderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单同步外部商家
+        /// Summary: 停车缴费订单同步外部商家</para>
+        /// </description>
+        public SyncOmngParkingorderResponse SyncOmngParkingorderEx(SyncOmngParkingorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncOmngParkingorderResponse>(DoRequest("1.0", "antdigital.gesaasspi.omng.parkingorder.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单同步外部商家
+        /// Summary: 停车缴费订单同步外部商家</para>
+        /// </description>
+        public async Task<SyncOmngParkingorderResponse> SyncOmngParkingorderExAsync(SyncOmngParkingorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncOmngParkingorderResponse>(await DoRequestAsync("1.0", "antdigital.gesaasspi.omng.parkingorder.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单状态同步
+        /// Summary: 停车缴费订单状态同步</para>
+        /// </description>
+        public SyncOmngParkingstatusResponse SyncOmngParkingstatus(SyncOmngParkingstatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SyncOmngParkingstatusEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单状态同步
+        /// Summary: 停车缴费订单状态同步</para>
+        /// </description>
+        public async Task<SyncOmngParkingstatusResponse> SyncOmngParkingstatusAsync(SyncOmngParkingstatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SyncOmngParkingstatusExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单状态同步
+        /// Summary: 停车缴费订单状态同步</para>
+        /// </description>
+        public SyncOmngParkingstatusResponse SyncOmngParkingstatusEx(SyncOmngParkingstatusRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncOmngParkingstatusResponse>(DoRequest("1.0", "antdigital.gesaasspi.omng.parkingstatus.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 停车缴费订单状态同步
+        /// Summary: 停车缴费订单状态同步</para>
+        /// </description>
+        public async Task<SyncOmngParkingstatusResponse> SyncOmngParkingstatusExAsync(SyncOmngParkingstatusRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncOmngParkingstatusResponse>(await DoRequestAsync("1.0", "antdigital.gesaasspi.omng.parkingstatus.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
