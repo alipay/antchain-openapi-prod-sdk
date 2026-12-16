@@ -18,7 +18,7 @@ public class SyncOmngParkingorderResponse extends TeaModel {
 
     // 订单同步结果
     @NameInMap("sync_result")
-    public java.util.List<OrderSyncResult> syncResult;
+    public OrderSyncResult syncResult;
 
     public static SyncOmngParkingorderResponse build(java.util.Map<String, ?> map) throws Exception {
         SyncOmngParkingorderResponse self = new SyncOmngParkingorderResponse();
@@ -49,11 +49,11 @@ public class SyncOmngParkingorderResponse extends TeaModel {
         return this.resultMsg;
     }
 
-    public SyncOmngParkingorderResponse setSyncResult(java.util.List<OrderSyncResult> syncResult) {
+    public SyncOmngParkingorderResponse setSyncResult(OrderSyncResult syncResult) {
         this.syncResult = syncResult;
         return this;
     }
-    public java.util.List<OrderSyncResult> getSyncResult() {
+    public OrderSyncResult getSyncResult() {
         return this.syncResult;
     }
 
