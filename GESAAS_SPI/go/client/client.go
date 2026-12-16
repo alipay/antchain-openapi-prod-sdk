@@ -786,7 +786,7 @@ type SyncOmngParkingorderResponse struct {
 	// 异常信息的文本描述
 	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
 	// 订单同步结果
-	SyncResult []*OrderSyncResult `json:"sync_result,omitempty" xml:"sync_result,omitempty" type:"Repeated"`
+	SyncResult *OrderSyncResult `json:"sync_result,omitempty" xml:"sync_result,omitempty"`
 }
 
 func (s SyncOmngParkingorderResponse) String() string {
@@ -812,7 +812,7 @@ func (s *SyncOmngParkingorderResponse) SetResultMsg(v string) *SyncOmngParkingor
 	return s
 }
 
-func (s *SyncOmngParkingorderResponse) SetSyncResult(v []*OrderSyncResult) *SyncOmngParkingorderResponse {
+func (s *SyncOmngParkingorderResponse) SetSyncResult(v *OrderSyncResult) *SyncOmngParkingorderResponse {
 	s.SyncResult = v
 	return s
 }
@@ -1867,7 +1867,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.2.0"),
+				"sdk_version":      tea.String("1.2.1"),
 				"_prod_code":       tea.String("GESAAS_SPI"),
 				"_prod_channel":    tea.String("default"),
 			}
