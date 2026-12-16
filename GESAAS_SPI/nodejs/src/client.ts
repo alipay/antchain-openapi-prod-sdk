@@ -180,6 +180,39 @@ export class Config extends $tea.Model {
   }
 }
 
+// 失败订单详情
+export class FailOrderDetail extends $tea.Model {
+  // 订单号
+  /**
+   * @example
+   * 1798234932684395
+   */
+  orderNo: string;
+  // 失败原因
+  /**
+   * @example
+   * 订单处理失败
+   */
+  reason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      orderNo: 'order_no',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      orderNo: 'string',
+      reason: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 分账通知明细
 export class SettleOrderRoyaltyDetail extends $tea.Model {
   // 分账金额，单位：分
@@ -254,6 +287,249 @@ export class GrantOrderDetail extends $tea.Model {
     return {
       voucherCode: 'string',
       extInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 订单同步结果
+export class OrderSyncResult extends $tea.Model {
+  // 订单总数
+  /**
+   * @example
+   * 20
+   */
+  totalCount: number;
+  // 成功数量
+  /**
+   * @example
+   * 12
+   */
+  successCount: number;
+  // 失败数量
+  /**
+   * @example
+   * 8
+   */
+  failCount?: number;
+  // 失败订单列表
+  /**
+   * @example
+   * undefined
+   */
+  failList?: FailOrderDetail[];
+  static names(): { [key: string]: string } {
+    return {
+      totalCount: 'total_count',
+      successCount: 'success_count',
+      failCount: 'fail_count',
+      failList: 'fail_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      totalCount: 'number',
+      successCount: 'number',
+      failCount: 'number',
+      failList: { 'type': 'array', 'itemType': FailOrderDetail },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 停车缴费订单信息
+export class ParkingOrder extends $tea.Model {
+  // 订单编码
+  /**
+   * @example
+   * ORC1798234932684395
+   */
+  orderNo: string;
+  // 数据来源渠道
+  /**
+   * @example
+   * huitingche
+   */
+  channel: string;
+  // 车场编号
+  /**
+   * @example
+   * 1798234932684395
+   */
+  parkingLotCode: string;
+  // 车场类型 1-路侧 2-路外
+  /**
+   * @example
+   * 1
+   */
+  parkingLotType?: number;
+  // 车场名称
+  /**
+   * @example
+   * xxx地下停车场
+   */
+  parkingLotName: string;
+  // 实际停车位置
+  /**
+   * @example
+   * xx市xx区xx街 x停车场
+   */
+  parkingLocation?: string;
+  // 车牌颜色 01.黄底黑字 02.蓝底白字 06.黑底白字07.黄绿双色66.新能源 23.白底黑字 99.其他
+  /**
+   * @example
+   * 02
+   */
+  plateColor: string;
+  // 车牌号
+  /**
+   * @example
+   * 鲁B01C01
+   */
+  plateNumber: string;
+  // 车牌关联手机号
+  /**
+   * @example
+   * 15770010001
+   */
+  platePhone?: string;
+  // 离场时间
+  /**
+   * @example
+   * 2026-06-10 10:09:01
+   */
+  exitTime: string;
+  // 订单金额
+  /**
+   * @example
+   * 20.01
+   */
+  orderAmount: string;
+  // 订单创建时间
+  /**
+   * @example
+   * 2026-06-10 10:09:01
+   */
+  orderCreateTime: string;
+  // 停车时长（分钟）
+  /**
+   * @example
+   * 32.6
+   */
+  minutes: string;
+  // 入场时间
+  /**
+   * @example
+   * 2026-06-10 08:09:01
+   */
+  intoTime: string;
+  static names(): { [key: string]: string } {
+    return {
+      orderNo: 'order_no',
+      channel: 'channel',
+      parkingLotCode: 'parking_lot_code',
+      parkingLotType: 'parking_lot_type',
+      parkingLotName: 'parking_lot_name',
+      parkingLocation: 'parking_location',
+      plateColor: 'plate_color',
+      plateNumber: 'plate_number',
+      platePhone: 'plate_phone',
+      exitTime: 'exit_time',
+      orderAmount: 'order_amount',
+      orderCreateTime: 'order_create_time',
+      minutes: 'minutes',
+      intoTime: 'into_time',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      orderNo: 'string',
+      channel: 'string',
+      parkingLotCode: 'string',
+      parkingLotType: 'number',
+      parkingLotName: 'string',
+      parkingLocation: 'string',
+      plateColor: 'string',
+      plateNumber: 'string',
+      platePhone: 'string',
+      exitTime: 'string',
+      orderAmount: 'string',
+      orderCreateTime: 'string',
+      minutes: 'string',
+      intoTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 停车缴费订单状态信息
+export class ParkingOrderStatusInfo extends $tea.Model {
+  // 订单编码
+  /**
+   * @example
+   * 1798234932684395
+   */
+  orderNo: string;
+  // 订单状态 0-待支付 1-支付中 2-已支付 3-作废 4-支付失败
+  /**
+   * @example
+   * 1
+   */
+  status: number;
+  // 车牌颜色
+  /**
+   * @example
+   * 01
+   */
+  plateColor?: string;
+  // 车牌号
+  /**
+   * @example
+   * 鲁B01C01
+   */
+  plateNumber?: string;
+  // 支付金额
+  /**
+   * @example
+   * 23.89
+   */
+  payAmount: string;
+  // 支付时间
+  /**
+   * @example
+   * 2026-06-10 10:09:01
+   */
+  payTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      orderNo: 'order_no',
+      status: 'status',
+      plateColor: 'plate_color',
+      plateNumber: 'plate_number',
+      payAmount: 'pay_amount',
+      payTime: 'pay_time',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      orderNo: 'string',
+      status: 'number',
+      plateColor: 'string',
+      plateNumber: 'string',
+      payAmount: 'string',
+      payTime: 'string',
     };
   }
 
@@ -386,6 +662,136 @@ export class CallbackGesaasOrderResponse extends $tea.Model {
       resultCode: 'string',
       resultMsg: 'string',
       result: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncOmngParkingorderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 请求ID
+  requestId: string;
+  // 订单信息
+  orderList: ParkingOrder[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      requestId: 'request_id',
+      orderList: 'order_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      requestId: 'string',
+      orderList: { 'type': 'array', 'itemType': ParkingOrder },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncOmngParkingorderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 订单同步结果
+  syncResult?: OrderSyncResult[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      syncResult: 'sync_result',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      syncResult: { 'type': 'array', 'itemType': OrderSyncResult },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncOmngParkingstatusRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 请求ID
+  requestId: string;
+  // 停车缴费订单状态信息
+  orderList: ParkingOrderStatusInfo[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      requestId: 'request_id',
+      orderList: 'order_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      requestId: 'string',
+      orderList: { 'type': 'array', 'itemType': ParkingOrderStatusInfo },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncOmngParkingstatusResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 同步结果
+  result?: string;
+  // 失败原因
+  failMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      result: 'result',
+      failMsg: 'fail_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      result: 'string',
+      failMsg: 'string',
     };
   }
 
@@ -1113,7 +1519,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.1.13",
+          sdk_version: "1.2.0",
           _prod_code: "GESAAS_SPI",
           _prod_channel: "default",
         };
@@ -1201,6 +1607,48 @@ export default class Client {
   async callbackGesaasOrderEx(request: CallbackGesaasOrderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CallbackGesaasOrderResponse> {
     Util.validateModel(request);
     return $tea.cast<CallbackGesaasOrderResponse>(await this.doRequest("1.0", "antdigital.gesaasspi.gesaas.order.callback", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CallbackGesaasOrderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 停车缴费订单同步外部商家
+   * Summary: 停车缴费订单同步外部商家
+   */
+  async syncOmngParkingorder(request: SyncOmngParkingorderRequest): Promise<SyncOmngParkingorderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncOmngParkingorderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 停车缴费订单同步外部商家
+   * Summary: 停车缴费订单同步外部商家
+   */
+  async syncOmngParkingorderEx(request: SyncOmngParkingorderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncOmngParkingorderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SyncOmngParkingorderResponse>(await this.doRequest("1.0", "antdigital.gesaasspi.omng.parkingorder.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncOmngParkingorderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 停车缴费订单状态同步
+   * Summary: 停车缴费订单状态同步
+   */
+  async syncOmngParkingstatus(request: SyncOmngParkingstatusRequest): Promise<SyncOmngParkingstatusResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncOmngParkingstatusEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 停车缴费订单状态同步
+   * Summary: 停车缴费订单状态同步
+   */
+  async syncOmngParkingstatusEx(request: SyncOmngParkingstatusRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncOmngParkingstatusResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SyncOmngParkingstatusResponse>(await this.doRequest("1.0", "antdigital.gesaasspi.omng.parkingstatus.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncOmngParkingstatusResponse({}));
   }
 
   /**
