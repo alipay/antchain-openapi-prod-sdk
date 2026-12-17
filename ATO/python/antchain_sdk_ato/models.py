@@ -646,6 +646,86 @@ class LeasePricePlan(TeaModel):
         return self
 
 
+class ContractSignThirdSignerModel(TeaModel):
+    def __init__(
+        self,
+        tag: str = None,
+        sign_order: int = None,
+        org_name: str = None,
+        org_id_type: str = None,
+        org_id_number: str = None,
+        org_legal_name: str = None,
+        org_legal_id_number: str = None,
+        seal_id: str = None,
+    ):
+        # 三方机构签章位标签
+        self.tag = tag
+        # 落章顺序
+        self.sign_order = sign_order
+        # 三方机构名称
+        self.org_name = org_name
+        # 机构证件类型
+        self.org_id_type = org_id_type
+        # 三方机构证件号
+        self.org_id_number = org_id_number
+        # 三方机构法人姓名
+        self.org_legal_name = org_legal_name
+        # 三方机构法人证件号
+        self.org_legal_id_number = org_legal_id_number
+        # 三方机构印章 ID
+        self.seal_id = seal_id
+
+    def validate(self):
+        self.validate_required(self.tag, 'tag')
+        self.validate_required(self.org_name, 'org_name')
+        self.validate_required(self.org_id_type, 'org_id_type')
+        self.validate_required(self.org_id_number, 'org_id_number')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.tag is not None:
+            result['tag'] = self.tag
+        if self.sign_order is not None:
+            result['sign_order'] = self.sign_order
+        if self.org_name is not None:
+            result['org_name'] = self.org_name
+        if self.org_id_type is not None:
+            result['org_id_type'] = self.org_id_type
+        if self.org_id_number is not None:
+            result['org_id_number'] = self.org_id_number
+        if self.org_legal_name is not None:
+            result['org_legal_name'] = self.org_legal_name
+        if self.org_legal_id_number is not None:
+            result['org_legal_id_number'] = self.org_legal_id_number
+        if self.seal_id is not None:
+            result['seal_id'] = self.seal_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('tag') is not None:
+            self.tag = m.get('tag')
+        if m.get('sign_order') is not None:
+            self.sign_order = m.get('sign_order')
+        if m.get('org_name') is not None:
+            self.org_name = m.get('org_name')
+        if m.get('org_id_type') is not None:
+            self.org_id_type = m.get('org_id_type')
+        if m.get('org_id_number') is not None:
+            self.org_id_number = m.get('org_id_number')
+        if m.get('org_legal_name') is not None:
+            self.org_legal_name = m.get('org_legal_name')
+        if m.get('org_legal_id_number') is not None:
+            self.org_legal_id_number = m.get('org_legal_id_number')
+        if m.get('seal_id') is not None:
+            self.seal_id = m.get('seal_id')
+        return self
+
+
 class StaticDataModuleDetail(TeaModel):
     def __init__(
         self,
@@ -881,6 +961,48 @@ class SignProductMerchant(TeaModel):
         return self
 
 
+class SignActionInfo(TeaModel):
+    def __init__(
+        self,
+        capability: str = None,
+        action_url: str = None,
+        initiate_result: str = None,
+    ):
+        # 能力：WITHHOLD 代扣签约 / PREAUTH 预授权冻结 / CONTRACT 合同签署
+        self.capability = capability
+        # 拉起参数：代扣为支付宝签约串、预授权为 orderStr、合同为签署链接。须原样传给淘宝小程序唤起对应页面；仅代表可拉起，不代表签约成功
+        self.action_url = action_url
+        # PENDING 已受理且已返回拉起参数；FAIL 项不再重复返回拉起参数，须重新下单
+        self.initiate_result = initiate_result
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.capability is not None:
+            result['capability'] = self.capability
+        if self.action_url is not None:
+            result['action_url'] = self.action_url
+        if self.initiate_result is not None:
+            result['initiate_result'] = self.initiate_result
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('capability') is not None:
+            self.capability = m.get('capability')
+        if m.get('action_url') is not None:
+            self.action_url = m.get('action_url')
+        if m.get('initiate_result') is not None:
+            self.initiate_result = m.get('initiate_result')
+        return self
+
+
 class ProductSpecConfig(TeaModel):
     def __init__(
         self,
@@ -1039,6 +1161,60 @@ class OrderRepayStrategy(TeaModel):
         return self
 
 
+class SignCapabilityResult(TeaModel):
+    def __init__(
+        self,
+        capability: str = None,
+        status: str = None,
+        fail_code: str = None,
+        fail_msg: str = None,
+    ):
+        # 能力：PREAUTH / WITHHOLD / CONTRACT
+        self.capability = capability
+        # 能力状态,● NOT_NEEDED：方案不需要该能力（如仅预授权方案的代扣、未开启合同的方案）
+        # ● NOT_STARTED：方案需要但尚未发起
+        # ● PENDING：已发起，结果未知，等待回执或回查
+        # ● SUCCESS：该能力签约成功
+        # ● FAIL：业务拒签或失败，本签约单内不可重试
+        # ● CANCELLED：已取消，不再参与判定
+        self.status = status
+        # status=FAIL 时的失败码，见后文说明
+        self.fail_code = fail_code
+        # status=FAIL 时的失败描述
+        self.fail_msg = fail_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.capability is not None:
+            result['capability'] = self.capability
+        if self.status is not None:
+            result['status'] = self.status
+        if self.fail_code is not None:
+            result['fail_code'] = self.fail_code
+        if self.fail_msg is not None:
+            result['fail_msg'] = self.fail_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('capability') is not None:
+            self.capability = m.get('capability')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('fail_code') is not None:
+            self.fail_code = m.get('fail_code')
+        if m.get('fail_msg') is not None:
+            self.fail_msg = m.get('fail_msg')
+        return self
+
+
 class ExpandProcessInfo(TeaModel):
     def __init__(
         self,
@@ -1082,6 +1258,219 @@ class ExpandProcessInfo(TeaModel):
             self.is_submitted = m.get('is_submitted')
         if m.get('audit_status') is not None:
             self.audit_status = m.get('audit_status')
+        return self
+
+
+class RentalSignSchemeCreateResp(TeaModel):
+    def __init__(
+        self,
+        sign_no: str = None,
+        sign_status: str = None,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        need_preauth: bool = None,
+        need_withhold: bool = None,
+        need_contract: bool = None,
+    ):
+        # 签约单号，供对账与排查；后续改方案、发起、查询均以 order_id 定位
+        self.sign_no = sign_no
+        # 签约单状态，见 SignStatusEnum；创建成功后为 INIT，重复建单回显当前实际状态
+        self.sign_status = sign_status
+        # 落库的押金方案,DEPOSIT_FREE（仅免押）/ PREAUTH_ONLY（仅预授权）/ FREE_WITH_PREAUTH（免押&预授权）
+        self.deposit_type = deposit_type
+        # 落库的信用减免金额（分），供确认页与合同展示
+        self.credit_reduce_amount = credit_reduce_amount
+        # 动作集：是否需要预授权冻结（INIT 阶段由改方案重算，发起后不可变）
+        self.need_preauth = need_preauth
+        # 动作集：是否需要代扣签约（含信用减免的方案为 true）
+        self.need_withhold = need_withhold
+        # 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+        self.need_contract = need_contract
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.sign_no is not None:
+            result['sign_no'] = self.sign_no
+        if self.sign_status is not None:
+            result['sign_status'] = self.sign_status
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.need_preauth is not None:
+            result['need_preauth'] = self.need_preauth
+        if self.need_withhold is not None:
+            result['need_withhold'] = self.need_withhold
+        if self.need_contract is not None:
+            result['need_contract'] = self.need_contract
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('sign_no') is not None:
+            self.sign_no = m.get('sign_no')
+        if m.get('sign_status') is not None:
+            self.sign_status = m.get('sign_status')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('need_preauth') is not None:
+            self.need_preauth = m.get('need_preauth')
+        if m.get('need_withhold') is not None:
+            self.need_withhold = m.get('need_withhold')
+        if m.get('need_contract') is not None:
+            self.need_contract = m.get('need_contract')
+        return self
+
+
+class ContractSignContext(TeaModel):
+    def __init__(
+        self,
+        sign_flow_title: str = None,
+        signed_redirect_url: str = None,
+        user_id_type: str = None,
+        user_id_number: str = None,
+        user_name: str = None,
+        user_mobile: str = None,
+        user_email: str = None,
+        user_tag: str = None,
+        merchant_id_number: str = None,
+        merchant_tag: str = None,
+        merchant_sign_order: int = None,
+        merchant_name: str = None,
+        third_signer: List[ContractSignThirdSignerModel] = None,
+        template_list: str = None,
+    ):
+        # 合同名称
+        self.sign_flow_title = sign_flow_title
+        # 合同签署完成回跳地址
+        self.signed_redirect_url = signed_redirect_url
+        # 承租人证件类型, CRED_PSN_CH_IDCARD
+        self.user_id_type = user_id_type
+        # 承租人证件号
+        self.user_id_number = user_id_number
+        # 承租人姓名
+        self.user_name = user_name
+        # 承租人手机号
+        self.user_mobile = user_mobile
+        # 承租人 email
+        self.user_email = user_email
+        # 承租人签章位标签
+        self.user_tag = user_tag
+        # 商户企业证件号（统一社会信用代码）
+        self.merchant_id_number = merchant_id_number
+        # 商户企业签章位标签
+        self.merchant_tag = merchant_tag
+        # 落章顺序
+        self.merchant_sign_order = merchant_sign_order
+        # 商户名称
+        self.merchant_name = merchant_name
+        # 三方企业信息
+        self.third_signer = third_signer
+        # 签署的电子合同模板信息，JSONArray格式
+        # 说明：
+        # templateId：配置的模板id
+        # templateArgs：模板配置，其中key=模板文本域中配置的名称
+        # value=需要填充的值
+        # 例如：
+        # 模板f28038577d664015bfc1034c4a125121中的一个文本域字段叫textA，需要替换成“测试值”，则传入
+        # [{"templateId":"f28038577d664015bfc1034c4a125121","templateArgs":{"textA":"测试值"}}]
+        self.template_list = template_list
+
+    def validate(self):
+        self.validate_required(self.sign_flow_title, 'sign_flow_title')
+        self.validate_required(self.user_id_type, 'user_id_type')
+        self.validate_required(self.user_id_number, 'user_id_number')
+        self.validate_required(self.user_name, 'user_name')
+        self.validate_required(self.user_mobile, 'user_mobile')
+        self.validate_required(self.user_tag, 'user_tag')
+        self.validate_required(self.merchant_id_number, 'merchant_id_number')
+        self.validate_required(self.merchant_tag, 'merchant_tag')
+        if self.third_signer:
+            for k in self.third_signer:
+                if k:
+                    k.validate()
+        self.validate_required(self.template_list, 'template_list')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.sign_flow_title is not None:
+            result['sign_flow_title'] = self.sign_flow_title
+        if self.signed_redirect_url is not None:
+            result['signed_redirect_url'] = self.signed_redirect_url
+        if self.user_id_type is not None:
+            result['user_id_type'] = self.user_id_type
+        if self.user_id_number is not None:
+            result['user_id_number'] = self.user_id_number
+        if self.user_name is not None:
+            result['user_name'] = self.user_name
+        if self.user_mobile is not None:
+            result['user_mobile'] = self.user_mobile
+        if self.user_email is not None:
+            result['user_email'] = self.user_email
+        if self.user_tag is not None:
+            result['user_tag'] = self.user_tag
+        if self.merchant_id_number is not None:
+            result['merchant_id_number'] = self.merchant_id_number
+        if self.merchant_tag is not None:
+            result['merchant_tag'] = self.merchant_tag
+        if self.merchant_sign_order is not None:
+            result['merchant_sign_order'] = self.merchant_sign_order
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        result['third_signer'] = []
+        if self.third_signer is not None:
+            for k in self.third_signer:
+                result['third_signer'].append(k.to_map() if k else None)
+        if self.template_list is not None:
+            result['template_list'] = self.template_list
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('sign_flow_title') is not None:
+            self.sign_flow_title = m.get('sign_flow_title')
+        if m.get('signed_redirect_url') is not None:
+            self.signed_redirect_url = m.get('signed_redirect_url')
+        if m.get('user_id_type') is not None:
+            self.user_id_type = m.get('user_id_type')
+        if m.get('user_id_number') is not None:
+            self.user_id_number = m.get('user_id_number')
+        if m.get('user_name') is not None:
+            self.user_name = m.get('user_name')
+        if m.get('user_mobile') is not None:
+            self.user_mobile = m.get('user_mobile')
+        if m.get('user_email') is not None:
+            self.user_email = m.get('user_email')
+        if m.get('user_tag') is not None:
+            self.user_tag = m.get('user_tag')
+        if m.get('merchant_id_number') is not None:
+            self.merchant_id_number = m.get('merchant_id_number')
+        if m.get('merchant_tag') is not None:
+            self.merchant_tag = m.get('merchant_tag')
+        if m.get('merchant_sign_order') is not None:
+            self.merchant_sign_order = m.get('merchant_sign_order')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        self.third_signer = []
+        if m.get('third_signer') is not None:
+            for k in m.get('third_signer'):
+                temp_model = ContractSignThirdSignerModel()
+                self.third_signer.append(temp_model.from_map(k))
+        if m.get('template_list') is not None:
+            self.template_list = m.get('template_list')
         return self
 
 
@@ -1356,6 +1745,62 @@ class OrderInfo(TeaModel):
             self.is_allow_reject_loan = m.get('is_allow_reject_loan')
         if m.get('is_new_f') is not None:
             self.is_new_f = m.get('is_new_f')
+        return self
+
+
+class RentalSignSchemeModRequest(TeaModel):
+    def __init__(
+        self,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        preauth_amount: int = None,
+        withhold_quota: int = None,
+        signed_overdue_minutes: int = None,
+    ):
+        # 押金方案
+        self.deposit_type = deposit_type
+        # 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+        self.credit_reduce_amount = credit_reduce_amount
+        # 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauthAmount ≤ depositAmount；仅免押=0
+        self.preauth_amount = preauth_amount
+        # 代扣协议额度（分），所有含信用减免的方案必须等于 creditReduceAmount；仅预授权=0
+        self.withhold_quota = withhold_quota
+        # 签约后允许的超期时长（分钟），必填，大于 0，最大 4320；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+        self.signed_overdue_minutes = signed_overdue_minutes
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.preauth_amount is not None:
+            result['preauth_amount'] = self.preauth_amount
+        if self.withhold_quota is not None:
+            result['withhold_quota'] = self.withhold_quota
+        if self.signed_overdue_minutes is not None:
+            result['signed_overdue_minutes'] = self.signed_overdue_minutes
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('preauth_amount') is not None:
+            self.preauth_amount = m.get('preauth_amount')
+        if m.get('withhold_quota') is not None:
+            self.withhold_quota = m.get('withhold_quota')
+        if m.get('signed_overdue_minutes') is not None:
+            self.signed_overdue_minutes = m.get('signed_overdue_minutes')
         return self
 
 
@@ -1789,6 +2234,42 @@ class RelationPage(TeaModel):
             self.subject_company_name = m.get('subject_company_name')
         if m.get('pay_channel') is not None:
             self.pay_channel = m.get('pay_channel')
+        return self
+
+
+class SignCapabilityItem(TeaModel):
+    def __init__(
+        self,
+        capability_code: str = None,
+        enabled: bool = None,
+    ):
+        # 能力编码
+        self.capability_code = capability_code
+        # 是否开启
+        self.enabled = enabled
+
+    def validate(self):
+        self.validate_required(self.capability_code, 'capability_code')
+        self.validate_required(self.enabled, 'enabled')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.capability_code is not None:
+            result['capability_code'] = self.capability_code
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('capability_code') is not None:
+            self.capability_code = m.get('capability_code')
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
         return self
 
 
@@ -2390,8 +2871,9 @@ class ApplicationInfo(TeaModel):
         merchant_service_name: str = None,
         merchant_service_desc: str = None,
         site_info: List[SiteInfo] = None,
+        app_store: str = None,
     ):
-        # 应用场景（payChannel =JDPAY仅支持MINI_APP）
+        # 应用场景
         # MINI_APP 小程序
         # APP 自有app
         # ALL 两种都有
@@ -2414,6 +2896,9 @@ class ApplicationInfo(TeaModel):
         self.merchant_service_desc = merchant_service_desc
         # 站点信息
         self.site_info = site_info
+        # 应用市场
+        # 当application_scene=APP且是京东进件，该字段必填
+        self.app_store = app_store
 
     def validate(self):
         if self.site_info:
@@ -2445,6 +2930,8 @@ class ApplicationInfo(TeaModel):
         if self.site_info is not None:
             for k in self.site_info:
                 result['site_info'].append(k.to_map() if k else None)
+        if self.app_store is not None:
+            result['app_store'] = self.app_store
         return result
 
     def from_map(self, m: dict = None):
@@ -2468,6 +2955,8 @@ class ApplicationInfo(TeaModel):
             for k in m.get('site_info'):
                 temp_model = SiteInfo()
                 self.site_info.append(temp_model.from_map(k))
+        if m.get('app_store') is not None:
+            self.app_store = m.get('app_store')
         return self
 
 
@@ -3427,6 +3916,7 @@ class MerchantExpandSummaryPage(TeaModel):
         status: str = None,
         create_time: str = None,
         update_time: str = None,
+        open_service_list: str = None,
     ):
         # 进件id
         self.pay_expand_id = pay_expand_id
@@ -3440,6 +3930,8 @@ class MerchantExpandSummaryPage(TeaModel):
         self.create_time = create_time
         # 最后修改时间
         self.update_time = update_time
+        # 商户进件开通服务
+        self.open_service_list = open_service_list
 
     def validate(self):
         self.validate_required(self.pay_expand_id, 'pay_expand_id')
@@ -3464,6 +3956,8 @@ class MerchantExpandSummaryPage(TeaModel):
             result['create_time'] = self.create_time
         if self.update_time is not None:
             result['update_time'] = self.update_time
+        if self.open_service_list is not None:
+            result['open_service_list'] = self.open_service_list
         return result
 
     def from_map(self, m: dict = None):
@@ -3478,6 +3972,8 @@ class MerchantExpandSummaryPage(TeaModel):
             self.create_time = m.get('create_time')
         if m.get('update_time') is not None:
             self.update_time = m.get('update_time')
+        if m.get('open_service_list') is not None:
+            self.open_service_list = m.get('open_service_list')
         return self
 
 
@@ -5254,6 +5750,7 @@ class MerchantPayChannelInfo(TeaModel):
         bank_account_type: str = None,
         sub_merchant_id: str = None,
         pay_expand_id: str = None,
+        open_service_list: str = None,
     ):
         # ALIPAY 支付宝
         # JDPAY京东支付
@@ -5277,6 +5774,8 @@ class MerchantPayChannelInfo(TeaModel):
         self.sub_merchant_id = sub_merchant_id
         # 进件流水号
         self.pay_expand_id = pay_expand_id
+        # 商户开通服务
+        self.open_service_list = open_service_list
 
     def validate(self):
         self.validate_required(self.pay_channel, 'pay_channel')
@@ -5305,6 +5804,8 @@ class MerchantPayChannelInfo(TeaModel):
             result['sub_merchant_id'] = self.sub_merchant_id
         if self.pay_expand_id is not None:
             result['pay_expand_id'] = self.pay_expand_id
+        if self.open_service_list is not None:
+            result['open_service_list'] = self.open_service_list
         return result
 
     def from_map(self, m: dict = None):
@@ -5327,6 +5828,8 @@ class MerchantPayChannelInfo(TeaModel):
             self.sub_merchant_id = m.get('sub_merchant_id')
         if m.get('pay_expand_id') is not None:
             self.pay_expand_id = m.get('pay_expand_id')
+        if m.get('open_service_list') is not None:
+            self.open_service_list = m.get('open_service_list')
         return self
 
 
@@ -5696,6 +6199,121 @@ class MerchantAgentPage(TeaModel):
             self.biz_type = m.get('biz_type')
         if m.get('pay_expand_status') is not None:
             self.pay_expand_status = m.get('pay_expand_status')
+        return self
+
+
+class RentalSignStatusResp(TeaModel):
+    def __init__(
+        self,
+        order_id: str = None,
+        sign_no: str = None,
+        sign_status: str = None,
+        deposit_type: str = None,
+        deposit_amount: int = None,
+        credit_reduce_amount: int = None,
+        preauth_result: SignCapabilityResult = None,
+        withhold_result: SignCapabilityResult = None,
+        contract_result: SignCapabilityResult = None,
+        action_available_list: List[SignActionInfo] = None,
+        unmet_reason: str = None,
+    ):
+        # 订单号
+        self.order_id = order_id
+        # 签约单号
+        self.sign_no = sign_no
+        # 签约单状态
+        self.sign_status = sign_status
+        # 押金方案
+        self.deposit_type = deposit_type
+        # 商品押金（分）
+        self.deposit_amount = deposit_amount
+        # 信用减免金额（分）
+        self.credit_reduce_amount = credit_reduce_amount
+        # 预授权冻结进度；方案不含预授权返回 status=NOT\_NEEDED
+        self.preauth_result = preauth_result
+        # 代扣签约进度；方案不含代扣返回 status=NOT\_NEEDED。组合方案的代扣与预授权一并发起，二者各自独立收敛
+        self.withhold_result = withhold_result
+        # 合同签署进度；方案不含合同返回 status=NOT\_NEEDED
+        self.contract_result = contract_result
+        # 当前仍有效、可拉起的参数列表，结构与发起签约返回的 actions 相同；无可用拉起参数时为空列表
+        self.action_available_list = action_available_list
+        # 签约尚未完成的原因说明，由当前子结果与实时回查结果实时生成，不持久化；signStatus=SUCCESS 时为空
+        self.unmet_reason = unmet_reason
+
+    def validate(self):
+        if self.preauth_result:
+            self.preauth_result.validate()
+        if self.withhold_result:
+            self.withhold_result.validate()
+        if self.contract_result:
+            self.contract_result.validate()
+        if self.action_available_list:
+            for k in self.action_available_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.sign_no is not None:
+            result['sign_no'] = self.sign_no
+        if self.sign_status is not None:
+            result['sign_status'] = self.sign_status
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.deposit_amount is not None:
+            result['deposit_amount'] = self.deposit_amount
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.preauth_result is not None:
+            result['preauth_result'] = self.preauth_result.to_map()
+        if self.withhold_result is not None:
+            result['withhold_result'] = self.withhold_result.to_map()
+        if self.contract_result is not None:
+            result['contract_result'] = self.contract_result.to_map()
+        result['action_available_list'] = []
+        if self.action_available_list is not None:
+            for k in self.action_available_list:
+                result['action_available_list'].append(k.to_map() if k else None)
+        if self.unmet_reason is not None:
+            result['unmet_reason'] = self.unmet_reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('sign_no') is not None:
+            self.sign_no = m.get('sign_no')
+        if m.get('sign_status') is not None:
+            self.sign_status = m.get('sign_status')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('deposit_amount') is not None:
+            self.deposit_amount = m.get('deposit_amount')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('preauth_result') is not None:
+            temp_model = SignCapabilityResult()
+            self.preauth_result = temp_model.from_map(m['preauth_result'])
+        if m.get('withhold_result') is not None:
+            temp_model = SignCapabilityResult()
+            self.withhold_result = temp_model.from_map(m['withhold_result'])
+        if m.get('contract_result') is not None:
+            temp_model = SignCapabilityResult()
+            self.contract_result = temp_model.from_map(m['contract_result'])
+        self.action_available_list = []
+        if m.get('action_available_list') is not None:
+            for k in m.get('action_available_list'):
+                temp_model = SignActionInfo()
+                self.action_available_list.append(temp_model.from_map(k))
+        if m.get('unmet_reason') is not None:
+            self.unmet_reason = m.get('unmet_reason')
         return self
 
 
@@ -6723,6 +7341,49 @@ class OrderPromiseExcelInfo(TeaModel):
         return self
 
 
+class RentalSignInitiateResp(TeaModel):
+    def __init__(
+        self,
+        sign_status: str = None,
+        actions: List[SignActionInfo] = None,
+    ):
+        # 受理后的签约单状态,首次受理为 SIGNING
+        self.sign_status = sign_status
+        # 本次受理返回的拉起参数列表，一个能力一条；空列表表示本次受理没有可返回的拉起参数（如重复受理）
+        self.actions = actions
+
+    def validate(self):
+        if self.actions:
+            for k in self.actions:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.sign_status is not None:
+            result['sign_status'] = self.sign_status
+        result['actions'] = []
+        if self.actions is not None:
+            for k in self.actions:
+                result['actions'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('sign_status') is not None:
+            self.sign_status = m.get('sign_status')
+        self.actions = []
+        if m.get('actions') is not None:
+            for k in m.get('actions'):
+                temp_model = SignActionInfo()
+                self.actions.append(temp_model.from_map(k))
+        return self
+
+
 class AssetPackageCreatePromisePlanParams(TeaModel):
     def __init__(
         self,
@@ -7327,6 +7988,69 @@ class PriceDetail(TeaModel):
         return self
 
 
+class RentalSignSchemeResp(TeaModel):
+    def __init__(
+        self,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        need_preauth: bool = None,
+        need_withhold: bool = None,
+        need_contract: bool = None,
+        return_url: str = None,
+    ):
+        # 修改后的押金方案，同入参
+        self.deposit_type = deposit_type
+        # 经校验落库的信用减免金额（分）
+        self.credit_reduce_amount = credit_reduce_amount
+        # 动作集：是否需要预授权冻结
+        self.need_preauth = need_preauth
+        # 动作集：是否需要代扣签约（含信用减免的方案为 true；组合方案的代扣与预授权一并发起）
+        self.need_withhold = need_withhold
+        # 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+        self.need_contract = need_contract
+        # 合同签署完成后的回跳地址，用于小程序在合同签署完成后跳回；由订单快照的回跳配置生成，不经商家传入。本方案不含合同时为空
+        self.return_url = return_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.need_preauth is not None:
+            result['need_preauth'] = self.need_preauth
+        if self.need_withhold is not None:
+            result['need_withhold'] = self.need_withhold
+        if self.need_contract is not None:
+            result['need_contract'] = self.need_contract
+        if self.return_url is not None:
+            result['return_url'] = self.return_url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('need_preauth') is not None:
+            self.need_preauth = m.get('need_preauth')
+        if m.get('need_withhold') is not None:
+            self.need_withhold = m.get('need_withhold')
+        if m.get('need_contract') is not None:
+            self.need_contract = m.get('need_contract')
+        if m.get('return_url') is not None:
+            self.return_url = m.get('return_url')
+        return self
+
+
 class OrderMsgInfo(TeaModel):
     def __init__(
         self,
@@ -7556,6 +8280,62 @@ class AwardingQueryModel(TeaModel):
         return self
 
 
+class RentalSignSchemeCreateRequest(TeaModel):
+    def __init__(
+        self,
+        deposit_type: str = None,
+        preauth_amount: int = None,
+        withhold_quota: int = None,
+        signed_overdue_minutes: int = None,
+        credit_reduce_amount: int = None,
+    ):
+        # 押金方案，见 DepositTypeEnum；须与信用减免、预授权申请额归一结果一致
+        self.deposit_type = deposit_type
+        # 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauthAmount ≤ depositAmount；仅免押=0
+        self.preauth_amount = preauth_amount
+        # 代扣协议额度（分），所有含信用减免的方案必须等于 creditReduceAmount；仅预授权=0
+        self.withhold_quota = withhold_quota
+        # 签约后允许的超期时长（分钟），必填，大于 0，最大 4320；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+        self.signed_overdue_minutes = signed_overdue_minutes
+        # 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+        self.credit_reduce_amount = credit_reduce_amount
+
+    def validate(self):
+        self.validate_required(self.signed_overdue_minutes, 'signed_overdue_minutes')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.preauth_amount is not None:
+            result['preauth_amount'] = self.preauth_amount
+        if self.withhold_quota is not None:
+            result['withhold_quota'] = self.withhold_quota
+        if self.signed_overdue_minutes is not None:
+            result['signed_overdue_minutes'] = self.signed_overdue_minutes
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('preauth_amount') is not None:
+            self.preauth_amount = m.get('preauth_amount')
+        if m.get('withhold_quota') is not None:
+            self.withhold_quota = m.get('withhold_quota')
+        if m.get('signed_overdue_minutes') is not None:
+            self.signed_overdue_minutes = m.get('signed_overdue_minutes')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        return self
+
+
 class OrderUserInfo(TeaModel):
     def __init__(
         self,
@@ -7689,6 +8469,77 @@ class AgreementPage(TeaModel):
         return self
 
 
+class RentalRiskStrategy(TeaModel):
+    def __init__(
+        self,
+        min_score: int = None,
+        max_score: int = None,
+        free_deposit_type: str = None,
+        free_deposit_value: int = None,
+        action: str = None,
+        risk_rank: int = None,
+    ):
+        # 最小分数
+        self.min_score = min_score
+        # 最大分数
+        self.max_score = max_score
+        # RATIO（按比例）
+        # FIXED（固定金额）
+        # action==PASS 必填
+        self.free_deposit_type = free_deposit_type
+        # RATIO 时传 (0,100]，100表示100%，85表示85%；
+        # FIXED 时传金额（分）；
+        # action==PASS 必填
+        self.free_deposit_value = free_deposit_value
+        # PASS
+        # REJECT
+        self.action = action
+        # 风控区间
+        self.risk_rank = risk_rank
+
+    def validate(self):
+        self.validate_required(self.min_score, 'min_score')
+        self.validate_required(self.max_score, 'max_score')
+        self.validate_required(self.action, 'action')
+        self.validate_required(self.risk_rank, 'risk_rank')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.min_score is not None:
+            result['min_score'] = self.min_score
+        if self.max_score is not None:
+            result['max_score'] = self.max_score
+        if self.free_deposit_type is not None:
+            result['free_deposit_type'] = self.free_deposit_type
+        if self.free_deposit_value is not None:
+            result['free_deposit_value'] = self.free_deposit_value
+        if self.action is not None:
+            result['action'] = self.action
+        if self.risk_rank is not None:
+            result['risk_rank'] = self.risk_rank
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('min_score') is not None:
+            self.min_score = m.get('min_score')
+        if m.get('max_score') is not None:
+            self.max_score = m.get('max_score')
+        if m.get('free_deposit_type') is not None:
+            self.free_deposit_type = m.get('free_deposit_type')
+        if m.get('free_deposit_value') is not None:
+            self.free_deposit_value = m.get('free_deposit_value')
+        if m.get('action') is not None:
+            self.action = m.get('action')
+        if m.get('risk_rank') is not None:
+            self.risk_rank = m.get('risk_rank')
+        return self
+
+
 class FundMngLoanApplyResult(TeaModel):
     def __init__(
         self,
@@ -7721,6 +8572,41 @@ class FundMngLoanApplyResult(TeaModel):
             self.loan_apply_status = m.get('loan_apply_status')
         if m.get('loan_fail_reason') is not None:
             self.loan_fail_reason = m.get('loan_fail_reason')
+        return self
+
+
+class SignCapabilityReason(TeaModel):
+    def __init__(
+        self,
+        capability_code: str = None,
+        reason: str = None,
+    ):
+        # 能力编码
+        self.capability_code = capability_code
+        # 命中原因，仅排查用
+        self.reason = reason
+
+    def validate(self):
+        self.validate_required(self.capability_code, 'capability_code')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.capability_code is not None:
+            result['capability_code'] = self.capability_code
+        if self.reason is not None:
+            result['reason'] = self.reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('capability_code') is not None:
+            self.capability_code = m.get('capability_code')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
         return self
 
 
@@ -10331,6 +11217,8 @@ class SubmitAcctSignflowRequest(TeaModel):
         merchant_legal_id_number: str = None,
         merchant_legal_mobile: str = None,
         seal_type: str = None,
+        sign_validity: str = None,
+        third_signer: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -10367,6 +11255,10 @@ class SubmitAcctSignflowRequest(TeaModel):
         self.merchant_legal_mobile = merchant_legal_mobile
         # 0-手绘签名 1-模板印章签名 多种类型时逗号分割，为空不限制
         self.seal_type = seal_type
+        # 签署有效期，时间戳，例如：new Date().getTime()
+        self.sign_validity = sign_validity
+        # 除商户以外的第三方签署信息，需要通过此字段传入，需要使用JSONArray格式。注意其中orgIdNumber、orgLegalName、orgLegalIdNumber需要RSA加密。
+        self.third_signer = third_signer
 
     def validate(self):
         self.validate_required(self.order_id, 'order_id')
@@ -10418,6 +11310,10 @@ class SubmitAcctSignflowRequest(TeaModel):
             result['merchant_legal_mobile'] = self.merchant_legal_mobile
         if self.seal_type is not None:
             result['seal_type'] = self.seal_type
+        if self.sign_validity is not None:
+            result['sign_validity'] = self.sign_validity
+        if self.third_signer is not None:
+            result['third_signer'] = self.third_signer
         return result
 
     def from_map(self, m: dict = None):
@@ -10458,6 +11354,10 @@ class SubmitAcctSignflowRequest(TeaModel):
             self.merchant_legal_mobile = m.get('merchant_legal_mobile')
         if m.get('seal_type') is not None:
             self.seal_type = m.get('seal_type')
+        if m.get('sign_validity') is not None:
+            self.sign_validity = m.get('sign_validity')
+        if m.get('third_signer') is not None:
+            self.third_signer = m.get('third_signer')
         return self
 
 
@@ -11409,6 +12309,4321 @@ class SyncAcctTradeorderbreachResponse(TeaModel):
             self.result_code = m.get('result_code')
         if m.get('result_msg') is not None:
             self.result_msg = m.get('result_msg')
+        return self
+
+
+class SyncRentalProductRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        product_info: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 商品信息
+        self.product_info = product_info
+
+    def validate(self):
+        self.validate_required(self.product_info, 'product_info')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.product_info is not None:
+            result['product_info'] = self.product_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('product_info') is not None:
+            self.product_info = m.get('product_info')
+        return self
+
+
+class SyncRentalProductResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QueryRentalProductRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        product_id: str = None,
+        product_version: int = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 商户社会统一信用代码
+        self.merchant_id = merchant_id
+        # 商品id
+        self.product_id = product_id
+        # 商品版本
+        self.product_version = product_version
+
+    def validate(self):
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.product_id, 'product_id')
+        self.validate_required(self.product_version, 'product_version')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.product_id is not None:
+            result['product_id'] = self.product_id
+        if self.product_version is not None:
+            result['product_version'] = self.product_version
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('product_id') is not None:
+            self.product_id = m.get('product_id')
+        if m.get('product_version') is not None:
+            self.product_version = m.get('product_version')
+        return self
+
+
+class QueryRentalProductResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        product_info: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 短租商品信息
+        self.product_info = product_info
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.product_info is not None:
+            result['product_info'] = self.product_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('product_info') is not None:
+            self.product_info = m.get('product_info')
+        return self
+
+
+class ConfigRentalRiskstrategyRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        rental_strategy_list: List[RentalRiskStrategy] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 商户社会统一信用代码
+        self.merchant_id = merchant_id
+        # 短租风控策略
+        self.rental_strategy_list = rental_strategy_list
+
+    def validate(self):
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.rental_strategy_list, 'rental_strategy_list')
+        if self.rental_strategy_list:
+            for k in self.rental_strategy_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        result['rental_strategy_list'] = []
+        if self.rental_strategy_list is not None:
+            for k in self.rental_strategy_list:
+                result['rental_strategy_list'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        self.rental_strategy_list = []
+        if m.get('rental_strategy_list') is not None:
+            for k in m.get('rental_strategy_list'):
+                temp_model = RentalRiskStrategy()
+                self.rental_strategy_list.append(temp_model.from_map(k))
+        return self
+
+
+class ConfigRentalRiskstrategyResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QueryRentalRiskRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        cert_no: str = None,
+        mobile: str = None,
+        user_name: str = None,
+        flow_id: str = None,
+        deposit_amount: int = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 商户社会统一信用代码
+        self.merchant_id = merchant_id
+        # 身份证号，RSA 加密
+        self.cert_no = cert_no
+        # 手机号，RSA 加密
+        self.mobile = mobile
+        # 姓名，RSA 加密
+        self.user_name = user_name
+        # 单次请求流水号，需要保证唯一
+        # 长度大于6， 小于50
+        self.flow_id = flow_id
+        # 押金金额（分）
+        self.deposit_amount = deposit_amount
+
+    def validate(self):
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.cert_no, 'cert_no')
+        self.validate_required(self.mobile, 'mobile')
+        self.validate_required(self.user_name, 'user_name')
+        self.validate_required(self.flow_id, 'flow_id')
+        self.validate_required(self.deposit_amount, 'deposit_amount')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.cert_no is not None:
+            result['cert_no'] = self.cert_no
+        if self.mobile is not None:
+            result['mobile'] = self.mobile
+        if self.user_name is not None:
+            result['user_name'] = self.user_name
+        if self.flow_id is not None:
+            result['flow_id'] = self.flow_id
+        if self.deposit_amount is not None:
+            result['deposit_amount'] = self.deposit_amount
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('cert_no') is not None:
+            self.cert_no = m.get('cert_no')
+        if m.get('mobile') is not None:
+            self.mobile = m.get('mobile')
+        if m.get('user_name') is not None:
+            self.user_name = m.get('user_name')
+        if m.get('flow_id') is not None:
+            self.flow_id = m.get('flow_id')
+        if m.get('deposit_amount') is not None:
+            self.deposit_amount = m.get('deposit_amount')
+        return self
+
+
+class QueryRentalRiskResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        risk_score: str = None,
+        risk_result: str = None,
+        free_deposit_amount: int = None,
+        reject_reason: str = None,
+        risk_rank: int = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 原始评分（0-100）
+        self.risk_score = risk_score
+        # 风控结果 PASS / REJECT
+        self.risk_result = risk_result
+        # 免押额度（分），按商家策略计算
+        self.free_deposit_amount = free_deposit_amount
+        # 拒绝原因，REJECT 时返回
+        self.reject_reason = reject_reason
+        # 风控区间
+        self.risk_rank = risk_rank
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.risk_score is not None:
+            result['risk_score'] = self.risk_score
+        if self.risk_result is not None:
+            result['risk_result'] = self.risk_result
+        if self.free_deposit_amount is not None:
+            result['free_deposit_amount'] = self.free_deposit_amount
+        if self.reject_reason is not None:
+            result['reject_reason'] = self.reject_reason
+        if self.risk_rank is not None:
+            result['risk_rank'] = self.risk_rank
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('risk_score') is not None:
+            self.risk_score = m.get('risk_score')
+        if m.get('risk_result') is not None:
+            self.risk_result = m.get('risk_result')
+        if m.get('free_deposit_amount') is not None:
+            self.free_deposit_amount = m.get('free_deposit_amount')
+        if m.get('reject_reason') is not None:
+            self.reject_reason = m.get('reject_reason')
+        if m.get('risk_rank') is not None:
+            self.risk_rank = m.get('risk_rank')
+        return self
+
+
+class CreateSignSchemeRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        preauth_amount: int = None,
+        signed_overdue_minutes: int = None,
+        scene: str = None,
+        contract_enabled: bool = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号，须为商户名下短租订单且处于已进件状态（未建单）
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+        # 押金方案
+        self.deposit_type = deposit_type
+        # 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+        self.credit_reduce_amount = credit_reduce_amount
+        # 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauth_amount ≤ depositAmount；仅免押=0
+        self.preauth_amount = preauth_amount
+        # 签约后允许的超期时长（分钟）；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+        self.signed_overdue_minutes = signed_overdue_minutes
+        # 签约场景：RENTAL（短租）
+        self.scene = scene
+        # 是否需要合同签署
+        self.contract_enabled = contract_enabled
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.deposit_type, 'deposit_type')
+        self.validate_required(self.signed_overdue_minutes, 'signed_overdue_minutes')
+        self.validate_required(self.scene, 'scene')
+        self.validate_required(self.contract_enabled, 'contract_enabled')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.preauth_amount is not None:
+            result['preauth_amount'] = self.preauth_amount
+        if self.signed_overdue_minutes is not None:
+            result['signed_overdue_minutes'] = self.signed_overdue_minutes
+        if self.scene is not None:
+            result['scene'] = self.scene
+        if self.contract_enabled is not None:
+            result['contract_enabled'] = self.contract_enabled
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('preauth_amount') is not None:
+            self.preauth_amount = m.get('preauth_amount')
+        if m.get('signed_overdue_minutes') is not None:
+            self.signed_overdue_minutes = m.get('signed_overdue_minutes')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        if m.get('contract_enabled') is not None:
+            self.contract_enabled = m.get('contract_enabled')
+        return self
+
+
+class CreateSignSchemeResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        sign_no: str = None,
+        status: str = None,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        need_preauth: bool = None,
+        need_withhold: bool = None,
+        need_contract: bool = None,
+        scene: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 签约单号，供对账与排查；后续改方案、发起、查询均以 order_id 定位
+        self.sign_no = sign_no
+        # 签约单状态；创建成功后为 INIT，重复建单回显当前实际状态
+        self.status = status
+        # 落库的押金方案,DEPOSIT_FREE（仅免押）/ PREAUTH_ONLY（仅预授权）/ FREE_WITH_PREAUTH（免押&预授权）
+        self.deposit_type = deposit_type
+        # 落库的信用减免金额（分），供确认页与合同展示
+        self.credit_reduce_amount = credit_reduce_amount
+        # 动作集：是否需要预授权冻结（INIT 阶段由改方案重算，发起后不可变）
+        self.need_preauth = need_preauth
+        # 动作集：是否需要代扣签约（含信用减免的方案为 true）
+        self.need_withhold = need_withhold
+        # 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+        self.need_contract = need_contract
+        # 签约场景: RENTAL（短租）
+        self.scene = scene
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.sign_no is not None:
+            result['sign_no'] = self.sign_no
+        if self.status is not None:
+            result['status'] = self.status
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.need_preauth is not None:
+            result['need_preauth'] = self.need_preauth
+        if self.need_withhold is not None:
+            result['need_withhold'] = self.need_withhold
+        if self.need_contract is not None:
+            result['need_contract'] = self.need_contract
+        if self.scene is not None:
+            result['scene'] = self.scene
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('sign_no') is not None:
+            self.sign_no = m.get('sign_no')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('need_preauth') is not None:
+            self.need_preauth = m.get('need_preauth')
+        if m.get('need_withhold') is not None:
+            self.need_withhold = m.get('need_withhold')
+        if m.get('need_contract') is not None:
+            self.need_contract = m.get('need_contract')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        return self
+
+
+class ModifySignSchemeRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        preauth_amount: int = None,
+        signed_overdue_minutes: int = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号，须为商户名下短租订单，且尚未发起签约
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+        # 押金方案
+        self.deposit_type = deposit_type
+        # 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+        self.credit_reduce_amount = credit_reduce_amount
+        # 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauth_amount ≤ depositAmount；仅免押=0
+        self.preauth_amount = preauth_amount
+        # 签约后允许的超期时长（分钟）；建单/修改落库后用于签约完成时 signed 透传
+        self.signed_overdue_minutes = signed_overdue_minutes
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.deposit_type, 'deposit_type')
+        self.validate_required(self.signed_overdue_minutes, 'signed_overdue_minutes')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.preauth_amount is not None:
+            result['preauth_amount'] = self.preauth_amount
+        if self.signed_overdue_minutes is not None:
+            result['signed_overdue_minutes'] = self.signed_overdue_minutes
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('preauth_amount') is not None:
+            self.preauth_amount = m.get('preauth_amount')
+        if m.get('signed_overdue_minutes') is not None:
+            self.signed_overdue_minutes = m.get('signed_overdue_minutes')
+        return self
+
+
+class ModifySignSchemeResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        deposit_type: str = None,
+        credit_reduce_amount: int = None,
+        need_preauth: bool = None,
+        need_withhold: bool = None,
+        need_contract: bool = None,
+        agreement_list: List[str] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 押金方案
+        self.deposit_type = deposit_type
+        # 经校验落库的信用减免金额（分）
+        self.credit_reduce_amount = credit_reduce_amount
+        # 动作集：是否需要预授权冻结
+        self.need_preauth = need_preauth
+        # 动作集：是否需要代扣签约（含信用减免的方案为 true；组合方案的代扣与预授权一并发起）
+        self.need_withhold = need_withhold
+        # 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+        self.need_contract = need_contract
+        # 协议清单，随免押/预授权参与与否变化
+        self.agreement_list = agreement_list
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.need_preauth is not None:
+            result['need_preauth'] = self.need_preauth
+        if self.need_withhold is not None:
+            result['need_withhold'] = self.need_withhold
+        if self.need_contract is not None:
+            result['need_contract'] = self.need_contract
+        if self.agreement_list is not None:
+            result['agreement_list'] = self.agreement_list
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('need_preauth') is not None:
+            self.need_preauth = m.get('need_preauth')
+        if m.get('need_withhold') is not None:
+            self.need_withhold = m.get('need_withhold')
+        if m.get('need_contract') is not None:
+            self.need_contract = m.get('need_contract')
+        if m.get('agreement_list') is not None:
+            self.agreement_list = m.get('agreement_list')
+        return self
+
+
+class StartSignFlowRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        return_url: str = None,
+        contract_sign_context: ContractSignContext = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号，须为商户名下短租订单且已建签约单
+        self.order_id = order_id
+        # 91XXXXXXXXXXXXXXXX9W
+        self.merchant_id = merchant_id
+        # 签约回调地址
+        self.return_url = return_url
+        # 合同签署上下文
+        self.contract_sign_context = contract_sign_context
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        if self.contract_sign_context:
+            self.contract_sign_context.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.return_url is not None:
+            result['return_url'] = self.return_url
+        if self.contract_sign_context is not None:
+            result['contract_sign_context'] = self.contract_sign_context.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('return_url') is not None:
+            self.return_url = m.get('return_url')
+        if m.get('contract_sign_context') is not None:
+            temp_model = ContractSignContext()
+            self.contract_sign_context = temp_model.from_map(m['contract_sign_context'])
+        return self
+
+
+class StartSignFlowResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        status: str = None,
+        actions: List[SignActionInfo] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 受理后的签约单状态
+        self.status = status
+        # 本次受理返回的拉起参数列表，一个能力一条；空列表表示本次受理没有可返回的拉起参数（如重复受理）
+        self.actions = actions
+
+    def validate(self):
+        if self.actions:
+            for k in self.actions:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.status is not None:
+            result['status'] = self.status
+        result['actions'] = []
+        if self.actions is not None:
+            for k in self.actions:
+                result['actions'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        self.actions = []
+        if m.get('actions') is not None:
+            for k in m.get('actions'):
+                temp_model = SignActionInfo()
+                self.actions.append(temp_model.from_map(k))
+        return self
+
+
+class QuerySignSchemeRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        return self
+
+
+class QuerySignSchemeResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        status: str = None,
+        scene: str = None,
+        preauth_result: SignCapabilityResult = None,
+        withhold_result: SignCapabilityResult = None,
+        contract_result: SignCapabilityResult = None,
+        agreement_no: str = None,
+        contract_sign_no: str = None,
+        deposit_type: str = None,
+        deposit_amount: int = None,
+        credit_reduce_amount: int = None,
+        preauth_amount: int = None,
+        preauth_frozen_amount: int = None,
+        signed_overdue_minutes: int = None,
+        actions: List[SignActionInfo] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 签约单状态
+        self.status = status
+        # 签约场景： RENTAL（短租）
+        self.scene = scene
+        # 预授权冻结进度；方案不含预授权返回 status=NOT_NEEDED
+        self.preauth_result = preauth_result
+        # 代扣签约进度；方案不含代扣返回 status=NOT\_NEEDED。组合方案的代扣与预授权一并发起，二者各自独立收敛
+        self.withhold_result = withhold_result
+        # 合同签署进度；方案不含合同返回 status=NOT\_NEEDED
+        self.contract_result = contract_result
+        # 代扣协议号；方案不含代扣时为空
+        self.agreement_no = agreement_no
+        # 合同签署单号；方案不含合同时为空
+        self.contract_sign_no = contract_sign_no
+        # 押金方案
+        self.deposit_type = deposit_type
+        # 商品押金（分）
+        self.deposit_amount = deposit_amount
+        # 信用减免金额（分）
+        self.credit_reduce_amount = credit_reduce_amount
+        # 预授权申请冻结额（分），建单/改方案落库的申请额，不参与成功判定
+        self.preauth_amount = preauth_amount
+        # 预授权实际冻结额（分），签约完成判定的资金依据；方案不含预授权或尚未冻结时为空
+        self.preauth_frozen_amount = preauth_frozen_amount
+        # 签约后超期时长（分钟），建单/改方案落库值，签约完成时随订单域 signed 透传
+        self.signed_overdue_minutes = signed_overdue_minutes
+        # 仍有效、已保存的拉起参数列表，结构与发起签约返回的 actions 相同；无可用拉起参数时为空列表
+        self.actions = actions
+
+    def validate(self):
+        if self.preauth_result:
+            self.preauth_result.validate()
+        if self.withhold_result:
+            self.withhold_result.validate()
+        if self.contract_result:
+            self.contract_result.validate()
+        if self.actions:
+            for k in self.actions:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.status is not None:
+            result['status'] = self.status
+        if self.scene is not None:
+            result['scene'] = self.scene
+        if self.preauth_result is not None:
+            result['preauth_result'] = self.preauth_result.to_map()
+        if self.withhold_result is not None:
+            result['withhold_result'] = self.withhold_result.to_map()
+        if self.contract_result is not None:
+            result['contract_result'] = self.contract_result.to_map()
+        if self.agreement_no is not None:
+            result['agreement_no'] = self.agreement_no
+        if self.contract_sign_no is not None:
+            result['contract_sign_no'] = self.contract_sign_no
+        if self.deposit_type is not None:
+            result['deposit_type'] = self.deposit_type
+        if self.deposit_amount is not None:
+            result['deposit_amount'] = self.deposit_amount
+        if self.credit_reduce_amount is not None:
+            result['credit_reduce_amount'] = self.credit_reduce_amount
+        if self.preauth_amount is not None:
+            result['preauth_amount'] = self.preauth_amount
+        if self.preauth_frozen_amount is not None:
+            result['preauth_frozen_amount'] = self.preauth_frozen_amount
+        if self.signed_overdue_minutes is not None:
+            result['signed_overdue_minutes'] = self.signed_overdue_minutes
+        result['actions'] = []
+        if self.actions is not None:
+            for k in self.actions:
+                result['actions'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('scene') is not None:
+            self.scene = m.get('scene')
+        if m.get('preauth_result') is not None:
+            temp_model = SignCapabilityResult()
+            self.preauth_result = temp_model.from_map(m['preauth_result'])
+        if m.get('withhold_result') is not None:
+            temp_model = SignCapabilityResult()
+            self.withhold_result = temp_model.from_map(m['withhold_result'])
+        if m.get('contract_result') is not None:
+            temp_model = SignCapabilityResult()
+            self.contract_result = temp_model.from_map(m['contract_result'])
+        if m.get('agreement_no') is not None:
+            self.agreement_no = m.get('agreement_no')
+        if m.get('contract_sign_no') is not None:
+            self.contract_sign_no = m.get('contract_sign_no')
+        if m.get('deposit_type') is not None:
+            self.deposit_type = m.get('deposit_type')
+        if m.get('deposit_amount') is not None:
+            self.deposit_amount = m.get('deposit_amount')
+        if m.get('credit_reduce_amount') is not None:
+            self.credit_reduce_amount = m.get('credit_reduce_amount')
+        if m.get('preauth_amount') is not None:
+            self.preauth_amount = m.get('preauth_amount')
+        if m.get('preauth_frozen_amount') is not None:
+            self.preauth_frozen_amount = m.get('preauth_frozen_amount')
+        if m.get('signed_overdue_minutes') is not None:
+            self.signed_overdue_minutes = m.get('signed_overdue_minutes')
+        self.actions = []
+        if m.get('actions') is not None:
+            for k in m.get('actions'):
+                temp_model = SignActionInfo()
+                self.actions.append(temp_model.from_map(k))
+        return self
+
+
+class CreateRentalOrderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        order_info: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号，商家自行传入，同租户下唯一
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+        # 商户名称
+        self.merchant_name = merchant_name
+        # 订单信息，JSON字符串，RentalOrderInfoRequest定义
+        self.order_info = order_info
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.merchant_name, 'merchant_name')
+        self.validate_required(self.order_info, 'order_info')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.order_info is not None:
+            result['order_info'] = self.order_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('order_info') is not None:
+            self.order_info = m.get('order_info')
+        return self
+
+
+class CreateRentalOrderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class SyncRentalOrderinfoRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        action: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+        # 同步动作，见OrderInfoSyncActionEnum
+        self.action = action
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.action, 'action')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.action is not None:
+            result['action'] = self.action
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('action') is not None:
+            self.action = m.get('action')
+        return self
+
+
+class SyncRentalOrderinfoResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QueryRentalOrderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        return self
+
+
+class QueryRentalOrderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        response_data: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 订单完整信息，RentalOrderFullInfoResp 对象的JSON字符串
+        self.response_data = response_data
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.response_data is not None:
+            result['response_data'] = self.response_data
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('response_data') is not None:
+            self.response_data = m.get('response_data')
+        return self
+
+
+class SyncRentalLogisticsRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        logistics_info: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+        # 物流信息，JSON字符串，RentalLogisticsRequest定义
+        self.logistics_info = logistics_info
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.logistics_info, 'logistics_info')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.logistics_info is not None:
+            result['logistics_info'] = self.logistics_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('logistics_info') is not None:
+            self.logistics_info = m.get('logistics_info')
+        return self
+
+
+class SyncRentalLogisticsResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QueryRentalLogisticsRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        return self
+
+
+class QueryRentalLogisticsResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        data_list: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 物流信息，RentalLogisticsResp 列表的JSON数组字符串
+        self.data_list = data_list
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.data_list is not None:
+            result['data_list'] = self.data_list
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('data_list') is not None:
+            self.data_list = m.get('data_list')
+        return self
+
+
+class SyncRentalPayorderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+        pay_order_info: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+        # 平台支付单信息，JSON字符串，RentalPayOrderRequest定义
+        self.pay_order_info = pay_order_info
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.pay_order_info, 'pay_order_info')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.pay_order_info is not None:
+            result['pay_order_info'] = self.pay_order_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('pay_order_info') is not None:
+            self.pay_order_info = m.get('pay_order_info')
+        return self
+
+
+class SyncRentalPayorderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QueryRentalPayorderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        merchant_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单号
+        self.order_id = order_id
+        # 商户社会信用代码
+        self.merchant_id = merchant_id
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.merchant_id, 'merchant_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        return self
+
+
+class QueryRentalPayorderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        data_list: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 平台支付单信息，RentalPlatformPayOrderResp 列表的JSON数组字符串
+        self.data_list = data_list
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.data_list is not None:
+            result['data_list'] = self.data_list
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('data_list') is not None:
+            self.data_list = m.get('data_list')
+        return self
+
+
+class ExecRentalPayRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        request_no: str = None,
+        deduct_amount: int = None,
+        deduct_reason: str = None,
+        deduct_type: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单单号
+        self.order_id = order_id
+        # 商家本次扣款请求号
+        self.request_no = request_no
+        # 扣款金额(分)
+        self.deduct_amount = deduct_amount
+        # 扣款原因
+        self.deduct_reason = deduct_reason
+        # 扣款类型
+        # WITHHOLD:代扣
+        # PREAUTH:预授权
+        self.deduct_type = deduct_type
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.request_no, 'request_no')
+        self.validate_required(self.deduct_amount, 'deduct_amount')
+        self.validate_required(self.deduct_reason, 'deduct_reason')
+        self.validate_required(self.deduct_type, 'deduct_type')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.request_no is not None:
+            result['request_no'] = self.request_no
+        if self.deduct_amount is not None:
+            result['deduct_amount'] = self.deduct_amount
+        if self.deduct_reason is not None:
+            result['deduct_reason'] = self.deduct_reason
+        if self.deduct_type is not None:
+            result['deduct_type'] = self.deduct_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('request_no') is not None:
+            self.request_no = m.get('request_no')
+        if m.get('deduct_amount') is not None:
+            self.deduct_amount = m.get('deduct_amount')
+        if m.get('deduct_reason') is not None:
+            self.deduct_reason = m.get('deduct_reason')
+        if m.get('deduct_type') is not None:
+            self.deduct_type = m.get('deduct_type')
+        return self
+
+
+class ExecRentalPayResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        pay_order_no: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 我方交易流水号
+        self.pay_order_no = pay_order_no
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.pay_order_no is not None:
+            result['pay_order_no'] = self.pay_order_no
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('pay_order_no') is not None:
+            self.pay_order_no = m.get('pay_order_no')
+        return self
+
+
+class QueryRentalPayRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        order_id: str = None,
+        request_no: str = None,
+        deduct_type: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订单单号
+        self.order_id = order_id
+        # 商家本次扣款请求号,用于定位指令
+        # 如果传递返回最新的
+        self.request_no = request_no
+        # 扣款类型 WITHHOLD:代扣 PREAUTH:预授权
+        self.deduct_type = deduct_type
+
+    def validate(self):
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.deduct_type, 'deduct_type')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.request_no is not None:
+            result['request_no'] = self.request_no
+        if self.deduct_type is not None:
+            result['deduct_type'] = self.deduct_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('request_no') is not None:
+            self.request_no = m.get('request_no')
+        if m.get('deduct_type') is not None:
+            self.deduct_type = m.get('deduct_type')
+        return self
+
+
+class QueryRentalPayResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        request_no: str = None,
+        status: str = None,
+        amount: int = None,
+        real_pay_amount: int = None,
+        real_receipt_amount: int = None,
+        pay_finish: str = None,
+        fail_reason: str = None,
+        pay_order_no: str = None,
+        pay_trade_no: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 商家扣款请求号(回显)
+        self.request_no = request_no
+        # 交易状态:INIT 待扣款 / SUBMITTED 已提交 / FAILED 扣款失败/ SUCCESS 扣款成功
+        self.status = status
+        # 扣款金额(分)
+        self.amount = amount
+        # 实付金额(分),成功时存在
+        self.real_pay_amount = real_pay_amount
+        # 实收金额(分),成功时存在
+        self.real_receipt_amount = real_receipt_amount
+        # 代扣完成时间,成功时存在
+        self.pay_finish = pay_finish
+        # 扣款失败原因(失败时)
+        self.fail_reason = fail_reason
+        # 我方流水号
+        self.pay_order_no = pay_order_no
+        # 支付宝交易流水号
+        self.pay_trade_no = pay_trade_no
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.request_no is not None:
+            result['request_no'] = self.request_no
+        if self.status is not None:
+            result['status'] = self.status
+        if self.amount is not None:
+            result['amount'] = self.amount
+        if self.real_pay_amount is not None:
+            result['real_pay_amount'] = self.real_pay_amount
+        if self.real_receipt_amount is not None:
+            result['real_receipt_amount'] = self.real_receipt_amount
+        if self.pay_finish is not None:
+            result['pay_finish'] = self.pay_finish
+        if self.fail_reason is not None:
+            result['fail_reason'] = self.fail_reason
+        if self.pay_order_no is not None:
+            result['pay_order_no'] = self.pay_order_no
+        if self.pay_trade_no is not None:
+            result['pay_trade_no'] = self.pay_trade_no
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('request_no') is not None:
+            self.request_no = m.get('request_no')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('amount') is not None:
+            self.amount = m.get('amount')
+        if m.get('real_pay_amount') is not None:
+            self.real_pay_amount = m.get('real_pay_amount')
+        if m.get('real_receipt_amount') is not None:
+            self.real_receipt_amount = m.get('real_receipt_amount')
+        if m.get('pay_finish') is not None:
+            self.pay_finish = m.get('pay_finish')
+        if m.get('fail_reason') is not None:
+            self.fail_reason = m.get('fail_reason')
+        if m.get('pay_order_no') is not None:
+            self.pay_order_no = m.get('pay_order_no')
+        if m.get('pay_trade_no') is not None:
+            self.pay_trade_no = m.get('pay_trade_no')
+        return self
+
+
+class CreateSilentauthAuthRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        merchant_legal_name: str = None,
+        merchant_legal_id_number: str = None,
+        authorized_way: str = None,
+        return_url: str = None,
+        user_flow_id: str = None,
+        mobile: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称，须与工商登记一致
+        self.merchant_name = merchant_name
+        # 法定代表人姓名，RSA公钥加密传输
+        self.merchant_legal_name = merchant_legal_name
+        # 法定代表人证件号，RSA公钥加密传输
+        self.merchant_legal_id_number = merchant_legal_id_number
+        # 授权方式：ONLINE线上电子签署、OFFLINE线下盖章回传
+        self.authorized_way = authorized_way
+        # 签署完成后的跳转地址，仅ONLINE生效
+        self.return_url = return_url
+        # 经办人实名认证流程ID，OFFLINE必填
+        self.user_flow_id = user_flow_id
+        # 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+        self.mobile = mobile
+
+    def validate(self):
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.merchant_name, 'merchant_name')
+        self.validate_required(self.merchant_legal_name, 'merchant_legal_name')
+        self.validate_required(self.merchant_legal_id_number, 'merchant_legal_id_number')
+        self.validate_required(self.authorized_way, 'authorized_way')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.merchant_legal_name is not None:
+            result['merchant_legal_name'] = self.merchant_legal_name
+        if self.merchant_legal_id_number is not None:
+            result['merchant_legal_id_number'] = self.merchant_legal_id_number
+        if self.authorized_way is not None:
+            result['authorized_way'] = self.authorized_way
+        if self.return_url is not None:
+            result['return_url'] = self.return_url
+        if self.user_flow_id is not None:
+            result['user_flow_id'] = self.user_flow_id
+        if self.mobile is not None:
+            result['mobile'] = self.mobile
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('merchant_legal_name') is not None:
+            self.merchant_legal_name = m.get('merchant_legal_name')
+        if m.get('merchant_legal_id_number') is not None:
+            self.merchant_legal_id_number = m.get('merchant_legal_id_number')
+        if m.get('authorized_way') is not None:
+            self.authorized_way = m.get('authorized_way')
+        if m.get('return_url') is not None:
+            self.return_url = m.get('return_url')
+        if m.get('user_flow_id') is not None:
+            self.user_flow_id = m.get('user_flow_id')
+        if m.get('mobile') is not None:
+            self.mobile = m.get('mobile')
+        return self
+
+
+class CreateSilentauthAuthResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        auth_id: str = None,
+        authorized_way: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        sign_url: str = None,
+        file_url: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 授权流程ID，后续查询/回传的凭据
+        self.auth_id = auth_id
+        # 本次授权方式
+        self.authorized_way = authorized_way
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称
+        self.merchant_name = merchant_name
+        # 授权书签署链接，90天内有效，仅ONLINE返回
+        self.sign_url = sign_url
+        # 授权资料下载地址zip，60分钟内有效，仅OFFLINE返回
+        self.file_url = file_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.auth_id is not None:
+            result['auth_id'] = self.auth_id
+        if self.authorized_way is not None:
+            result['authorized_way'] = self.authorized_way
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.sign_url is not None:
+            result['sign_url'] = self.sign_url
+        if self.file_url is not None:
+            result['file_url'] = self.file_url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('auth_id') is not None:
+            self.auth_id = m.get('auth_id')
+        if m.get('authorized_way') is not None:
+            self.authorized_way = m.get('authorized_way')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('sign_url') is not None:
+            self.sign_url = m.get('sign_url')
+        if m.get('file_url') is not None:
+            self.file_url = m.get('file_url')
+        return self
+
+
+class QuerySilentauthAuthRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        auth_id: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        merchant_legal_name: str = None,
+        merchant_legal_id_number: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 授权流程ID（auth.create 的返回值）
+        self.auth_id = auth_id
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称，须与工商登记一致
+        self.merchant_name = merchant_name
+        # 法定代表人姓名，RSA公钥加密传输
+        self.merchant_legal_name = merchant_legal_name
+        # 法定代表人证件号，RSA公钥加密传输
+        self.merchant_legal_id_number = merchant_legal_id_number
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.auth_id is not None:
+            result['auth_id'] = self.auth_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.merchant_legal_name is not None:
+            result['merchant_legal_name'] = self.merchant_legal_name
+        if self.merchant_legal_id_number is not None:
+            result['merchant_legal_id_number'] = self.merchant_legal_id_number
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('auth_id') is not None:
+            self.auth_id = m.get('auth_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('merchant_legal_name') is not None:
+            self.merchant_legal_name = m.get('merchant_legal_name')
+        if m.get('merchant_legal_id_number') is not None:
+            self.merchant_legal_id_number = m.get('merchant_legal_id_number')
+        return self
+
+
+class QuerySilentauthAuthResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        status: int = None,
+        fail_reason: str = None,
+        start_time: str = None,
+        end_time: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称
+        self.merchant_name = merchant_name
+        # 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+        self.status = status
+        # 授权失败原因，status 为 3 时返回
+        self.fail_reason = fail_reason
+        # 授权生效时间，格式 yyyyMMdd
+        self.start_time = start_time
+        # 授权失效时间，格式 yyyyMMdd
+        self.end_time = end_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.status is not None:
+            result['status'] = self.status
+        if self.fail_reason is not None:
+            result['fail_reason'] = self.fail_reason
+        if self.start_time is not None:
+            result['start_time'] = self.start_time
+        if self.end_time is not None:
+            result['end_time'] = self.end_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('fail_reason') is not None:
+            self.fail_reason = m.get('fail_reason')
+        if m.get('start_time') is not None:
+            self.start_time = m.get('start_time')
+        if m.get('end_time') is not None:
+            self.end_time = m.get('end_time')
+        return self
+
+
+class InitSilentauthRealnameRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        merchant_legal_name: str = None,
+        merchant_legal_id_number: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称，须与工商登记一致
+        self.merchant_name = merchant_name
+        # 法定代表人姓名，RSA公钥加密传输
+        self.merchant_legal_name = merchant_legal_name
+        # 法定代表人证件号，RSA公钥加密传输
+        self.merchant_legal_id_number = merchant_legal_id_number
+
+    def validate(self):
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.merchant_name, 'merchant_name')
+        self.validate_required(self.merchant_legal_name, 'merchant_legal_name')
+        self.validate_required(self.merchant_legal_id_number, 'merchant_legal_id_number')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.merchant_legal_name is not None:
+            result['merchant_legal_name'] = self.merchant_legal_name
+        if self.merchant_legal_id_number is not None:
+            result['merchant_legal_id_number'] = self.merchant_legal_id_number
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('merchant_legal_name') is not None:
+            self.merchant_legal_name = m.get('merchant_legal_name')
+        if m.get('merchant_legal_id_number') is not None:
+            self.merchant_legal_id_number = m.get('merchant_legal_id_number')
+        return self
+
+
+class InitSilentauthRealnameResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        user_flow_id: str = None,
+        original_url: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 实名认证流程ID，线下授权发起时作为 user_flowid 传入
+        self.user_flow_id = user_flow_id
+        # 支付宝刷脸认证链接，23小时内有效
+        self.original_url = original_url
+        # 统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名
+        self.merchant_name = merchant_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.user_flow_id is not None:
+            result['user_flow_id'] = self.user_flow_id
+        if self.original_url is not None:
+            result['original_url'] = self.original_url
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('user_flow_id') is not None:
+            self.user_flow_id = m.get('user_flow_id')
+        if m.get('original_url') is not None:
+            self.original_url = m.get('original_url')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        return self
+
+
+class QuerySilentauthRealnameRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        user_flow_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 实名认证流程ID（实名认证接口返回值）
+        self.user_flow_id = user_flow_id
+
+    def validate(self):
+        self.validate_required(self.user_flow_id, 'user_flow_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.user_flow_id is not None:
+            result['user_flow_id'] = self.user_flow_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('user_flow_id') is not None:
+            self.user_flow_id = m.get('user_flow_id')
+        return self
+
+
+class QuerySilentauthRealnameResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        status: str = None,
+        fail_reason: str = None,
+        end_time: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 认证状态：INIT 已发起、ING 进行中、SUCCESS 已成功、FAIL 已失败
+        self.status = status
+        # 认证失败原因，status 为 FAIL 时返回
+        self.fail_reason = fail_reason
+        # 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+        self.end_time = end_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.status is not None:
+            result['status'] = self.status
+        if self.fail_reason is not None:
+            result['fail_reason'] = self.fail_reason
+        if self.end_time is not None:
+            result['end_time'] = self.end_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('fail_reason') is not None:
+            self.fail_reason = m.get('fail_reason')
+        if m.get('end_time') is not None:
+            self.end_time = m.get('end_time')
+        return self
+
+
+class UploadSilentauthFileRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        file_name: str = None,
+        file_size: int = None,
+        content_md_5: str = None,
+        content_type: str = None,
+        convert_2pdf: bool = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 文件名称，必须带真实扩展名，不含特殊字符及 emoji
+        self.file_name = file_name
+        # 文件大小，单位 byte，不超过 20MB
+        self.file_size = file_size
+        # 文件 MD5 的 base64 编码，PUT 直传请求头须一致
+        self.content_md_5 = content_md_5
+        # 文件 MIME 类型，与 PUT 直传请求头一致
+        self.content_type = content_type
+        # 是否转 PDF，默认 false，建议本地预转 PDF
+        self.convert_2pdf = convert_2pdf
+
+    def validate(self):
+        self.validate_required(self.file_name, 'file_name')
+        self.validate_required(self.file_size, 'file_size')
+        self.validate_required(self.content_md_5, 'content_md_5')
+        self.validate_required(self.content_type, 'content_type')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.file_name is not None:
+            result['file_name'] = self.file_name
+        if self.file_size is not None:
+            result['file_size'] = self.file_size
+        if self.content_md_5 is not None:
+            result['content_md5'] = self.content_md_5
+        if self.content_type is not None:
+            result['content_type'] = self.content_type
+        if self.convert_2pdf is not None:
+            result['convert2_pdf'] = self.convert_2pdf
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('file_name') is not None:
+            self.file_name = m.get('file_name')
+        if m.get('file_size') is not None:
+            self.file_size = m.get('file_size')
+        if m.get('content_md5') is not None:
+            self.content_md_5 = m.get('content_md5')
+        if m.get('content_type') is not None:
+            self.content_type = m.get('content_type')
+        if m.get('convert2_pdf') is not None:
+            self.convert_2pdf = m.get('convert2_pdf')
+        return self
+
+
+class UploadSilentauthFileResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        file_id: str = None,
+        upload_url: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 文件ID，线下授权书上传凭此提交
+        self.file_id = file_id
+        # 文件上传地址，60分钟内有效，PUT 直传使用
+        self.upload_url = upload_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.file_id is not None:
+            result['file_id'] = self.file_id
+        if self.upload_url is not None:
+            result['upload_url'] = self.upload_url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('file_id') is not None:
+            self.file_id = m.get('file_id')
+        if m.get('upload_url') is not None:
+            self.upload_url = m.get('upload_url')
+        return self
+
+
+class CommitSilentauthFileRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        auth_id: str = None,
+        file_object: BinaryIO = None,
+        file_object_name: str = None,
+        file_id: str = None,
+        ca_agreement_file_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 授权流程ID（OFFLINE 发起的返回值）
+        self.auth_id = auth_id
+        # 授权书文件ID（盖章后上传取得）
+        # 待上传文件
+        self.file_object = file_object
+        # 待上传文件名
+        self.file_object_name = file_object_name
+        self.file_id = file_id
+        # 电子认证服务协议文件ID
+        self.ca_agreement_file_id = ca_agreement_file_id
+
+    def validate(self):
+        self.validate_required(self.auth_id, 'auth_id')
+        self.validate_required(self.file_id, 'file_id')
+        self.validate_required(self.ca_agreement_file_id, 'ca_agreement_file_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.auth_id is not None:
+            result['auth_id'] = self.auth_id
+        if self.file_object is not None:
+            result['fileObject'] = self.file_object
+        if self.file_object_name is not None:
+            result['fileObjectName'] = self.file_object_name
+        if self.file_id is not None:
+            result['file_id'] = self.file_id
+        if self.ca_agreement_file_id is not None:
+            result['ca_agreement_file_id'] = self.ca_agreement_file_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('auth_id') is not None:
+            self.auth_id = m.get('auth_id')
+        if m.get('fileObject') is not None:
+            self.file_object = m.get('fileObject')
+        if m.get('fileObjectName') is not None:
+            self.file_object_name = m.get('fileObjectName')
+        if m.get('file_id') is not None:
+            self.file_id = m.get('file_id')
+        if m.get('ca_agreement_file_id') is not None:
+            self.ca_agreement_file_id = m.get('ca_agreement_file_id')
+        return self
+
+
+class CommitSilentauthFileResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QuerySilentauthCaRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        merchant_legal_name: str = None,
+        merchant_legal_id_number: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称
+        self.merchant_name = merchant_name
+        # 法定代表人姓名，RSA公钥加密传输
+        self.merchant_legal_name = merchant_legal_name
+        # 法定代表人证件号，RSA公钥加密传输
+        self.merchant_legal_id_number = merchant_legal_id_number
+
+    def validate(self):
+        self.validate_required(self.merchant_id, 'merchant_id')
+        self.validate_required(self.merchant_name, 'merchant_name')
+        self.validate_required(self.merchant_legal_name, 'merchant_legal_name')
+        self.validate_required(self.merchant_legal_id_number, 'merchant_legal_id_number')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.merchant_legal_name is not None:
+            result['merchant_legal_name'] = self.merchant_legal_name
+        if self.merchant_legal_id_number is not None:
+            result['merchant_legal_id_number'] = self.merchant_legal_id_number
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('merchant_legal_name') is not None:
+            self.merchant_legal_name = m.get('merchant_legal_name')
+        if m.get('merchant_legal_id_number') is not None:
+            self.merchant_legal_id_number = m.get('merchant_legal_id_number')
+        return self
+
+
+class QuerySilentauthCaResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        start_time: str = None,
+        end_time: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称
+        self.merchant_name = merchant_name
+        # CA证书有效期开始时间
+        self.start_time = start_time
+        # CA证书有效期结束时间
+        self.end_time = end_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.start_time is not None:
+            result['start_time'] = self.start_time
+        if self.end_time is not None:
+            result['end_time'] = self.end_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('start_time') is not None:
+            self.start_time = m.get('start_time')
+        if m.get('end_time') is not None:
+            self.end_time = m.get('end_time')
+        return self
+
+
+class NotifySilentauthResultRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        auth_id: str = None,
+        status: str = None,
+        fail_reason: str = None,
+        valid_start_time: str = None,
+        valid_end_time: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 授权流程ID
+        self.auth_id = auth_id
+        # 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+        self.status = status
+        # 授权失败原因，status 为 3 时返回
+        self.fail_reason = fail_reason
+        # 授权生效时间，格式 yyyyMMdd
+        self.valid_start_time = valid_start_time
+        # 授权失效时间，格式 yyyyMMdd
+        self.valid_end_time = valid_end_time
+
+    def validate(self):
+        self.validate_required(self.auth_id, 'auth_id')
+        self.validate_required(self.status, 'status')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.auth_id is not None:
+            result['auth_id'] = self.auth_id
+        if self.status is not None:
+            result['status'] = self.status
+        if self.fail_reason is not None:
+            result['fail_reason'] = self.fail_reason
+        if self.valid_start_time is not None:
+            result['valid_start_time'] = self.valid_start_time
+        if self.valid_end_time is not None:
+            result['valid_end_time'] = self.valid_end_time
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('auth_id') is not None:
+            self.auth_id = m.get('auth_id')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('fail_reason') is not None:
+            self.fail_reason = m.get('fail_reason')
+        if m.get('valid_start_time') is not None:
+            self.valid_start_time = m.get('valid_start_time')
+        if m.get('valid_end_time') is not None:
+            self.valid_end_time = m.get('valid_end_time')
+        return self
+
+
+class NotifySilentauthResultResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class RecordquerySilentauthAuthRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        merchant_legal_name: str = None,
+        merchant_legal_id_number: str = None,
+        auth_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 企业统一社会信用代码
+        self.merchant_id = merchant_id
+        # 企业名称，须与工商登记一致
+        self.merchant_name = merchant_name
+        # 法定代表人姓名，RSA公钥加密传输
+        self.merchant_legal_name = merchant_legal_name
+        # 法定代表人证件号，RSA公钥加密传输
+        self.merchant_legal_id_number = merchant_legal_id_number
+        # 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
+        self.auth_id = auth_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.merchant_legal_name is not None:
+            result['merchant_legal_name'] = self.merchant_legal_name
+        if self.merchant_legal_id_number is not None:
+            result['merchant_legal_id_number'] = self.merchant_legal_id_number
+        if self.auth_id is not None:
+            result['auth_id'] = self.auth_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('merchant_legal_name') is not None:
+            self.merchant_legal_name = m.get('merchant_legal_name')
+        if m.get('merchant_legal_id_number') is not None:
+            self.merchant_legal_id_number = m.get('merchant_legal_id_number')
+        if m.get('auth_id') is not None:
+            self.auth_id = m.get('auth_id')
+        return self
+
+
+class RecordquerySilentauthAuthResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        merchant_id: str = None,
+        merchant_name: str = None,
+        start_time: str = None,
+        end_time: str = None,
+        status: str = None,
+        fail_reason: str = None,
+        file_url: str = None,
+        sign_url: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 组织机构名称
+        self.merchant_id = merchant_id
+        # 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+        self.merchant_name = merchant_name
+        # 授权生效时间（yyyymmdd）
+        self.start_time = start_time
+        # 授权失效时间（yyyymmdd）
+        self.end_time = end_time
+        # 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+        self.status = status
+        # 授权失败原因，status 为 3 时返回
+        self.fail_reason = fail_reason
+        # 授权资料下载地址
+        self.file_url = file_url
+        # 授权流程签署链接，链接90天内有效
+        self.sign_url = sign_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.merchant_id is not None:
+            result['merchant_id'] = self.merchant_id
+        if self.merchant_name is not None:
+            result['merchant_name'] = self.merchant_name
+        if self.start_time is not None:
+            result['start_time'] = self.start_time
+        if self.end_time is not None:
+            result['end_time'] = self.end_time
+        if self.status is not None:
+            result['status'] = self.status
+        if self.fail_reason is not None:
+            result['fail_reason'] = self.fail_reason
+        if self.file_url is not None:
+            result['file_url'] = self.file_url
+        if self.sign_url is not None:
+            result['sign_url'] = self.sign_url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('merchant_id') is not None:
+            self.merchant_id = m.get('merchant_id')
+        if m.get('merchant_name') is not None:
+            self.merchant_name = m.get('merchant_name')
+        if m.get('start_time') is not None:
+            self.start_time = m.get('start_time')
+        if m.get('end_time') is not None:
+            self.end_time = m.get('end_time')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        if m.get('fail_reason') is not None:
+            self.fail_reason = m.get('fail_reason')
+        if m.get('file_url') is not None:
+            self.file_url = m.get('file_url')
+        if m.get('sign_url') is not None:
+            self.sign_url = m.get('sign_url')
+        return self
+
+
+class CloseAcctOrderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        platform_id: str = None,
+        order_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 平台的统一社会信用代码，长度大于0小于等于200
+        self.platform_id = platform_id
+        # 签约单号，长度不可超过50
+        self.order_id = order_id
+
+    def validate(self):
+        self.validate_required(self.platform_id, 'platform_id')
+        self.validate_required(self.order_id, 'order_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.platform_id is not None:
+            result['platform_id'] = self.platform_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('platform_id') is not None:
+            self.platform_id = m.get('platform_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        return self
+
+
+class CloseAcctOrderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class ResetAcctTradeorderbreachRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        platform_id: str = None,
+        order_id: str = None,
+        acct_trade_order_id: str = None,
+        revoke_type: str = None,
+        revoke_desc: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 平台的统一社会信用代码，长度大于0小于等于200
+        self.platform_id = platform_id
+        # 签约单号，长度不可超过50
+        self.order_id = order_id
+        # 交易订单号，长度大于6小于50
+        self.acct_trade_order_id = acct_trade_order_id
+        # 撤销类型：BREACH_REVOCATION（平台主动撤销违约）、BUYER_WITHDRAW（买家主动撤销违约）
+        self.revoke_type = revoke_type
+        # 撤销描述，长度小于等于64
+        self.revoke_desc = revoke_desc
+
+    def validate(self):
+        self.validate_required(self.platform_id, 'platform_id')
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.acct_trade_order_id, 'acct_trade_order_id')
+        self.validate_required(self.revoke_type, 'revoke_type')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.platform_id is not None:
+            result['platform_id'] = self.platform_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.acct_trade_order_id is not None:
+            result['acct_trade_order_id'] = self.acct_trade_order_id
+        if self.revoke_type is not None:
+            result['revoke_type'] = self.revoke_type
+        if self.revoke_desc is not None:
+            result['revoke_desc'] = self.revoke_desc
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('platform_id') is not None:
+            self.platform_id = m.get('platform_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('acct_trade_order_id') is not None:
+            self.acct_trade_order_id = m.get('acct_trade_order_id')
+        if m.get('revoke_type') is not None:
+            self.revoke_type = m.get('revoke_type')
+        if m.get('revoke_desc') is not None:
+            self.revoke_desc = m.get('revoke_desc')
+        return self
+
+
+class ResetAcctTradeorderbreachResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class CloseAcctTradeorderRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        platform_id: str = None,
+        order_id: str = None,
+        acct_trade_order_id: str = None,
+        close_reason: str = None,
+        close_desc: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 平台的统一社会信用代码，长度大于0小于等于200
+        self.platform_id = platform_id
+        # 签约单号，长度不可超过50
+        self.order_id = order_id
+        # 交易订单号，长度大于6小于50
+        self.acct_trade_order_id = acct_trade_order_id
+        # 关闭原因：PENALTY_PAID_OTHER（违约款已通过其他途径支付）、PLATFORM_TERMINATE（平台终止）
+        self.close_reason = close_reason
+        # 关闭描述，长度小于等于64
+        self.close_desc = close_desc
+
+    def validate(self):
+        self.validate_required(self.platform_id, 'platform_id')
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.acct_trade_order_id, 'acct_trade_order_id')
+        self.validate_required(self.close_reason, 'close_reason')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.platform_id is not None:
+            result['platform_id'] = self.platform_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.acct_trade_order_id is not None:
+            result['acct_trade_order_id'] = self.acct_trade_order_id
+        if self.close_reason is not None:
+            result['close_reason'] = self.close_reason
+        if self.close_desc is not None:
+            result['close_desc'] = self.close_desc
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('platform_id') is not None:
+            self.platform_id = m.get('platform_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('acct_trade_order_id') is not None:
+            self.acct_trade_order_id = m.get('acct_trade_order_id')
+        if m.get('close_reason') is not None:
+            self.close_reason = m.get('close_reason')
+        if m.get('close_desc') is not None:
+            self.close_desc = m.get('close_desc')
+        return self
+
+
+class CloseAcctTradeorderResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class ReuseInnerMerchantexpandRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        tenant_id: str = None,
+        pay_channel: str = None,
+        trace_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 租户id
+        self.tenant_id = tenant_id
+        # JDPAY 京东渠道
+        # ALIPAY 支付宝渠道
+        self.pay_channel = pay_channel
+        # traceid
+        self.trace_id = trace_id
+
+    def validate(self):
+        self.validate_required(self.tenant_id, 'tenant_id')
+        self.validate_required(self.pay_channel, 'pay_channel')
+        self.validate_required(self.trace_id, 'trace_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.tenant_id is not None:
+            result['tenant_id'] = self.tenant_id
+        if self.pay_channel is not None:
+            result['pay_channel'] = self.pay_channel
+        if self.trace_id is not None:
+            result['trace_id'] = self.trace_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('tenant_id') is not None:
+            self.tenant_id = m.get('tenant_id')
+        if m.get('pay_channel') is not None:
+            self.pay_channel = m.get('pay_channel')
+        if m.get('trace_id') is not None:
+            self.trace_id = m.get('trace_id')
+        return self
+
+
+class ReuseInnerMerchantexpandResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        application_info: ApplicationInfo = None,
+        merchant_holding_info: MerchantHoldingInfo = None,
+        merchant_settle_info: MerchantSettleInfo = None,
+        pay_channel: str = None,
+        bank_opening_license_file: FileInfo = None,
+        cooperation_agreement_file: FileInfo = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 应用信息
+        self.application_info = application_info
+        # 京东商户控股信息
+        self.merchant_holding_info = merchant_holding_info
+        # 京东商户结算信息
+        self.merchant_settle_info = merchant_settle_info
+        # 支付渠道
+        # JDPAY
+        # ALIPAY
+        self.pay_channel = pay_channel
+        # 开户许可证
+        self.bank_opening_license_file = bank_opening_license_file
+        # 商户和租赁平台合作协议图片
+        self.cooperation_agreement_file = cooperation_agreement_file
+
+    def validate(self):
+        if self.application_info:
+            self.application_info.validate()
+        if self.merchant_holding_info:
+            self.merchant_holding_info.validate()
+        if self.merchant_settle_info:
+            self.merchant_settle_info.validate()
+        if self.bank_opening_license_file:
+            self.bank_opening_license_file.validate()
+        if self.cooperation_agreement_file:
+            self.cooperation_agreement_file.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.application_info is not None:
+            result['application_info'] = self.application_info.to_map()
+        if self.merchant_holding_info is not None:
+            result['merchant_holding_info'] = self.merchant_holding_info.to_map()
+        if self.merchant_settle_info is not None:
+            result['merchant_settle_info'] = self.merchant_settle_info.to_map()
+        if self.pay_channel is not None:
+            result['pay_channel'] = self.pay_channel
+        if self.bank_opening_license_file is not None:
+            result['bank_opening_license_file'] = self.bank_opening_license_file.to_map()
+        if self.cooperation_agreement_file is not None:
+            result['cooperation_agreement_file'] = self.cooperation_agreement_file.to_map()
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('application_info') is not None:
+            temp_model = ApplicationInfo()
+            self.application_info = temp_model.from_map(m['application_info'])
+        if m.get('merchant_holding_info') is not None:
+            temp_model = MerchantHoldingInfo()
+            self.merchant_holding_info = temp_model.from_map(m['merchant_holding_info'])
+        if m.get('merchant_settle_info') is not None:
+            temp_model = MerchantSettleInfo()
+            self.merchant_settle_info = temp_model.from_map(m['merchant_settle_info'])
+        if m.get('pay_channel') is not None:
+            self.pay_channel = m.get('pay_channel')
+        if m.get('bank_opening_license_file') is not None:
+            temp_model = FileInfo()
+            self.bank_opening_license_file = temp_model.from_map(m['bank_opening_license_file'])
+        if m.get('cooperation_agreement_file') is not None:
+            temp_model = FileInfo()
+            self.cooperation_agreement_file = temp_model.from_map(m['cooperation_agreement_file'])
+        return self
+
+
+class SubmitSilentauthFileRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        file_object: BinaryIO = None,
+        file_object_name: str = None,
+        file_id: str = None,
+        auth_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # string
+        # 待上传文件
+        self.file_object = file_object
+        # 待上传文件名
+        self.file_object_name = file_object_name
+        self.file_id = file_id
+        # 授权流程 ID
+        self.auth_id = auth_id
+
+    def validate(self):
+        self.validate_required(self.file_id, 'file_id')
+        self.validate_required(self.auth_id, 'auth_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.file_object is not None:
+            result['fileObject'] = self.file_object
+        if self.file_object_name is not None:
+            result['fileObjectName'] = self.file_object_name
+        if self.file_id is not None:
+            result['file_id'] = self.file_id
+        if self.auth_id is not None:
+            result['auth_id'] = self.auth_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('fileObject') is not None:
+            self.file_object = m.get('fileObject')
+        if m.get('fileObjectName') is not None:
+            self.file_object_name = m.get('fileObjectName')
+        if m.get('file_id') is not None:
+            self.file_id = m.get('file_id')
+        if m.get('auth_id') is not None:
+            self.auth_id = m.get('auth_id')
+        return self
+
+
+class SubmitSilentauthFileResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        return self
+
+
+class QueryInnerSigncapabilityRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        tenant_id: str = None,
+        order_id: str = None,
+        flow_id: str = None,
+        capability_codes: List[str] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 租户ID
+        self.tenant_id = tenant_id
+        # 订单ID
+        self.order_id = order_id
+        # 签署流程ID
+        self.flow_id = flow_id
+        # 能力编码列表，不传返回全部
+        self.capability_codes = capability_codes
+
+    def validate(self):
+        self.validate_required(self.tenant_id, 'tenant_id')
+        self.validate_required(self.order_id, 'order_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.tenant_id is not None:
+            result['tenant_id'] = self.tenant_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.flow_id is not None:
+            result['flow_id'] = self.flow_id
+        if self.capability_codes is not None:
+            result['capability_codes'] = self.capability_codes
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('tenant_id') is not None:
+            self.tenant_id = m.get('tenant_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('flow_id') is not None:
+            self.flow_id = m.get('flow_id')
+        if m.get('capability_codes') is not None:
+            self.capability_codes = m.get('capability_codes')
+        return self
+
+
+class QueryInnerSigncapabilityResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        config_version: str = None,
+        capabilities: List[SignCapabilityItem] = None,
+        reasons: List[SignCapabilityReason] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 配置版本
+        self.config_version = config_version
+        # 能力开关列表
+        self.capabilities = capabilities
+        # 能力命中原因列表，仅排查用
+        self.reasons = reasons
+
+    def validate(self):
+        if self.capabilities:
+            for k in self.capabilities:
+                if k:
+                    k.validate()
+        if self.reasons:
+            for k in self.reasons:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.config_version is not None:
+            result['config_version'] = self.config_version
+        result['capabilities'] = []
+        if self.capabilities is not None:
+            for k in self.capabilities:
+                result['capabilities'].append(k.to_map() if k else None)
+        result['reasons'] = []
+        if self.reasons is not None:
+            for k in self.reasons:
+                result['reasons'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('config_version') is not None:
+            self.config_version = m.get('config_version')
+        self.capabilities = []
+        if m.get('capabilities') is not None:
+            for k in m.get('capabilities'):
+                temp_model = SignCapabilityItem()
+                self.capabilities.append(temp_model.from_map(k))
+        self.reasons = []
+        if m.get('reasons') is not None:
+            for k in m.get('reasons'):
+                temp_model = SignCapabilityReason()
+                self.reasons.append(temp_model.from_map(k))
+        return self
+
+
+class CreateInnerIdentitymatchRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        tenant_id: str = None,
+        order_id: str = None,
+        flow_id: str = None,
+        auth_code: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 租户ID
+        self.tenant_id = tenant_id
+        # 订单ID
+        self.order_id = order_id
+        # 签署流程ID
+        self.flow_id = flow_id
+        # 小程序授权码（id_verify）
+        self.auth_code = auth_code
+
+    def validate(self):
+        self.validate_required(self.tenant_id, 'tenant_id')
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.flow_id, 'flow_id')
+        self.validate_required(self.auth_code, 'auth_code')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.tenant_id is not None:
+            result['tenant_id'] = self.tenant_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.flow_id is not None:
+            result['flow_id'] = self.flow_id
+        if self.auth_code is not None:
+            result['auth_code'] = self.auth_code
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('tenant_id') is not None:
+            self.tenant_id = m.get('tenant_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('flow_id') is not None:
+            self.flow_id = m.get('flow_id')
+        if m.get('auth_code') is not None:
+            self.auth_code = m.get('auth_code')
+        return self
+
+
+class CreateInnerIdentitymatchResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        result: str = None,
+        reason: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 核验结果：PASSED/FAILED/SKIPPED
+        self.result = result
+        # 失败码，仅FAILED时有值
+        self.reason = reason
+
+    def validate(self):
+        self.validate_required(self.result, 'result')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.result is not None:
+            result['result'] = self.result
+        if self.reason is not None:
+            result['reason'] = self.reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('result') is not None:
+            self.result = m.get('result')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
+        return self
+
+
+class CheckInnerIdentitymatchRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        tenant_id: str = None,
+        order_id: str = None,
+        flow_id: str = None,
+        auth_code: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 租户ID
+        self.tenant_id = tenant_id
+        # 订单ID
+        self.order_id = order_id
+        # 签署流程ID
+        self.flow_id = flow_id
+        # 与create阶段相同的授权码，能力开启时必填
+        self.auth_code = auth_code
+
+    def validate(self):
+        self.validate_required(self.tenant_id, 'tenant_id')
+        self.validate_required(self.order_id, 'order_id')
+        self.validate_required(self.flow_id, 'flow_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.tenant_id is not None:
+            result['tenant_id'] = self.tenant_id
+        if self.order_id is not None:
+            result['order_id'] = self.order_id
+        if self.flow_id is not None:
+            result['flow_id'] = self.flow_id
+        if self.auth_code is not None:
+            result['auth_code'] = self.auth_code
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('tenant_id') is not None:
+            self.tenant_id = m.get('tenant_id')
+        if m.get('order_id') is not None:
+            self.order_id = m.get('order_id')
+        if m.get('flow_id') is not None:
+            self.flow_id = m.get('flow_id')
+        if m.get('auth_code') is not None:
+            self.auth_code = m.get('auth_code')
+        return self
+
+
+class CheckInnerIdentitymatchResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        result: str = None,
+        reason: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 校验结果：PASSED/FAILED/SKIPPED
+        self.result = result
+        # 失败码，仅FAILED时有值
+        self.reason = reason
+
+    def validate(self):
+        self.validate_required(self.result, 'result')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.result is not None:
+            result['result'] = self.result
+        if self.reason is not None:
+            result['reason'] = self.reason
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('result') is not None:
+            self.result = m.get('result')
+        if m.get('reason') is not None:
+            self.reason = m.get('reason')
         return self
 
 
@@ -29993,6 +35208,9 @@ class CreateInnerMerchantpayexpandRequest(TeaModel):
         merchant_holding_info: MerchantHoldingInfo = None,
         merchant_settle_info: MerchantSettleInfo = None,
         trace_id: str = None,
+        need_withholding: bool = None,
+        need_pre_auth_pay: bool = None,
+        product_service: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -30031,6 +35249,12 @@ class CreateInnerMerchantpayexpandRequest(TeaModel):
         self.merchant_settle_info = merchant_settle_info
         # traceId
         self.trace_id = trace_id
+        # 是否需要开通代扣，默认是
+        self.need_withholding = need_withholding
+        # 是否需要开通预授权，默认否
+        self.need_pre_auth_pay = need_pre_auth_pay
+        # 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+        self.product_service = product_service
 
     def validate(self):
         self.validate_required(self.tenant_id, 'tenant_id')
@@ -30089,6 +35313,12 @@ class CreateInnerMerchantpayexpandRequest(TeaModel):
             result['merchant_settle_info'] = self.merchant_settle_info.to_map()
         if self.trace_id is not None:
             result['trace_id'] = self.trace_id
+        if self.need_withholding is not None:
+            result['need_withholding'] = self.need_withholding
+        if self.need_pre_auth_pay is not None:
+            result['need_pre_auth_pay'] = self.need_pre_auth_pay
+        if self.product_service is not None:
+            result['product_service'] = self.product_service
         return result
 
     def from_map(self, m: dict = None):
@@ -30130,6 +35360,12 @@ class CreateInnerMerchantpayexpandRequest(TeaModel):
             self.merchant_settle_info = temp_model.from_map(m['merchant_settle_info'])
         if m.get('trace_id') is not None:
             self.trace_id = m.get('trace_id')
+        if m.get('need_withholding') is not None:
+            self.need_withholding = m.get('need_withholding')
+        if m.get('need_pre_auth_pay') is not None:
+            self.need_pre_auth_pay = m.get('need_pre_auth_pay')
+        if m.get('product_service') is not None:
+            self.product_service = m.get('product_service')
         return self
 
 
@@ -30370,6 +35606,7 @@ class QueryInnerMerchantpayexpandResponse(TeaModel):
         merchant_holding_info: MerchantHoldingInfo = None,
         merchant_settle_info: MerchantSettleInfo = None,
         pay_channel: str = None,
+        open_service_list: List[str] = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -30406,6 +35643,8 @@ class QueryInnerMerchantpayexpandResponse(TeaModel):
         # JDPAY
         # ALIPAY
         self.pay_channel = pay_channel
+        # 商户进件开通服务
+        self.open_service_list = open_service_list
 
     def validate(self):
         if self.company_info:
@@ -30463,6 +35702,8 @@ class QueryInnerMerchantpayexpandResponse(TeaModel):
             result['merchant_settle_info'] = self.merchant_settle_info.to_map()
         if self.pay_channel is not None:
             result['pay_channel'] = self.pay_channel
+        if self.open_service_list is not None:
+            result['open_service_list'] = self.open_service_list
         return result
 
     def from_map(self, m: dict = None):
@@ -30507,6 +35748,8 @@ class QueryInnerMerchantpayexpandResponse(TeaModel):
             self.merchant_settle_info = temp_model.from_map(m['merchant_settle_info'])
         if m.get('pay_channel') is not None:
             self.pay_channel = m.get('pay_channel')
+        if m.get('open_service_list') is not None:
+            self.open_service_list = m.get('open_service_list')
         return self
 
 
@@ -45315,6 +50558,8 @@ class RegisterMerchantexpandMerchantRequest(TeaModel):
         pay_channel: str = None,
         role: str = None,
         need_withholding: bool = None,
+        need_pre_auth_pay: bool = None,
+        product_service: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -45345,6 +50590,12 @@ class RegisterMerchantexpandMerchantRequest(TeaModel):
         # 商家进件时，可自行选择是否需要开通周期代扣产品，默认开通
         # false：不开通
         self.need_withholding = need_withholding
+        # 是否开通“预授权支付”,默认否
+        self.need_pre_auth_pay = need_pre_auth_pay
+        # 京东进件参数
+        # PROTOCOL_PAY	协议支付	（默认值）
+        # AGGREGATE_PAY	聚合支付
+        self.product_service = product_service
 
     def validate(self):
         self.validate_required(self.company_info, 'company_info')
@@ -45391,6 +50642,10 @@ class RegisterMerchantexpandMerchantRequest(TeaModel):
             result['role'] = self.role
         if self.need_withholding is not None:
             result['need_withholding'] = self.need_withholding
+        if self.need_pre_auth_pay is not None:
+            result['need_pre_auth_pay'] = self.need_pre_auth_pay
+        if self.product_service is not None:
+            result['product_service'] = self.product_service
         return result
 
     def from_map(self, m: dict = None):
@@ -45424,6 +50679,10 @@ class RegisterMerchantexpandMerchantRequest(TeaModel):
             self.role = m.get('role')
         if m.get('need_withholding') is not None:
             self.need_withholding = m.get('need_withholding')
+        if m.get('need_pre_auth_pay') is not None:
+            self.need_pre_auth_pay = m.get('need_pre_auth_pay')
+        if m.get('product_service') is not None:
+            self.product_service = m.get('product_service')
         return self
 
 
@@ -45642,6 +50901,7 @@ class QueryMerchantexpandMerchantResponse(TeaModel):
         fail_reason: str = None,
         pending_event_link: str = None,
         sub_merchant_id: str = None,
+        product_service: str = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -45662,6 +50922,10 @@ class QueryMerchantexpandMerchantResponse(TeaModel):
         self.pending_event_link = pending_event_link
         # 京东进件成功二级商户id
         self.sub_merchant_id = sub_merchant_id
+        # 京东支付类型
+        # PROTOCOL_PAY	协议支付
+        # AGGREGATE_PAY	聚合支付
+        self.product_service = product_service
 
     def validate(self):
         pass
@@ -45686,6 +50950,8 @@ class QueryMerchantexpandMerchantResponse(TeaModel):
             result['pending_event_link'] = self.pending_event_link
         if self.sub_merchant_id is not None:
             result['sub_merchant_id'] = self.sub_merchant_id
+        if self.product_service is not None:
+            result['product_service'] = self.product_service
         return result
 
     def from_map(self, m: dict = None):
@@ -45704,6 +50970,8 @@ class QueryMerchantexpandMerchantResponse(TeaModel):
             self.pending_event_link = m.get('pending_event_link')
         if m.get('sub_merchant_id') is not None:
             self.sub_merchant_id = m.get('sub_merchant_id')
+        if m.get('product_service') is not None:
+            self.product_service = m.get('product_service')
         return self
 
 
@@ -50982,6 +56250,260 @@ class SaveInnerSppdemandplanResponse(TeaModel):
             self.audit_status = m.get('audit_status')
         if m.get('run_status') is not None:
             self.run_status = m.get('run_status')
+        return self
+
+
+class QueryInnerLeadprefilterRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        tenant_id: str = None,
+        lead_id: str = None,
+        lead_type: str = None,
+        strategy_id: str = None,
+        trace_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 租户id
+        self.tenant_id = tenant_id
+        # 咨询用户标识id
+        self.lead_id = lead_id
+        # 咨询用户标识id的类型例如：MOBILE_MD5/MOBILE_SHA256
+        self.lead_type = lead_type
+        # 策略id，对应平台上的策略id
+        self.strategy_id = strategy_id
+        # 用于追踪排查问题
+        self.trace_id = trace_id
+
+    def validate(self):
+        self.validate_required(self.tenant_id, 'tenant_id')
+        self.validate_required(self.lead_id, 'lead_id')
+        self.validate_required(self.lead_type, 'lead_type')
+        self.validate_required(self.strategy_id, 'strategy_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.tenant_id is not None:
+            result['tenant_id'] = self.tenant_id
+        if self.lead_id is not None:
+            result['lead_id'] = self.lead_id
+        if self.lead_type is not None:
+            result['lead_type'] = self.lead_type
+        if self.strategy_id is not None:
+            result['strategy_id'] = self.strategy_id
+        if self.trace_id is not None:
+            result['trace_id'] = self.trace_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('tenant_id') is not None:
+            self.tenant_id = m.get('tenant_id')
+        if m.get('lead_id') is not None:
+            self.lead_id = m.get('lead_id')
+        if m.get('lead_type') is not None:
+            self.lead_type = m.get('lead_type')
+        if m.get('strategy_id') is not None:
+            self.strategy_id = m.get('strategy_id')
+        if m.get('trace_id') is not None:
+            self.trace_id = m.get('trace_id')
+        return self
+
+
+class QueryInnerLeadprefilterResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        permit: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 咨询返回值，是：Y，否：N
+        self.permit = permit
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.permit is not None:
+            result['permit'] = self.permit
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('permit') is not None:
+            self.permit = m.get('permit')
+        return self
+
+
+class ReportPromotionSubscriberdataRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        report_id: str = None,
+        merchant_type: str = None,
+        business_type: str = None,
+        phone_md_5: str = None,
+        business_param: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 订阅方上报唯一ID，同一订阅方下全局唯一，用于幂等
+        self.report_id = report_id
+        # 商户类型（行业），本期仅 EDUCATION：教育培训
+        self.merchant_type = merchant_type
+        # 业务类型，本期仅 AI_COMIC：AI漫剧
+        self.business_type = business_type
+        # 用户手机号无盐MD5，32位小写十六进制
+        self.phone_md_5 = phone_md_5
+        # 业务扩展参数，JSON对象字符串（扁平单层），按business_type约定key集合。AI_COMIC需含 call_time/is_connected/user_intention
+        self.business_param = business_param
+
+    def validate(self):
+        self.validate_required(self.report_id, 'report_id')
+        if self.report_id is not None:
+            self.validate_max_length(self.report_id, 'report_id', 64)
+        self.validate_required(self.merchant_type, 'merchant_type')
+        if self.merchant_type is not None:
+            self.validate_max_length(self.merchant_type, 'merchant_type', 32)
+        self.validate_required(self.business_type, 'business_type')
+        if self.business_type is not None:
+            self.validate_max_length(self.business_type, 'business_type', 32)
+        self.validate_required(self.phone_md_5, 'phone_md_5')
+        if self.phone_md_5 is not None:
+            self.validate_max_length(self.phone_md_5, 'phone_md_5', 128)
+        self.validate_required(self.business_param, 'business_param')
+        if self.business_param is not None:
+            self.validate_max_length(self.business_param, 'business_param', 2048)
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.report_id is not None:
+            result['report_id'] = self.report_id
+        if self.merchant_type is not None:
+            result['merchant_type'] = self.merchant_type
+        if self.business_type is not None:
+            result['business_type'] = self.business_type
+        if self.phone_md_5 is not None:
+            result['phone_md5'] = self.phone_md_5
+        if self.business_param is not None:
+            result['business_param'] = self.business_param
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('report_id') is not None:
+            self.report_id = m.get('report_id')
+        if m.get('merchant_type') is not None:
+            self.merchant_type = m.get('merchant_type')
+        if m.get('business_type') is not None:
+            self.business_type = m.get('business_type')
+        if m.get('phone_md5') is not None:
+            self.phone_md_5 = m.get('phone_md5')
+        if m.get('business_param') is not None:
+            self.business_param = m.get('business_param')
+        return self
+
+
+class ReportPromotionSubscriberdataResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        report_id: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 回显入参report_id，便于订阅方对账
+        self.report_id = report_id
+
+    def validate(self):
+        if self.report_id is not None:
+            self.validate_max_length(self.report_id, 'report_id', 64)
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.report_id is not None:
+            result['report_id'] = self.report_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('report_id') is not None:
+            self.report_id = m.get('report_id')
         return self
 
 

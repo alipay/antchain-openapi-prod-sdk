@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.20.24',
+                    'sdk_version': '1.20.65',
                     '_prod_code': 'ATO',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.20.24',
+                    'sdk_version': '1.20.65',
                     '_prod_code': 'ATO',
                     '_prod_channel': 'undefined'
                 }
@@ -1753,6 +1753,1954 @@ class Client:
         return TeaCore.from_map(
             ato_models.SyncAcctTradeorderbreachResponse(),
             await self.do_request_async('1.0', 'antchain.ato.acct.tradeorderbreach.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def sync_rental_product(
+        self,
+        request: ato_models.SyncRentalProductRequest,
+    ) -> ato_models.SyncRentalProductResponse:
+        """
+        Description: 短租商品信息同步
+        Summary: 短租商品信息同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.sync_rental_product_ex(request, headers, runtime)
+
+    async def sync_rental_product_async(
+        self,
+        request: ato_models.SyncRentalProductRequest,
+    ) -> ato_models.SyncRentalProductResponse:
+        """
+        Description: 短租商品信息同步
+        Summary: 短租商品信息同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.sync_rental_product_ex_async(request, headers, runtime)
+
+    def sync_rental_product_ex(
+        self,
+        request: ato_models.SyncRentalProductRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalProductResponse:
+        """
+        Description: 短租商品信息同步
+        Summary: 短租商品信息同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalProductResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.product.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def sync_rental_product_ex_async(
+        self,
+        request: ato_models.SyncRentalProductRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalProductResponse:
+        """
+        Description: 短租商品信息同步
+        Summary: 短租商品信息同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalProductResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.product.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_rental_product(
+        self,
+        request: ato_models.QueryRentalProductRequest,
+    ) -> ato_models.QueryRentalProductResponse:
+        """
+        Description: 短租商品信息查询
+        Summary: 短租商品信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_rental_product_ex(request, headers, runtime)
+
+    async def query_rental_product_async(
+        self,
+        request: ato_models.QueryRentalProductRequest,
+    ) -> ato_models.QueryRentalProductResponse:
+        """
+        Description: 短租商品信息查询
+        Summary: 短租商品信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_rental_product_ex_async(request, headers, runtime)
+
+    def query_rental_product_ex(
+        self,
+        request: ato_models.QueryRentalProductRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalProductResponse:
+        """
+        Description: 短租商品信息查询
+        Summary: 短租商品信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalProductResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.product.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_rental_product_ex_async(
+        self,
+        request: ato_models.QueryRentalProductRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalProductResponse:
+        """
+        Description: 短租商品信息查询
+        Summary: 短租商品信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalProductResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.product.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def config_rental_riskstrategy(
+        self,
+        request: ato_models.ConfigRentalRiskstrategyRequest,
+    ) -> ato_models.ConfigRentalRiskstrategyResponse:
+        """
+        Description: 短租风控策略配置
+        Summary: 短租风控策略配置
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.config_rental_riskstrategy_ex(request, headers, runtime)
+
+    async def config_rental_riskstrategy_async(
+        self,
+        request: ato_models.ConfigRentalRiskstrategyRequest,
+    ) -> ato_models.ConfigRentalRiskstrategyResponse:
+        """
+        Description: 短租风控策略配置
+        Summary: 短租风控策略配置
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.config_rental_riskstrategy_ex_async(request, headers, runtime)
+
+    def config_rental_riskstrategy_ex(
+        self,
+        request: ato_models.ConfigRentalRiskstrategyRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ConfigRentalRiskstrategyResponse:
+        """
+        Description: 短租风控策略配置
+        Summary: 短租风控策略配置
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ConfigRentalRiskstrategyResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.riskstrategy.config', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def config_rental_riskstrategy_ex_async(
+        self,
+        request: ato_models.ConfigRentalRiskstrategyRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ConfigRentalRiskstrategyResponse:
+        """
+        Description: 短租风控策略配置
+        Summary: 短租风控策略配置
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ConfigRentalRiskstrategyResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.riskstrategy.config', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_rental_risk(
+        self,
+        request: ato_models.QueryRentalRiskRequest,
+    ) -> ato_models.QueryRentalRiskResponse:
+        """
+        Description: 短租风控查询
+        Summary: 短租风控查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_rental_risk_ex(request, headers, runtime)
+
+    async def query_rental_risk_async(
+        self,
+        request: ato_models.QueryRentalRiskRequest,
+    ) -> ato_models.QueryRentalRiskResponse:
+        """
+        Description: 短租风控查询
+        Summary: 短租风控查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_rental_risk_ex_async(request, headers, runtime)
+
+    def query_rental_risk_ex(
+        self,
+        request: ato_models.QueryRentalRiskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalRiskResponse:
+        """
+        Description: 短租风控查询
+        Summary: 短租风控查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalRiskResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.risk.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_rental_risk_ex_async(
+        self,
+        request: ato_models.QueryRentalRiskRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalRiskResponse:
+        """
+        Description: 短租风控查询
+        Summary: 短租风控查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalRiskResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.risk.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_sign_scheme(
+        self,
+        request: ato_models.CreateSignSchemeRequest,
+    ) -> ato_models.CreateSignSchemeResponse:
+        """
+        Description: 短租签约方案创建
+        Summary: 短租签约方案创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_sign_scheme_ex(request, headers, runtime)
+
+    async def create_sign_scheme_async(
+        self,
+        request: ato_models.CreateSignSchemeRequest,
+    ) -> ato_models.CreateSignSchemeResponse:
+        """
+        Description: 短租签约方案创建
+        Summary: 短租签约方案创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_sign_scheme_ex_async(request, headers, runtime)
+
+    def create_sign_scheme_ex(
+        self,
+        request: ato_models.CreateSignSchemeRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateSignSchemeResponse:
+        """
+        Description: 短租签约方案创建
+        Summary: 短租签约方案创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateSignSchemeResponse(),
+            self.do_request('1.0', 'antchain.ato.sign.scheme.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_sign_scheme_ex_async(
+        self,
+        request: ato_models.CreateSignSchemeRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateSignSchemeResponse:
+        """
+        Description: 短租签约方案创建
+        Summary: 短租签约方案创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateSignSchemeResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.sign.scheme.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def modify_sign_scheme(
+        self,
+        request: ato_models.ModifySignSchemeRequest,
+    ) -> ato_models.ModifySignSchemeResponse:
+        """
+        Description: 短租-签约方案修改
+        Summary: 短租-签约方案修改
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.modify_sign_scheme_ex(request, headers, runtime)
+
+    async def modify_sign_scheme_async(
+        self,
+        request: ato_models.ModifySignSchemeRequest,
+    ) -> ato_models.ModifySignSchemeResponse:
+        """
+        Description: 短租-签约方案修改
+        Summary: 短租-签约方案修改
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.modify_sign_scheme_ex_async(request, headers, runtime)
+
+    def modify_sign_scheme_ex(
+        self,
+        request: ato_models.ModifySignSchemeRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ModifySignSchemeResponse:
+        """
+        Description: 短租-签约方案修改
+        Summary: 短租-签约方案修改
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ModifySignSchemeResponse(),
+            self.do_request('1.0', 'antchain.ato.sign.scheme.modify', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def modify_sign_scheme_ex_async(
+        self,
+        request: ato_models.ModifySignSchemeRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ModifySignSchemeResponse:
+        """
+        Description: 短租-签约方案修改
+        Summary: 短租-签约方案修改
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ModifySignSchemeResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.sign.scheme.modify', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def start_sign_flow(
+        self,
+        request: ato_models.StartSignFlowRequest,
+    ) -> ato_models.StartSignFlowResponse:
+        """
+        Description: 短租-发起签约
+        Summary: 短租-发起签约
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.start_sign_flow_ex(request, headers, runtime)
+
+    async def start_sign_flow_async(
+        self,
+        request: ato_models.StartSignFlowRequest,
+    ) -> ato_models.StartSignFlowResponse:
+        """
+        Description: 短租-发起签约
+        Summary: 短租-发起签约
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.start_sign_flow_ex_async(request, headers, runtime)
+
+    def start_sign_flow_ex(
+        self,
+        request: ato_models.StartSignFlowRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.StartSignFlowResponse:
+        """
+        Description: 短租-发起签约
+        Summary: 短租-发起签约
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.StartSignFlowResponse(),
+            self.do_request('1.0', 'antchain.ato.sign.flow.start', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def start_sign_flow_ex_async(
+        self,
+        request: ato_models.StartSignFlowRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.StartSignFlowResponse:
+        """
+        Description: 短租-发起签约
+        Summary: 短租-发起签约
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.StartSignFlowResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.sign.flow.start', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_sign_scheme(
+        self,
+        request: ato_models.QuerySignSchemeRequest,
+    ) -> ato_models.QuerySignSchemeResponse:
+        """
+        Description: 短租-签约进度查询
+        Summary: 短租-签约进度查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_sign_scheme_ex(request, headers, runtime)
+
+    async def query_sign_scheme_async(
+        self,
+        request: ato_models.QuerySignSchemeRequest,
+    ) -> ato_models.QuerySignSchemeResponse:
+        """
+        Description: 短租-签约进度查询
+        Summary: 短租-签约进度查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_sign_scheme_ex_async(request, headers, runtime)
+
+    def query_sign_scheme_ex(
+        self,
+        request: ato_models.QuerySignSchemeRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySignSchemeResponse:
+        """
+        Description: 短租-签约进度查询
+        Summary: 短租-签约进度查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySignSchemeResponse(),
+            self.do_request('1.0', 'antchain.ato.sign.scheme.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_sign_scheme_ex_async(
+        self,
+        request: ato_models.QuerySignSchemeRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySignSchemeResponse:
+        """
+        Description: 短租-签约进度查询
+        Summary: 短租-签约进度查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySignSchemeResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.sign.scheme.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_rental_order(
+        self,
+        request: ato_models.CreateRentalOrderRequest,
+    ) -> ato_models.CreateRentalOrderResponse:
+        """
+        Description: 短租订单创建
+        Summary: 短租订单创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_rental_order_ex(request, headers, runtime)
+
+    async def create_rental_order_async(
+        self,
+        request: ato_models.CreateRentalOrderRequest,
+    ) -> ato_models.CreateRentalOrderResponse:
+        """
+        Description: 短租订单创建
+        Summary: 短租订单创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_rental_order_ex_async(request, headers, runtime)
+
+    def create_rental_order_ex(
+        self,
+        request: ato_models.CreateRentalOrderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateRentalOrderResponse:
+        """
+        Description: 短租订单创建
+        Summary: 短租订单创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateRentalOrderResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.order.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_rental_order_ex_async(
+        self,
+        request: ato_models.CreateRentalOrderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateRentalOrderResponse:
+        """
+        Description: 短租订单创建
+        Summary: 短租订单创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateRentalOrderResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.order.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def sync_rental_orderinfo(
+        self,
+        request: ato_models.SyncRentalOrderinfoRequest,
+    ) -> ato_models.SyncRentalOrderinfoResponse:
+        """
+        Description: 短租订单信息同步
+        Summary: 短租订单信息同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.sync_rental_orderinfo_ex(request, headers, runtime)
+
+    async def sync_rental_orderinfo_async(
+        self,
+        request: ato_models.SyncRentalOrderinfoRequest,
+    ) -> ato_models.SyncRentalOrderinfoResponse:
+        """
+        Description: 短租订单信息同步
+        Summary: 短租订单信息同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.sync_rental_orderinfo_ex_async(request, headers, runtime)
+
+    def sync_rental_orderinfo_ex(
+        self,
+        request: ato_models.SyncRentalOrderinfoRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalOrderinfoResponse:
+        """
+        Description: 短租订单信息同步
+        Summary: 短租订单信息同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalOrderinfoResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.orderinfo.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def sync_rental_orderinfo_ex_async(
+        self,
+        request: ato_models.SyncRentalOrderinfoRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalOrderinfoResponse:
+        """
+        Description: 短租订单信息同步
+        Summary: 短租订单信息同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalOrderinfoResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.orderinfo.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_rental_order(
+        self,
+        request: ato_models.QueryRentalOrderRequest,
+    ) -> ato_models.QueryRentalOrderResponse:
+        """
+        Description: 短租订单查询
+        Summary: 短租订单查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_rental_order_ex(request, headers, runtime)
+
+    async def query_rental_order_async(
+        self,
+        request: ato_models.QueryRentalOrderRequest,
+    ) -> ato_models.QueryRentalOrderResponse:
+        """
+        Description: 短租订单查询
+        Summary: 短租订单查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_rental_order_ex_async(request, headers, runtime)
+
+    def query_rental_order_ex(
+        self,
+        request: ato_models.QueryRentalOrderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalOrderResponse:
+        """
+        Description: 短租订单查询
+        Summary: 短租订单查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalOrderResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.order.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_rental_order_ex_async(
+        self,
+        request: ato_models.QueryRentalOrderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalOrderResponse:
+        """
+        Description: 短租订单查询
+        Summary: 短租订单查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalOrderResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.order.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def sync_rental_logistics(
+        self,
+        request: ato_models.SyncRentalLogisticsRequest,
+    ) -> ato_models.SyncRentalLogisticsResponse:
+        """
+        Description: 短租物流信息同步
+        Summary: 短租物流信息同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.sync_rental_logistics_ex(request, headers, runtime)
+
+    async def sync_rental_logistics_async(
+        self,
+        request: ato_models.SyncRentalLogisticsRequest,
+    ) -> ato_models.SyncRentalLogisticsResponse:
+        """
+        Description: 短租物流信息同步
+        Summary: 短租物流信息同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.sync_rental_logistics_ex_async(request, headers, runtime)
+
+    def sync_rental_logistics_ex(
+        self,
+        request: ato_models.SyncRentalLogisticsRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalLogisticsResponse:
+        """
+        Description: 短租物流信息同步
+        Summary: 短租物流信息同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalLogisticsResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.logistics.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def sync_rental_logistics_ex_async(
+        self,
+        request: ato_models.SyncRentalLogisticsRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalLogisticsResponse:
+        """
+        Description: 短租物流信息同步
+        Summary: 短租物流信息同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalLogisticsResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.logistics.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_rental_logistics(
+        self,
+        request: ato_models.QueryRentalLogisticsRequest,
+    ) -> ato_models.QueryRentalLogisticsResponse:
+        """
+        Description: 短租物流信息查询
+        Summary: 短租物流信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_rental_logistics_ex(request, headers, runtime)
+
+    async def query_rental_logistics_async(
+        self,
+        request: ato_models.QueryRentalLogisticsRequest,
+    ) -> ato_models.QueryRentalLogisticsResponse:
+        """
+        Description: 短租物流信息查询
+        Summary: 短租物流信息查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_rental_logistics_ex_async(request, headers, runtime)
+
+    def query_rental_logistics_ex(
+        self,
+        request: ato_models.QueryRentalLogisticsRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalLogisticsResponse:
+        """
+        Description: 短租物流信息查询
+        Summary: 短租物流信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalLogisticsResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.logistics.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_rental_logistics_ex_async(
+        self,
+        request: ato_models.QueryRentalLogisticsRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalLogisticsResponse:
+        """
+        Description: 短租物流信息查询
+        Summary: 短租物流信息查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalLogisticsResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.logistics.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def sync_rental_payorder(
+        self,
+        request: ato_models.SyncRentalPayorderRequest,
+    ) -> ato_models.SyncRentalPayorderResponse:
+        """
+        Description: 短租平台支付单同步
+        Summary: 短租平台支付单同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.sync_rental_payorder_ex(request, headers, runtime)
+
+    async def sync_rental_payorder_async(
+        self,
+        request: ato_models.SyncRentalPayorderRequest,
+    ) -> ato_models.SyncRentalPayorderResponse:
+        """
+        Description: 短租平台支付单同步
+        Summary: 短租平台支付单同步
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.sync_rental_payorder_ex_async(request, headers, runtime)
+
+    def sync_rental_payorder_ex(
+        self,
+        request: ato_models.SyncRentalPayorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalPayorderResponse:
+        """
+        Description: 短租平台支付单同步
+        Summary: 短租平台支付单同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalPayorderResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.payorder.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def sync_rental_payorder_ex_async(
+        self,
+        request: ato_models.SyncRentalPayorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SyncRentalPayorderResponse:
+        """
+        Description: 短租平台支付单同步
+        Summary: 短租平台支付单同步
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SyncRentalPayorderResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.payorder.sync', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_rental_payorder(
+        self,
+        request: ato_models.QueryRentalPayorderRequest,
+    ) -> ato_models.QueryRentalPayorderResponse:
+        """
+        Description: 短租平台支付单查询
+        Summary: 短租平台支付单查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_rental_payorder_ex(request, headers, runtime)
+
+    async def query_rental_payorder_async(
+        self,
+        request: ato_models.QueryRentalPayorderRequest,
+    ) -> ato_models.QueryRentalPayorderResponse:
+        """
+        Description: 短租平台支付单查询
+        Summary: 短租平台支付单查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_rental_payorder_ex_async(request, headers, runtime)
+
+    def query_rental_payorder_ex(
+        self,
+        request: ato_models.QueryRentalPayorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalPayorderResponse:
+        """
+        Description: 短租平台支付单查询
+        Summary: 短租平台支付单查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalPayorderResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.payorder.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_rental_payorder_ex_async(
+        self,
+        request: ato_models.QueryRentalPayorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalPayorderResponse:
+        """
+        Description: 短租平台支付单查询
+        Summary: 短租平台支付单查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalPayorderResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.payorder.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def exec_rental_pay(
+        self,
+        request: ato_models.ExecRentalPayRequest,
+    ) -> ato_models.ExecRentalPayResponse:
+        """
+        Description: 短租扣款交易发起
+        Summary: 短租扣款交易发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.exec_rental_pay_ex(request, headers, runtime)
+
+    async def exec_rental_pay_async(
+        self,
+        request: ato_models.ExecRentalPayRequest,
+    ) -> ato_models.ExecRentalPayResponse:
+        """
+        Description: 短租扣款交易发起
+        Summary: 短租扣款交易发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.exec_rental_pay_ex_async(request, headers, runtime)
+
+    def exec_rental_pay_ex(
+        self,
+        request: ato_models.ExecRentalPayRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ExecRentalPayResponse:
+        """
+        Description: 短租扣款交易发起
+        Summary: 短租扣款交易发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ExecRentalPayResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.pay.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def exec_rental_pay_ex_async(
+        self,
+        request: ato_models.ExecRentalPayRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ExecRentalPayResponse:
+        """
+        Description: 短租扣款交易发起
+        Summary: 短租扣款交易发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ExecRentalPayResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.pay.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_rental_pay(
+        self,
+        request: ato_models.QueryRentalPayRequest,
+    ) -> ato_models.QueryRentalPayResponse:
+        """
+        Description: 短租扣款交易查询
+        Summary: 短租扣款交易查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_rental_pay_ex(request, headers, runtime)
+
+    async def query_rental_pay_async(
+        self,
+        request: ato_models.QueryRentalPayRequest,
+    ) -> ato_models.QueryRentalPayResponse:
+        """
+        Description: 短租扣款交易查询
+        Summary: 短租扣款交易查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_rental_pay_ex_async(request, headers, runtime)
+
+    def query_rental_pay_ex(
+        self,
+        request: ato_models.QueryRentalPayRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalPayResponse:
+        """
+        Description: 短租扣款交易查询
+        Summary: 短租扣款交易查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalPayResponse(),
+            self.do_request('1.0', 'antchain.ato.rental.pay.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_rental_pay_ex_async(
+        self,
+        request: ato_models.QueryRentalPayRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryRentalPayResponse:
+        """
+        Description: 短租扣款交易查询
+        Summary: 短租扣款交易查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryRentalPayResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.rental.pay.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_silentauth_auth(
+        self,
+        request: ato_models.CreateSilentauthAuthRequest,
+    ) -> ato_models.CreateSilentauthAuthResponse:
+        """
+        Description: e签宝静默授权链接获取
+        Summary: e签宝静默授权链接获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_silentauth_auth_ex(request, headers, runtime)
+
+    async def create_silentauth_auth_async(
+        self,
+        request: ato_models.CreateSilentauthAuthRequest,
+    ) -> ato_models.CreateSilentauthAuthResponse:
+        """
+        Description: e签宝静默授权链接获取
+        Summary: e签宝静默授权链接获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_silentauth_auth_ex_async(request, headers, runtime)
+
+    def create_silentauth_auth_ex(
+        self,
+        request: ato_models.CreateSilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateSilentauthAuthResponse:
+        """
+        Description: e签宝静默授权链接获取
+        Summary: e签宝静默授权链接获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateSilentauthAuthResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.auth.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_silentauth_auth_ex_async(
+        self,
+        request: ato_models.CreateSilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateSilentauthAuthResponse:
+        """
+        Description: e签宝静默授权链接获取
+        Summary: e签宝静默授权链接获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateSilentauthAuthResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.auth.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_silentauth_auth(
+        self,
+        request: ato_models.QuerySilentauthAuthRequest,
+    ) -> ato_models.QuerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权状态查询（authId维度）
+        Summary: e签宝静默授权状态查询（authId维度）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_silentauth_auth_ex(request, headers, runtime)
+
+    async def query_silentauth_auth_async(
+        self,
+        request: ato_models.QuerySilentauthAuthRequest,
+    ) -> ato_models.QuerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权状态查询（authId维度）
+        Summary: e签宝静默授权状态查询（authId维度）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_silentauth_auth_ex_async(request, headers, runtime)
+
+    def query_silentauth_auth_ex(
+        self,
+        request: ato_models.QuerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权状态查询（authId维度）
+        Summary: e签宝静默授权状态查询（authId维度）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySilentauthAuthResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.auth.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_silentauth_auth_ex_async(
+        self,
+        request: ato_models.QuerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权状态查询（authId维度）
+        Summary: e签宝静默授权状态查询（authId维度）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySilentauthAuthResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.auth.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def init_silentauth_realname(
+        self,
+        request: ato_models.InitSilentauthRealnameRequest,
+    ) -> ato_models.InitSilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证发起
+        Summary: e签宝经办人实名认证发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.init_silentauth_realname_ex(request, headers, runtime)
+
+    async def init_silentauth_realname_async(
+        self,
+        request: ato_models.InitSilentauthRealnameRequest,
+    ) -> ato_models.InitSilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证发起
+        Summary: e签宝经办人实名认证发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.init_silentauth_realname_ex_async(request, headers, runtime)
+
+    def init_silentauth_realname_ex(
+        self,
+        request: ato_models.InitSilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.InitSilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证发起
+        Summary: e签宝经办人实名认证发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.InitSilentauthRealnameResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.realname.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def init_silentauth_realname_ex_async(
+        self,
+        request: ato_models.InitSilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.InitSilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证发起
+        Summary: e签宝经办人实名认证发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.InitSilentauthRealnameResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.realname.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_silentauth_realname(
+        self,
+        request: ato_models.QuerySilentauthRealnameRequest,
+    ) -> ato_models.QuerySilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证状态查询
+        Summary: e签宝经办人实名认证状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_silentauth_realname_ex(request, headers, runtime)
+
+    async def query_silentauth_realname_async(
+        self,
+        request: ato_models.QuerySilentauthRealnameRequest,
+    ) -> ato_models.QuerySilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证状态查询
+        Summary: e签宝经办人实名认证状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_silentauth_realname_ex_async(request, headers, runtime)
+
+    def query_silentauth_realname_ex(
+        self,
+        request: ato_models.QuerySilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证状态查询
+        Summary: e签宝经办人实名认证状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySilentauthRealnameResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.realname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_silentauth_realname_ex_async(
+        self,
+        request: ato_models.QuerySilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySilentauthRealnameResponse:
+        """
+        Description: e签宝经办人实名认证状态查询
+        Summary: e签宝经办人实名认证状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySilentauthRealnameResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.realname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def upload_silentauth_file(
+        self,
+        request: ato_models.UploadSilentauthFileRequest,
+    ) -> ato_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝盖章文件上传地址获取
+        Summary: e签宝盖章文件上传地址获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.upload_silentauth_file_ex(request, headers, runtime)
+
+    async def upload_silentauth_file_async(
+        self,
+        request: ato_models.UploadSilentauthFileRequest,
+    ) -> ato_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝盖章文件上传地址获取
+        Summary: e签宝盖章文件上传地址获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.upload_silentauth_file_ex_async(request, headers, runtime)
+
+    def upload_silentauth_file_ex(
+        self,
+        request: ato_models.UploadSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝盖章文件上传地址获取
+        Summary: e签宝盖章文件上传地址获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.UploadSilentauthFileResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.file.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def upload_silentauth_file_ex_async(
+        self,
+        request: ato_models.UploadSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝盖章文件上传地址获取
+        Summary: e签宝盖章文件上传地址获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.UploadSilentauthFileResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.file.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def commit_silentauth_file(
+        self,
+        request: ato_models.CommitSilentauthFileRequest,
+    ) -> ato_models.CommitSilentauthFileResponse:
+        """
+        Description: e签宝线下盖章授权书提交
+        Summary: e签宝线下盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.commit_silentauth_file_ex(request, headers, runtime)
+
+    async def commit_silentauth_file_async(
+        self,
+        request: ato_models.CommitSilentauthFileRequest,
+    ) -> ato_models.CommitSilentauthFileResponse:
+        """
+        Description: e签宝线下盖章授权书提交
+        Summary: e签宝线下盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.commit_silentauth_file_ex_async(request, headers, runtime)
+
+    def commit_silentauth_file_ex(
+        self,
+        request: ato_models.CommitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CommitSilentauthFileResponse:
+        """
+        Description: e签宝线下盖章授权书提交
+        Summary: e签宝线下盖章授权书提交
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CommitSilentauthFileResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.file.commit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def commit_silentauth_file_ex_async(
+        self,
+        request: ato_models.CommitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CommitSilentauthFileResponse:
+        """
+        Description: e签宝线下盖章授权书提交
+        Summary: e签宝线下盖章授权书提交
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CommitSilentauthFileResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.file.commit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_silentauth_ca(
+        self,
+        request: ato_models.QuerySilentauthCaRequest,
+    ) -> ato_models.QuerySilentauthCaResponse:
+        """
+        Description: e签宝CA数字证书有效期查询
+        Summary: e签宝CA数字证书有效期查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_silentauth_ca_ex(request, headers, runtime)
+
+    async def query_silentauth_ca_async(
+        self,
+        request: ato_models.QuerySilentauthCaRequest,
+    ) -> ato_models.QuerySilentauthCaResponse:
+        """
+        Description: e签宝CA数字证书有效期查询
+        Summary: e签宝CA数字证书有效期查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_silentauth_ca_ex_async(request, headers, runtime)
+
+    def query_silentauth_ca_ex(
+        self,
+        request: ato_models.QuerySilentauthCaRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySilentauthCaResponse:
+        """
+        Description: e签宝CA数字证书有效期查询
+        Summary: e签宝CA数字证书有效期查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySilentauthCaResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.ca.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_silentauth_ca_ex_async(
+        self,
+        request: ato_models.QuerySilentauthCaRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QuerySilentauthCaResponse:
+        """
+        Description: e签宝CA数字证书有效期查询
+        Summary: e签宝CA数字证书有效期查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QuerySilentauthCaResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.ca.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def notify_silentauth_result(
+        self,
+        request: ato_models.NotifySilentauthResultRequest,
+    ) -> ato_models.NotifySilentauthResultResponse:
+        """
+        Description: e签宝静默授权结果通知（TWC推送ATO）
+        Summary: e签宝静默授权结果通知（TWC推送ATO）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.notify_silentauth_result_ex(request, headers, runtime)
+
+    async def notify_silentauth_result_async(
+        self,
+        request: ato_models.NotifySilentauthResultRequest,
+    ) -> ato_models.NotifySilentauthResultResponse:
+        """
+        Description: e签宝静默授权结果通知（TWC推送ATO）
+        Summary: e签宝静默授权结果通知（TWC推送ATO）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.notify_silentauth_result_ex_async(request, headers, runtime)
+
+    def notify_silentauth_result_ex(
+        self,
+        request: ato_models.NotifySilentauthResultRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.NotifySilentauthResultResponse:
+        """
+        Description: e签宝静默授权结果通知（TWC推送ATO）
+        Summary: e签宝静默授权结果通知（TWC推送ATO）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.NotifySilentauthResultResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.result.notify', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def notify_silentauth_result_ex_async(
+        self,
+        request: ato_models.NotifySilentauthResultRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.NotifySilentauthResultResponse:
+        """
+        Description: e签宝静默授权结果通知（TWC推送ATO）
+        Summary: e签宝静默授权结果通知（TWC推送ATO）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.NotifySilentauthResultResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.result.notify', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def recordquery_silentauth_auth(
+        self,
+        request: ato_models.RecordquerySilentauthAuthRequest,
+    ) -> ato_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.recordquery_silentauth_auth_ex(request, headers, runtime)
+
+    async def recordquery_silentauth_auth_async(
+        self,
+        request: ato_models.RecordquerySilentauthAuthRequest,
+    ) -> ato_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.recordquery_silentauth_auth_ex_async(request, headers, runtime)
+
+    def recordquery_silentauth_auth_ex(
+        self,
+        request: ato_models.RecordquerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.RecordquerySilentauthAuthResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.auth.recordquery', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def recordquery_silentauth_auth_ex_async(
+        self,
+        request: ato_models.RecordquerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.RecordquerySilentauthAuthResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.auth.recordquery', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def close_acct_order(
+        self,
+        request: ato_models.CloseAcctOrderRequest,
+    ) -> ato_models.CloseAcctOrderResponse:
+        """
+        Description: 签约单关闭
+        Summary: 签约单关闭
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.close_acct_order_ex(request, headers, runtime)
+
+    async def close_acct_order_async(
+        self,
+        request: ato_models.CloseAcctOrderRequest,
+    ) -> ato_models.CloseAcctOrderResponse:
+        """
+        Description: 签约单关闭
+        Summary: 签约单关闭
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.close_acct_order_ex_async(request, headers, runtime)
+
+    def close_acct_order_ex(
+        self,
+        request: ato_models.CloseAcctOrderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CloseAcctOrderResponse:
+        """
+        Description: 签约单关闭
+        Summary: 签约单关闭
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CloseAcctOrderResponse(),
+            self.do_request('1.0', 'antchain.ato.acct.order.close', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def close_acct_order_ex_async(
+        self,
+        request: ato_models.CloseAcctOrderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CloseAcctOrderResponse:
+        """
+        Description: 签约单关闭
+        Summary: 签约单关闭
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CloseAcctOrderResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.acct.order.close', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def reset_acct_tradeorderbreach(
+        self,
+        request: ato_models.ResetAcctTradeorderbreachRequest,
+    ) -> ato_models.ResetAcctTradeorderbreachResponse:
+        """
+        Description: 交易单违约撤销
+        Summary: 交易单违约撤销
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.reset_acct_tradeorderbreach_ex(request, headers, runtime)
+
+    async def reset_acct_tradeorderbreach_async(
+        self,
+        request: ato_models.ResetAcctTradeorderbreachRequest,
+    ) -> ato_models.ResetAcctTradeorderbreachResponse:
+        """
+        Description: 交易单违约撤销
+        Summary: 交易单违约撤销
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.reset_acct_tradeorderbreach_ex_async(request, headers, runtime)
+
+    def reset_acct_tradeorderbreach_ex(
+        self,
+        request: ato_models.ResetAcctTradeorderbreachRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ResetAcctTradeorderbreachResponse:
+        """
+        Description: 交易单违约撤销
+        Summary: 交易单违约撤销
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ResetAcctTradeorderbreachResponse(),
+            self.do_request('1.0', 'antchain.ato.acct.tradeorderbreach.reset', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def reset_acct_tradeorderbreach_ex_async(
+        self,
+        request: ato_models.ResetAcctTradeorderbreachRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ResetAcctTradeorderbreachResponse:
+        """
+        Description: 交易单违约撤销
+        Summary: 交易单违约撤销
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ResetAcctTradeorderbreachResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.acct.tradeorderbreach.reset', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def close_acct_tradeorder(
+        self,
+        request: ato_models.CloseAcctTradeorderRequest,
+    ) -> ato_models.CloseAcctTradeorderResponse:
+        """
+        Description: 交易订单关闭
+        Summary: 交易订单关闭
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.close_acct_tradeorder_ex(request, headers, runtime)
+
+    async def close_acct_tradeorder_async(
+        self,
+        request: ato_models.CloseAcctTradeorderRequest,
+    ) -> ato_models.CloseAcctTradeorderResponse:
+        """
+        Description: 交易订单关闭
+        Summary: 交易订单关闭
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.close_acct_tradeorder_ex_async(request, headers, runtime)
+
+    def close_acct_tradeorder_ex(
+        self,
+        request: ato_models.CloseAcctTradeorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CloseAcctTradeorderResponse:
+        """
+        Description: 交易订单关闭
+        Summary: 交易订单关闭
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CloseAcctTradeorderResponse(),
+            self.do_request('1.0', 'antchain.ato.acct.tradeorder.close', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def close_acct_tradeorder_ex_async(
+        self,
+        request: ato_models.CloseAcctTradeorderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CloseAcctTradeorderResponse:
+        """
+        Description: 交易订单关闭
+        Summary: 交易订单关闭
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CloseAcctTradeorderResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.acct.tradeorder.close', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def reuse_inner_merchantexpand(
+        self,
+        request: ato_models.ReuseInnerMerchantexpandRequest,
+    ) -> ato_models.ReuseInnerMerchantexpandResponse:
+        """
+        Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.reuse_inner_merchantexpand_ex(request, headers, runtime)
+
+    async def reuse_inner_merchantexpand_async(
+        self,
+        request: ato_models.ReuseInnerMerchantexpandRequest,
+    ) -> ato_models.ReuseInnerMerchantexpandResponse:
+        """
+        Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.reuse_inner_merchantexpand_ex_async(request, headers, runtime)
+
+    def reuse_inner_merchantexpand_ex(
+        self,
+        request: ato_models.ReuseInnerMerchantexpandRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ReuseInnerMerchantexpandResponse:
+        """
+        Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ReuseInnerMerchantexpandResponse(),
+            self.do_request('1.0', 'antchain.ato.inner.merchantexpand.reuse', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def reuse_inner_merchantexpand_ex_async(
+        self,
+        request: ato_models.ReuseInnerMerchantexpandRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ReuseInnerMerchantexpandResponse:
+        """
+        Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ReuseInnerMerchantexpandResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.inner.merchantexpand.reuse', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def submit_silentauth_file(
+        self,
+        request: ato_models.SubmitSilentauthFileRequest,
+    ) -> ato_models.SubmitSilentauthFileResponse:
+        """
+        Description: 线下授权书提交
+        Summary: 线下授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.submit_silentauth_file_ex(request, headers, runtime)
+
+    async def submit_silentauth_file_async(
+        self,
+        request: ato_models.SubmitSilentauthFileRequest,
+    ) -> ato_models.SubmitSilentauthFileResponse:
+        """
+        Description: 线下授权书提交
+        Summary: 线下授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.submit_silentauth_file_ex_async(request, headers, runtime)
+
+    def submit_silentauth_file_ex(
+        self,
+        request: ato_models.SubmitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SubmitSilentauthFileResponse:
+        """
+        Description: 线下授权书提交
+        Summary: 线下授权书提交
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = ato_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antchain.ato.silentauth.file.submit',
+                file_name=request.file_object_name
+            )
+            upload_resp = self.create_antcloud_gatewayx_file_upload_ex(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                submit_silentauth_file_response = ato_models.SubmitSilentauthFileResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return submit_silentauth_file_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            AntchainUtils.put_object(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SubmitSilentauthFileResponse(),
+            self.do_request('1.0', 'antchain.ato.silentauth.file.submit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def submit_silentauth_file_ex_async(
+        self,
+        request: ato_models.SubmitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.SubmitSilentauthFileResponse:
+        """
+        Description: 线下授权书提交
+        Summary: 线下授权书提交
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = ato_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antchain.ato.silentauth.file.submit',
+                file_name=request.file_object_name
+            )
+            upload_resp = await self.create_antcloud_gatewayx_file_upload_ex_async(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                submit_silentauth_file_response = ato_models.SubmitSilentauthFileResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return submit_silentauth_file_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            await AntchainUtils.put_object_async(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.SubmitSilentauthFileResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.silentauth.file.submit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_inner_signcapability(
+        self,
+        request: ato_models.QueryInnerSigncapabilityRequest,
+    ) -> ato_models.QueryInnerSigncapabilityResponse:
+        """
+        Description: 查询合同签署能力开关
+        Summary: 查询合同签署能力开关
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_inner_signcapability_ex(request, headers, runtime)
+
+    async def query_inner_signcapability_async(
+        self,
+        request: ato_models.QueryInnerSigncapabilityRequest,
+    ) -> ato_models.QueryInnerSigncapabilityResponse:
+        """
+        Description: 查询合同签署能力开关
+        Summary: 查询合同签署能力开关
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_inner_signcapability_ex_async(request, headers, runtime)
+
+    def query_inner_signcapability_ex(
+        self,
+        request: ato_models.QueryInnerSigncapabilityRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryInnerSigncapabilityResponse:
+        """
+        Description: 查询合同签署能力开关
+        Summary: 查询合同签署能力开关
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryInnerSigncapabilityResponse(),
+            self.do_request('1.0', 'antchain.ato.inner.signcapability.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_inner_signcapability_ex_async(
+        self,
+        request: ato_models.QueryInnerSigncapabilityRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryInnerSigncapabilityResponse:
+        """
+        Description: 查询合同签署能力开关
+        Summary: 查询合同签署能力开关
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryInnerSigncapabilityResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.inner.signcapability.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_inner_identitymatch(
+        self,
+        request: ato_models.CreateInnerIdentitymatchRequest,
+    ) -> ato_models.CreateInnerIdentitymatchResponse:
+        """
+        Description: 创建合并签署实人认证核验
+        Summary: 创建合并签署实人认证核验
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_inner_identitymatch_ex(request, headers, runtime)
+
+    async def create_inner_identitymatch_async(
+        self,
+        request: ato_models.CreateInnerIdentitymatchRequest,
+    ) -> ato_models.CreateInnerIdentitymatchResponse:
+        """
+        Description: 创建合并签署实人认证核验
+        Summary: 创建合并签署实人认证核验
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_inner_identitymatch_ex_async(request, headers, runtime)
+
+    def create_inner_identitymatch_ex(
+        self,
+        request: ato_models.CreateInnerIdentitymatchRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateInnerIdentitymatchResponse:
+        """
+        Description: 创建合并签署实人认证核验
+        Summary: 创建合并签署实人认证核验
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateInnerIdentitymatchResponse(),
+            self.do_request('1.0', 'antchain.ato.inner.identitymatch.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_inner_identitymatch_ex_async(
+        self,
+        request: ato_models.CreateInnerIdentitymatchRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CreateInnerIdentitymatchResponse:
+        """
+        Description: 创建合并签署实人认证核验
+        Summary: 创建合并签署实人认证核验
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CreateInnerIdentitymatchResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.inner.identitymatch.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def check_inner_identitymatch(
+        self,
+        request: ato_models.CheckInnerIdentitymatchRequest,
+    ) -> ato_models.CheckInnerIdentitymatchResponse:
+        """
+        Description: 校验合并签署实人认证核验结果
+        Summary: 校验合并签署实人认证核验结果
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.check_inner_identitymatch_ex(request, headers, runtime)
+
+    async def check_inner_identitymatch_async(
+        self,
+        request: ato_models.CheckInnerIdentitymatchRequest,
+    ) -> ato_models.CheckInnerIdentitymatchResponse:
+        """
+        Description: 校验合并签署实人认证核验结果
+        Summary: 校验合并签署实人认证核验结果
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.check_inner_identitymatch_ex_async(request, headers, runtime)
+
+    def check_inner_identitymatch_ex(
+        self,
+        request: ato_models.CheckInnerIdentitymatchRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CheckInnerIdentitymatchResponse:
+        """
+        Description: 校验合并签署实人认证核验结果
+        Summary: 校验合并签署实人认证核验结果
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CheckInnerIdentitymatchResponse(),
+            self.do_request('1.0', 'antchain.ato.inner.identitymatch.check', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def check_inner_identitymatch_ex_async(
+        self,
+        request: ato_models.CheckInnerIdentitymatchRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.CheckInnerIdentitymatchResponse:
+        """
+        Description: 校验合并签署实人认证核验结果
+        Summary: 校验合并签署实人认证核验结果
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.CheckInnerIdentitymatchResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.inner.identitymatch.check', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def query_inner_fundassetpackagerepayment(
@@ -18409,6 +20357,118 @@ class Client:
         return TeaCore.from_map(
             ato_models.SaveInnerSppdemandplanResponse(),
             await self.do_request_async('1.0', 'antchain.ato.inner.sppdemandplan.save', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_inner_leadprefilter(
+        self,
+        request: ato_models.QueryInnerLeadprefilterRequest,
+    ) -> ato_models.QueryInnerLeadprefilterResponse:
+        """
+        Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_inner_leadprefilter_ex(request, headers, runtime)
+
+    async def query_inner_leadprefilter_async(
+        self,
+        request: ato_models.QueryInnerLeadprefilterRequest,
+    ) -> ato_models.QueryInnerLeadprefilterResponse:
+        """
+        Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_inner_leadprefilter_ex_async(request, headers, runtime)
+
+    def query_inner_leadprefilter_ex(
+        self,
+        request: ato_models.QueryInnerLeadprefilterRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryInnerLeadprefilterResponse:
+        """
+        Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryInnerLeadprefilterResponse(),
+            self.do_request('1.0', 'antchain.ato.inner.leadprefilter.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_inner_leadprefilter_ex_async(
+        self,
+        request: ato_models.QueryInnerLeadprefilterRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.QueryInnerLeadprefilterResponse:
+        """
+        Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.QueryInnerLeadprefilterResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.inner.leadprefilter.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def report_promotion_subscriberdata(
+        self,
+        request: ato_models.ReportPromotionSubscriberdataRequest,
+    ) -> ato_models.ReportPromotionSubscriberdataResponse:
+        """
+        Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.report_promotion_subscriberdata_ex(request, headers, runtime)
+
+    async def report_promotion_subscriberdata_async(
+        self,
+        request: ato_models.ReportPromotionSubscriberdataRequest,
+    ) -> ato_models.ReportPromotionSubscriberdataResponse:
+        """
+        Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.report_promotion_subscriberdata_ex_async(request, headers, runtime)
+
+    def report_promotion_subscriberdata_ex(
+        self,
+        request: ato_models.ReportPromotionSubscriberdataRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ReportPromotionSubscriberdataResponse:
+        """
+        Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ReportPromotionSubscriberdataResponse(),
+            self.do_request('1.0', 'antchain.ato.promotion.subscriberdata.report', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def report_promotion_subscriberdata_ex_async(
+        self,
+        request: ato_models.ReportPromotionSubscriberdataRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> ato_models.ReportPromotionSubscriberdataResponse:
+        """
+        Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            ato_models.ReportPromotionSubscriberdataResponse(),
+            await self.do_request_async('1.0', 'antchain.ato.promotion.subscriberdata.report', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def sync_trade(
