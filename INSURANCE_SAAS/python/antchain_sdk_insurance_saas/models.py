@@ -226,6 +226,57 @@ class FileNode(TeaModel):
         return self
 
 
+class LifeLeadItem(TeaModel):
+    def __init__(
+        self,
+        lead_id: str = None,
+        encrypted_user_id: str = None,
+        task_id: str = None,
+        ext_info: str = None,
+    ):
+        # 统一线索ID，批内不可重复
+        self.lead_id = lead_id
+        # 加密后的用户标识
+        self.encrypted_user_id = encrypted_user_id
+        # 外呼任务ID。蚂蚁据此映射「加V链路」
+        self.task_id = task_id
+        # 单条扩展字段（JSON 字符串）
+        self.ext_info = ext_info
+
+    def validate(self):
+        self.validate_required(self.lead_id, 'lead_id')
+        self.validate_required(self.encrypted_user_id, 'encrypted_user_id')
+        self.validate_required(self.task_id, 'task_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.lead_id is not None:
+            result['lead_id'] = self.lead_id
+        if self.encrypted_user_id is not None:
+            result['encrypted_user_id'] = self.encrypted_user_id
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        if self.ext_info is not None:
+            result['ext_info'] = self.ext_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('lead_id') is not None:
+            self.lead_id = m.get('lead_id')
+        if m.get('encrypted_user_id') is not None:
+            self.encrypted_user_id = m.get('encrypted_user_id')
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        if m.get('ext_info') is not None:
+            self.ext_info = m.get('ext_info')
+        return self
+
+
 class StatisticalDataDTO(TeaModel):
     def __init__(
         self,
@@ -3343,6 +3394,537 @@ class PostbackLeadReceiveResponse(TeaModel):
             self.result_msg = m.get('result_msg')
         if m.get('biz_result') is not None:
             self.biz_result = m.get('biz_result')
+        return self
+
+
+class CallbackMktLifeeffectRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        request_id: str = None,
+        project_id: str = None,
+        encryption_type: str = None,
+        encrypted_user_id: str = None,
+        node_type: str = None,
+        node_status: str = None,
+        event_time: str = None,
+        ext_info: str = None,
+        lead_id: str = None,
+        lead_type: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # 请求id，每一次请求保持唯一；若重复，则更新原数据
+        self.request_id = request_id
+        # 项目ID，待蚂蚁分配
+        self.project_id = project_id
+        # 加密类型：MD5，32位[小]
+        self.encryption_type = encryption_type
+        # 加密用户标识，lead_id为空时必填
+        self.encrypted_user_id = encrypted_user_id
+        # 事件类型（节点类：LIVE_STREAMING_START/LIVE_STREAMING_END/FORM_SUBMIT/POLICY_ISSUE/PREMIUM_PAYMENT/UNDERWRITING/WECHAT_ADDED/FIRST_TOUCH/PLAN_DELIVERED；标签类：LABEL_SMS_SEND/LABEL_ADD/LABEL_RENEWAL_M2/LABEL_RENEWAL_M3/LABEL_INTENTION）
+        self.node_type = node_type
+        # 事件状态，节点类：0-未完成 1-已完成；标签类：支持1-X格式（X为标签值）
+        self.node_status = node_status
+        # 事件完成时间（yyyy-MM-dd HH:mm:ss）
+        self.event_time = event_time
+        # 扩展json字段，最大2048字符，用于传递isfrommy数据源、年化保费等扩展信息
+        self.ext_info = ext_info
+        # 统一线索ID
+        self.lead_id = lead_id
+        # 加V链路，可选类型：LANDING_PAGE_ADD、WECHAT_LINK_ADD、SMS_VERIFY_CODE_ADD、SEAT_DIRECT_ADD
+        self.lead_type = lead_type
+
+    def validate(self):
+        self.validate_required(self.request_id, 'request_id')
+        self.validate_required(self.project_id, 'project_id')
+        self.validate_required(self.node_type, 'node_type')
+        self.validate_required(self.node_status, 'node_status')
+        self.validate_required(self.event_time, 'event_time')
+        self.validate_required(self.lead_id, 'lead_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        if self.project_id is not None:
+            result['project_id'] = self.project_id
+        if self.encryption_type is not None:
+            result['encryption_type'] = self.encryption_type
+        if self.encrypted_user_id is not None:
+            result['encrypted_user_id'] = self.encrypted_user_id
+        if self.node_type is not None:
+            result['node_type'] = self.node_type
+        if self.node_status is not None:
+            result['node_status'] = self.node_status
+        if self.event_time is not None:
+            result['event_time'] = self.event_time
+        if self.ext_info is not None:
+            result['ext_info'] = self.ext_info
+        if self.lead_id is not None:
+            result['lead_id'] = self.lead_id
+        if self.lead_type is not None:
+            result['lead_type'] = self.lead_type
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        if m.get('project_id') is not None:
+            self.project_id = m.get('project_id')
+        if m.get('encryption_type') is not None:
+            self.encryption_type = m.get('encryption_type')
+        if m.get('encrypted_user_id') is not None:
+            self.encrypted_user_id = m.get('encrypted_user_id')
+        if m.get('node_type') is not None:
+            self.node_type = m.get('node_type')
+        if m.get('node_status') is not None:
+            self.node_status = m.get('node_status')
+        if m.get('event_time') is not None:
+            self.event_time = m.get('event_time')
+        if m.get('ext_info') is not None:
+            self.ext_info = m.get('ext_info')
+        if m.get('lead_id') is not None:
+            self.lead_id = m.get('lead_id')
+        if m.get('lead_type') is not None:
+            self.lead_type = m.get('lead_type')
+        return self
+
+
+class CallbackMktLifeeffectResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        request_id: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 请求id
+        self.request_id = request_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        return self
+
+
+class NotifyMktLifeleadRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        request_id: str = None,
+        project_id: str = None,
+        encryption_type: str = None,
+        lead_list: List[LifeLeadItem] = None,
+        ext_info: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # 请求id
+        self.request_id = request_id
+        # 保险营销项目ID，由蚂蚁提供
+        self.project_id = project_id
+        # 加密类型：MD5 / SHA256 / MOBILE，整批一致
+        self.encryption_type = encryption_type
+        # 线索明细
+        self.lead_list = lead_list
+        # 批次级扩展字段
+        self.ext_info = ext_info
+
+    def validate(self):
+        self.validate_required(self.request_id, 'request_id')
+        self.validate_required(self.project_id, 'project_id')
+        self.validate_required(self.encryption_type, 'encryption_type')
+        self.validate_required(self.lead_list, 'lead_list')
+        if self.lead_list:
+            for k in self.lead_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        if self.project_id is not None:
+            result['project_id'] = self.project_id
+        if self.encryption_type is not None:
+            result['encryption_type'] = self.encryption_type
+        result['lead_list'] = []
+        if self.lead_list is not None:
+            for k in self.lead_list:
+                result['lead_list'].append(k.to_map() if k else None)
+        if self.ext_info is not None:
+            result['ext_info'] = self.ext_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        if m.get('project_id') is not None:
+            self.project_id = m.get('project_id')
+        if m.get('encryption_type') is not None:
+            self.encryption_type = m.get('encryption_type')
+        self.lead_list = []
+        if m.get('lead_list') is not None:
+            for k in m.get('lead_list'):
+                temp_model = LifeLeadItem()
+                self.lead_list.append(temp_model.from_map(k))
+        if m.get('ext_info') is not None:
+            self.ext_info = m.get('ext_info')
+        return self
+
+
+class NotifyMktLifeleadResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        request_id: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 回传请求号
+        self.request_id = request_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        return self
+
+
+class ReceiptMktLifeleadRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        request_id: str = None,
+        project_id: str = None,
+        register_request_id: str = None,
+        lead_id: str = None,
+        task_id: str = None,
+        out_serial_no: str = None,
+        message_detail: str = None,
+        ext_info: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # 回执请求ID
+        self.request_id = request_id
+        # 保险营销项目ID
+        self.project_id = project_id
+        # 线索接收请求时的请求id，用于命中线索批次
+        self.register_request_id = register_request_id
+        # 统一线索ID，须与该批次通知时一致
+        self.lead_id = lead_id
+        # 外呼任务ID，蚂蚁据此映射加V链路
+        self.task_id = task_id
+        # 服务商外呼流水号
+        self.out_serial_no = out_serial_no
+        # 外呼回执明细的 JSON 字符串
+        self.message_detail = message_detail
+        # 扩展字段（JSON 字符串）
+        self.ext_info = ext_info
+
+    def validate(self):
+        self.validate_required(self.request_id, 'request_id')
+        self.validate_required(self.project_id, 'project_id')
+        self.validate_required(self.register_request_id, 'register_request_id')
+        self.validate_required(self.lead_id, 'lead_id')
+        self.validate_required(self.task_id, 'task_id')
+        self.validate_required(self.message_detail, 'message_detail')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        if self.project_id is not None:
+            result['project_id'] = self.project_id
+        if self.register_request_id is not None:
+            result['register_request_id'] = self.register_request_id
+        if self.lead_id is not None:
+            result['lead_id'] = self.lead_id
+        if self.task_id is not None:
+            result['task_id'] = self.task_id
+        if self.out_serial_no is not None:
+            result['out_serial_no'] = self.out_serial_no
+        if self.message_detail is not None:
+            result['message_detail'] = self.message_detail
+        if self.ext_info is not None:
+            result['ext_info'] = self.ext_info
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        if m.get('project_id') is not None:
+            self.project_id = m.get('project_id')
+        if m.get('register_request_id') is not None:
+            self.register_request_id = m.get('register_request_id')
+        if m.get('lead_id') is not None:
+            self.lead_id = m.get('lead_id')
+        if m.get('task_id') is not None:
+            self.task_id = m.get('task_id')
+        if m.get('out_serial_no') is not None:
+            self.out_serial_no = m.get('out_serial_no')
+        if m.get('message_detail') is not None:
+            self.message_detail = m.get('message_detail')
+        if m.get('ext_info') is not None:
+            self.ext_info = m.get('ext_info')
+        return self
+
+
+class ReceiptMktLifeleadResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        request_id: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 回传请求id
+        self.request_id = request_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        return self
+
+
+class RegisterMktLifeleadRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        request_id: str = None,
+        project_id: str = None,
+        encryption_type: str = None,
+        lead_list: List[LifeLeadItem] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # 请求id
+        self.request_id = request_id
+        # 保险营销项目ID，由蚂蚁提供
+        self.project_id = project_id
+        # 加密类型：MD5 / SHA256 / MOBILE，整批一致
+        self.encryption_type = encryption_type
+        # 线索明细
+        self.lead_list = lead_list
+
+    def validate(self):
+        self.validate_required(self.request_id, 'request_id')
+        self.validate_required(self.project_id, 'project_id')
+        self.validate_required(self.encryption_type, 'encryption_type')
+        self.validate_required(self.lead_list, 'lead_list')
+        if self.lead_list:
+            for k in self.lead_list:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        if self.project_id is not None:
+            result['project_id'] = self.project_id
+        if self.encryption_type is not None:
+            result['encryption_type'] = self.encryption_type
+        result['lead_list'] = []
+        if self.lead_list is not None:
+            for k in self.lead_list:
+                result['lead_list'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        if m.get('project_id') is not None:
+            self.project_id = m.get('project_id')
+        if m.get('encryption_type') is not None:
+            self.encryption_type = m.get('encryption_type')
+        self.lead_list = []
+        if m.get('lead_list') is not None:
+            for k in m.get('lead_list'):
+                temp_model = LifeLeadItem()
+                self.lead_list.append(temp_model.from_map(k))
+        return self
+
+
+class RegisterMktLifeleadResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        request_id: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 回传请求号
+        self.request_id = request_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
         return self
 
 

@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.13.4',
+                    'sdk_version': '1.13.9',
                     '_prod_code': 'INSURANCE_SAAS',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.13.4',
+                    'sdk_version': '1.13.9',
                     '_prod_code': 'INSURANCE_SAAS',
                     '_prod_channel': 'undefined'
                 }
@@ -1353,6 +1353,230 @@ class Client:
         return TeaCore.from_map(
             insurance__saas_models.PostbackLeadReceiveResponse(),
             await self.do_request_async('1.0', 'antcloud.insurance.lead.receive.postback', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def callback_mkt_lifeeffect(
+        self,
+        request: insurance__saas_models.CallbackMktLifeeffectRequest,
+    ) -> insurance__saas_models.CallbackMktLifeeffectResponse:
+        """
+        Description: 寿险-营销效果回传
+        Summary: 寿险-营销效果回传
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.callback_mkt_lifeeffect_ex(request, headers, runtime)
+
+    async def callback_mkt_lifeeffect_async(
+        self,
+        request: insurance__saas_models.CallbackMktLifeeffectRequest,
+    ) -> insurance__saas_models.CallbackMktLifeeffectResponse:
+        """
+        Description: 寿险-营销效果回传
+        Summary: 寿险-营销效果回传
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.callback_mkt_lifeeffect_ex_async(request, headers, runtime)
+
+    def callback_mkt_lifeeffect_ex(
+        self,
+        request: insurance__saas_models.CallbackMktLifeeffectRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.CallbackMktLifeeffectResponse:
+        """
+        Description: 寿险-营销效果回传
+        Summary: 寿险-营销效果回传
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.CallbackMktLifeeffectResponse(),
+            self.do_request('1.0', 'antcloud.insurance.mkt.lifeeffect.callback', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def callback_mkt_lifeeffect_ex_async(
+        self,
+        request: insurance__saas_models.CallbackMktLifeeffectRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.CallbackMktLifeeffectResponse:
+        """
+        Description: 寿险-营销效果回传
+        Summary: 寿险-营销效果回传
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.CallbackMktLifeeffectResponse(),
+            await self.do_request_async('1.0', 'antcloud.insurance.mkt.lifeeffect.callback', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def notify_mkt_lifelead(
+        self,
+        request: insurance__saas_models.NotifyMktLifeleadRequest,
+    ) -> insurance__saas_models.NotifyMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.notify_mkt_lifelead_ex(request, headers, runtime)
+
+    async def notify_mkt_lifelead_async(
+        self,
+        request: insurance__saas_models.NotifyMktLifeleadRequest,
+    ) -> insurance__saas_models.NotifyMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.notify_mkt_lifelead_ex_async(request, headers, runtime)
+
+    def notify_mkt_lifelead_ex(
+        self,
+        request: insurance__saas_models.NotifyMktLifeleadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.NotifyMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.NotifyMktLifeleadResponse(),
+            self.do_request('1.0', 'antcloud.insurance.mkt.lifelead.notify', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def notify_mkt_lifelead_ex_async(
+        self,
+        request: insurance__saas_models.NotifyMktLifeleadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.NotifyMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.NotifyMktLifeleadResponse(),
+            await self.do_request_async('1.0', 'antcloud.insurance.mkt.lifelead.notify', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def receipt_mkt_lifelead(
+        self,
+        request: insurance__saas_models.ReceiptMktLifeleadRequest,
+    ) -> insurance__saas_models.ReceiptMktLifeleadResponse:
+        """
+        Description: 接收外部服务商外呼回执
+        Summary: 接收外部服务商外呼回执
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.receipt_mkt_lifelead_ex(request, headers, runtime)
+
+    async def receipt_mkt_lifelead_async(
+        self,
+        request: insurance__saas_models.ReceiptMktLifeleadRequest,
+    ) -> insurance__saas_models.ReceiptMktLifeleadResponse:
+        """
+        Description: 接收外部服务商外呼回执
+        Summary: 接收外部服务商外呼回执
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.receipt_mkt_lifelead_ex_async(request, headers, runtime)
+
+    def receipt_mkt_lifelead_ex(
+        self,
+        request: insurance__saas_models.ReceiptMktLifeleadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.ReceiptMktLifeleadResponse:
+        """
+        Description: 接收外部服务商外呼回执
+        Summary: 接收外部服务商外呼回执
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.ReceiptMktLifeleadResponse(),
+            self.do_request('1.0', 'antcloud.insurance.mkt.lifelead.receipt', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def receipt_mkt_lifelead_ex_async(
+        self,
+        request: insurance__saas_models.ReceiptMktLifeleadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.ReceiptMktLifeleadResponse:
+        """
+        Description: 接收外部服务商外呼回执
+        Summary: 接收外部服务商外呼回执
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.ReceiptMktLifeleadResponse(),
+            await self.do_request_async('1.0', 'antcloud.insurance.mkt.lifelead.receipt', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def register_mkt_lifelead(
+        self,
+        request: insurance__saas_models.RegisterMktLifeleadRequest,
+    ) -> insurance__saas_models.RegisterMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.register_mkt_lifelead_ex(request, headers, runtime)
+
+    async def register_mkt_lifelead_async(
+        self,
+        request: insurance__saas_models.RegisterMktLifeleadRequest,
+    ) -> insurance__saas_models.RegisterMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.register_mkt_lifelead_ex_async(request, headers, runtime)
+
+    def register_mkt_lifelead_ex(
+        self,
+        request: insurance__saas_models.RegisterMktLifeleadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.RegisterMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.RegisterMktLifeleadResponse(),
+            self.do_request('1.0', 'antcloud.insurance.mkt.lifelead.register', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def register_mkt_lifelead_ex_async(
+        self,
+        request: insurance__saas_models.RegisterMktLifeleadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> insurance__saas_models.RegisterMktLifeleadResponse:
+        """
+        Description: 寿险营销线索登记
+        Summary: 寿险营销线索登记
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            insurance__saas_models.RegisterMktLifeleadResponse(),
+            await self.do_request_async('1.0', 'antcloud.insurance.mkt.lifelead.register', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def query_inquiry(
