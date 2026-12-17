@@ -253,6 +253,58 @@ func (s *FileNode) SetName(v string) *FileNode {
 	return s
 }
 
+// 线索明细
+type LifeLeadItem struct {
+	// 统一线索ID，批内不可重复
+	// example:
+	//
+	// 20261214xxxxxxxxxxx
+	LeadId *string `json:"lead_id,omitempty" xml:"lead_id,omitempty" require:"true"`
+	// 加密后的用户标识
+	// example:
+	//
+	// xxxx
+	EncryptedUserId *string `json:"encrypted_user_id,omitempty" xml:"encrypted_user_id,omitempty" require:"true"`
+	// 外呼任务ID。蚂蚁据此映射「加V链路」
+	// example:
+	//
+	// xxxx
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+	// 单条扩展字段（JSON 字符串）
+	// example:
+	//
+	// {}
+	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
+}
+
+func (s LifeLeadItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s LifeLeadItem) GoString() string {
+	return s.String()
+}
+
+func (s *LifeLeadItem) SetLeadId(v string) *LifeLeadItem {
+	s.LeadId = &v
+	return s
+}
+
+func (s *LifeLeadItem) SetEncryptedUserId(v string) *LifeLeadItem {
+	s.EncryptedUserId = &v
+	return s
+}
+
+func (s *LifeLeadItem) SetTaskId(v string) *LifeLeadItem {
+	s.TaskId = &v
+	return s
+}
+
+func (s *LifeLeadItem) SetExtInfo(v string) *LifeLeadItem {
+	s.ExtInfo = &v
+	return s
+}
+
 // 媒体统计数据条目
 type StatisticalDataDTO struct {
 	// 项目标识
@@ -2907,6 +2959,423 @@ func (s *PostbackLeadReceiveResponse) SetResultMsg(v string) *PostbackLeadReceiv
 
 func (s *PostbackLeadReceiveResponse) SetBizResult(v string) *PostbackLeadReceiveResponse {
 	s.BizResult = &v
+	return s
+}
+
+type CallbackMktLifeeffectRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 请求id，每一次请求保持唯一；若重复，则更新原数据
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 项目ID，待蚂蚁分配
+	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty" require:"true"`
+	// 加密类型：MD5，32位[小]
+	EncryptionType *string `json:"encryption_type,omitempty" xml:"encryption_type,omitempty"`
+	// 加密用户标识，lead_id为空时必填
+	EncryptedUserId *string `json:"encrypted_user_id,omitempty" xml:"encrypted_user_id,omitempty"`
+	// 事件类型（节点类：LIVE_STREAMING_START/LIVE_STREAMING_END/FORM_SUBMIT/POLICY_ISSUE/PREMIUM_PAYMENT/UNDERWRITING/WECHAT_ADDED/FIRST_TOUCH/PLAN_DELIVERED；标签类：LABEL_SMS_SEND/LABEL_ADD/LABEL_RENEWAL_M2/LABEL_RENEWAL_M3/LABEL_INTENTION）
+	NodeType *string `json:"node_type,omitempty" xml:"node_type,omitempty" require:"true"`
+	// 事件状态，节点类：0-未完成 1-已完成；标签类：支持1-X格式（X为标签值）
+	NodeStatus *string `json:"node_status,omitempty" xml:"node_status,omitempty" require:"true"`
+	// 事件完成时间（yyyy-MM-dd HH:mm:ss）
+	EventTime *string `json:"event_time,omitempty" xml:"event_time,omitempty" require:"true"`
+	// 扩展json字段，最大2048字符，用于传递isfrommy数据源、年化保费等扩展信息
+	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
+	// 统一线索ID
+	LeadId *string `json:"lead_id,omitempty" xml:"lead_id,omitempty" require:"true"`
+	// 加V链路，可选类型：LANDING_PAGE_ADD、WECHAT_LINK_ADD、SMS_VERIFY_CODE_ADD、SEAT_DIRECT_ADD
+	LeadType *string `json:"lead_type,omitempty" xml:"lead_type,omitempty"`
+}
+
+func (s CallbackMktLifeeffectRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CallbackMktLifeeffectRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CallbackMktLifeeffectRequest) SetAuthToken(v string) *CallbackMktLifeeffectRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetRequestId(v string) *CallbackMktLifeeffectRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetProjectId(v string) *CallbackMktLifeeffectRequest {
+	s.ProjectId = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetEncryptionType(v string) *CallbackMktLifeeffectRequest {
+	s.EncryptionType = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetEncryptedUserId(v string) *CallbackMktLifeeffectRequest {
+	s.EncryptedUserId = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetNodeType(v string) *CallbackMktLifeeffectRequest {
+	s.NodeType = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetNodeStatus(v string) *CallbackMktLifeeffectRequest {
+	s.NodeStatus = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetEventTime(v string) *CallbackMktLifeeffectRequest {
+	s.EventTime = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetExtInfo(v string) *CallbackMktLifeeffectRequest {
+	s.ExtInfo = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetLeadId(v string) *CallbackMktLifeeffectRequest {
+	s.LeadId = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectRequest) SetLeadType(v string) *CallbackMktLifeeffectRequest {
+	s.LeadType = &v
+	return s
+}
+
+type CallbackMktLifeeffectResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 请求id
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
+}
+
+func (s CallbackMktLifeeffectResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CallbackMktLifeeffectResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CallbackMktLifeeffectResponse) SetReqMsgId(v string) *CallbackMktLifeeffectResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectResponse) SetResultCode(v string) *CallbackMktLifeeffectResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectResponse) SetResultMsg(v string) *CallbackMktLifeeffectResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CallbackMktLifeeffectResponse) SetRequestId(v string) *CallbackMktLifeeffectResponse {
+	s.RequestId = &v
+	return s
+}
+
+type NotifyMktLifeleadRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 请求id
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 保险营销项目ID，由蚂蚁提供
+	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty" require:"true"`
+	// 加密类型：MD5 / SHA256 / MOBILE，整批一致
+	EncryptionType *string `json:"encryption_type,omitempty" xml:"encryption_type,omitempty" require:"true"`
+	// 线索明细
+	LeadList []*LifeLeadItem `json:"lead_list,omitempty" xml:"lead_list,omitempty" require:"true" type:"Repeated"`
+	// 批次级扩展字段
+	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
+}
+
+func (s NotifyMktLifeleadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotifyMktLifeleadRequest) GoString() string {
+	return s.String()
+}
+
+func (s *NotifyMktLifeleadRequest) SetAuthToken(v string) *NotifyMktLifeleadRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadRequest) SetRequestId(v string) *NotifyMktLifeleadRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadRequest) SetProjectId(v string) *NotifyMktLifeleadRequest {
+	s.ProjectId = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadRequest) SetEncryptionType(v string) *NotifyMktLifeleadRequest {
+	s.EncryptionType = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadRequest) SetLeadList(v []*LifeLeadItem) *NotifyMktLifeleadRequest {
+	s.LeadList = v
+	return s
+}
+
+func (s *NotifyMktLifeleadRequest) SetExtInfo(v string) *NotifyMktLifeleadRequest {
+	s.ExtInfo = &v
+	return s
+}
+
+type NotifyMktLifeleadResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 回传请求号
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
+}
+
+func (s NotifyMktLifeleadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotifyMktLifeleadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *NotifyMktLifeleadResponse) SetReqMsgId(v string) *NotifyMktLifeleadResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadResponse) SetResultCode(v string) *NotifyMktLifeleadResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadResponse) SetResultMsg(v string) *NotifyMktLifeleadResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *NotifyMktLifeleadResponse) SetRequestId(v string) *NotifyMktLifeleadResponse {
+	s.RequestId = &v
+	return s
+}
+
+type ReceiptMktLifeleadRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 回执请求ID
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 保险营销项目ID
+	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty" require:"true"`
+	// 线索接收请求时的请求id，用于命中线索批次
+	RegisterRequestId *string `json:"register_request_id,omitempty" xml:"register_request_id,omitempty" require:"true"`
+	// 统一线索ID，须与该批次通知时一致
+	LeadId *string `json:"lead_id,omitempty" xml:"lead_id,omitempty" require:"true"`
+	// 外呼任务ID，蚂蚁据此映射加V链路
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+	// 服务商外呼流水号
+	OutSerialNo *string `json:"out_serial_no,omitempty" xml:"out_serial_no,omitempty"`
+	// 外呼回执明细的 JSON 字符串
+	MessageDetail *string `json:"message_detail,omitempty" xml:"message_detail,omitempty" require:"true"`
+	// 扩展字段（JSON 字符串）
+	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
+}
+
+func (s ReceiptMktLifeleadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ReceiptMktLifeleadRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ReceiptMktLifeleadRequest) SetAuthToken(v string) *ReceiptMktLifeleadRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetRequestId(v string) *ReceiptMktLifeleadRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetProjectId(v string) *ReceiptMktLifeleadRequest {
+	s.ProjectId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetRegisterRequestId(v string) *ReceiptMktLifeleadRequest {
+	s.RegisterRequestId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetLeadId(v string) *ReceiptMktLifeleadRequest {
+	s.LeadId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetTaskId(v string) *ReceiptMktLifeleadRequest {
+	s.TaskId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetOutSerialNo(v string) *ReceiptMktLifeleadRequest {
+	s.OutSerialNo = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetMessageDetail(v string) *ReceiptMktLifeleadRequest {
+	s.MessageDetail = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetExtInfo(v string) *ReceiptMktLifeleadRequest {
+	s.ExtInfo = &v
+	return s
+}
+
+type ReceiptMktLifeleadResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 回传请求id
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
+}
+
+func (s ReceiptMktLifeleadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ReceiptMktLifeleadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ReceiptMktLifeleadResponse) SetReqMsgId(v string) *ReceiptMktLifeleadResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadResponse) SetResultCode(v string) *ReceiptMktLifeleadResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadResponse) SetResultMsg(v string) *ReceiptMktLifeleadResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadResponse) SetRequestId(v string) *ReceiptMktLifeleadResponse {
+	s.RequestId = &v
+	return s
+}
+
+type RegisterMktLifeleadRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 请求id
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 保险营销项目ID，由蚂蚁提供
+	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty" require:"true"`
+	// 加密类型：MD5 / SHA256 / MOBILE，整批一致
+	EncryptionType *string `json:"encryption_type,omitempty" xml:"encryption_type,omitempty" require:"true"`
+	// 线索明细
+	LeadList []*LifeLeadItem `json:"lead_list,omitempty" xml:"lead_list,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s RegisterMktLifeleadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RegisterMktLifeleadRequest) GoString() string {
+	return s.String()
+}
+
+func (s *RegisterMktLifeleadRequest) SetAuthToken(v string) *RegisterMktLifeleadRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadRequest) SetRequestId(v string) *RegisterMktLifeleadRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadRequest) SetProjectId(v string) *RegisterMktLifeleadRequest {
+	s.ProjectId = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadRequest) SetEncryptionType(v string) *RegisterMktLifeleadRequest {
+	s.EncryptionType = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadRequest) SetLeadList(v []*LifeLeadItem) *RegisterMktLifeleadRequest {
+	s.LeadList = v
+	return s
+}
+
+type RegisterMktLifeleadResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 回传请求号
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
+}
+
+func (s RegisterMktLifeleadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RegisterMktLifeleadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *RegisterMktLifeleadResponse) SetReqMsgId(v string) *RegisterMktLifeleadResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadResponse) SetResultCode(v string) *RegisterMktLifeleadResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadResponse) SetResultMsg(v string) *RegisterMktLifeleadResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *RegisterMktLifeleadResponse) SetRequestId(v string) *RegisterMktLifeleadResponse {
+	s.RequestId = &v
 	return s
 }
 
@@ -7930,7 +8399,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.13.4"),
+				"sdk_version":      tea.String("1.13.9"),
 				"_prod_code":       tea.String("INSURANCE_SAAS"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -8689,6 +9158,150 @@ func (client *Client) PostbackLeadReceiveEx(request *PostbackLeadReceiveRequest,
 	}
 	_result = &PostbackLeadReceiveResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.insurance.lead.receive.postback"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 寿险-营销效果回传
+//
+// Summary: 寿险-营销效果回传
+func (client *Client) CallbackMktLifeeffect(request *CallbackMktLifeeffectRequest) (_result *CallbackMktLifeeffectResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CallbackMktLifeeffectResponse{}
+	_body, _err := client.CallbackMktLifeeffectEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 寿险-营销效果回传
+//
+// Summary: 寿险-营销效果回传
+func (client *Client) CallbackMktLifeeffectEx(request *CallbackMktLifeeffectRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CallbackMktLifeeffectResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CallbackMktLifeeffectResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.insurance.mkt.lifeeffect.callback"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 寿险营销线索登记
+//
+// Summary: 寿险营销线索登记
+func (client *Client) NotifyMktLifelead(request *NotifyMktLifeleadRequest) (_result *NotifyMktLifeleadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &NotifyMktLifeleadResponse{}
+	_body, _err := client.NotifyMktLifeleadEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 寿险营销线索登记
+//
+// Summary: 寿险营销线索登记
+func (client *Client) NotifyMktLifeleadEx(request *NotifyMktLifeleadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *NotifyMktLifeleadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &NotifyMktLifeleadResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.insurance.mkt.lifelead.notify"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 接收外部服务商外呼回执
+//
+// Summary: 接收外部服务商外呼回执
+func (client *Client) ReceiptMktLifelead(request *ReceiptMktLifeleadRequest) (_result *ReceiptMktLifeleadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ReceiptMktLifeleadResponse{}
+	_body, _err := client.ReceiptMktLifeleadEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 接收外部服务商外呼回执
+//
+// Summary: 接收外部服务商外呼回执
+func (client *Client) ReceiptMktLifeleadEx(request *ReceiptMktLifeleadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ReceiptMktLifeleadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ReceiptMktLifeleadResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.insurance.mkt.lifelead.receipt"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 寿险营销线索登记
+//
+// Summary: 寿险营销线索登记
+func (client *Client) RegisterMktLifelead(request *RegisterMktLifeleadRequest) (_result *RegisterMktLifeleadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RegisterMktLifeleadResponse{}
+	_body, _err := client.RegisterMktLifeleadEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 寿险营销线索登记
+//
+// Summary: 寿险营销线索登记
+func (client *Client) RegisterMktLifeleadEx(request *RegisterMktLifeleadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *RegisterMktLifeleadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &RegisterMktLifeleadResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.insurance.mkt.lifelead.register"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
