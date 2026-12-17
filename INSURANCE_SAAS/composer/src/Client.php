@@ -50,6 +50,14 @@ use AntChain\INSURANCE_SAAS\Models\ReceiveLeadOpportunitiesResponse;
 use AntChain\INSURANCE_SAAS\Models\CreateAntcloudGatewayxFileUploadRequest;
 use AntChain\INSURANCE_SAAS\Models\PostbackLeadReceiveRequest;
 use AntChain\INSURANCE_SAAS\Models\PostbackLeadReceiveResponse;
+use AntChain\INSURANCE_SAAS\Models\CallbackMktLifeeffectRequest;
+use AntChain\INSURANCE_SAAS\Models\CallbackMktLifeeffectResponse;
+use AntChain\INSURANCE_SAAS\Models\NotifyMktLifeleadRequest;
+use AntChain\INSURANCE_SAAS\Models\NotifyMktLifeleadResponse;
+use AntChain\INSURANCE_SAAS\Models\ReceiptMktLifeleadRequest;
+use AntChain\INSURANCE_SAAS\Models\ReceiptMktLifeleadResponse;
+use AntChain\INSURANCE_SAAS\Models\RegisterMktLifeleadRequest;
+use AntChain\INSURANCE_SAAS\Models\RegisterMktLifeleadResponse;
 use AntChain\INSURANCE_SAAS\Models\QueryInquiryRequest;
 use AntChain\INSURANCE_SAAS\Models\QueryInquiryResponse;
 use AntChain\INSURANCE_SAAS\Models\SubmitInquiryRequest;
@@ -269,7 +277,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.13.4",
+                    "sdk_version" => "1.13.9",
                     "_prod_code" => "INSURANCE_SAAS",
                     "_prod_channel" => "undefined"
                 ];
@@ -802,6 +810,106 @@ class Client {
         }
         Utils::validateModel($request);
         return PostbackLeadReceiveResponse::fromMap($this->doRequest("1.0", "antcloud.insurance.lead.receive.postback", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 寿险-营销效果回传
+     * Summary: 寿险-营销效果回传
+     * @param CallbackMktLifeeffectRequest $request
+     * @return CallbackMktLifeeffectResponse
+     */
+    public function callbackMktLifeeffect($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->callbackMktLifeeffectEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 寿险-营销效果回传
+     * Summary: 寿险-营销效果回传
+     * @param CallbackMktLifeeffectRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CallbackMktLifeeffectResponse
+     */
+    public function callbackMktLifeeffectEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CallbackMktLifeeffectResponse::fromMap($this->doRequest("1.0", "antcloud.insurance.mkt.lifeeffect.callback", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记
+     * @param NotifyMktLifeleadRequest $request
+     * @return NotifyMktLifeleadResponse
+     */
+    public function notifyMktLifelead($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->notifyMktLifeleadEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记
+     * @param NotifyMktLifeleadRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return NotifyMktLifeleadResponse
+     */
+    public function notifyMktLifeleadEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return NotifyMktLifeleadResponse::fromMap($this->doRequest("1.0", "antcloud.insurance.mkt.lifelead.notify", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 接收外部服务商外呼回执
+     * Summary: 接收外部服务商外呼回执
+     * @param ReceiptMktLifeleadRequest $request
+     * @return ReceiptMktLifeleadResponse
+     */
+    public function receiptMktLifelead($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->receiptMktLifeleadEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 接收外部服务商外呼回执
+     * Summary: 接收外部服务商外呼回执
+     * @param ReceiptMktLifeleadRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ReceiptMktLifeleadResponse
+     */
+    public function receiptMktLifeleadEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ReceiptMktLifeleadResponse::fromMap($this->doRequest("1.0", "antcloud.insurance.mkt.lifelead.receipt", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记
+     * @param RegisterMktLifeleadRequest $request
+     * @return RegisterMktLifeleadResponse
+     */
+    public function registerMktLifelead($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->registerMktLifeleadEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 寿险营销线索登记
+     * Summary: 寿险营销线索登记
+     * @param RegisterMktLifeleadRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return RegisterMktLifeleadResponse
+     */
+    public function registerMktLifeleadEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return RegisterMktLifeleadResponse::fromMap($this->doRequest("1.0", "antcloud.insurance.mkt.lifelead.register", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
