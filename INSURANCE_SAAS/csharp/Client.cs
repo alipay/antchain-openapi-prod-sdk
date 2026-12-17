@@ -158,7 +158,7 @@ namespace AntChain.SDK.INSURANCE_SAAS
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.13.4"},
+                        {"sdk_version", "1.13.9"},
                         {"_prod_code", "INSURANCE_SAAS"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.INSURANCE_SAAS
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.13.4"},
+                        {"sdk_version", "1.13.9"},
                         {"_prod_code", "INSURANCE_SAAS"},
                         {"_prod_channel", "undefined"},
                     };
@@ -1281,6 +1281,190 @@ namespace AntChain.SDK.INSURANCE_SAAS
             }
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<PostbackLeadReceiveResponse>(await DoRequestAsync("1.0", "antcloud.insurance.lead.receive.postback", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险-营销效果回传
+        /// Summary: 寿险-营销效果回传</para>
+        /// </description>
+        public CallbackMktLifeeffectResponse CallbackMktLifeeffect(CallbackMktLifeeffectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CallbackMktLifeeffectEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险-营销效果回传
+        /// Summary: 寿险-营销效果回传</para>
+        /// </description>
+        public async Task<CallbackMktLifeeffectResponse> CallbackMktLifeeffectAsync(CallbackMktLifeeffectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CallbackMktLifeeffectExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险-营销效果回传
+        /// Summary: 寿险-营销效果回传</para>
+        /// </description>
+        public CallbackMktLifeeffectResponse CallbackMktLifeeffectEx(CallbackMktLifeeffectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CallbackMktLifeeffectResponse>(DoRequest("1.0", "antcloud.insurance.mkt.lifeeffect.callback", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险-营销效果回传
+        /// Summary: 寿险-营销效果回传</para>
+        /// </description>
+        public async Task<CallbackMktLifeeffectResponse> CallbackMktLifeeffectExAsync(CallbackMktLifeeffectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CallbackMktLifeeffectResponse>(await DoRequestAsync("1.0", "antcloud.insurance.mkt.lifeeffect.callback", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public NotifyMktLifeleadResponse NotifyMktLifelead(NotifyMktLifeleadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return NotifyMktLifeleadEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public async Task<NotifyMktLifeleadResponse> NotifyMktLifeleadAsync(NotifyMktLifeleadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await NotifyMktLifeleadExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public NotifyMktLifeleadResponse NotifyMktLifeleadEx(NotifyMktLifeleadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<NotifyMktLifeleadResponse>(DoRequest("1.0", "antcloud.insurance.mkt.lifelead.notify", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public async Task<NotifyMktLifeleadResponse> NotifyMktLifeleadExAsync(NotifyMktLifeleadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<NotifyMktLifeleadResponse>(await DoRequestAsync("1.0", "antcloud.insurance.mkt.lifelead.notify", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 接收外部服务商外呼回执
+        /// Summary: 接收外部服务商外呼回执</para>
+        /// </description>
+        public ReceiptMktLifeleadResponse ReceiptMktLifelead(ReceiptMktLifeleadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ReceiptMktLifeleadEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 接收外部服务商外呼回执
+        /// Summary: 接收外部服务商外呼回执</para>
+        /// </description>
+        public async Task<ReceiptMktLifeleadResponse> ReceiptMktLifeleadAsync(ReceiptMktLifeleadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ReceiptMktLifeleadExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 接收外部服务商外呼回执
+        /// Summary: 接收外部服务商外呼回执</para>
+        /// </description>
+        public ReceiptMktLifeleadResponse ReceiptMktLifeleadEx(ReceiptMktLifeleadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ReceiptMktLifeleadResponse>(DoRequest("1.0", "antcloud.insurance.mkt.lifelead.receipt", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 接收外部服务商外呼回执
+        /// Summary: 接收外部服务商外呼回执</para>
+        /// </description>
+        public async Task<ReceiptMktLifeleadResponse> ReceiptMktLifeleadExAsync(ReceiptMktLifeleadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ReceiptMktLifeleadResponse>(await DoRequestAsync("1.0", "antcloud.insurance.mkt.lifelead.receipt", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public RegisterMktLifeleadResponse RegisterMktLifelead(RegisterMktLifeleadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RegisterMktLifeleadEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public async Task<RegisterMktLifeleadResponse> RegisterMktLifeleadAsync(RegisterMktLifeleadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RegisterMktLifeleadExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public RegisterMktLifeleadResponse RegisterMktLifeleadEx(RegisterMktLifeleadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<RegisterMktLifeleadResponse>(DoRequest("1.0", "antcloud.insurance.mkt.lifelead.register", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 寿险营销线索登记
+        /// Summary: 寿险营销线索登记</para>
+        /// </description>
+        public async Task<RegisterMktLifeleadResponse> RegisterMktLifeleadExAsync(RegisterMktLifeleadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<RegisterMktLifeleadResponse>(await DoRequestAsync("1.0", "antcloud.insurance.mkt.lifelead.register", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
