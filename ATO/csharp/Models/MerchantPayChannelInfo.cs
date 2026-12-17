@@ -95,6 +95,15 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public string PayExpandId { get; set; }
 
+        // 商户开通服务
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>[&quot;聚合支付&quot;]</para>
+        /// </summary>
+        [NameInMap("open_service_list")]
+        [Validation(Required=false)]
+        public string OpenServiceList { get; set; }
+
     }
 
 }

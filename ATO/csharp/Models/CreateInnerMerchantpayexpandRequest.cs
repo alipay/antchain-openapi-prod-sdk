@@ -94,6 +94,21 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public string TraceId { get; set; }
 
+        // 是否需要开通代扣，默认是
+        [NameInMap("need_withholding")]
+        [Validation(Required=false)]
+        public bool? NeedWithholding { get; set; }
+
+        // 是否需要开通预授权，默认否
+        [NameInMap("need_pre_auth_pay")]
+        [Validation(Required=false)]
+        public bool? NeedPreAuthPay { get; set; }
+
+        // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+        [NameInMap("product_service")]
+        [Validation(Required=false)]
+        public string ProductService { get; set; }
+
     }
 
 }

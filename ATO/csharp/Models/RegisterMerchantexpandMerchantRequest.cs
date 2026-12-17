@@ -74,6 +74,18 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public bool? NeedWithholding { get; set; }
 
+        // 是否开通“预授权支付”,默认否
+        [NameInMap("need_pre_auth_pay")]
+        [Validation(Required=false)]
+        public bool? NeedPreAuthPay { get; set; }
+
+        // 京东进件参数
+        // PROTOCOL_PAY	协议支付	（默认值）
+        // AGGREGATE_PAY	聚合支付
+        [NameInMap("product_service")]
+        [Validation(Required=false)]
+        public string ProductService { get; set; }
+
     }
 
 }

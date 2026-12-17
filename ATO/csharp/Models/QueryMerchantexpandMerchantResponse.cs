@@ -49,6 +49,13 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public string SubMerchantId { get; set; }
 
+        // 京东支付类型
+        // PROTOCOL_PAY	协议支付	
+        // AGGREGATE_PAY	聚合支付
+        [NameInMap("product_service")]
+        [Validation(Required=false)]
+        public string ProductService { get; set; }
+
     }
 
 }

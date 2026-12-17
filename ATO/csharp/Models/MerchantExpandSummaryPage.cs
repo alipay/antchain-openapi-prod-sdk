@@ -57,6 +57,15 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=true)]
         public string UpdateTime { get; set; }
 
+        // 商户进件开通服务
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>[&quot;聚合支付&quot;]</para>
+        /// </summary>
+        [NameInMap("open_service_list")]
+        [Validation(Required=false)]
+        public string OpenServiceList { get; set; }
+
     }
 
 }

@@ -92,6 +92,11 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public string PayChannel { get; set; }
 
+        // 商户进件开通服务
+        [NameInMap("open_service_list")]
+        [Validation(Required=false)]
+        public List<string> OpenServiceList { get; set; }
+
     }
 
 }

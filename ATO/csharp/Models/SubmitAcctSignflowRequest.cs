@@ -98,6 +98,16 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public string SealType { get; set; }
 
+        // 签署有效期，时间戳，例如：new Date().getTime()
+        [NameInMap("sign_validity")]
+        [Validation(Required=false)]
+        public string SignValidity { get; set; }
+
+        // 除商户以外的第三方签署信息，需要通过此字段传入，需要使用JSONArray格式。注意其中orgIdNumber、orgLegalName、orgLegalIdNumber需要RSA加密。
+        [NameInMap("third_signer")]
+        [Validation(Required=false)]
+        public string ThirdSigner { get; set; }
+
     }
 
 }

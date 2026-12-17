@@ -158,7 +158,7 @@ namespace AntChain.SDK.ATO
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.20.24"},
+                        {"sdk_version", "1.20.65"},
                         {"_prod_code", "ATO"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.ATO
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.20.24"},
+                        {"sdk_version", "1.20.65"},
                         {"_prod_code", "ATO"},
                         {"_prod_channel", "undefined"},
                     };
@@ -1577,6 +1577,1626 @@ namespace AntChain.SDK.ATO
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<SyncAcctTradeorderbreachResponse>(await DoRequestAsync("1.0", "antchain.ato.acct.tradeorderbreach.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息同步
+        /// Summary: 短租商品信息同步</para>
+        /// </description>
+        public SyncRentalProductResponse SyncRentalProduct(SyncRentalProductRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SyncRentalProductEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息同步
+        /// Summary: 短租商品信息同步</para>
+        /// </description>
+        public async Task<SyncRentalProductResponse> SyncRentalProductAsync(SyncRentalProductRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SyncRentalProductExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息同步
+        /// Summary: 短租商品信息同步</para>
+        /// </description>
+        public SyncRentalProductResponse SyncRentalProductEx(SyncRentalProductRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalProductResponse>(DoRequest("1.0", "antchain.ato.rental.product.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息同步
+        /// Summary: 短租商品信息同步</para>
+        /// </description>
+        public async Task<SyncRentalProductResponse> SyncRentalProductExAsync(SyncRentalProductRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalProductResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.product.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息查询
+        /// Summary: 短租商品信息查询</para>
+        /// </description>
+        public QueryRentalProductResponse QueryRentalProduct(QueryRentalProductRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryRentalProductEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息查询
+        /// Summary: 短租商品信息查询</para>
+        /// </description>
+        public async Task<QueryRentalProductResponse> QueryRentalProductAsync(QueryRentalProductRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryRentalProductExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息查询
+        /// Summary: 短租商品信息查询</para>
+        /// </description>
+        public QueryRentalProductResponse QueryRentalProductEx(QueryRentalProductRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalProductResponse>(DoRequest("1.0", "antchain.ato.rental.product.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租商品信息查询
+        /// Summary: 短租商品信息查询</para>
+        /// </description>
+        public async Task<QueryRentalProductResponse> QueryRentalProductExAsync(QueryRentalProductRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalProductResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.product.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控策略配置
+        /// Summary: 短租风控策略配置</para>
+        /// </description>
+        public ConfigRentalRiskstrategyResponse ConfigRentalRiskstrategy(ConfigRentalRiskstrategyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ConfigRentalRiskstrategyEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控策略配置
+        /// Summary: 短租风控策略配置</para>
+        /// </description>
+        public async Task<ConfigRentalRiskstrategyResponse> ConfigRentalRiskstrategyAsync(ConfigRentalRiskstrategyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ConfigRentalRiskstrategyExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控策略配置
+        /// Summary: 短租风控策略配置</para>
+        /// </description>
+        public ConfigRentalRiskstrategyResponse ConfigRentalRiskstrategyEx(ConfigRentalRiskstrategyRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ConfigRentalRiskstrategyResponse>(DoRequest("1.0", "antchain.ato.rental.riskstrategy.config", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控策略配置
+        /// Summary: 短租风控策略配置</para>
+        /// </description>
+        public async Task<ConfigRentalRiskstrategyResponse> ConfigRentalRiskstrategyExAsync(ConfigRentalRiskstrategyRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ConfigRentalRiskstrategyResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.riskstrategy.config", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控查询
+        /// Summary: 短租风控查询</para>
+        /// </description>
+        public QueryRentalRiskResponse QueryRentalRisk(QueryRentalRiskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryRentalRiskEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控查询
+        /// Summary: 短租风控查询</para>
+        /// </description>
+        public async Task<QueryRentalRiskResponse> QueryRentalRiskAsync(QueryRentalRiskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryRentalRiskExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控查询
+        /// Summary: 短租风控查询</para>
+        /// </description>
+        public QueryRentalRiskResponse QueryRentalRiskEx(QueryRentalRiskRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalRiskResponse>(DoRequest("1.0", "antchain.ato.rental.risk.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租风控查询
+        /// Summary: 短租风控查询</para>
+        /// </description>
+        public async Task<QueryRentalRiskResponse> QueryRentalRiskExAsync(QueryRentalRiskRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalRiskResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.risk.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租签约方案创建
+        /// Summary: 短租签约方案创建</para>
+        /// </description>
+        public CreateSignSchemeResponse CreateSignScheme(CreateSignSchemeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateSignSchemeEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租签约方案创建
+        /// Summary: 短租签约方案创建</para>
+        /// </description>
+        public async Task<CreateSignSchemeResponse> CreateSignSchemeAsync(CreateSignSchemeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateSignSchemeExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租签约方案创建
+        /// Summary: 短租签约方案创建</para>
+        /// </description>
+        public CreateSignSchemeResponse CreateSignSchemeEx(CreateSignSchemeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateSignSchemeResponse>(DoRequest("1.0", "antchain.ato.sign.scheme.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租签约方案创建
+        /// Summary: 短租签约方案创建</para>
+        /// </description>
+        public async Task<CreateSignSchemeResponse> CreateSignSchemeExAsync(CreateSignSchemeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateSignSchemeResponse>(await DoRequestAsync("1.0", "antchain.ato.sign.scheme.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约方案修改
+        /// Summary: 短租-签约方案修改</para>
+        /// </description>
+        public ModifySignSchemeResponse ModifySignScheme(ModifySignSchemeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ModifySignSchemeEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约方案修改
+        /// Summary: 短租-签约方案修改</para>
+        /// </description>
+        public async Task<ModifySignSchemeResponse> ModifySignSchemeAsync(ModifySignSchemeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ModifySignSchemeExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约方案修改
+        /// Summary: 短租-签约方案修改</para>
+        /// </description>
+        public ModifySignSchemeResponse ModifySignSchemeEx(ModifySignSchemeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ModifySignSchemeResponse>(DoRequest("1.0", "antchain.ato.sign.scheme.modify", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约方案修改
+        /// Summary: 短租-签约方案修改</para>
+        /// </description>
+        public async Task<ModifySignSchemeResponse> ModifySignSchemeExAsync(ModifySignSchemeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ModifySignSchemeResponse>(await DoRequestAsync("1.0", "antchain.ato.sign.scheme.modify", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-发起签约
+        /// Summary: 短租-发起签约</para>
+        /// </description>
+        public StartSignFlowResponse StartSignFlow(StartSignFlowRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return StartSignFlowEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-发起签约
+        /// Summary: 短租-发起签约</para>
+        /// </description>
+        public async Task<StartSignFlowResponse> StartSignFlowAsync(StartSignFlowRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await StartSignFlowExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-发起签约
+        /// Summary: 短租-发起签约</para>
+        /// </description>
+        public StartSignFlowResponse StartSignFlowEx(StartSignFlowRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<StartSignFlowResponse>(DoRequest("1.0", "antchain.ato.sign.flow.start", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-发起签约
+        /// Summary: 短租-发起签约</para>
+        /// </description>
+        public async Task<StartSignFlowResponse> StartSignFlowExAsync(StartSignFlowRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<StartSignFlowResponse>(await DoRequestAsync("1.0", "antchain.ato.sign.flow.start", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约进度查询
+        /// Summary: 短租-签约进度查询</para>
+        /// </description>
+        public QuerySignSchemeResponse QuerySignScheme(QuerySignSchemeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QuerySignSchemeEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约进度查询
+        /// Summary: 短租-签约进度查询</para>
+        /// </description>
+        public async Task<QuerySignSchemeResponse> QuerySignSchemeAsync(QuerySignSchemeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QuerySignSchemeExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约进度查询
+        /// Summary: 短租-签约进度查询</para>
+        /// </description>
+        public QuerySignSchemeResponse QuerySignSchemeEx(QuerySignSchemeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySignSchemeResponse>(DoRequest("1.0", "antchain.ato.sign.scheme.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租-签约进度查询
+        /// Summary: 短租-签约进度查询</para>
+        /// </description>
+        public async Task<QuerySignSchemeResponse> QuerySignSchemeExAsync(QuerySignSchemeRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySignSchemeResponse>(await DoRequestAsync("1.0", "antchain.ato.sign.scheme.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单创建
+        /// Summary: 短租订单创建</para>
+        /// </description>
+        public CreateRentalOrderResponse CreateRentalOrder(CreateRentalOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateRentalOrderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单创建
+        /// Summary: 短租订单创建</para>
+        /// </description>
+        public async Task<CreateRentalOrderResponse> CreateRentalOrderAsync(CreateRentalOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateRentalOrderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单创建
+        /// Summary: 短租订单创建</para>
+        /// </description>
+        public CreateRentalOrderResponse CreateRentalOrderEx(CreateRentalOrderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateRentalOrderResponse>(DoRequest("1.0", "antchain.ato.rental.order.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单创建
+        /// Summary: 短租订单创建</para>
+        /// </description>
+        public async Task<CreateRentalOrderResponse> CreateRentalOrderExAsync(CreateRentalOrderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateRentalOrderResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.order.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单信息同步
+        /// Summary: 短租订单信息同步</para>
+        /// </description>
+        public SyncRentalOrderinfoResponse SyncRentalOrderinfo(SyncRentalOrderinfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SyncRentalOrderinfoEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单信息同步
+        /// Summary: 短租订单信息同步</para>
+        /// </description>
+        public async Task<SyncRentalOrderinfoResponse> SyncRentalOrderinfoAsync(SyncRentalOrderinfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SyncRentalOrderinfoExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单信息同步
+        /// Summary: 短租订单信息同步</para>
+        /// </description>
+        public SyncRentalOrderinfoResponse SyncRentalOrderinfoEx(SyncRentalOrderinfoRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalOrderinfoResponse>(DoRequest("1.0", "antchain.ato.rental.orderinfo.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单信息同步
+        /// Summary: 短租订单信息同步</para>
+        /// </description>
+        public async Task<SyncRentalOrderinfoResponse> SyncRentalOrderinfoExAsync(SyncRentalOrderinfoRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalOrderinfoResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.orderinfo.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单查询
+        /// Summary: 短租订单查询</para>
+        /// </description>
+        public QueryRentalOrderResponse QueryRentalOrder(QueryRentalOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryRentalOrderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单查询
+        /// Summary: 短租订单查询</para>
+        /// </description>
+        public async Task<QueryRentalOrderResponse> QueryRentalOrderAsync(QueryRentalOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryRentalOrderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单查询
+        /// Summary: 短租订单查询</para>
+        /// </description>
+        public QueryRentalOrderResponse QueryRentalOrderEx(QueryRentalOrderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalOrderResponse>(DoRequest("1.0", "antchain.ato.rental.order.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租订单查询
+        /// Summary: 短租订单查询</para>
+        /// </description>
+        public async Task<QueryRentalOrderResponse> QueryRentalOrderExAsync(QueryRentalOrderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalOrderResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.order.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息同步
+        /// Summary: 短租物流信息同步</para>
+        /// </description>
+        public SyncRentalLogisticsResponse SyncRentalLogistics(SyncRentalLogisticsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SyncRentalLogisticsEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息同步
+        /// Summary: 短租物流信息同步</para>
+        /// </description>
+        public async Task<SyncRentalLogisticsResponse> SyncRentalLogisticsAsync(SyncRentalLogisticsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SyncRentalLogisticsExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息同步
+        /// Summary: 短租物流信息同步</para>
+        /// </description>
+        public SyncRentalLogisticsResponse SyncRentalLogisticsEx(SyncRentalLogisticsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalLogisticsResponse>(DoRequest("1.0", "antchain.ato.rental.logistics.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息同步
+        /// Summary: 短租物流信息同步</para>
+        /// </description>
+        public async Task<SyncRentalLogisticsResponse> SyncRentalLogisticsExAsync(SyncRentalLogisticsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalLogisticsResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.logistics.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息查询
+        /// Summary: 短租物流信息查询</para>
+        /// </description>
+        public QueryRentalLogisticsResponse QueryRentalLogistics(QueryRentalLogisticsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryRentalLogisticsEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息查询
+        /// Summary: 短租物流信息查询</para>
+        /// </description>
+        public async Task<QueryRentalLogisticsResponse> QueryRentalLogisticsAsync(QueryRentalLogisticsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryRentalLogisticsExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息查询
+        /// Summary: 短租物流信息查询</para>
+        /// </description>
+        public QueryRentalLogisticsResponse QueryRentalLogisticsEx(QueryRentalLogisticsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalLogisticsResponse>(DoRequest("1.0", "antchain.ato.rental.logistics.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租物流信息查询
+        /// Summary: 短租物流信息查询</para>
+        /// </description>
+        public async Task<QueryRentalLogisticsResponse> QueryRentalLogisticsExAsync(QueryRentalLogisticsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalLogisticsResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.logistics.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单同步
+        /// Summary: 短租平台支付单同步</para>
+        /// </description>
+        public SyncRentalPayorderResponse SyncRentalPayorder(SyncRentalPayorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SyncRentalPayorderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单同步
+        /// Summary: 短租平台支付单同步</para>
+        /// </description>
+        public async Task<SyncRentalPayorderResponse> SyncRentalPayorderAsync(SyncRentalPayorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SyncRentalPayorderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单同步
+        /// Summary: 短租平台支付单同步</para>
+        /// </description>
+        public SyncRentalPayorderResponse SyncRentalPayorderEx(SyncRentalPayorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalPayorderResponse>(DoRequest("1.0", "antchain.ato.rental.payorder.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单同步
+        /// Summary: 短租平台支付单同步</para>
+        /// </description>
+        public async Task<SyncRentalPayorderResponse> SyncRentalPayorderExAsync(SyncRentalPayorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SyncRentalPayorderResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.payorder.sync", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单查询
+        /// Summary: 短租平台支付单查询</para>
+        /// </description>
+        public QueryRentalPayorderResponse QueryRentalPayorder(QueryRentalPayorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryRentalPayorderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单查询
+        /// Summary: 短租平台支付单查询</para>
+        /// </description>
+        public async Task<QueryRentalPayorderResponse> QueryRentalPayorderAsync(QueryRentalPayorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryRentalPayorderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单查询
+        /// Summary: 短租平台支付单查询</para>
+        /// </description>
+        public QueryRentalPayorderResponse QueryRentalPayorderEx(QueryRentalPayorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalPayorderResponse>(DoRequest("1.0", "antchain.ato.rental.payorder.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租平台支付单查询
+        /// Summary: 短租平台支付单查询</para>
+        /// </description>
+        public async Task<QueryRentalPayorderResponse> QueryRentalPayorderExAsync(QueryRentalPayorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalPayorderResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.payorder.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易发起
+        /// Summary: 短租扣款交易发起</para>
+        /// </description>
+        public ExecRentalPayResponse ExecRentalPay(ExecRentalPayRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ExecRentalPayEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易发起
+        /// Summary: 短租扣款交易发起</para>
+        /// </description>
+        public async Task<ExecRentalPayResponse> ExecRentalPayAsync(ExecRentalPayRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ExecRentalPayExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易发起
+        /// Summary: 短租扣款交易发起</para>
+        /// </description>
+        public ExecRentalPayResponse ExecRentalPayEx(ExecRentalPayRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ExecRentalPayResponse>(DoRequest("1.0", "antchain.ato.rental.pay.exec", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易发起
+        /// Summary: 短租扣款交易发起</para>
+        /// </description>
+        public async Task<ExecRentalPayResponse> ExecRentalPayExAsync(ExecRentalPayRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ExecRentalPayResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.pay.exec", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易查询
+        /// Summary: 短租扣款交易查询</para>
+        /// </description>
+        public QueryRentalPayResponse QueryRentalPay(QueryRentalPayRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryRentalPayEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易查询
+        /// Summary: 短租扣款交易查询</para>
+        /// </description>
+        public async Task<QueryRentalPayResponse> QueryRentalPayAsync(QueryRentalPayRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryRentalPayExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易查询
+        /// Summary: 短租扣款交易查询</para>
+        /// </description>
+        public QueryRentalPayResponse QueryRentalPayEx(QueryRentalPayRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalPayResponse>(DoRequest("1.0", "antchain.ato.rental.pay.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 短租扣款交易查询
+        /// Summary: 短租扣款交易查询</para>
+        /// </description>
+        public async Task<QueryRentalPayResponse> QueryRentalPayExAsync(QueryRentalPayRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryRentalPayResponse>(await DoRequestAsync("1.0", "antchain.ato.rental.pay.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权链接获取
+        /// Summary: e签宝静默授权链接获取</para>
+        /// </description>
+        public CreateSilentauthAuthResponse CreateSilentauthAuth(CreateSilentauthAuthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateSilentauthAuthEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权链接获取
+        /// Summary: e签宝静默授权链接获取</para>
+        /// </description>
+        public async Task<CreateSilentauthAuthResponse> CreateSilentauthAuthAsync(CreateSilentauthAuthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateSilentauthAuthExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权链接获取
+        /// Summary: e签宝静默授权链接获取</para>
+        /// </description>
+        public CreateSilentauthAuthResponse CreateSilentauthAuthEx(CreateSilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateSilentauthAuthResponse>(DoRequest("1.0", "antchain.ato.silentauth.auth.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权链接获取
+        /// Summary: e签宝静默授权链接获取</para>
+        /// </description>
+        public async Task<CreateSilentauthAuthResponse> CreateSilentauthAuthExAsync(CreateSilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateSilentauthAuthResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.auth.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权状态查询（authId维度）
+        /// Summary: e签宝静默授权状态查询（authId维度）</para>
+        /// </description>
+        public QuerySilentauthAuthResponse QuerySilentauthAuth(QuerySilentauthAuthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QuerySilentauthAuthEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权状态查询（authId维度）
+        /// Summary: e签宝静默授权状态查询（authId维度）</para>
+        /// </description>
+        public async Task<QuerySilentauthAuthResponse> QuerySilentauthAuthAsync(QuerySilentauthAuthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QuerySilentauthAuthExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权状态查询（authId维度）
+        /// Summary: e签宝静默授权状态查询（authId维度）</para>
+        /// </description>
+        public QuerySilentauthAuthResponse QuerySilentauthAuthEx(QuerySilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySilentauthAuthResponse>(DoRequest("1.0", "antchain.ato.silentauth.auth.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权状态查询（authId维度）
+        /// Summary: e签宝静默授权状态查询（authId维度）</para>
+        /// </description>
+        public async Task<QuerySilentauthAuthResponse> QuerySilentauthAuthExAsync(QuerySilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySilentauthAuthResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.auth.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证发起
+        /// Summary: e签宝经办人实名认证发起</para>
+        /// </description>
+        public InitSilentauthRealnameResponse InitSilentauthRealname(InitSilentauthRealnameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return InitSilentauthRealnameEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证发起
+        /// Summary: e签宝经办人实名认证发起</para>
+        /// </description>
+        public async Task<InitSilentauthRealnameResponse> InitSilentauthRealnameAsync(InitSilentauthRealnameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await InitSilentauthRealnameExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证发起
+        /// Summary: e签宝经办人实名认证发起</para>
+        /// </description>
+        public InitSilentauthRealnameResponse InitSilentauthRealnameEx(InitSilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<InitSilentauthRealnameResponse>(DoRequest("1.0", "antchain.ato.silentauth.realname.init", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证发起
+        /// Summary: e签宝经办人实名认证发起</para>
+        /// </description>
+        public async Task<InitSilentauthRealnameResponse> InitSilentauthRealnameExAsync(InitSilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<InitSilentauthRealnameResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.realname.init", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证状态查询
+        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// </description>
+        public QuerySilentauthRealnameResponse QuerySilentauthRealname(QuerySilentauthRealnameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QuerySilentauthRealnameEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证状态查询
+        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// </description>
+        public async Task<QuerySilentauthRealnameResponse> QuerySilentauthRealnameAsync(QuerySilentauthRealnameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QuerySilentauthRealnameExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证状态查询
+        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// </description>
+        public QuerySilentauthRealnameResponse QuerySilentauthRealnameEx(QuerySilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySilentauthRealnameResponse>(DoRequest("1.0", "antchain.ato.silentauth.realname.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝经办人实名认证状态查询
+        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// </description>
+        public async Task<QuerySilentauthRealnameResponse> QuerySilentauthRealnameExAsync(QuerySilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySilentauthRealnameResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.realname.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝盖章文件上传地址获取
+        /// Summary: e签宝盖章文件上传地址获取</para>
+        /// </description>
+        public UploadSilentauthFileResponse UploadSilentauthFile(UploadSilentauthFileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UploadSilentauthFileEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝盖章文件上传地址获取
+        /// Summary: e签宝盖章文件上传地址获取</para>
+        /// </description>
+        public async Task<UploadSilentauthFileResponse> UploadSilentauthFileAsync(UploadSilentauthFileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UploadSilentauthFileExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝盖章文件上传地址获取
+        /// Summary: e签宝盖章文件上传地址获取</para>
+        /// </description>
+        public UploadSilentauthFileResponse UploadSilentauthFileEx(UploadSilentauthFileRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UploadSilentauthFileResponse>(DoRequest("1.0", "antchain.ato.silentauth.file.upload", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝盖章文件上传地址获取
+        /// Summary: e签宝盖章文件上传地址获取</para>
+        /// </description>
+        public async Task<UploadSilentauthFileResponse> UploadSilentauthFileExAsync(UploadSilentauthFileRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UploadSilentauthFileResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.file.upload", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝线下盖章授权书提交
+        /// Summary: e签宝线下盖章授权书提交</para>
+        /// </description>
+        public CommitSilentauthFileResponse CommitSilentauthFile(CommitSilentauthFileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CommitSilentauthFileEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝线下盖章授权书提交
+        /// Summary: e签宝线下盖章授权书提交</para>
+        /// </description>
+        public async Task<CommitSilentauthFileResponse> CommitSilentauthFileAsync(CommitSilentauthFileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CommitSilentauthFileExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝线下盖章授权书提交
+        /// Summary: e签宝线下盖章授权书提交</para>
+        /// </description>
+        public CommitSilentauthFileResponse CommitSilentauthFileEx(CommitSilentauthFileRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CommitSilentauthFileResponse>(DoRequest("1.0", "antchain.ato.silentauth.file.commit", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝线下盖章授权书提交
+        /// Summary: e签宝线下盖章授权书提交</para>
+        /// </description>
+        public async Task<CommitSilentauthFileResponse> CommitSilentauthFileExAsync(CommitSilentauthFileRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CommitSilentauthFileResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.file.commit", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝CA数字证书有效期查询
+        /// Summary: e签宝CA数字证书有效期查询</para>
+        /// </description>
+        public QuerySilentauthCaResponse QuerySilentauthCa(QuerySilentauthCaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QuerySilentauthCaEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝CA数字证书有效期查询
+        /// Summary: e签宝CA数字证书有效期查询</para>
+        /// </description>
+        public async Task<QuerySilentauthCaResponse> QuerySilentauthCaAsync(QuerySilentauthCaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QuerySilentauthCaExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝CA数字证书有效期查询
+        /// Summary: e签宝CA数字证书有效期查询</para>
+        /// </description>
+        public QuerySilentauthCaResponse QuerySilentauthCaEx(QuerySilentauthCaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySilentauthCaResponse>(DoRequest("1.0", "antchain.ato.silentauth.ca.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝CA数字证书有效期查询
+        /// Summary: e签宝CA数字证书有效期查询</para>
+        /// </description>
+        public async Task<QuerySilentauthCaResponse> QuerySilentauthCaExAsync(QuerySilentauthCaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QuerySilentauthCaResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.ca.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权结果通知（TWC推送ATO）
+        /// Summary: e签宝静默授权结果通知（TWC推送ATO）</para>
+        /// </description>
+        public NotifySilentauthResultResponse NotifySilentauthResult(NotifySilentauthResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return NotifySilentauthResultEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权结果通知（TWC推送ATO）
+        /// Summary: e签宝静默授权结果通知（TWC推送ATO）</para>
+        /// </description>
+        public async Task<NotifySilentauthResultResponse> NotifySilentauthResultAsync(NotifySilentauthResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await NotifySilentauthResultExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权结果通知（TWC推送ATO）
+        /// Summary: e签宝静默授权结果通知（TWC推送ATO）</para>
+        /// </description>
+        public NotifySilentauthResultResponse NotifySilentauthResultEx(NotifySilentauthResultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<NotifySilentauthResultResponse>(DoRequest("1.0", "antchain.ato.silentauth.result.notify", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权结果通知（TWC推送ATO）
+        /// Summary: e签宝静默授权结果通知（TWC推送ATO）</para>
+        /// </description>
+        public async Task<NotifySilentauthResultResponse> NotifySilentauthResultExAsync(NotifySilentauthResultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<NotifySilentauthResultResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.result.notify", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        /// Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）</para>
+        /// </description>
+        public RecordquerySilentauthAuthResponse RecordquerySilentauthAuth(RecordquerySilentauthAuthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RecordquerySilentauthAuthEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        /// Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）</para>
+        /// </description>
+        public async Task<RecordquerySilentauthAuthResponse> RecordquerySilentauthAuthAsync(RecordquerySilentauthAuthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RecordquerySilentauthAuthExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        /// Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）</para>
+        /// </description>
+        public RecordquerySilentauthAuthResponse RecordquerySilentauthAuthEx(RecordquerySilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<RecordquerySilentauthAuthResponse>(DoRequest("1.0", "antchain.ato.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+        /// Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）</para>
+        /// </description>
+        public async Task<RecordquerySilentauthAuthResponse> RecordquerySilentauthAuthExAsync(RecordquerySilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<RecordquerySilentauthAuthResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 签约单关闭
+        /// Summary: 签约单关闭</para>
+        /// </description>
+        public CloseAcctOrderResponse CloseAcctOrder(CloseAcctOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CloseAcctOrderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 签约单关闭
+        /// Summary: 签约单关闭</para>
+        /// </description>
+        public async Task<CloseAcctOrderResponse> CloseAcctOrderAsync(CloseAcctOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CloseAcctOrderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 签约单关闭
+        /// Summary: 签约单关闭</para>
+        /// </description>
+        public CloseAcctOrderResponse CloseAcctOrderEx(CloseAcctOrderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CloseAcctOrderResponse>(DoRequest("1.0", "antchain.ato.acct.order.close", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 签约单关闭
+        /// Summary: 签约单关闭</para>
+        /// </description>
+        public async Task<CloseAcctOrderResponse> CloseAcctOrderExAsync(CloseAcctOrderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CloseAcctOrderResponse>(await DoRequestAsync("1.0", "antchain.ato.acct.order.close", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易单违约撤销
+        /// Summary: 交易单违约撤销</para>
+        /// </description>
+        public ResetAcctTradeorderbreachResponse ResetAcctTradeorderbreach(ResetAcctTradeorderbreachRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ResetAcctTradeorderbreachEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易单违约撤销
+        /// Summary: 交易单违约撤销</para>
+        /// </description>
+        public async Task<ResetAcctTradeorderbreachResponse> ResetAcctTradeorderbreachAsync(ResetAcctTradeorderbreachRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ResetAcctTradeorderbreachExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易单违约撤销
+        /// Summary: 交易单违约撤销</para>
+        /// </description>
+        public ResetAcctTradeorderbreachResponse ResetAcctTradeorderbreachEx(ResetAcctTradeorderbreachRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ResetAcctTradeorderbreachResponse>(DoRequest("1.0", "antchain.ato.acct.tradeorderbreach.reset", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易单违约撤销
+        /// Summary: 交易单违约撤销</para>
+        /// </description>
+        public async Task<ResetAcctTradeorderbreachResponse> ResetAcctTradeorderbreachExAsync(ResetAcctTradeorderbreachRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ResetAcctTradeorderbreachResponse>(await DoRequestAsync("1.0", "antchain.ato.acct.tradeorderbreach.reset", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易订单关闭
+        /// Summary: 交易订单关闭</para>
+        /// </description>
+        public CloseAcctTradeorderResponse CloseAcctTradeorder(CloseAcctTradeorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CloseAcctTradeorderEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易订单关闭
+        /// Summary: 交易订单关闭</para>
+        /// </description>
+        public async Task<CloseAcctTradeorderResponse> CloseAcctTradeorderAsync(CloseAcctTradeorderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CloseAcctTradeorderExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易订单关闭
+        /// Summary: 交易订单关闭</para>
+        /// </description>
+        public CloseAcctTradeorderResponse CloseAcctTradeorderEx(CloseAcctTradeorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CloseAcctTradeorderResponse>(DoRequest("1.0", "antchain.ato.acct.tradeorder.close", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 交易订单关闭
+        /// Summary: 交易订单关闭</para>
+        /// </description>
+        public async Task<CloseAcctTradeorderResponse> CloseAcctTradeorderExAsync(CloseAcctTradeorderRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CloseAcctTradeorderResponse>(await DoRequestAsync("1.0", "antchain.ato.acct.tradeorder.close", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        /// Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显</para>
+        /// </description>
+        public ReuseInnerMerchantexpandResponse ReuseInnerMerchantexpand(ReuseInnerMerchantexpandRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ReuseInnerMerchantexpandEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        /// Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显</para>
+        /// </description>
+        public async Task<ReuseInnerMerchantexpandResponse> ReuseInnerMerchantexpandAsync(ReuseInnerMerchantexpandRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ReuseInnerMerchantexpandExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        /// Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显</para>
+        /// </description>
+        public ReuseInnerMerchantexpandResponse ReuseInnerMerchantexpandEx(ReuseInnerMerchantexpandRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ReuseInnerMerchantexpandResponse>(DoRequest("1.0", "antchain.ato.inner.merchantexpand.reuse", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+        /// Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+        /// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显</para>
+        /// </description>
+        public async Task<ReuseInnerMerchantexpandResponse> ReuseInnerMerchantexpandExAsync(ReuseInnerMerchantexpandRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ReuseInnerMerchantexpandResponse>(await DoRequestAsync("1.0", "antchain.ato.inner.merchantexpand.reuse", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 线下授权书提交
+        /// Summary: 线下授权书提交</para>
+        /// </description>
+        public SubmitSilentauthFileResponse SubmitSilentauthFile(SubmitSilentauthFileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SubmitSilentauthFileEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 线下授权书提交
+        /// Summary: 线下授权书提交</para>
+        /// </description>
+        public async Task<SubmitSilentauthFileResponse> SubmitSilentauthFileAsync(SubmitSilentauthFileRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SubmitSilentauthFileExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 线下授权书提交
+        /// Summary: 线下授权书提交</para>
+        /// </description>
+        public SubmitSilentauthFileResponse SubmitSilentauthFileEx(SubmitSilentauthFileRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileObject))
+            {
+                CreateAntcloudGatewayxFileUploadRequest uploadReq = new CreateAntcloudGatewayxFileUploadRequest
+                {
+                    AuthToken = request.AuthToken,
+                    ApiCode = "antchain.ato.silentauth.file.submit",
+                    FileName = request.FileObjectName,
+                };
+                CreateAntcloudGatewayxFileUploadResponse uploadResp = CreateAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+                if (!AntChain.AlipayUtil.AntchainUtils.IsSuccess(uploadResp.ResultCode, "ok"))
+                {
+                    SubmitSilentauthFileResponse submitSilentauthFileResponse = new SubmitSilentauthFileResponse
+                    {
+                        ReqMsgId = uploadResp.ReqMsgId,
+                        ResultCode = uploadResp.ResultCode,
+                        ResultMsg = uploadResp.ResultMsg,
+                    };
+                    return submitSilentauthFileResponse;
+                }
+                Dictionary<string, string> uploadHeaders = AntChain.AlipayUtil.AntchainUtils.ParseUploadHeaders(uploadResp.UploadHeaders);
+                AntChain.AlipayUtil.AntchainUtils.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl);
+                request.FileId = uploadResp.FileId;
+                request.FileObject = null;
+            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SubmitSilentauthFileResponse>(DoRequest("1.0", "antchain.ato.silentauth.file.submit", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 线下授权书提交
+        /// Summary: 线下授权书提交</para>
+        /// </description>
+        public async Task<SubmitSilentauthFileResponse> SubmitSilentauthFileExAsync(SubmitSilentauthFileRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileObject))
+            {
+                CreateAntcloudGatewayxFileUploadRequest uploadReq = new CreateAntcloudGatewayxFileUploadRequest
+                {
+                    AuthToken = request.AuthToken,
+                    ApiCode = "antchain.ato.silentauth.file.submit",
+                    FileName = request.FileObjectName,
+                };
+                CreateAntcloudGatewayxFileUploadResponse uploadResp = await CreateAntcloudGatewayxFileUploadExAsync(uploadReq, headers, runtime);
+                if (!AntChain.AlipayUtil.AntchainUtils.IsSuccess(uploadResp.ResultCode, "ok"))
+                {
+                    SubmitSilentauthFileResponse submitSilentauthFileResponse = new SubmitSilentauthFileResponse
+                    {
+                        ReqMsgId = uploadResp.ReqMsgId,
+                        ResultCode = uploadResp.ResultCode,
+                        ResultMsg = uploadResp.ResultMsg,
+                    };
+                    return submitSilentauthFileResponse;
+                }
+                Dictionary<string, string> uploadHeaders = AntChain.AlipayUtil.AntchainUtils.ParseUploadHeaders(uploadResp.UploadHeaders);
+                AntChain.AlipayUtil.AntchainUtils.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl);
+                request.FileId = uploadResp.FileId;
+                request.FileObject = null;
+            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SubmitSilentauthFileResponse>(await DoRequestAsync("1.0", "antchain.ato.silentauth.file.submit", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 查询合同签署能力开关
+        /// Summary: 查询合同签署能力开关</para>
+        /// </description>
+        public QueryInnerSigncapabilityResponse QueryInnerSigncapability(QueryInnerSigncapabilityRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryInnerSigncapabilityEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 查询合同签署能力开关
+        /// Summary: 查询合同签署能力开关</para>
+        /// </description>
+        public async Task<QueryInnerSigncapabilityResponse> QueryInnerSigncapabilityAsync(QueryInnerSigncapabilityRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryInnerSigncapabilityExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 查询合同签署能力开关
+        /// Summary: 查询合同签署能力开关</para>
+        /// </description>
+        public QueryInnerSigncapabilityResponse QueryInnerSigncapabilityEx(QueryInnerSigncapabilityRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryInnerSigncapabilityResponse>(DoRequest("1.0", "antchain.ato.inner.signcapability.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 查询合同签署能力开关
+        /// Summary: 查询合同签署能力开关</para>
+        /// </description>
+        public async Task<QueryInnerSigncapabilityResponse> QueryInnerSigncapabilityExAsync(QueryInnerSigncapabilityRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryInnerSigncapabilityResponse>(await DoRequestAsync("1.0", "antchain.ato.inner.signcapability.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建合并签署实人认证核验
+        /// Summary: 创建合并签署实人认证核验</para>
+        /// </description>
+        public CreateInnerIdentitymatchResponse CreateInnerIdentitymatch(CreateInnerIdentitymatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateInnerIdentitymatchEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建合并签署实人认证核验
+        /// Summary: 创建合并签署实人认证核验</para>
+        /// </description>
+        public async Task<CreateInnerIdentitymatchResponse> CreateInnerIdentitymatchAsync(CreateInnerIdentitymatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateInnerIdentitymatchExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建合并签署实人认证核验
+        /// Summary: 创建合并签署实人认证核验</para>
+        /// </description>
+        public CreateInnerIdentitymatchResponse CreateInnerIdentitymatchEx(CreateInnerIdentitymatchRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateInnerIdentitymatchResponse>(DoRequest("1.0", "antchain.ato.inner.identitymatch.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 创建合并签署实人认证核验
+        /// Summary: 创建合并签署实人认证核验</para>
+        /// </description>
+        public async Task<CreateInnerIdentitymatchResponse> CreateInnerIdentitymatchExAsync(CreateInnerIdentitymatchRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateInnerIdentitymatchResponse>(await DoRequestAsync("1.0", "antchain.ato.inner.identitymatch.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 校验合并签署实人认证核验结果
+        /// Summary: 校验合并签署实人认证核验结果</para>
+        /// </description>
+        public CheckInnerIdentitymatchResponse CheckInnerIdentitymatch(CheckInnerIdentitymatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CheckInnerIdentitymatchEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 校验合并签署实人认证核验结果
+        /// Summary: 校验合并签署实人认证核验结果</para>
+        /// </description>
+        public async Task<CheckInnerIdentitymatchResponse> CheckInnerIdentitymatchAsync(CheckInnerIdentitymatchRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CheckInnerIdentitymatchExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 校验合并签署实人认证核验结果
+        /// Summary: 校验合并签署实人认证核验结果</para>
+        /// </description>
+        public CheckInnerIdentitymatchResponse CheckInnerIdentitymatchEx(CheckInnerIdentitymatchRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CheckInnerIdentitymatchResponse>(DoRequest("1.0", "antchain.ato.inner.identitymatch.check", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 校验合并签署实人认证核验结果
+        /// Summary: 校验合并签署实人认证核验结果</para>
+        /// </description>
+        public async Task<CheckInnerIdentitymatchResponse> CheckInnerIdentitymatchExAsync(CheckInnerIdentitymatchRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CheckInnerIdentitymatchResponse>(await DoRequestAsync("1.0", "antchain.ato.inner.identitymatch.check", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
@@ -15319,6 +16939,98 @@ namespace AntChain.SDK.ATO
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<SaveInnerSppdemandplanResponse>(await DoRequestAsync("1.0", "antchain.ato.inner.sppdemandplan.save", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        /// Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值</para>
+        /// </description>
+        public QueryInnerLeadprefilterResponse QueryInnerLeadprefilter(QueryInnerLeadprefilterRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryInnerLeadprefilterEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        /// Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值</para>
+        /// </description>
+        public async Task<QueryInnerLeadprefilterResponse> QueryInnerLeadprefilterAsync(QueryInnerLeadprefilterRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryInnerLeadprefilterExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        /// Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值</para>
+        /// </description>
+        public QueryInnerLeadprefilterResponse QueryInnerLeadprefilterEx(QueryInnerLeadprefilterRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryInnerLeadprefilterResponse>(DoRequest("1.0", "antchain.ato.inner.leadprefilter.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+        /// Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值</para>
+        /// </description>
+        public async Task<QueryInnerLeadprefilterResponse> QueryInnerLeadprefilterExAsync(QueryInnerLeadprefilterRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<QueryInnerLeadprefilterResponse>(await DoRequestAsync("1.0", "antchain.ato.inner.leadprefilter.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        /// Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用</para>
+        /// </description>
+        public ReportPromotionSubscriberdataResponse ReportPromotionSubscriberdata(ReportPromotionSubscriberdataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ReportPromotionSubscriberdataEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        /// Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用</para>
+        /// </description>
+        public async Task<ReportPromotionSubscriberdataResponse> ReportPromotionSubscriberdataAsync(ReportPromotionSubscriberdataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ReportPromotionSubscriberdataExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        /// Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用</para>
+        /// </description>
+        public ReportPromotionSubscriberdataResponse ReportPromotionSubscriberdataEx(ReportPromotionSubscriberdataRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ReportPromotionSubscriberdataResponse>(DoRequest("1.0", "antchain.ato.promotion.subscriberdata.report", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+        /// Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用</para>
+        /// </description>
+        public async Task<ReportPromotionSubscriberdataResponse> ReportPromotionSubscriberdataExAsync(ReportPromotionSubscriberdataRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ReportPromotionSubscriberdataResponse>(await DoRequestAsync("1.0", "antchain.ato.promotion.subscriberdata.report", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
