@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.13.35',
+                    'sdk_version': '1.13.49',
                     '_prod_code': 'TWC',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.13.35',
+                    'sdk_version': '1.13.49',
                     '_prod_code': 'TWC',
                     '_prod_channel': 'undefined'
                 }
@@ -21113,4 +21113,1104 @@ class Client:
         return TeaCore.from_map(
             twc_models.QueryContractCompanyfourmetacheckResponse(),
             await self.do_request_async('1.0', 'twc.notary.contract.companyfourmetacheck.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_auth(
+        self,
+        request: twc_models.CreateAuthRequest,
+    ) -> twc_models.CreateAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_auth_ex(request, headers, runtime)
+
+    async def create_auth_async(
+        self,
+        request: twc_models.CreateAuthRequest,
+    ) -> twc_models.CreateAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_auth_ex_async(request, headers, runtime)
+
+    def create_auth_ex(
+        self,
+        request: twc_models.CreateAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateAuthResponse(),
+            self.do_request('1.0', 'twc.notary.auth.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_auth_ex_async(
+        self,
+        request: twc_models.CreateAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateAuthResponse(),
+            await self.do_request_async('1.0', 'twc.notary.auth.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_auth(
+        self,
+        request: twc_models.QueryAuthRequest,
+    ) -> twc_models.QueryAuthResponse:
+        """
+        Description: 静默授权状态查询
+        Summary: 静默授权状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_auth_ex(request, headers, runtime)
+
+    async def query_auth_async(
+        self,
+        request: twc_models.QueryAuthRequest,
+    ) -> twc_models.QueryAuthResponse:
+        """
+        Description: 静默授权状态查询
+        Summary: 静默授权状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_auth_ex_async(request, headers, runtime)
+
+    def query_auth_ex(
+        self,
+        request: twc_models.QueryAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QueryAuthResponse:
+        """
+        Description: 静默授权状态查询
+        Summary: 静默授权状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QueryAuthResponse(),
+            self.do_request('1.0', 'twc.notary.auth.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_auth_ex_async(
+        self,
+        request: twc_models.QueryAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QueryAuthResponse:
+        """
+        Description: 静默授权状态查询
+        Summary: 静默授权状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QueryAuthResponse(),
+            await self.do_request_async('1.0', 'twc.notary.auth.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def init_realname(
+        self,
+        request: twc_models.InitRealnameRequest,
+    ) -> twc_models.InitRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.init_realname_ex(request, headers, runtime)
+
+    async def init_realname_async(
+        self,
+        request: twc_models.InitRealnameRequest,
+    ) -> twc_models.InitRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.init_realname_ex_async(request, headers, runtime)
+
+    def init_realname_ex(
+        self,
+        request: twc_models.InitRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.InitRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.InitRealnameResponse(),
+            self.do_request('1.0', 'twc.notary.realname.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def init_realname_ex_async(
+        self,
+        request: twc_models.InitRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.InitRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.InitRealnameResponse(),
+            await self.do_request_async('1.0', 'twc.notary.realname.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_realname(
+        self,
+        request: twc_models.QueryRealnameRequest,
+    ) -> twc_models.QueryRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_realname_ex(request, headers, runtime)
+
+    async def query_realname_async(
+        self,
+        request: twc_models.QueryRealnameRequest,
+    ) -> twc_models.QueryRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_realname_ex_async(request, headers, runtime)
+
+    def query_realname_ex(
+        self,
+        request: twc_models.QueryRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QueryRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QueryRealnameResponse(),
+            self.do_request('1.0', 'twc.notary.realname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_realname_ex_async(
+        self,
+        request: twc_models.QueryRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QueryRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QueryRealnameResponse(),
+            await self.do_request_async('1.0', 'twc.notary.realname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def upload_file(
+        self,
+        request: twc_models.UploadFileRequest,
+    ) -> twc_models.UploadFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.upload_file_ex(request, headers, runtime)
+
+    async def upload_file_async(
+        self,
+        request: twc_models.UploadFileRequest,
+    ) -> twc_models.UploadFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.upload_file_ex_async(request, headers, runtime)
+
+    def upload_file_ex(
+        self,
+        request: twc_models.UploadFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.UploadFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.UploadFileResponse(),
+            self.do_request('1.0', 'twc.notary.file.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def upload_file_ex_async(
+        self,
+        request: twc_models.UploadFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.UploadFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.UploadFileResponse(),
+            await self.do_request_async('1.0', 'twc.notary.file.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def commit_file(
+        self,
+        request: twc_models.CommitFileRequest,
+    ) -> twc_models.CommitFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.commit_file_ex(request, headers, runtime)
+
+    async def commit_file_async(
+        self,
+        request: twc_models.CommitFileRequest,
+    ) -> twc_models.CommitFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.commit_file_ex_async(request, headers, runtime)
+
+    def commit_file_ex(
+        self,
+        request: twc_models.CommitFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CommitFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CommitFileResponse(),
+            self.do_request('1.0', 'twc.notary.file.commit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def commit_file_ex_async(
+        self,
+        request: twc_models.CommitFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CommitFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CommitFileResponse(),
+            await self.do_request_async('1.0', 'twc.notary.file.commit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_ca(
+        self,
+        request: twc_models.QueryCaRequest,
+    ) -> twc_models.QueryCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_ca_ex(request, headers, runtime)
+
+    async def query_ca_async(
+        self,
+        request: twc_models.QueryCaRequest,
+    ) -> twc_models.QueryCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_ca_ex_async(request, headers, runtime)
+
+    def query_ca_ex(
+        self,
+        request: twc_models.QueryCaRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QueryCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QueryCaResponse(),
+            self.do_request('1.0', 'twc.notary.ca.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_ca_ex_async(
+        self,
+        request: twc_models.QueryCaRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QueryCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QueryCaResponse(),
+            await self.do_request_async('1.0', 'twc.notary.ca.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_account(
+        self,
+        request: twc_models.CreateAccountRequest,
+    ) -> twc_models.CreateAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_account_ex(request, headers, runtime)
+
+    async def create_account_async(
+        self,
+        request: twc_models.CreateAccountRequest,
+    ) -> twc_models.CreateAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_account_ex_async(request, headers, runtime)
+
+    def create_account_ex(
+        self,
+        request: twc_models.CreateAccountRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateAccountResponse(),
+            self.do_request('1.0', 'twc.notary.account.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_account_ex_async(
+        self,
+        request: twc_models.CreateAccountRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateAccountResponse(),
+            await self.do_request_async('1.0', 'twc.notary.account.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_silentauth_auth(
+        self,
+        request: twc_models.CreateSilentauthAuthRequest,
+    ) -> twc_models.CreateSilentauthAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_silentauth_auth_ex(request, headers, runtime)
+
+    async def create_silentauth_auth_async(
+        self,
+        request: twc_models.CreateSilentauthAuthRequest,
+    ) -> twc_models.CreateSilentauthAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_silentauth_auth_ex_async(request, headers, runtime)
+
+    def create_silentauth_auth_ex(
+        self,
+        request: twc_models.CreateSilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateSilentauthAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateSilentauthAuthResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.auth.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_silentauth_auth_ex_async(
+        self,
+        request: twc_models.CreateSilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateSilentauthAuthResponse:
+        """
+        Description: 静默授权链接获取（授权域入口）
+        Summary: 静默授权链接获取（授权域入口）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateSilentauthAuthResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.auth.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_silentauth_auth(
+        self,
+        request: twc_models.QuerySilentauthAuthRequest,
+    ) -> twc_models.QuerySilentauthAuthResponse:
+        """
+        Description: 静默授权状态查询（authId维度）-已废弃
+        Summary: 静默授权状态查询（authId维度）-已废弃
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_silentauth_auth_ex(request, headers, runtime)
+
+    async def query_silentauth_auth_async(
+        self,
+        request: twc_models.QuerySilentauthAuthRequest,
+    ) -> twc_models.QuerySilentauthAuthResponse:
+        """
+        Description: 静默授权状态查询（authId维度）-已废弃
+        Summary: 静默授权状态查询（authId维度）-已废弃
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_silentauth_auth_ex_async(request, headers, runtime)
+
+    def query_silentauth_auth_ex(
+        self,
+        request: twc_models.QuerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QuerySilentauthAuthResponse:
+        """
+        Description: 静默授权状态查询（authId维度）-已废弃
+        Summary: 静默授权状态查询（authId维度）-已废弃
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QuerySilentauthAuthResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.auth.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_silentauth_auth_ex_async(
+        self,
+        request: twc_models.QuerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QuerySilentauthAuthResponse:
+        """
+        Description: 静默授权状态查询（authId维度）-已废弃
+        Summary: 静默授权状态查询（authId维度）-已废弃
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QuerySilentauthAuthResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.auth.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def init_silentauth_realname(
+        self,
+        request: twc_models.InitSilentauthRealnameRequest,
+    ) -> twc_models.InitSilentauthRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.init_silentauth_realname_ex(request, headers, runtime)
+
+    async def init_silentauth_realname_async(
+        self,
+        request: twc_models.InitSilentauthRealnameRequest,
+    ) -> twc_models.InitSilentauthRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.init_silentauth_realname_ex_async(request, headers, runtime)
+
+    def init_silentauth_realname_ex(
+        self,
+        request: twc_models.InitSilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.InitSilentauthRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.InitSilentauthRealnameResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.realname.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def init_silentauth_realname_ex_async(
+        self,
+        request: twc_models.InitSilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.InitSilentauthRealnameResponse:
+        """
+        Description: 经办人支付宝刷脸实名发起
+        Summary: 经办人支付宝刷脸实名发起
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.InitSilentauthRealnameResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.realname.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_silentauth_realname(
+        self,
+        request: twc_models.QuerySilentauthRealnameRequest,
+    ) -> twc_models.QuerySilentauthRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_silentauth_realname_ex(request, headers, runtime)
+
+    async def query_silentauth_realname_async(
+        self,
+        request: twc_models.QuerySilentauthRealnameRequest,
+    ) -> twc_models.QuerySilentauthRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_silentauth_realname_ex_async(request, headers, runtime)
+
+    def query_silentauth_realname_ex(
+        self,
+        request: twc_models.QuerySilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QuerySilentauthRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QuerySilentauthRealnameResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.realname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_silentauth_realname_ex_async(
+        self,
+        request: twc_models.QuerySilentauthRealnameRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QuerySilentauthRealnameResponse:
+        """
+        Description: 实名认证状态查询
+        Summary: 实名认证状态查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QuerySilentauthRealnameResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.realname.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def upload_silentauth_file(
+        self,
+        request: twc_models.UploadSilentauthFileRequest,
+    ) -> twc_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.upload_silentauth_file_ex(request, headers, runtime)
+
+    async def upload_silentauth_file_async(
+        self,
+        request: twc_models.UploadSilentauthFileRequest,
+    ) -> twc_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.upload_silentauth_file_ex_async(request, headers, runtime)
+
+    def upload_silentauth_file_ex(
+        self,
+        request: twc_models.UploadSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.UploadSilentauthFileResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.file.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def upload_silentauth_file_ex_async(
+        self,
+        request: twc_models.UploadSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.UploadSilentauthFileResponse:
+        """
+        Description: e签宝文件上传地址获取
+        Summary: e签宝文件上传地址获取
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.UploadSilentauthFileResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.file.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def commit_silentauth_file(
+        self,
+        request: twc_models.CommitSilentauthFileRequest,
+    ) -> twc_models.CommitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.commit_silentauth_file_ex(request, headers, runtime)
+
+    async def commit_silentauth_file_async(
+        self,
+        request: twc_models.CommitSilentauthFileRequest,
+    ) -> twc_models.CommitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.commit_silentauth_file_ex_async(request, headers, runtime)
+
+    def commit_silentauth_file_ex(
+        self,
+        request: twc_models.CommitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CommitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CommitSilentauthFileResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.file.commit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def commit_silentauth_file_ex_async(
+        self,
+        request: twc_models.CommitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CommitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CommitSilentauthFileResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.file.commit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_silentauth_ca(
+        self,
+        request: twc_models.QuerySilentauthCaRequest,
+    ) -> twc_models.QuerySilentauthCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_silentauth_ca_ex(request, headers, runtime)
+
+    async def query_silentauth_ca_async(
+        self,
+        request: twc_models.QuerySilentauthCaRequest,
+    ) -> twc_models.QuerySilentauthCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_silentauth_ca_ex_async(request, headers, runtime)
+
+    def query_silentauth_ca_ex(
+        self,
+        request: twc_models.QuerySilentauthCaRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QuerySilentauthCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QuerySilentauthCaResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.ca.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_silentauth_ca_ex_async(
+        self,
+        request: twc_models.QuerySilentauthCaRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.QuerySilentauthCaResponse:
+        """
+        Description: CA数字证书有效期查询
+        Summary: CA数字证书有效期查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.QuerySilentauthCaResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.ca.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_silentauth_account(
+        self,
+        request: twc_models.CreateSilentauthAccountRequest,
+    ) -> twc_models.CreateSilentauthAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_silentauth_account_ex(request, headers, runtime)
+
+    async def create_silentauth_account_async(
+        self,
+        request: twc_models.CreateSilentauthAccountRequest,
+    ) -> twc_models.CreateSilentauthAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_silentauth_account_ex_async(request, headers, runtime)
+
+    def create_silentauth_account_ex(
+        self,
+        request: twc_models.CreateSilentauthAccountRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateSilentauthAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateSilentauthAccountResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.account.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_silentauth_account_ex_async(
+        self,
+        request: twc_models.CreateSilentauthAccountRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateSilentauthAccountResponse:
+        """
+        Description: e签宝机构与经办人账号幂等建号
+        Summary: e签宝机构与经办人账号幂等建号
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateSilentauthAccountResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.account.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def recordquery_silentauth_auth(
+        self,
+        request: twc_models.RecordquerySilentauthAuthRequest,
+    ) -> twc_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.recordquery_silentauth_auth_ex(request, headers, runtime)
+
+    async def recordquery_silentauth_auth_async(
+        self,
+        request: twc_models.RecordquerySilentauthAuthRequest,
+    ) -> twc_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.recordquery_silentauth_auth_ex_async(request, headers, runtime)
+
+    def recordquery_silentauth_auth_ex(
+        self,
+        request: twc_models.RecordquerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.RecordquerySilentauthAuthResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.auth.recordquery', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def recordquery_silentauth_auth_ex_async(
+        self,
+        request: twc_models.RecordquerySilentauthAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.RecordquerySilentauthAuthResponse:
+        """
+        Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.RecordquerySilentauthAuthResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.auth.recordquery', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def submit_silentauth_file(
+        self,
+        request: twc_models.SubmitSilentauthFileRequest,
+    ) -> twc_models.SubmitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.submit_silentauth_file_ex(request, headers, runtime)
+
+    async def submit_silentauth_file_async(
+        self,
+        request: twc_models.SubmitSilentauthFileRequest,
+    ) -> twc_models.SubmitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.submit_silentauth_file_ex_async(request, headers, runtime)
+
+    def submit_silentauth_file_ex(
+        self,
+        request: twc_models.SubmitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.SubmitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = twc_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='twc.notary.silentauth.file.submit',
+                file_name=request.file_object_name
+            )
+            upload_resp = self.create_antcloud_gatewayx_file_upload_ex(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, '200'):
+                submit_silentauth_file_response = twc_models.SubmitSilentauthFileResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return submit_silentauth_file_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            AntchainUtils.put_object(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.SubmitSilentauthFileResponse(),
+            self.do_request('1.0', 'twc.notary.silentauth.file.submit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def submit_silentauth_file_ex_async(
+        self,
+        request: twc_models.SubmitSilentauthFileRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.SubmitSilentauthFileResponse:
+        """
+        Description: 盖章授权书提交
+        Summary: 盖章授权书提交
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = twc_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='twc.notary.silentauth.file.submit',
+                file_name=request.file_object_name
+            )
+            upload_resp = await self.create_antcloud_gatewayx_file_upload_ex_async(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, '200'):
+                submit_silentauth_file_response = twc_models.SubmitSilentauthFileResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return submit_silentauth_file_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            await AntchainUtils.put_object_async(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.SubmitSilentauthFileResponse(),
+            await self.do_request_async('1.0', 'twc.notary.silentauth.file.submit', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_antcloud_gatewayx_file_upload(
+        self,
+        request: twc_models.CreateAntcloudGatewayxFileUploadRequest,
+    ) -> twc_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_antcloud_gatewayx_file_upload_ex(request, headers, runtime)
+
+    async def create_antcloud_gatewayx_file_upload_async(
+        self,
+        request: twc_models.CreateAntcloudGatewayxFileUploadRequest,
+    ) -> twc_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_antcloud_gatewayx_file_upload_ex_async(request, headers, runtime)
+
+    def create_antcloud_gatewayx_file_upload_ex(
+        self,
+        request: twc_models.CreateAntcloudGatewayxFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateAntcloudGatewayxFileUploadResponse(),
+            self.do_request('1.0', 'antcloud.gatewayx.file.upload.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_antcloud_gatewayx_file_upload_ex_async(
+        self,
+        request: twc_models.CreateAntcloudGatewayxFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> twc_models.CreateAntcloudGatewayxFileUploadResponse:
+        """
+        Description: 创建HTTP PUT提交的文件上传
+        Summary: 文件上传创建
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            twc_models.CreateAntcloudGatewayxFileUploadResponse(),
+            await self.do_request_async('1.0', 'antcloud.gatewayx.file.upload.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
