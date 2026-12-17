@@ -757,6 +757,44 @@ use AntChain\TWC\Models\DeleteAccountEsignRequest;
 use AntChain\TWC\Models\DeleteAccountEsignResponse;
 use AntChain\TWC\Models\QueryContractCompanyfourmetacheckRequest;
 use AntChain\TWC\Models\QueryContractCompanyfourmetacheckResponse;
+use AntChain\TWC\Models\CreateAuthRequest;
+use AntChain\TWC\Models\CreateAuthResponse;
+use AntChain\TWC\Models\QueryAuthRequest;
+use AntChain\TWC\Models\QueryAuthResponse;
+use AntChain\TWC\Models\InitRealnameRequest;
+use AntChain\TWC\Models\InitRealnameResponse;
+use AntChain\TWC\Models\QueryRealnameRequest;
+use AntChain\TWC\Models\QueryRealnameResponse;
+use AntChain\TWC\Models\UploadFileRequest;
+use AntChain\TWC\Models\UploadFileResponse;
+use AntChain\TWC\Models\CommitFileRequest;
+use AntChain\TWC\Models\CommitFileResponse;
+use AntChain\TWC\Models\QueryCaRequest;
+use AntChain\TWC\Models\QueryCaResponse;
+use AntChain\TWC\Models\CreateAccountRequest;
+use AntChain\TWC\Models\CreateAccountResponse;
+use AntChain\TWC\Models\CreateSilentauthAuthRequest;
+use AntChain\TWC\Models\CreateSilentauthAuthResponse;
+use AntChain\TWC\Models\QuerySilentauthAuthRequest;
+use AntChain\TWC\Models\QuerySilentauthAuthResponse;
+use AntChain\TWC\Models\InitSilentauthRealnameRequest;
+use AntChain\TWC\Models\InitSilentauthRealnameResponse;
+use AntChain\TWC\Models\QuerySilentauthRealnameRequest;
+use AntChain\TWC\Models\QuerySilentauthRealnameResponse;
+use AntChain\TWC\Models\UploadSilentauthFileRequest;
+use AntChain\TWC\Models\UploadSilentauthFileResponse;
+use AntChain\TWC\Models\CommitSilentauthFileRequest;
+use AntChain\TWC\Models\CommitSilentauthFileResponse;
+use AntChain\TWC\Models\QuerySilentauthCaRequest;
+use AntChain\TWC\Models\QuerySilentauthCaResponse;
+use AntChain\TWC\Models\CreateSilentauthAccountRequest;
+use AntChain\TWC\Models\CreateSilentauthAccountResponse;
+use AntChain\TWC\Models\RecordquerySilentauthAuthRequest;
+use AntChain\TWC\Models\RecordquerySilentauthAuthResponse;
+use AntChain\TWC\Models\SubmitSilentauthFileRequest;
+use AntChain\TWC\Models\SubmitSilentauthFileResponse;
+use AntChain\TWC\Models\CreateAntcloudGatewayxFileUploadRequest;
+use AntChain\TWC\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
     protected $_endpoint;
@@ -893,7 +931,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.13.35",
+                    "sdk_version" => "1.13.49",
                     "_prod_code" => "TWC",
                     "_prod_channel" => "undefined"
                 ];
@@ -10240,5 +10278,500 @@ class Client {
     public function queryContractCompanyfourmetacheckEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return QueryContractCompanyfourmetacheckResponse::fromMap($this->doRequest("1.0", "twc.notary.contract.companyfourmetacheck.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）
+     * @param CreateAuthRequest $request
+     * @return CreateAuthResponse
+     */
+    public function createAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）
+     * @param CreateAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateAuthResponse
+     */
+    public function createAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateAuthResponse::fromMap($this->doRequest("1.0", "twc.notary.auth.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 静默授权状态查询
+     * Summary: 静默授权状态查询
+     * @param QueryAuthRequest $request
+     * @return QueryAuthResponse
+     */
+    public function queryAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 静默授权状态查询
+     * Summary: 静默授权状态查询
+     * @param QueryAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryAuthResponse
+     */
+    public function queryAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryAuthResponse::fromMap($this->doRequest("1.0", "twc.notary.auth.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起
+     * @param InitRealnameRequest $request
+     * @return InitRealnameResponse
+     */
+    public function initRealname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->initRealnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起
+     * @param InitRealnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return InitRealnameResponse
+     */
+    public function initRealnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return InitRealnameResponse::fromMap($this->doRequest("1.0", "twc.notary.realname.init", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 实名认证状态查询
+     * Summary: 实名认证状态查询
+     * @param QueryRealnameRequest $request
+     * @return QueryRealnameResponse
+     */
+    public function queryRealname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRealnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 实名认证状态查询
+     * Summary: 实名认证状态查询
+     * @param QueryRealnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRealnameResponse
+     */
+    public function queryRealnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRealnameResponse::fromMap($this->doRequest("1.0", "twc.notary.realname.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取
+     * @param UploadFileRequest $request
+     * @return UploadFileResponse
+     */
+    public function uploadFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->uploadFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取
+     * @param UploadFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UploadFileResponse
+     */
+    public function uploadFileEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UploadFileResponse::fromMap($this->doRequest("1.0", "twc.notary.file.upload", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 盖章授权书提交
+     * Summary: 盖章授权书提交
+     * @param CommitFileRequest $request
+     * @return CommitFileResponse
+     */
+    public function commitFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->commitFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 盖章授权书提交
+     * Summary: 盖章授权书提交
+     * @param CommitFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CommitFileResponse
+     */
+    public function commitFileEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CommitFileResponse::fromMap($this->doRequest("1.0", "twc.notary.file.commit", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询
+     * @param QueryCaRequest $request
+     * @return QueryCaResponse
+     */
+    public function queryCa($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryCaEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询
+     * @param QueryCaRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryCaResponse
+     */
+    public function queryCaEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryCaResponse::fromMap($this->doRequest("1.0", "twc.notary.ca.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号
+     * @param CreateAccountRequest $request
+     * @return CreateAccountResponse
+     */
+    public function createAccount($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createAccountEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号
+     * @param CreateAccountRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateAccountResponse
+     */
+    public function createAccountEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateAccountResponse::fromMap($this->doRequest("1.0", "twc.notary.account.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）
+     * @param CreateSilentauthAuthRequest $request
+     * @return CreateSilentauthAuthResponse
+     */
+    public function createSilentauthAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createSilentauthAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 静默授权链接获取（授权域入口）
+     * Summary: 静默授权链接获取（授权域入口）
+     * @param CreateSilentauthAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateSilentauthAuthResponse
+     */
+    public function createSilentauthAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateSilentauthAuthResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.auth.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 静默授权状态查询（authId维度）-已废弃
+     * Summary: 静默授权状态查询（authId维度）-已废弃
+     * @param QuerySilentauthAuthRequest $request
+     * @return QuerySilentauthAuthResponse
+     */
+    public function querySilentauthAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySilentauthAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 静默授权状态查询（authId维度）-已废弃
+     * Summary: 静默授权状态查询（authId维度）-已废弃
+     * @param QuerySilentauthAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySilentauthAuthResponse
+     */
+    public function querySilentauthAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySilentauthAuthResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.auth.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起
+     * @param InitSilentauthRealnameRequest $request
+     * @return InitSilentauthRealnameResponse
+     */
+    public function initSilentauthRealname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->initSilentauthRealnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 经办人支付宝刷脸实名发起
+     * Summary: 经办人支付宝刷脸实名发起
+     * @param InitSilentauthRealnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return InitSilentauthRealnameResponse
+     */
+    public function initSilentauthRealnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return InitSilentauthRealnameResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.realname.init", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 实名认证状态查询
+     * Summary: 实名认证状态查询
+     * @param QuerySilentauthRealnameRequest $request
+     * @return QuerySilentauthRealnameResponse
+     */
+    public function querySilentauthRealname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySilentauthRealnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 实名认证状态查询
+     * Summary: 实名认证状态查询
+     * @param QuerySilentauthRealnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySilentauthRealnameResponse
+     */
+    public function querySilentauthRealnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySilentauthRealnameResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.realname.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取
+     * @param UploadSilentauthFileRequest $request
+     * @return UploadSilentauthFileResponse
+     */
+    public function uploadSilentauthFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->uploadSilentauthFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝文件上传地址获取
+     * Summary: e签宝文件上传地址获取
+     * @param UploadSilentauthFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UploadSilentauthFileResponse
+     */
+    public function uploadSilentauthFileEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UploadSilentauthFileResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.file.upload", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 盖章授权书提交
+     * Summary: 盖章授权书提交
+     * @param CommitSilentauthFileRequest $request
+     * @return CommitSilentauthFileResponse
+     */
+    public function commitSilentauthFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->commitSilentauthFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 盖章授权书提交
+     * Summary: 盖章授权书提交
+     * @param CommitSilentauthFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CommitSilentauthFileResponse
+     */
+    public function commitSilentauthFileEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CommitSilentauthFileResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.file.commit", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询
+     * @param QuerySilentauthCaRequest $request
+     * @return QuerySilentauthCaResponse
+     */
+    public function querySilentauthCa($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySilentauthCaEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: CA数字证书有效期查询
+     * Summary: CA数字证书有效期查询
+     * @param QuerySilentauthCaRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySilentauthCaResponse
+     */
+    public function querySilentauthCaEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySilentauthCaResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.ca.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号
+     * @param CreateSilentauthAccountRequest $request
+     * @return CreateSilentauthAccountResponse
+     */
+    public function createSilentauthAccount($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createSilentauthAccountEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝机构与经办人账号幂等建号
+     * Summary: e签宝机构与经办人账号幂等建号
+     * @param CreateSilentauthAccountRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateSilentauthAccountResponse
+     */
+    public function createSilentauthAccountEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateSilentauthAccountResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.account.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * @param RecordquerySilentauthAuthRequest $request
+     * @return RecordquerySilentauthAuthResponse
+     */
+    public function recordquerySilentauthAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->recordquerySilentauthAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * @param RecordquerySilentauthAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return RecordquerySilentauthAuthResponse
+     */
+    public function recordquerySilentauthAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return RecordquerySilentauthAuthResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 盖章授权书提交
+     * Summary: 盖章授权书提交
+     * @param SubmitSilentauthFileRequest $request
+     * @return SubmitSilentauthFileResponse
+     */
+    public function submitSilentauthFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->submitSilentauthFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 盖章授权书提交
+     * Summary: 盖章授权书提交
+     * @param SubmitSilentauthFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SubmitSilentauthFileResponse
+     */
+    public function submitSilentauthFileEx($request, $headers, $runtime){
+        if (!Utils::isUnset($request->fileObject)) {
+            $uploadReq = new CreateAntcloudGatewayxFileUploadRequest([
+                "authToken" => $request->authToken,
+                "apiCode" => "twc.notary.silentauth.file.submit",
+                "fileName" => $request->fileObjectName
+            ]);
+            $uploadResp = $this->createAntcloudGatewayxFileUploadEx($uploadReq, $headers, $runtime);
+            if (!UtilClient::isSuccess($uploadResp->resultCode, "200")) {
+                $submitSilentauthFileResponse = new SubmitSilentauthFileResponse([
+                    "reqMsgId" => $uploadResp->reqMsgId,
+                    "resultCode" => $uploadResp->resultCode,
+                    "resultMsg" => $uploadResp->resultMsg
+                ]);
+                return $submitSilentauthFileResponse;
+            }
+            $uploadHeaders = UtilClient::parseUploadHeaders($uploadResp->uploadHeaders);
+            UtilClient::putObject($request->fileObject, $uploadHeaders, $uploadResp->uploadUrl);
+            $request->fileId = $uploadResp->fileId;
+            $request->fileObject = null;
+        }
+        Utils::validateModel($request);
+        return SubmitSilentauthFileResponse::fromMap($this->doRequest("1.0", "twc.notary.silentauth.file.submit", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 创建HTTP PUT提交的文件上传
+     * Summary: 文件上传创建
+     * @param CreateAntcloudGatewayxFileUploadRequest $request
+     * @return CreateAntcloudGatewayxFileUploadResponse
+     */
+    public function createAntcloudGatewayxFileUpload($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createAntcloudGatewayxFileUploadEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 创建HTTP PUT提交的文件上传
+     * Summary: 文件上传创建
+     * @param CreateAntcloudGatewayxFileUploadRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateAntcloudGatewayxFileUploadResponse
+     */
+    public function createAntcloudGatewayxFileUploadEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateAntcloudGatewayxFileUploadResponse::fromMap($this->doRequest("1.0", "antcloud.gatewayx.file.upload.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 }
