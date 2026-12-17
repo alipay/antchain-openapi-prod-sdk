@@ -674,6 +674,98 @@ func (s *LeasePricePlan) SetLeasePricePropList(v []*LeasePriceProp) *LeasePriceP
 	return s
 }
 
+// 第三方签署人
+type ContractSignThirdSignerModel struct {
+	// 三方机构签章位标签
+	// example:
+	//
+	// bingfang
+	Tag *string `json:"tag,omitempty" xml:"tag,omitempty" require:"true"`
+	// 落章顺序
+	// example:
+	//
+	// 0
+	SignOrder *int64 `json:"sign_order,omitempty" xml:"sign_order,omitempty"`
+	// 三方机构名称
+	// example:
+	//
+	// 测试三方企业
+	OrgName *string `json:"org_name,omitempty" xml:"org_name,omitempty" require:"true"`
+	// 机构证件类型
+	// example:
+	//
+	// CRED_ORG_USCC
+	OrgIdType *string `json:"org_id_type,omitempty" xml:"org_id_type,omitempty" require:"true"`
+	// 三方机构证件号
+	// example:
+	//
+	// 91301010101010101A
+	OrgIdNumber *string `json:"org_id_number,omitempty" xml:"org_id_number,omitempty" require:"true"`
+	// 三方机构法人姓名
+	// example:
+	//
+	// 李先生
+	OrgLegalName *string `json:"org_legal_name,omitempty" xml:"org_legal_name,omitempty"`
+	// 三方机构法人证件号
+	// example:
+	//
+	// 91301010101010101A
+	OrgLegalIdNumber *string `json:"org_legal_id_number,omitempty" xml:"org_legal_id_number,omitempty"`
+	// 三方机构印章 ID
+	// example:
+	//
+	// 21214212134123413413
+	SealId *string `json:"seal_id,omitempty" xml:"seal_id,omitempty"`
+}
+
+func (s ContractSignThirdSignerModel) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ContractSignThirdSignerModel) GoString() string {
+	return s.String()
+}
+
+func (s *ContractSignThirdSignerModel) SetTag(v string) *ContractSignThirdSignerModel {
+	s.Tag = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetSignOrder(v int64) *ContractSignThirdSignerModel {
+	s.SignOrder = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetOrgName(v string) *ContractSignThirdSignerModel {
+	s.OrgName = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetOrgIdType(v string) *ContractSignThirdSignerModel {
+	s.OrgIdType = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetOrgIdNumber(v string) *ContractSignThirdSignerModel {
+	s.OrgIdNumber = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetOrgLegalName(v string) *ContractSignThirdSignerModel {
+	s.OrgLegalName = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetOrgLegalIdNumber(v string) *ContractSignThirdSignerModel {
+	s.OrgLegalIdNumber = &v
+	return s
+}
+
+func (s *ContractSignThirdSignerModel) SetSealId(v string) *ContractSignThirdSignerModel {
+	s.SealId = &v
+	return s
+}
+
 // 静态数据模块详情
 type StaticDataModuleDetail struct {
 	// 描述
@@ -920,6 +1012,48 @@ func (s *SignProductMerchant) SetGrayed(v bool) *SignProductMerchant {
 	return s
 }
 
+// 拉起参数
+type SignActionInfo struct {
+	// 能力：WITHHOLD 代扣签约 / PREAUTH 预授权冻结 / CONTRACT 合同签署
+	// example:
+	//
+	// WITHHOLD
+	Capability *string `json:"capability,omitempty" xml:"capability,omitempty"`
+	// 拉起参数：代扣为支付宝签约串、预授权为 orderStr、合同为签署链接。须原样传给淘宝小程序唤起对应页面；仅代表可拉起，不代表签约成功
+	// example:
+	//
+	// orderStr
+	ActionUrl *string `json:"action_url,omitempty" xml:"action_url,omitempty"`
+	// PENDING 已受理且已返回拉起参数；FAIL 项不再重复返回拉起参数，须重新下单
+	// example:
+	//
+	// PENDING
+	InitiateResult *string `json:"initiate_result,omitempty" xml:"initiate_result,omitempty"`
+}
+
+func (s SignActionInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SignActionInfo) GoString() string {
+	return s.String()
+}
+
+func (s *SignActionInfo) SetCapability(v string) *SignActionInfo {
+	s.Capability = &v
+	return s
+}
+
+func (s *SignActionInfo) SetActionUrl(v string) *SignActionInfo {
+	s.ActionUrl = &v
+	return s
+}
+
+func (s *SignActionInfo) SetInitiateResult(v string) *SignActionInfo {
+	s.InitiateResult = &v
+	return s
+}
+
 // 产品规格定义
 type ProductSpecConfig struct {
 	// 规格名称
@@ -1060,6 +1194,63 @@ func (s *OrderRepayStrategy) SetNoPerformance(v string) *OrderRepayStrategy {
 	return s
 }
 
+// 能力进度
+type SignCapabilityResult struct {
+	// 能力：PREAUTH / WITHHOLD / CONTRACT
+	// example:
+	//
+	// PREAUTH
+	Capability *string `json:"capability,omitempty" xml:"capability,omitempty"`
+	// 能力状态,● NOT_NEEDED：方案不需要该能力（如仅预授权方案的代扣、未开启合同的方案）
+	// ● NOT_STARTED：方案需要但尚未发起
+	// ● PENDING：已发起，结果未知，等待回执或回查
+	// ● SUCCESS：该能力签约成功
+	// ● FAIL：业务拒签或失败，本签约单内不可重试
+	// ● CANCELLED：已取消，不再参与判定
+	// example:
+	//
+	// NOT_NEEDED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// status=FAIL 时的失败码，见后文说明
+	// example:
+	//
+	// 错误码
+	FailCode *string `json:"fail_code,omitempty" xml:"fail_code,omitempty"`
+	// status=FAIL 时的失败描述
+	// example:
+	//
+	// 失败信息
+	FailMsg *string `json:"fail_msg,omitempty" xml:"fail_msg,omitempty"`
+}
+
+func (s SignCapabilityResult) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SignCapabilityResult) GoString() string {
+	return s.String()
+}
+
+func (s *SignCapabilityResult) SetCapability(v string) *SignCapabilityResult {
+	s.Capability = &v
+	return s
+}
+
+func (s *SignCapabilityResult) SetStatus(v string) *SignCapabilityResult {
+	s.Status = &v
+	return s
+}
+
+func (s *SignCapabilityResult) SetFailCode(v string) *SignCapabilityResult {
+	s.FailCode = &v
+	return s
+}
+
+func (s *SignCapabilityResult) SetFailMsg(v string) *SignCapabilityResult {
+	s.FailMsg = &v
+	return s
+}
+
 // 进件流程信息
 type ExpandProcessInfo struct {
 	// TENANT_INDIRECT_MAINCLASS(间联类目)
@@ -1103,6 +1294,247 @@ func (s *ExpandProcessInfo) SetIsSubmitted(v bool) *ExpandProcessInfo {
 
 func (s *ExpandProcessInfo) SetAuditStatus(v string) *ExpandProcessInfo {
 	s.AuditStatus = &v
+	return s
+}
+
+// 建单结果
+type RentalSignSchemeCreateResp struct {
+	// 签约单号，供对账与排查；后续改方案、发起、查询均以 order_id 定位
+	// example:
+	//
+	// RS20261112000123
+	SignNo *string `json:"sign_no,omitempty" xml:"sign_no,omitempty"`
+	// 签约单状态，见 SignStatusEnum；创建成功后为 INIT，重复建单回显当前实际状态
+	// example:
+	//
+	// INIT
+	SignStatus *string `json:"sign_status,omitempty" xml:"sign_status,omitempty"`
+	// 落库的押金方案,DEPOSIT_FREE（仅免押）/ PREAUTH_ONLY（仅预授权）/ FREE_WITH_PREAUTH（免押&预授权）
+	// example:
+	//
+	// DEPOSIT_FREE
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 落库的信用减免金额（分），供确认页与合同展示
+	// example:
+	//
+	// 20000
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 动作集：是否需要预授权冻结（INIT 阶段由改方案重算，发起后不可变）
+	// example:
+	//
+	// true
+	NeedPreauth *bool `json:"need_preauth,omitempty" xml:"need_preauth,omitempty"`
+	// 动作集：是否需要代扣签约（含信用减免的方案为 true）
+	// example:
+	//
+	// true
+	NeedWithhold *bool `json:"need_withhold,omitempty" xml:"need_withhold,omitempty"`
+	// 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+	// example:
+	//
+	// true
+	NeedContract *bool `json:"need_contract,omitempty" xml:"need_contract,omitempty"`
+}
+
+func (s RentalSignSchemeCreateResp) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalSignSchemeCreateResp) GoString() string {
+	return s.String()
+}
+
+func (s *RentalSignSchemeCreateResp) SetSignNo(v string) *RentalSignSchemeCreateResp {
+	s.SignNo = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateResp) SetSignStatus(v string) *RentalSignSchemeCreateResp {
+	s.SignStatus = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateResp) SetDepositType(v string) *RentalSignSchemeCreateResp {
+	s.DepositType = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateResp) SetCreditReduceAmount(v int64) *RentalSignSchemeCreateResp {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateResp) SetNeedPreauth(v bool) *RentalSignSchemeCreateResp {
+	s.NeedPreauth = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateResp) SetNeedWithhold(v bool) *RentalSignSchemeCreateResp {
+	s.NeedWithhold = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateResp) SetNeedContract(v bool) *RentalSignSchemeCreateResp {
+	s.NeedContract = &v
+	return s
+}
+
+// 合同签署上下文
+type ContractSignContext struct {
+	// 合同名称
+	// example:
+	//
+	// 测试合同
+	SignFlowTitle *string `json:"sign_flow_title,omitempty" xml:"sign_flow_title,omitempty" require:"true"`
+	// 合同签署完成回跳地址
+	// example:
+	//
+	// https://m.taobao.com/rental/confirm?orderId=2026111200012345
+	SignedRedirectUrl *string `json:"signed_redirect_url,omitempty" xml:"signed_redirect_url,omitempty"`
+	// 承租人证件类型, CRED_PSN_CH_IDCARD
+	// example:
+	//
+	// CRED_PSN_CH_IDCARD
+	UserIdType *string `json:"user_id_type,omitempty" xml:"user_id_type,omitempty" require:"true"`
+	// 承租人证件号
+	// example:
+	//
+	// 362202200000000000
+	UserIdNumber *string `json:"user_id_number,omitempty" xml:"user_id_number,omitempty" require:"true"`
+	// 承租人姓名
+	// example:
+	//
+	// 张三
+	UserName *string `json:"user_name,omitempty" xml:"user_name,omitempty" require:"true"`
+	// 承租人手机号
+	// example:
+	//
+	// 13361610000
+	UserMobile *string `json:"user_mobile,omitempty" xml:"user_mobile,omitempty" require:"true"`
+	// 承租人 email
+	// example:
+	//
+	// justemail@email
+	UserEmail *string `json:"user_email,omitempty" xml:"user_email,omitempty"`
+	// 承租人签章位标签
+	// example:
+	//
+	// jiafang
+	UserTag *string `json:"user_tag,omitempty" xml:"user_tag,omitempty" require:"true"`
+	// 商户企业证件号（统一社会信用代码）
+	// example:
+	//
+	// 91301010101010101A
+	MerchantIdNumber *string `json:"merchant_id_number,omitempty" xml:"merchant_id_number,omitempty" require:"true"`
+	// 商户企业签章位标签
+	// example:
+	//
+	// yifang
+	MerchantTag *string `json:"merchant_tag,omitempty" xml:"merchant_tag,omitempty" require:"true"`
+	// 落章顺序
+	// example:
+	//
+	// 0
+	MerchantSignOrder *int64 `json:"merchant_sign_order,omitempty" xml:"merchant_sign_order,omitempty"`
+	// 商户名称
+	// example:
+	//
+	// 测试公司
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// 三方企业信息
+	// example:
+	//
+	// {}
+	ThirdSigner []*ContractSignThirdSignerModel `json:"third_signer,omitempty" xml:"third_signer,omitempty" type:"Repeated"`
+	// 签署的电子合同模板信息，JSONArray格式
+	// 说明：
+	// templateId：配置的模板id
+	// templateArgs：模板配置，其中key=模板文本域中配置的名称
+	// value=需要填充的值
+	// 例如：
+	// 模板f28038577d664015bfc1034c4a125121中的一个文本域字段叫textA，需要替换成“测试值”，则传入
+	// [{"templateId":"f28038577d664015bfc1034c4a125121","templateArgs":{"textA":"测试值"}}]
+	// example:
+	//
+	// [{"templateId":"f28038577d664015bfc1034c4a125121","templateArgs":{"textA":"测试值"}}]
+	TemplateList *string `json:"template_list,omitempty" xml:"template_list,omitempty" require:"true"`
+}
+
+func (s ContractSignContext) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ContractSignContext) GoString() string {
+	return s.String()
+}
+
+func (s *ContractSignContext) SetSignFlowTitle(v string) *ContractSignContext {
+	s.SignFlowTitle = &v
+	return s
+}
+
+func (s *ContractSignContext) SetSignedRedirectUrl(v string) *ContractSignContext {
+	s.SignedRedirectUrl = &v
+	return s
+}
+
+func (s *ContractSignContext) SetUserIdType(v string) *ContractSignContext {
+	s.UserIdType = &v
+	return s
+}
+
+func (s *ContractSignContext) SetUserIdNumber(v string) *ContractSignContext {
+	s.UserIdNumber = &v
+	return s
+}
+
+func (s *ContractSignContext) SetUserName(v string) *ContractSignContext {
+	s.UserName = &v
+	return s
+}
+
+func (s *ContractSignContext) SetUserMobile(v string) *ContractSignContext {
+	s.UserMobile = &v
+	return s
+}
+
+func (s *ContractSignContext) SetUserEmail(v string) *ContractSignContext {
+	s.UserEmail = &v
+	return s
+}
+
+func (s *ContractSignContext) SetUserTag(v string) *ContractSignContext {
+	s.UserTag = &v
+	return s
+}
+
+func (s *ContractSignContext) SetMerchantIdNumber(v string) *ContractSignContext {
+	s.MerchantIdNumber = &v
+	return s
+}
+
+func (s *ContractSignContext) SetMerchantTag(v string) *ContractSignContext {
+	s.MerchantTag = &v
+	return s
+}
+
+func (s *ContractSignContext) SetMerchantSignOrder(v int64) *ContractSignContext {
+	s.MerchantSignOrder = &v
+	return s
+}
+
+func (s *ContractSignContext) SetMerchantName(v string) *ContractSignContext {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *ContractSignContext) SetThirdSigner(v []*ContractSignThirdSignerModel) *ContractSignContext {
+	s.ThirdSigner = v
+	return s
+}
+
+func (s *ContractSignContext) SetTemplateList(v string) *ContractSignContext {
+	s.TemplateList = &v
 	return s
 }
 
@@ -1426,6 +1858,68 @@ func (s *OrderInfo) SetIsAllowRejectLoan(v bool) *OrderInfo {
 
 func (s *OrderInfo) SetIsNewF(v bool) *OrderInfo {
 	s.IsNewF = &v
+	return s
+}
+
+// 押金方案修改请求
+type RentalSignSchemeModRequest struct {
+	// 押金方案
+	// example:
+	//
+	// PREAUTH_ONLY
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+	// example:
+	//
+	// 0
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauthAmount ≤ depositAmount；仅免押=0
+	// example:
+	//
+	// 0
+	PreauthAmount *int64 `json:"preauth_amount,omitempty" xml:"preauth_amount,omitempty"`
+	// 代扣协议额度（分），所有含信用减免的方案必须等于 creditReduceAmount；仅预授权=0
+	// example:
+	//
+	// 0
+	WithholdQuota *int64 `json:"withhold_quota,omitempty" xml:"withhold_quota,omitempty"`
+	// 签约后允许的超期时长（分钟），必填，大于 0，最大 4320；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+	// example:
+	//
+	// 1440
+	SignedOverdueMinutes *int64 `json:"signed_overdue_minutes,omitempty" xml:"signed_overdue_minutes,omitempty"`
+}
+
+func (s RentalSignSchemeModRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalSignSchemeModRequest) GoString() string {
+	return s.String()
+}
+
+func (s *RentalSignSchemeModRequest) SetDepositType(v string) *RentalSignSchemeModRequest {
+	s.DepositType = &v
+	return s
+}
+
+func (s *RentalSignSchemeModRequest) SetCreditReduceAmount(v int64) *RentalSignSchemeModRequest {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *RentalSignSchemeModRequest) SetPreauthAmount(v int64) *RentalSignSchemeModRequest {
+	s.PreauthAmount = &v
+	return s
+}
+
+func (s *RentalSignSchemeModRequest) SetWithholdQuota(v int64) *RentalSignSchemeModRequest {
+	s.WithholdQuota = &v
+	return s
+}
+
+func (s *RentalSignSchemeModRequest) SetSignedOverdueMinutes(v int64) *RentalSignSchemeModRequest {
+	s.SignedOverdueMinutes = &v
 	return s
 }
 
@@ -1876,6 +2370,38 @@ func (s *RelationPage) SetSubjectCompanyName(v string) *RelationPage {
 
 func (s *RelationPage) SetPayChannel(v string) *RelationPage {
 	s.PayChannel = &v
+	return s
+}
+
+// 能力开关项
+type SignCapabilityItem struct {
+	// 能力编码
+	// example:
+	//
+	// IDENTITY_MATCH
+	CapabilityCode *string `json:"capability_code,omitempty" xml:"capability_code,omitempty" require:"true"`
+	// 是否开启
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+}
+
+func (s SignCapabilityItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SignCapabilityItem) GoString() string {
+	return s.String()
+}
+
+func (s *SignCapabilityItem) SetCapabilityCode(v string) *SignCapabilityItem {
+	s.CapabilityCode = &v
+	return s
+}
+
+func (s *SignCapabilityItem) SetEnabled(v bool) *SignCapabilityItem {
+	s.Enabled = &v
 	return s
 }
 
@@ -2541,7 +3067,7 @@ func (s *AssetPackagePlanAllocateDetail) SetRepaymentTime(v string) *AssetPackag
 
 // 应用信息
 type ApplicationInfo struct {
-	// 应用场景（payChannel =JDPAY仅支持MINI_APP）
+	// 应用场景
 	// MINI_APP 小程序
 	// APP 自有app
 	// ALL 两种都有
@@ -2585,6 +3111,12 @@ type ApplicationInfo struct {
 	MerchantServiceDesc *string `json:"merchant_service_desc,omitempty" xml:"merchant_service_desc,omitempty"`
 	// 站点信息
 	SiteInfo []*SiteInfo `json:"site_info,omitempty" xml:"site_info,omitempty" type:"Repeated"`
+	// 应用市场
+	// 当application_scene=APP且是京东进件，该字段必填
+	// example:
+	//
+	// 应用市场
+	AppStore *string `json:"app_store,omitempty" xml:"app_store,omitempty"`
 }
 
 func (s ApplicationInfo) String() string {
@@ -2632,6 +3164,11 @@ func (s *ApplicationInfo) SetMerchantServiceDesc(v string) *ApplicationInfo {
 
 func (s *ApplicationInfo) SetSiteInfo(v []*SiteInfo) *ApplicationInfo {
 	s.SiteInfo = v
+	return s
+}
+
+func (s *ApplicationInfo) SetAppStore(v string) *ApplicationInfo {
+	s.AppStore = &v
 	return s
 }
 
@@ -3671,6 +4208,11 @@ type MerchantExpandSummaryPage struct {
 	//
 	// 2025-12-25 10:00:00
 	UpdateTime *string `json:"update_time,omitempty" xml:"update_time,omitempty" require:"true"`
+	// 商户进件开通服务
+	// example:
+	//
+	// ["聚合支付"]
+	OpenServiceList *string `json:"open_service_list,omitempty" xml:"open_service_list,omitempty"`
 }
 
 func (s MerchantExpandSummaryPage) String() string {
@@ -3703,6 +4245,11 @@ func (s *MerchantExpandSummaryPage) SetCreateTime(v string) *MerchantExpandSumma
 
 func (s *MerchantExpandSummaryPage) SetUpdateTime(v string) *MerchantExpandSummaryPage {
 	s.UpdateTime = &v
+	return s
+}
+
+func (s *MerchantExpandSummaryPage) SetOpenServiceList(v string) *MerchantExpandSummaryPage {
+	s.OpenServiceList = &v
 	return s
 }
 
@@ -5712,6 +6259,11 @@ type MerchantPayChannelInfo struct {
 	//
 	// ATO_123456789
 	PayExpandId *string `json:"pay_expand_id,omitempty" xml:"pay_expand_id,omitempty"`
+	// 商户开通服务
+	// example:
+	//
+	// ["聚合支付"]
+	OpenServiceList *string `json:"open_service_list,omitempty" xml:"open_service_list,omitempty"`
 }
 
 func (s MerchantPayChannelInfo) String() string {
@@ -5764,6 +6316,11 @@ func (s *MerchantPayChannelInfo) SetSubMerchantId(v string) *MerchantPayChannelI
 
 func (s *MerchantPayChannelInfo) SetPayExpandId(v string) *MerchantPayChannelInfo {
 	s.PayExpandId = &v
+	return s
+}
+
+func (s *MerchantPayChannelInfo) SetOpenServiceList(v string) *MerchantPayChannelInfo {
+	s.OpenServiceList = &v
 	return s
 }
 
@@ -6150,6 +6707,128 @@ func (s *MerchantAgentPage) SetBizType(v string) *MerchantAgentPage {
 
 func (s *MerchantAgentPage) SetPayExpandStatus(v string) *MerchantAgentPage {
 	s.PayExpandStatus = &v
+	return s
+}
+
+// 签约进度
+type RentalSignStatusResp struct {
+	// 订单号
+	// example:
+	//
+	// 2026111200012345
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty"`
+	// 签约单号
+	// example:
+	//
+	// RS20261112000123
+	SignNo *string `json:"sign_no,omitempty" xml:"sign_no,omitempty"`
+	// 签约单状态
+	// example:
+	//
+	// SIGNING
+	SignStatus *string `json:"sign_status,omitempty" xml:"sign_status,omitempty"`
+	// 押金方案
+	// example:
+	//
+	// FREE_WITH_PREAUTH
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 商品押金（分）
+	// example:
+	//
+	// 50000
+	DepositAmount *int64 `json:"deposit_amount,omitempty" xml:"deposit_amount,omitempty"`
+	// 信用减免金额（分）
+	// example:
+	//
+	// 20000
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 预授权冻结进度；方案不含预授权返回 status=NOT\_NEEDED
+	// example:
+	//
+	// {}
+	PreauthResult *SignCapabilityResult `json:"preauth_result,omitempty" xml:"preauth_result,omitempty"`
+	// 代扣签约进度；方案不含代扣返回 status=NOT\_NEEDED。组合方案的代扣与预授权一并发起，二者各自独立收敛
+	// example:
+	//
+	// {}
+	WithholdResult *SignCapabilityResult `json:"withhold_result,omitempty" xml:"withhold_result,omitempty"`
+	// 合同签署进度；方案不含合同返回 status=NOT\_NEEDED
+	// example:
+	//
+	// {}
+	ContractResult *SignCapabilityResult `json:"contract_result,omitempty" xml:"contract_result,omitempty"`
+	// 当前仍有效、可拉起的参数列表，结构与发起签约返回的 actions 相同；无可用拉起参数时为空列表
+	// example:
+	//
+	// [{}]
+	ActionAvailableList []*SignActionInfo `json:"action_available_list,omitempty" xml:"action_available_list,omitempty" type:"Repeated"`
+	// 签约尚未完成的原因说明，由当前子结果与实时回查结果实时生成，不持久化；signStatus=SUCCESS 时为空
+	// example:
+	//
+	// 原因说明
+	UnmetReason *string `json:"unmet_reason,omitempty" xml:"unmet_reason,omitempty"`
+}
+
+func (s RentalSignStatusResp) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalSignStatusResp) GoString() string {
+	return s.String()
+}
+
+func (s *RentalSignStatusResp) SetOrderId(v string) *RentalSignStatusResp {
+	s.OrderId = &v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetSignNo(v string) *RentalSignStatusResp {
+	s.SignNo = &v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetSignStatus(v string) *RentalSignStatusResp {
+	s.SignStatus = &v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetDepositType(v string) *RentalSignStatusResp {
+	s.DepositType = &v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetDepositAmount(v int64) *RentalSignStatusResp {
+	s.DepositAmount = &v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetCreditReduceAmount(v int64) *RentalSignStatusResp {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetPreauthResult(v *SignCapabilityResult) *RentalSignStatusResp {
+	s.PreauthResult = v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetWithholdResult(v *SignCapabilityResult) *RentalSignStatusResp {
+	s.WithholdResult = v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetContractResult(v *SignCapabilityResult) *RentalSignStatusResp {
+	s.ContractResult = v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetActionAvailableList(v []*SignActionInfo) *RentalSignStatusResp {
+	s.ActionAvailableList = v
+	return s
+}
+
+func (s *RentalSignStatusResp) SetUnmetReason(v string) *RentalSignStatusResp {
+	s.UnmetReason = &v
 	return s
 }
 
@@ -7247,6 +7926,38 @@ func (s *OrderPromiseExcelInfo) SetTaskStatus(v string) *OrderPromiseExcelInfo {
 	return s
 }
 
+// 签约受理结果
+type RentalSignInitiateResp struct {
+	// 受理后的签约单状态,首次受理为 SIGNING
+	// example:
+	//
+	// SIGNING
+	SignStatus *string `json:"sign_status,omitempty" xml:"sign_status,omitempty"`
+	// 本次受理返回的拉起参数列表，一个能力一条；空列表表示本次受理没有可返回的拉起参数（如重复受理）
+	// example:
+	//
+	// [{"capability":"PREAUTH","actionUrl":"orderStr=2026111200012345PREAUTH","initiateResult":"PENDING"},{"capability":"WITHHOLD","actionUrl":"signStr=2026111200012345WITHHOLD","initiateResult":"PENDING"}]
+	Actions []*SignActionInfo `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+}
+
+func (s RentalSignInitiateResp) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalSignInitiateResp) GoString() string {
+	return s.String()
+}
+
+func (s *RentalSignInitiateResp) SetSignStatus(v string) *RentalSignInitiateResp {
+	s.SignStatus = &v
+	return s
+}
+
+func (s *RentalSignInitiateResp) SetActions(v []*SignActionInfo) *RentalSignInitiateResp {
+	s.Actions = v
+	return s
+}
+
 // 资产包创建履约计划参数
 type AssetPackageCreatePromisePlanParams struct {
 	// 账期
@@ -7896,6 +8607,78 @@ func (s *PriceDetail) SetInitialRentPrice(v int64) *PriceDetail {
 	return s
 }
 
+// 方案快照与动作集
+type RentalSignSchemeResp struct {
+	// 修改后的押金方案，同入参
+	// example:
+	//
+	// PREAUTH_ONLY
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 经校验落库的信用减免金额（分）
+	// example:
+	//
+	// 0
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 动作集：是否需要预授权冻结
+	// example:
+	//
+	// true
+	NeedPreauth *bool `json:"need_preauth,omitempty" xml:"need_preauth,omitempty"`
+	// 动作集：是否需要代扣签约（含信用减免的方案为 true；组合方案的代扣与预授权一并发起）
+	// example:
+	//
+	// true
+	NeedWithhold *bool `json:"need_withhold,omitempty" xml:"need_withhold,omitempty"`
+	// 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+	// example:
+	//
+	// true
+	NeedContract *bool `json:"need_contract,omitempty" xml:"need_contract,omitempty"`
+	// 合同签署完成后的回跳地址，用于小程序在合同签署完成后跳回；由订单快照的回跳配置生成，不经商家传入。本方案不含合同时为空
+	// example:
+	//
+	// https://m.taobao.com/rental/confirm?orderId=2026111200012345
+	ReturnUrl *string `json:"return_url,omitempty" xml:"return_url,omitempty"`
+}
+
+func (s RentalSignSchemeResp) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalSignSchemeResp) GoString() string {
+	return s.String()
+}
+
+func (s *RentalSignSchemeResp) SetDepositType(v string) *RentalSignSchemeResp {
+	s.DepositType = &v
+	return s
+}
+
+func (s *RentalSignSchemeResp) SetCreditReduceAmount(v int64) *RentalSignSchemeResp {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *RentalSignSchemeResp) SetNeedPreauth(v bool) *RentalSignSchemeResp {
+	s.NeedPreauth = &v
+	return s
+}
+
+func (s *RentalSignSchemeResp) SetNeedWithhold(v bool) *RentalSignSchemeResp {
+	s.NeedWithhold = &v
+	return s
+}
+
+func (s *RentalSignSchemeResp) SetNeedContract(v bool) *RentalSignSchemeResp {
+	s.NeedContract = &v
+	return s
+}
+
+func (s *RentalSignSchemeResp) SetReturnUrl(v string) *RentalSignSchemeResp {
+	s.ReturnUrl = &v
+	return s
+}
+
 // 订单消息结构体
 type OrderMsgInfo struct {
 	// 订单id
@@ -8135,6 +8918,68 @@ func (s *AwardingQueryModel) SetQrCode(v string) *AwardingQueryModel {
 	return s
 }
 
+// 初始押金方案
+type RentalSignSchemeCreateRequest struct {
+	// 押金方案，见 DepositTypeEnum；须与信用减免、预授权申请额归一结果一致
+	// example:
+	//
+	// FREE_WITH_PREAUTH
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauthAmount ≤ depositAmount；仅免押=0
+	// example:
+	//
+	// 20000
+	PreauthAmount *int64 `json:"preauth_amount,omitempty" xml:"preauth_amount,omitempty"`
+	// 代扣协议额度（分），所有含信用减免的方案必须等于 creditReduceAmount；仅预授权=0
+	// example:
+	//
+	// 30000
+	WithholdQuota *int64 `json:"withhold_quota,omitempty" xml:"withhold_quota,omitempty"`
+	// 签约后允许的超期时长（分钟），必填，大于 0，最大 4320；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+	// example:
+	//
+	// 4320
+	SignedOverdueMinutes *int64 `json:"signed_overdue_minutes,omitempty" xml:"signed_overdue_minutes,omitempty" require:"true"`
+	// 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+	// example:
+	//
+	// 20000
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+}
+
+func (s RentalSignSchemeCreateRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalSignSchemeCreateRequest) GoString() string {
+	return s.String()
+}
+
+func (s *RentalSignSchemeCreateRequest) SetDepositType(v string) *RentalSignSchemeCreateRequest {
+	s.DepositType = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateRequest) SetPreauthAmount(v int64) *RentalSignSchemeCreateRequest {
+	s.PreauthAmount = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateRequest) SetWithholdQuota(v int64) *RentalSignSchemeCreateRequest {
+	s.WithholdQuota = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateRequest) SetSignedOverdueMinutes(v int64) *RentalSignSchemeCreateRequest {
+	s.SignedOverdueMinutes = &v
+	return s
+}
+
+func (s *RentalSignSchemeCreateRequest) SetCreditReduceAmount(v int64) *RentalSignSchemeCreateRequest {
+	s.CreditReduceAmount = &v
+	return s
+}
+
 // 订单用户信息
 type OrderUserInfo struct {
 	// 承租人名称
@@ -8281,6 +9126,83 @@ func (s *AgreementPage) SetSignStatus(v string) *AgreementPage {
 	return s
 }
 
+// 短租风控策略
+type RentalRiskStrategy struct {
+	// 最小分数
+	// example:
+	//
+	// 0
+	MinScore *int64 `json:"min_score,omitempty" xml:"min_score,omitempty" require:"true"`
+	// 最大分数
+	// example:
+	//
+	// 20
+	MaxScore *int64 `json:"max_score,omitempty" xml:"max_score,omitempty" require:"true"`
+	// RATIO（按比例）
+	// FIXED（固定金额）
+	// action==PASS 必填
+	// example:
+	//
+	// RATIO
+	FreeDepositType *string `json:"free_deposit_type,omitempty" xml:"free_deposit_type,omitempty"`
+	// RATIO 时传 (0,100]，100表示100%，85表示85%；
+	// FIXED 时传金额（分）；
+	// action==PASS 必填
+	// example:
+	//
+	// 85
+	FreeDepositValue *int64 `json:"free_deposit_value,omitempty" xml:"free_deposit_value,omitempty"`
+	// PASS
+	// REJECT
+	// example:
+	//
+	// PASS
+	Action *string `json:"action,omitempty" xml:"action,omitempty" require:"true"`
+	// 风控区间
+	// example:
+	//
+	// 1
+	RiskRank *int64 `json:"risk_rank,omitempty" xml:"risk_rank,omitempty" require:"true"`
+}
+
+func (s RentalRiskStrategy) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RentalRiskStrategy) GoString() string {
+	return s.String()
+}
+
+func (s *RentalRiskStrategy) SetMinScore(v int64) *RentalRiskStrategy {
+	s.MinScore = &v
+	return s
+}
+
+func (s *RentalRiskStrategy) SetMaxScore(v int64) *RentalRiskStrategy {
+	s.MaxScore = &v
+	return s
+}
+
+func (s *RentalRiskStrategy) SetFreeDepositType(v string) *RentalRiskStrategy {
+	s.FreeDepositType = &v
+	return s
+}
+
+func (s *RentalRiskStrategy) SetFreeDepositValue(v int64) *RentalRiskStrategy {
+	s.FreeDepositValue = &v
+	return s
+}
+
+func (s *RentalRiskStrategy) SetAction(v string) *RentalRiskStrategy {
+	s.Action = &v
+	return s
+}
+
+func (s *RentalRiskStrategy) SetRiskRank(v int64) *RentalRiskStrategy {
+	s.RiskRank = &v
+	return s
+}
+
 // 资方后台融资结果
 type FundMngLoanApplyResult struct {
 	// 放款状态
@@ -8310,6 +9232,38 @@ func (s *FundMngLoanApplyResult) SetLoanApplyStatus(v string) *FundMngLoanApplyR
 
 func (s *FundMngLoanApplyResult) SetLoanFailReason(v string) *FundMngLoanApplyResult {
 	s.LoanFailReason = &v
+	return s
+}
+
+// 能力命中原因
+type SignCapabilityReason struct {
+	// 能力编码
+	// example:
+	//
+	// IDENTITY_MATCH
+	CapabilityCode *string `json:"capability_code,omitempty" xml:"capability_code,omitempty" require:"true"`
+	// 命中原因，仅排查用
+	// example:
+	//
+	// TENANT_WHITELIST
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
+}
+
+func (s SignCapabilityReason) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SignCapabilityReason) GoString() string {
+	return s.String()
+}
+
+func (s *SignCapabilityReason) SetCapabilityCode(v string) *SignCapabilityReason {
+	s.CapabilityCode = &v
+	return s
+}
+
+func (s *SignCapabilityReason) SetReason(v string) *SignCapabilityReason {
+	s.Reason = &v
 	return s
 }
 
@@ -10524,6 +11478,10 @@ type SubmitAcctSignflowRequest struct {
 	MerchantLegalMobile *string `json:"merchant_legal_mobile,omitempty" xml:"merchant_legal_mobile,omitempty"`
 	// 0-手绘签名 1-模板印章签名 多种类型时逗号分割，为空不限制
 	SealType *string `json:"seal_type,omitempty" xml:"seal_type,omitempty"`
+	// 签署有效期，时间戳，例如：new Date().getTime()
+	SignValidity *string `json:"sign_validity,omitempty" xml:"sign_validity,omitempty"`
+	// 除商户以外的第三方签署信息，需要通过此字段传入，需要使用JSONArray格式。注意其中orgIdNumber、orgLegalName、orgLegalIdNumber需要RSA加密。
+	ThirdSigner *string `json:"third_signer,omitempty" xml:"third_signer,omitempty"`
 }
 
 func (s SubmitAcctSignflowRequest) String() string {
@@ -10621,6 +11579,16 @@ func (s *SubmitAcctSignflowRequest) SetMerchantLegalMobile(v string) *SubmitAcct
 
 func (s *SubmitAcctSignflowRequest) SetSealType(v string) *SubmitAcctSignflowRequest {
 	s.SealType = &v
+	return s
+}
+
+func (s *SubmitAcctSignflowRequest) SetSignValidity(v string) *SubmitAcctSignflowRequest {
+	s.SignValidity = &v
+	return s
+}
+
+func (s *SubmitAcctSignflowRequest) SetThirdSigner(v string) *SubmitAcctSignflowRequest {
+	s.ThirdSigner = &v
 	return s
 }
 
@@ -11400,6 +12368,3506 @@ func (s *SyncAcctTradeorderbreachResponse) SetResultCode(v string) *SyncAcctTrad
 
 func (s *SyncAcctTradeorderbreachResponse) SetResultMsg(v string) *SyncAcctTradeorderbreachResponse {
 	s.ResultMsg = &v
+	return s
+}
+
+type SyncRentalProductRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 商品信息
+	ProductInfo *string `json:"product_info,omitempty" xml:"product_info,omitempty" require:"true"`
+}
+
+func (s SyncRentalProductRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalProductRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalProductRequest) SetAuthToken(v string) *SyncRentalProductRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SyncRentalProductRequest) SetProductInstanceId(v string) *SyncRentalProductRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SyncRentalProductRequest) SetProductInfo(v string) *SyncRentalProductRequest {
+	s.ProductInfo = &v
+	return s
+}
+
+type SyncRentalProductResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s SyncRentalProductResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalProductResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalProductResponse) SetReqMsgId(v string) *SyncRentalProductResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SyncRentalProductResponse) SetResultCode(v string) *SyncRentalProductResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SyncRentalProductResponse) SetResultMsg(v string) *SyncRentalProductResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QueryRentalProductRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 商户社会统一信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 商品id
+	ProductId *string `json:"product_id,omitempty" xml:"product_id,omitempty" require:"true"`
+	// 商品版本
+	ProductVersion *int64 `json:"product_version,omitempty" xml:"product_version,omitempty" require:"true"`
+}
+
+func (s QueryRentalProductRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalProductRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalProductRequest) SetAuthToken(v string) *QueryRentalProductRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRentalProductRequest) SetProductInstanceId(v string) *QueryRentalProductRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRentalProductRequest) SetMerchantId(v string) *QueryRentalProductRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *QueryRentalProductRequest) SetProductId(v string) *QueryRentalProductRequest {
+	s.ProductId = &v
+	return s
+}
+
+func (s *QueryRentalProductRequest) SetProductVersion(v int64) *QueryRentalProductRequest {
+	s.ProductVersion = &v
+	return s
+}
+
+type QueryRentalProductResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 短租商品信息
+	ProductInfo *string `json:"product_info,omitempty" xml:"product_info,omitempty"`
+}
+
+func (s QueryRentalProductResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalProductResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalProductResponse) SetReqMsgId(v string) *QueryRentalProductResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRentalProductResponse) SetResultCode(v string) *QueryRentalProductResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRentalProductResponse) SetResultMsg(v string) *QueryRentalProductResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRentalProductResponse) SetProductInfo(v string) *QueryRentalProductResponse {
+	s.ProductInfo = &v
+	return s
+}
+
+type ConfigRentalRiskstrategyRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 商户社会统一信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 短租风控策略
+	RentalStrategyList []*RentalRiskStrategy `json:"rental_strategy_list,omitempty" xml:"rental_strategy_list,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ConfigRentalRiskstrategyRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfigRentalRiskstrategyRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ConfigRentalRiskstrategyRequest) SetAuthToken(v string) *ConfigRentalRiskstrategyRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ConfigRentalRiskstrategyRequest) SetProductInstanceId(v string) *ConfigRentalRiskstrategyRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ConfigRentalRiskstrategyRequest) SetMerchantId(v string) *ConfigRentalRiskstrategyRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *ConfigRentalRiskstrategyRequest) SetRentalStrategyList(v []*RentalRiskStrategy) *ConfigRentalRiskstrategyRequest {
+	s.RentalStrategyList = v
+	return s
+}
+
+type ConfigRentalRiskstrategyResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s ConfigRentalRiskstrategyResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ConfigRentalRiskstrategyResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ConfigRentalRiskstrategyResponse) SetReqMsgId(v string) *ConfigRentalRiskstrategyResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ConfigRentalRiskstrategyResponse) SetResultCode(v string) *ConfigRentalRiskstrategyResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ConfigRentalRiskstrategyResponse) SetResultMsg(v string) *ConfigRentalRiskstrategyResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QueryRentalRiskRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 商户社会统一信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 身份证号，RSA 加密
+	CertNo *string `json:"cert_no,omitempty" xml:"cert_no,omitempty" require:"true"`
+	// 手机号，RSA 加密
+	Mobile *string `json:"mobile,omitempty" xml:"mobile,omitempty" require:"true"`
+	// 姓名，RSA 加密
+	UserName *string `json:"user_name,omitempty" xml:"user_name,omitempty" require:"true"`
+	// 单次请求流水号，需要保证唯一
+	// 长度大于6， 小于50
+	FlowId *string `json:"flow_id,omitempty" xml:"flow_id,omitempty" require:"true"`
+	// 押金金额（分）
+	DepositAmount *int64 `json:"deposit_amount,omitempty" xml:"deposit_amount,omitempty" require:"true"`
+}
+
+func (s QueryRentalRiskRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalRiskRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalRiskRequest) SetAuthToken(v string) *QueryRentalRiskRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetProductInstanceId(v string) *QueryRentalRiskRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetMerchantId(v string) *QueryRentalRiskRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetCertNo(v string) *QueryRentalRiskRequest {
+	s.CertNo = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetMobile(v string) *QueryRentalRiskRequest {
+	s.Mobile = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetUserName(v string) *QueryRentalRiskRequest {
+	s.UserName = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetFlowId(v string) *QueryRentalRiskRequest {
+	s.FlowId = &v
+	return s
+}
+
+func (s *QueryRentalRiskRequest) SetDepositAmount(v int64) *QueryRentalRiskRequest {
+	s.DepositAmount = &v
+	return s
+}
+
+type QueryRentalRiskResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 原始评分（0-100）
+	RiskScore *string `json:"risk_score,omitempty" xml:"risk_score,omitempty"`
+	// 风控结果 PASS / REJECT
+	RiskResult *string `json:"risk_result,omitempty" xml:"risk_result,omitempty"`
+	// 免押额度（分），按商家策略计算
+	FreeDepositAmount *int64 `json:"free_deposit_amount,omitempty" xml:"free_deposit_amount,omitempty"`
+	// 拒绝原因，REJECT 时返回
+	RejectReason *string `json:"reject_reason,omitempty" xml:"reject_reason,omitempty"`
+	// 风控区间
+	RiskRank *int64 `json:"risk_rank,omitempty" xml:"risk_rank,omitempty"`
+}
+
+func (s QueryRentalRiskResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalRiskResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalRiskResponse) SetReqMsgId(v string) *QueryRentalRiskResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetResultCode(v string) *QueryRentalRiskResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetResultMsg(v string) *QueryRentalRiskResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetRiskScore(v string) *QueryRentalRiskResponse {
+	s.RiskScore = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetRiskResult(v string) *QueryRentalRiskResponse {
+	s.RiskResult = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetFreeDepositAmount(v int64) *QueryRentalRiskResponse {
+	s.FreeDepositAmount = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetRejectReason(v string) *QueryRentalRiskResponse {
+	s.RejectReason = &v
+	return s
+}
+
+func (s *QueryRentalRiskResponse) SetRiskRank(v int64) *QueryRentalRiskResponse {
+	s.RiskRank = &v
+	return s
+}
+
+type CreateSignSchemeRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号，须为商户名下短租订单且处于已进件状态（未建单）
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 押金方案
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty" require:"true"`
+	// 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauth_amount ≤ depositAmount；仅免押=0
+	PreauthAmount *int64 `json:"preauth_amount,omitempty" xml:"preauth_amount,omitempty"`
+	// 签约后允许的超期时长（分钟）；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+	SignedOverdueMinutes *int64 `json:"signed_overdue_minutes,omitempty" xml:"signed_overdue_minutes,omitempty" require:"true"`
+	// 签约场景：RENTAL（短租）
+	Scene *string `json:"scene,omitempty" xml:"scene,omitempty" require:"true"`
+	// 是否需要合同签署
+	ContractEnabled *bool `json:"contract_enabled,omitempty" xml:"contract_enabled,omitempty" require:"true"`
+}
+
+func (s CreateSignSchemeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSignSchemeRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSignSchemeRequest) SetAuthToken(v string) *CreateSignSchemeRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetProductInstanceId(v string) *CreateSignSchemeRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetOrderId(v string) *CreateSignSchemeRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetMerchantId(v string) *CreateSignSchemeRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetDepositType(v string) *CreateSignSchemeRequest {
+	s.DepositType = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetCreditReduceAmount(v int64) *CreateSignSchemeRequest {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetPreauthAmount(v int64) *CreateSignSchemeRequest {
+	s.PreauthAmount = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetSignedOverdueMinutes(v int64) *CreateSignSchemeRequest {
+	s.SignedOverdueMinutes = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetScene(v string) *CreateSignSchemeRequest {
+	s.Scene = &v
+	return s
+}
+
+func (s *CreateSignSchemeRequest) SetContractEnabled(v bool) *CreateSignSchemeRequest {
+	s.ContractEnabled = &v
+	return s
+}
+
+type CreateSignSchemeResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 签约单号，供对账与排查；后续改方案、发起、查询均以 order_id 定位
+	SignNo *string `json:"sign_no,omitempty" xml:"sign_no,omitempty"`
+	// 签约单状态；创建成功后为 INIT，重复建单回显当前实际状态
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 落库的押金方案,DEPOSIT_FREE（仅免押）/ PREAUTH_ONLY（仅预授权）/ FREE_WITH_PREAUTH（免押&预授权）
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 落库的信用减免金额（分），供确认页与合同展示
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 动作集：是否需要预授权冻结（INIT 阶段由改方案重算，发起后不可变）
+	NeedPreauth *bool `json:"need_preauth,omitempty" xml:"need_preauth,omitempty"`
+	// 动作集：是否需要代扣签约（含信用减免的方案为 true）
+	NeedWithhold *bool `json:"need_withhold,omitempty" xml:"need_withhold,omitempty"`
+	// 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+	NeedContract *bool `json:"need_contract,omitempty" xml:"need_contract,omitempty"`
+	// 签约场景: RENTAL（短租）
+	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
+}
+
+func (s CreateSignSchemeResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSignSchemeResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSignSchemeResponse) SetReqMsgId(v string) *CreateSignSchemeResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetResultCode(v string) *CreateSignSchemeResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetResultMsg(v string) *CreateSignSchemeResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetSignNo(v string) *CreateSignSchemeResponse {
+	s.SignNo = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetStatus(v string) *CreateSignSchemeResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetDepositType(v string) *CreateSignSchemeResponse {
+	s.DepositType = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetCreditReduceAmount(v int64) *CreateSignSchemeResponse {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetNeedPreauth(v bool) *CreateSignSchemeResponse {
+	s.NeedPreauth = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetNeedWithhold(v bool) *CreateSignSchemeResponse {
+	s.NeedWithhold = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetNeedContract(v bool) *CreateSignSchemeResponse {
+	s.NeedContract = &v
+	return s
+}
+
+func (s *CreateSignSchemeResponse) SetScene(v string) *CreateSignSchemeResponse {
+	s.Scene = &v
+	return s
+}
+
+type ModifySignSchemeRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号，须为商户名下短租订单，且尚未发起签约
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 押金方案
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty" require:"true"`
+	// 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauth_amount ≤ depositAmount；仅免押=0
+	PreauthAmount *int64 `json:"preauth_amount,omitempty" xml:"preauth_amount,omitempty"`
+	// 签约后允许的超期时长（分钟）；建单/修改落库后用于签约完成时 signed 透传
+	SignedOverdueMinutes *int64 `json:"signed_overdue_minutes,omitempty" xml:"signed_overdue_minutes,omitempty" require:"true"`
+}
+
+func (s ModifySignSchemeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ModifySignSchemeRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ModifySignSchemeRequest) SetAuthToken(v string) *ModifySignSchemeRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetProductInstanceId(v string) *ModifySignSchemeRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetOrderId(v string) *ModifySignSchemeRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetMerchantId(v string) *ModifySignSchemeRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetDepositType(v string) *ModifySignSchemeRequest {
+	s.DepositType = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetCreditReduceAmount(v int64) *ModifySignSchemeRequest {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetPreauthAmount(v int64) *ModifySignSchemeRequest {
+	s.PreauthAmount = &v
+	return s
+}
+
+func (s *ModifySignSchemeRequest) SetSignedOverdueMinutes(v int64) *ModifySignSchemeRequest {
+	s.SignedOverdueMinutes = &v
+	return s
+}
+
+type ModifySignSchemeResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 押金方案
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 经校验落库的信用减免金额（分）
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 动作集：是否需要预授权冻结
+	NeedPreauth *bool `json:"need_preauth,omitempty" xml:"need_preauth,omitempty"`
+	// 动作集：是否需要代扣签约（含信用减免的方案为 true；组合方案的代扣与预授权一并发起）
+	NeedWithhold *bool `json:"need_withhold,omitempty" xml:"need_withhold,omitempty"`
+	// 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+	NeedContract *bool `json:"need_contract,omitempty" xml:"need_contract,omitempty"`
+	// 协议清单，随免押/预授权参与与否变化
+	AgreementList []*string `json:"agreement_list,omitempty" xml:"agreement_list,omitempty" type:"Repeated"`
+}
+
+func (s ModifySignSchemeResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ModifySignSchemeResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ModifySignSchemeResponse) SetReqMsgId(v string) *ModifySignSchemeResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetResultCode(v string) *ModifySignSchemeResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetResultMsg(v string) *ModifySignSchemeResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetDepositType(v string) *ModifySignSchemeResponse {
+	s.DepositType = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetCreditReduceAmount(v int64) *ModifySignSchemeResponse {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetNeedPreauth(v bool) *ModifySignSchemeResponse {
+	s.NeedPreauth = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetNeedWithhold(v bool) *ModifySignSchemeResponse {
+	s.NeedWithhold = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetNeedContract(v bool) *ModifySignSchemeResponse {
+	s.NeedContract = &v
+	return s
+}
+
+func (s *ModifySignSchemeResponse) SetAgreementList(v []*string) *ModifySignSchemeResponse {
+	s.AgreementList = v
+	return s
+}
+
+type StartSignFlowRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号，须为商户名下短租订单且已建签约单
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 91XXXXXXXXXXXXXXXX9W
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 签约回调地址
+	ReturnUrl *string `json:"return_url,omitempty" xml:"return_url,omitempty"`
+	// 合同签署上下文
+	ContractSignContext *ContractSignContext `json:"contract_sign_context,omitempty" xml:"contract_sign_context,omitempty"`
+}
+
+func (s StartSignFlowRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s StartSignFlowRequest) GoString() string {
+	return s.String()
+}
+
+func (s *StartSignFlowRequest) SetAuthToken(v string) *StartSignFlowRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *StartSignFlowRequest) SetProductInstanceId(v string) *StartSignFlowRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *StartSignFlowRequest) SetOrderId(v string) *StartSignFlowRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *StartSignFlowRequest) SetMerchantId(v string) *StartSignFlowRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *StartSignFlowRequest) SetReturnUrl(v string) *StartSignFlowRequest {
+	s.ReturnUrl = &v
+	return s
+}
+
+func (s *StartSignFlowRequest) SetContractSignContext(v *ContractSignContext) *StartSignFlowRequest {
+	s.ContractSignContext = v
+	return s
+}
+
+type StartSignFlowResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 受理后的签约单状态
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 本次受理返回的拉起参数列表，一个能力一条；空列表表示本次受理没有可返回的拉起参数（如重复受理）
+	Actions []*SignActionInfo `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+}
+
+func (s StartSignFlowResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s StartSignFlowResponse) GoString() string {
+	return s.String()
+}
+
+func (s *StartSignFlowResponse) SetReqMsgId(v string) *StartSignFlowResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *StartSignFlowResponse) SetResultCode(v string) *StartSignFlowResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *StartSignFlowResponse) SetResultMsg(v string) *StartSignFlowResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *StartSignFlowResponse) SetStatus(v string) *StartSignFlowResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *StartSignFlowResponse) SetActions(v []*SignActionInfo) *StartSignFlowResponse {
+	s.Actions = v
+	return s
+}
+
+type QuerySignSchemeRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+}
+
+func (s QuerySignSchemeRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySignSchemeRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySignSchemeRequest) SetAuthToken(v string) *QuerySignSchemeRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QuerySignSchemeRequest) SetProductInstanceId(v string) *QuerySignSchemeRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QuerySignSchemeRequest) SetOrderId(v string) *QuerySignSchemeRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *QuerySignSchemeRequest) SetMerchantId(v string) *QuerySignSchemeRequest {
+	s.MerchantId = &v
+	return s
+}
+
+type QuerySignSchemeResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 签约单状态
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 签约场景： RENTAL（短租）
+	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
+	// 预授权冻结进度；方案不含预授权返回 status=NOT_NEEDED
+	PreauthResult *SignCapabilityResult `json:"preauth_result,omitempty" xml:"preauth_result,omitempty"`
+	// 代扣签约进度；方案不含代扣返回 status=NOT\_NEEDED。组合方案的代扣与预授权一并发起，二者各自独立收敛
+	WithholdResult *SignCapabilityResult `json:"withhold_result,omitempty" xml:"withhold_result,omitempty"`
+	// 合同签署进度；方案不含合同返回 status=NOT\_NEEDED
+	ContractResult *SignCapabilityResult `json:"contract_result,omitempty" xml:"contract_result,omitempty"`
+	// 代扣协议号；方案不含代扣时为空
+	AgreementNo *string `json:"agreement_no,omitempty" xml:"agreement_no,omitempty"`
+	// 合同签署单号；方案不含合同时为空
+	ContractSignNo *string `json:"contract_sign_no,omitempty" xml:"contract_sign_no,omitempty"`
+	// 押金方案
+	DepositType *string `json:"deposit_type,omitempty" xml:"deposit_type,omitempty"`
+	// 商品押金（分）
+	DepositAmount *int64 `json:"deposit_amount,omitempty" xml:"deposit_amount,omitempty"`
+	// 信用减免金额（分）
+	CreditReduceAmount *int64 `json:"credit_reduce_amount,omitempty" xml:"credit_reduce_amount,omitempty"`
+	// 预授权申请冻结额（分），建单/改方案落库的申请额，不参与成功判定
+	PreauthAmount *int64 `json:"preauth_amount,omitempty" xml:"preauth_amount,omitempty"`
+	// 预授权实际冻结额（分），签约完成判定的资金依据；方案不含预授权或尚未冻结时为空
+	PreauthFrozenAmount *int64 `json:"preauth_frozen_amount,omitempty" xml:"preauth_frozen_amount,omitempty"`
+	// 签约后超期时长（分钟），建单/改方案落库值，签约完成时随订单域 signed 透传
+	SignedOverdueMinutes *int64 `json:"signed_overdue_minutes,omitempty" xml:"signed_overdue_minutes,omitempty"`
+	// 仍有效、已保存的拉起参数列表，结构与发起签约返回的 actions 相同；无可用拉起参数时为空列表
+	Actions []*SignActionInfo `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+}
+
+func (s QuerySignSchemeResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySignSchemeResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySignSchemeResponse) SetReqMsgId(v string) *QuerySignSchemeResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetResultCode(v string) *QuerySignSchemeResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetResultMsg(v string) *QuerySignSchemeResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetStatus(v string) *QuerySignSchemeResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetScene(v string) *QuerySignSchemeResponse {
+	s.Scene = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetPreauthResult(v *SignCapabilityResult) *QuerySignSchemeResponse {
+	s.PreauthResult = v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetWithholdResult(v *SignCapabilityResult) *QuerySignSchemeResponse {
+	s.WithholdResult = v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetContractResult(v *SignCapabilityResult) *QuerySignSchemeResponse {
+	s.ContractResult = v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetAgreementNo(v string) *QuerySignSchemeResponse {
+	s.AgreementNo = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetContractSignNo(v string) *QuerySignSchemeResponse {
+	s.ContractSignNo = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetDepositType(v string) *QuerySignSchemeResponse {
+	s.DepositType = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetDepositAmount(v int64) *QuerySignSchemeResponse {
+	s.DepositAmount = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetCreditReduceAmount(v int64) *QuerySignSchemeResponse {
+	s.CreditReduceAmount = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetPreauthAmount(v int64) *QuerySignSchemeResponse {
+	s.PreauthAmount = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetPreauthFrozenAmount(v int64) *QuerySignSchemeResponse {
+	s.PreauthFrozenAmount = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetSignedOverdueMinutes(v int64) *QuerySignSchemeResponse {
+	s.SignedOverdueMinutes = &v
+	return s
+}
+
+func (s *QuerySignSchemeResponse) SetActions(v []*SignActionInfo) *QuerySignSchemeResponse {
+	s.Actions = v
+	return s
+}
+
+type CreateRentalOrderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号，商家自行传入，同租户下唯一
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 商户名称
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty" require:"true"`
+	// 订单信息，JSON字符串，RentalOrderInfoRequest定义
+	OrderInfo *string `json:"order_info,omitempty" xml:"order_info,omitempty" require:"true"`
+}
+
+func (s CreateRentalOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateRentalOrderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateRentalOrderRequest) SetAuthToken(v string) *CreateRentalOrderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CreateRentalOrderRequest) SetProductInstanceId(v string) *CreateRentalOrderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CreateRentalOrderRequest) SetOrderId(v string) *CreateRentalOrderRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *CreateRentalOrderRequest) SetMerchantId(v string) *CreateRentalOrderRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *CreateRentalOrderRequest) SetMerchantName(v string) *CreateRentalOrderRequest {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *CreateRentalOrderRequest) SetOrderInfo(v string) *CreateRentalOrderRequest {
+	s.OrderInfo = &v
+	return s
+}
+
+type CreateRentalOrderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s CreateRentalOrderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateRentalOrderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateRentalOrderResponse) SetReqMsgId(v string) *CreateRentalOrderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CreateRentalOrderResponse) SetResultCode(v string) *CreateRentalOrderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CreateRentalOrderResponse) SetResultMsg(v string) *CreateRentalOrderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type SyncRentalOrderinfoRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 同步动作，见OrderInfoSyncActionEnum
+	Action *string `json:"action,omitempty" xml:"action,omitempty" require:"true"`
+}
+
+func (s SyncRentalOrderinfoRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalOrderinfoRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalOrderinfoRequest) SetAuthToken(v string) *SyncRentalOrderinfoRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SyncRentalOrderinfoRequest) SetProductInstanceId(v string) *SyncRentalOrderinfoRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SyncRentalOrderinfoRequest) SetOrderId(v string) *SyncRentalOrderinfoRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *SyncRentalOrderinfoRequest) SetMerchantId(v string) *SyncRentalOrderinfoRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *SyncRentalOrderinfoRequest) SetAction(v string) *SyncRentalOrderinfoRequest {
+	s.Action = &v
+	return s
+}
+
+type SyncRentalOrderinfoResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s SyncRentalOrderinfoResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalOrderinfoResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalOrderinfoResponse) SetReqMsgId(v string) *SyncRentalOrderinfoResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SyncRentalOrderinfoResponse) SetResultCode(v string) *SyncRentalOrderinfoResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SyncRentalOrderinfoResponse) SetResultMsg(v string) *SyncRentalOrderinfoResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QueryRentalOrderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+}
+
+func (s QueryRentalOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalOrderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalOrderRequest) SetAuthToken(v string) *QueryRentalOrderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRentalOrderRequest) SetProductInstanceId(v string) *QueryRentalOrderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRentalOrderRequest) SetOrderId(v string) *QueryRentalOrderRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *QueryRentalOrderRequest) SetMerchantId(v string) *QueryRentalOrderRequest {
+	s.MerchantId = &v
+	return s
+}
+
+type QueryRentalOrderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 订单完整信息，RentalOrderFullInfoResp 对象的JSON字符串
+	ResponseData *string `json:"response_data,omitempty" xml:"response_data,omitempty"`
+}
+
+func (s QueryRentalOrderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalOrderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalOrderResponse) SetReqMsgId(v string) *QueryRentalOrderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRentalOrderResponse) SetResultCode(v string) *QueryRentalOrderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRentalOrderResponse) SetResultMsg(v string) *QueryRentalOrderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRentalOrderResponse) SetResponseData(v string) *QueryRentalOrderResponse {
+	s.ResponseData = &v
+	return s
+}
+
+type SyncRentalLogisticsRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 物流信息，JSON字符串，RentalLogisticsRequest定义
+	LogisticsInfo *string `json:"logistics_info,omitempty" xml:"logistics_info,omitempty" require:"true"`
+}
+
+func (s SyncRentalLogisticsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalLogisticsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalLogisticsRequest) SetAuthToken(v string) *SyncRentalLogisticsRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SyncRentalLogisticsRequest) SetProductInstanceId(v string) *SyncRentalLogisticsRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SyncRentalLogisticsRequest) SetOrderId(v string) *SyncRentalLogisticsRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *SyncRentalLogisticsRequest) SetMerchantId(v string) *SyncRentalLogisticsRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *SyncRentalLogisticsRequest) SetLogisticsInfo(v string) *SyncRentalLogisticsRequest {
+	s.LogisticsInfo = &v
+	return s
+}
+
+type SyncRentalLogisticsResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s SyncRentalLogisticsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalLogisticsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalLogisticsResponse) SetReqMsgId(v string) *SyncRentalLogisticsResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SyncRentalLogisticsResponse) SetResultCode(v string) *SyncRentalLogisticsResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SyncRentalLogisticsResponse) SetResultMsg(v string) *SyncRentalLogisticsResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QueryRentalLogisticsRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+}
+
+func (s QueryRentalLogisticsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalLogisticsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalLogisticsRequest) SetAuthToken(v string) *QueryRentalLogisticsRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRentalLogisticsRequest) SetProductInstanceId(v string) *QueryRentalLogisticsRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRentalLogisticsRequest) SetOrderId(v string) *QueryRentalLogisticsRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *QueryRentalLogisticsRequest) SetMerchantId(v string) *QueryRentalLogisticsRequest {
+	s.MerchantId = &v
+	return s
+}
+
+type QueryRentalLogisticsResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 物流信息，RentalLogisticsResp 列表的JSON数组字符串
+	DataList *string `json:"data_list,omitempty" xml:"data_list,omitempty"`
+}
+
+func (s QueryRentalLogisticsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalLogisticsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalLogisticsResponse) SetReqMsgId(v string) *QueryRentalLogisticsResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRentalLogisticsResponse) SetResultCode(v string) *QueryRentalLogisticsResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRentalLogisticsResponse) SetResultMsg(v string) *QueryRentalLogisticsResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRentalLogisticsResponse) SetDataList(v string) *QueryRentalLogisticsResponse {
+	s.DataList = &v
+	return s
+}
+
+type SyncRentalPayorderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 平台支付单信息，JSON字符串，RentalPayOrderRequest定义
+	PayOrderInfo *string `json:"pay_order_info,omitempty" xml:"pay_order_info,omitempty" require:"true"`
+}
+
+func (s SyncRentalPayorderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalPayorderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalPayorderRequest) SetAuthToken(v string) *SyncRentalPayorderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SyncRentalPayorderRequest) SetProductInstanceId(v string) *SyncRentalPayorderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SyncRentalPayorderRequest) SetOrderId(v string) *SyncRentalPayorderRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *SyncRentalPayorderRequest) SetMerchantId(v string) *SyncRentalPayorderRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *SyncRentalPayorderRequest) SetPayOrderInfo(v string) *SyncRentalPayorderRequest {
+	s.PayOrderInfo = &v
+	return s
+}
+
+type SyncRentalPayorderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s SyncRentalPayorderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SyncRentalPayorderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SyncRentalPayorderResponse) SetReqMsgId(v string) *SyncRentalPayorderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SyncRentalPayorderResponse) SetResultCode(v string) *SyncRentalPayorderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SyncRentalPayorderResponse) SetResultMsg(v string) *SyncRentalPayorderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QueryRentalPayorderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商户社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+}
+
+func (s QueryRentalPayorderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalPayorderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalPayorderRequest) SetAuthToken(v string) *QueryRentalPayorderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRentalPayorderRequest) SetProductInstanceId(v string) *QueryRentalPayorderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRentalPayorderRequest) SetOrderId(v string) *QueryRentalPayorderRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *QueryRentalPayorderRequest) SetMerchantId(v string) *QueryRentalPayorderRequest {
+	s.MerchantId = &v
+	return s
+}
+
+type QueryRentalPayorderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 平台支付单信息，RentalPlatformPayOrderResp 列表的JSON数组字符串
+	DataList *string `json:"data_list,omitempty" xml:"data_list,omitempty"`
+}
+
+func (s QueryRentalPayorderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalPayorderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalPayorderResponse) SetReqMsgId(v string) *QueryRentalPayorderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRentalPayorderResponse) SetResultCode(v string) *QueryRentalPayorderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRentalPayorderResponse) SetResultMsg(v string) *QueryRentalPayorderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRentalPayorderResponse) SetDataList(v string) *QueryRentalPayorderResponse {
+	s.DataList = &v
+	return s
+}
+
+type ExecRentalPayRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商家本次扣款请求号
+	RequestNo *string `json:"request_no,omitempty" xml:"request_no,omitempty" require:"true"`
+	// 扣款金额(分)
+	DeductAmount *int64 `json:"deduct_amount,omitempty" xml:"deduct_amount,omitempty" require:"true"`
+	// 扣款原因
+	DeductReason *string `json:"deduct_reason,omitempty" xml:"deduct_reason,omitempty" require:"true"`
+	// 扣款类型
+	// WITHHOLD:代扣
+	// PREAUTH:预授权
+	DeductType *string `json:"deduct_type,omitempty" xml:"deduct_type,omitempty" require:"true"`
+}
+
+func (s ExecRentalPayRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecRentalPayRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ExecRentalPayRequest) SetAuthToken(v string) *ExecRentalPayRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ExecRentalPayRequest) SetProductInstanceId(v string) *ExecRentalPayRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ExecRentalPayRequest) SetOrderId(v string) *ExecRentalPayRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *ExecRentalPayRequest) SetRequestNo(v string) *ExecRentalPayRequest {
+	s.RequestNo = &v
+	return s
+}
+
+func (s *ExecRentalPayRequest) SetDeductAmount(v int64) *ExecRentalPayRequest {
+	s.DeductAmount = &v
+	return s
+}
+
+func (s *ExecRentalPayRequest) SetDeductReason(v string) *ExecRentalPayRequest {
+	s.DeductReason = &v
+	return s
+}
+
+func (s *ExecRentalPayRequest) SetDeductType(v string) *ExecRentalPayRequest {
+	s.DeductType = &v
+	return s
+}
+
+type ExecRentalPayResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 我方交易流水号
+	PayOrderNo *string `json:"pay_order_no,omitempty" xml:"pay_order_no,omitempty"`
+}
+
+func (s ExecRentalPayResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecRentalPayResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ExecRentalPayResponse) SetReqMsgId(v string) *ExecRentalPayResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ExecRentalPayResponse) SetResultCode(v string) *ExecRentalPayResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ExecRentalPayResponse) SetResultMsg(v string) *ExecRentalPayResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ExecRentalPayResponse) SetPayOrderNo(v string) *ExecRentalPayResponse {
+	s.PayOrderNo = &v
+	return s
+}
+
+type QueryRentalPayRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订单单号
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 商家本次扣款请求号,用于定位指令
+	// 如果传递返回最新的
+	RequestNo *string `json:"request_no,omitempty" xml:"request_no,omitempty"`
+	// 扣款类型 WITHHOLD:代扣 PREAUTH:预授权
+	DeductType *string `json:"deduct_type,omitempty" xml:"deduct_type,omitempty" require:"true"`
+}
+
+func (s QueryRentalPayRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalPayRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalPayRequest) SetAuthToken(v string) *QueryRentalPayRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRentalPayRequest) SetProductInstanceId(v string) *QueryRentalPayRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRentalPayRequest) SetOrderId(v string) *QueryRentalPayRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *QueryRentalPayRequest) SetRequestNo(v string) *QueryRentalPayRequest {
+	s.RequestNo = &v
+	return s
+}
+
+func (s *QueryRentalPayRequest) SetDeductType(v string) *QueryRentalPayRequest {
+	s.DeductType = &v
+	return s
+}
+
+type QueryRentalPayResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 商家扣款请求号(回显)
+	RequestNo *string `json:"request_no,omitempty" xml:"request_no,omitempty"`
+	// 交易状态:INIT 待扣款 / SUBMITTED 已提交 / FAILED 扣款失败/ SUCCESS 扣款成功
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 扣款金额(分)
+	Amount *int64 `json:"amount,omitempty" xml:"amount,omitempty"`
+	// 实付金额(分),成功时存在
+	RealPayAmount *int64 `json:"real_pay_amount,omitempty" xml:"real_pay_amount,omitempty"`
+	// 实收金额(分),成功时存在
+	RealReceiptAmount *int64 `json:"real_receipt_amount,omitempty" xml:"real_receipt_amount,omitempty"`
+	// 代扣完成时间,成功时存在
+	PayFinish *string `json:"pay_finish,omitempty" xml:"pay_finish,omitempty"`
+	// 扣款失败原因(失败时)
+	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
+	// 我方流水号
+	PayOrderNo *string `json:"pay_order_no,omitempty" xml:"pay_order_no,omitempty"`
+	// 支付宝交易流水号
+	PayTradeNo *string `json:"pay_trade_no,omitempty" xml:"pay_trade_no,omitempty"`
+}
+
+func (s QueryRentalPayResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRentalPayResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRentalPayResponse) SetReqMsgId(v string) *QueryRentalPayResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetResultCode(v string) *QueryRentalPayResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetResultMsg(v string) *QueryRentalPayResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetRequestNo(v string) *QueryRentalPayResponse {
+	s.RequestNo = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetStatus(v string) *QueryRentalPayResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetAmount(v int64) *QueryRentalPayResponse {
+	s.Amount = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetRealPayAmount(v int64) *QueryRentalPayResponse {
+	s.RealPayAmount = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetRealReceiptAmount(v int64) *QueryRentalPayResponse {
+	s.RealReceiptAmount = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetPayFinish(v string) *QueryRentalPayResponse {
+	s.PayFinish = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetFailReason(v string) *QueryRentalPayResponse {
+	s.FailReason = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetPayOrderNo(v string) *QueryRentalPayResponse {
+	s.PayOrderNo = &v
+	return s
+}
+
+func (s *QueryRentalPayResponse) SetPayTradeNo(v string) *QueryRentalPayResponse {
+	s.PayTradeNo = &v
+	return s
+}
+
+type CreateSilentauthAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 企业名称，须与工商登记一致
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty" require:"true"`
+	// 法定代表人姓名，RSA公钥加密传输
+	MerchantLegalName *string `json:"merchant_legal_name,omitempty" xml:"merchant_legal_name,omitempty" require:"true"`
+	// 法定代表人证件号，RSA公钥加密传输
+	MerchantLegalIdNumber *string `json:"merchant_legal_id_number,omitempty" xml:"merchant_legal_id_number,omitempty" require:"true"`
+	// 授权方式：ONLINE线上电子签署、OFFLINE线下盖章回传
+	AuthorizedWay *string `json:"authorized_way,omitempty" xml:"authorized_way,omitempty" require:"true"`
+	// 签署完成后的跳转地址，仅ONLINE生效
+	ReturnUrl *string `json:"return_url,omitempty" xml:"return_url,omitempty"`
+	// 经办人实名认证流程ID，OFFLINE必填
+	UserFlowId *string `json:"user_flow_id,omitempty" xml:"user_flow_id,omitempty"`
+	// 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+	Mobile *string `json:"mobile,omitempty" xml:"mobile,omitempty"`
+}
+
+func (s CreateSilentauthAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSilentauthAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSilentauthAuthRequest) SetAuthToken(v string) *CreateSilentauthAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetProductInstanceId(v string) *CreateSilentauthAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetMerchantId(v string) *CreateSilentauthAuthRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetMerchantName(v string) *CreateSilentauthAuthRequest {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetMerchantLegalName(v string) *CreateSilentauthAuthRequest {
+	s.MerchantLegalName = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetMerchantLegalIdNumber(v string) *CreateSilentauthAuthRequest {
+	s.MerchantLegalIdNumber = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetAuthorizedWay(v string) *CreateSilentauthAuthRequest {
+	s.AuthorizedWay = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetReturnUrl(v string) *CreateSilentauthAuthRequest {
+	s.ReturnUrl = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetUserFlowId(v string) *CreateSilentauthAuthRequest {
+	s.UserFlowId = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthRequest) SetMobile(v string) *CreateSilentauthAuthRequest {
+	s.Mobile = &v
+	return s
+}
+
+type CreateSilentauthAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 授权流程ID，后续查询/回传的凭据
+	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty"`
+	// 本次授权方式
+	AuthorizedWay *string `json:"authorized_way,omitempty" xml:"authorized_way,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 企业名称
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// 授权书签署链接，90天内有效，仅ONLINE返回
+	SignUrl *string `json:"sign_url,omitempty" xml:"sign_url,omitempty"`
+	// 授权资料下载地址zip，60分钟内有效，仅OFFLINE返回
+	FileUrl *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
+}
+
+func (s CreateSilentauthAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSilentauthAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSilentauthAuthResponse) SetReqMsgId(v string) *CreateSilentauthAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetResultCode(v string) *CreateSilentauthAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetResultMsg(v string) *CreateSilentauthAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetAuthId(v string) *CreateSilentauthAuthResponse {
+	s.AuthId = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetAuthorizedWay(v string) *CreateSilentauthAuthResponse {
+	s.AuthorizedWay = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetMerchantId(v string) *CreateSilentauthAuthResponse {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetMerchantName(v string) *CreateSilentauthAuthResponse {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetSignUrl(v string) *CreateSilentauthAuthResponse {
+	s.SignUrl = &v
+	return s
+}
+
+func (s *CreateSilentauthAuthResponse) SetFileUrl(v string) *CreateSilentauthAuthResponse {
+	s.FileUrl = &v
+	return s
+}
+
+type QuerySilentauthAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 授权流程ID（auth.create 的返回值）
+	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 企业名称，须与工商登记一致
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// 法定代表人姓名，RSA公钥加密传输
+	MerchantLegalName *string `json:"merchant_legal_name,omitempty" xml:"merchant_legal_name,omitempty"`
+	// 法定代表人证件号，RSA公钥加密传输
+	MerchantLegalIdNumber *string `json:"merchant_legal_id_number,omitempty" xml:"merchant_legal_id_number,omitempty"`
+}
+
+func (s QuerySilentauthAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySilentauthAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySilentauthAuthRequest) SetAuthToken(v string) *QuerySilentauthAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthRequest) SetProductInstanceId(v string) *QuerySilentauthAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthRequest) SetAuthId(v string) *QuerySilentauthAuthRequest {
+	s.AuthId = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthRequest) SetMerchantId(v string) *QuerySilentauthAuthRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthRequest) SetMerchantName(v string) *QuerySilentauthAuthRequest {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthRequest) SetMerchantLegalName(v string) *QuerySilentauthAuthRequest {
+	s.MerchantLegalName = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthRequest) SetMerchantLegalIdNumber(v string) *QuerySilentauthAuthRequest {
+	s.MerchantLegalIdNumber = &v
+	return s
+}
+
+type QuerySilentauthAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 企业名称
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+	Status *int64 `json:"status,omitempty" xml:"status,omitempty"`
+	// 授权失败原因，status 为 3 时返回
+	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
+	// 授权生效时间，格式 yyyyMMdd
+	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
+	// 授权失效时间，格式 yyyyMMdd
+	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
+}
+
+func (s QuerySilentauthAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySilentauthAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySilentauthAuthResponse) SetReqMsgId(v string) *QuerySilentauthAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetResultCode(v string) *QuerySilentauthAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetResultMsg(v string) *QuerySilentauthAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetMerchantId(v string) *QuerySilentauthAuthResponse {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetMerchantName(v string) *QuerySilentauthAuthResponse {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetStatus(v int64) *QuerySilentauthAuthResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetFailReason(v string) *QuerySilentauthAuthResponse {
+	s.FailReason = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetStartTime(v string) *QuerySilentauthAuthResponse {
+	s.StartTime = &v
+	return s
+}
+
+func (s *QuerySilentauthAuthResponse) SetEndTime(v string) *QuerySilentauthAuthResponse {
+	s.EndTime = &v
+	return s
+}
+
+type InitSilentauthRealnameRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 企业名称，须与工商登记一致
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty" require:"true"`
+	// 法定代表人姓名，RSA公钥加密传输
+	MerchantLegalName *string `json:"merchant_legal_name,omitempty" xml:"merchant_legal_name,omitempty" require:"true"`
+	// 法定代表人证件号，RSA公钥加密传输
+	MerchantLegalIdNumber *string `json:"merchant_legal_id_number,omitempty" xml:"merchant_legal_id_number,omitempty" require:"true"`
+}
+
+func (s InitSilentauthRealnameRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s InitSilentauthRealnameRequest) GoString() string {
+	return s.String()
+}
+
+func (s *InitSilentauthRealnameRequest) SetAuthToken(v string) *InitSilentauthRealnameRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameRequest) SetProductInstanceId(v string) *InitSilentauthRealnameRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameRequest) SetMerchantId(v string) *InitSilentauthRealnameRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameRequest) SetMerchantName(v string) *InitSilentauthRealnameRequest {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameRequest) SetMerchantLegalName(v string) *InitSilentauthRealnameRequest {
+	s.MerchantLegalName = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameRequest) SetMerchantLegalIdNumber(v string) *InitSilentauthRealnameRequest {
+	s.MerchantLegalIdNumber = &v
+	return s
+}
+
+type InitSilentauthRealnameResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 实名认证流程ID，线下授权发起时作为 user_flowid 传入
+	UserFlowId *string `json:"user_flow_id,omitempty" xml:"user_flow_id,omitempty"`
+	// 支付宝刷脸认证链接，23小时内有效
+	OriginalUrl *string `json:"original_url,omitempty" xml:"original_url,omitempty"`
+	// 统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 企业名
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+}
+
+func (s InitSilentauthRealnameResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s InitSilentauthRealnameResponse) GoString() string {
+	return s.String()
+}
+
+func (s *InitSilentauthRealnameResponse) SetReqMsgId(v string) *InitSilentauthRealnameResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameResponse) SetResultCode(v string) *InitSilentauthRealnameResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameResponse) SetResultMsg(v string) *InitSilentauthRealnameResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameResponse) SetUserFlowId(v string) *InitSilentauthRealnameResponse {
+	s.UserFlowId = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameResponse) SetOriginalUrl(v string) *InitSilentauthRealnameResponse {
+	s.OriginalUrl = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameResponse) SetMerchantId(v string) *InitSilentauthRealnameResponse {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *InitSilentauthRealnameResponse) SetMerchantName(v string) *InitSilentauthRealnameResponse {
+	s.MerchantName = &v
+	return s
+}
+
+type QuerySilentauthRealnameRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实名认证流程ID（实名认证接口返回值）
+	UserFlowId *string `json:"user_flow_id,omitempty" xml:"user_flow_id,omitempty" require:"true"`
+}
+
+func (s QuerySilentauthRealnameRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySilentauthRealnameRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySilentauthRealnameRequest) SetAuthToken(v string) *QuerySilentauthRealnameRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameRequest) SetProductInstanceId(v string) *QuerySilentauthRealnameRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameRequest) SetUserFlowId(v string) *QuerySilentauthRealnameRequest {
+	s.UserFlowId = &v
+	return s
+}
+
+type QuerySilentauthRealnameResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 认证状态：INIT 已发起、ING 进行中、SUCCESS 已成功、FAIL 已失败
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 认证失败原因，status 为 FAIL 时返回
+	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
+	// 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
+}
+
+func (s QuerySilentauthRealnameResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySilentauthRealnameResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySilentauthRealnameResponse) SetReqMsgId(v string) *QuerySilentauthRealnameResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameResponse) SetResultCode(v string) *QuerySilentauthRealnameResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameResponse) SetResultMsg(v string) *QuerySilentauthRealnameResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameResponse) SetStatus(v string) *QuerySilentauthRealnameResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameResponse) SetFailReason(v string) *QuerySilentauthRealnameResponse {
+	s.FailReason = &v
+	return s
+}
+
+func (s *QuerySilentauthRealnameResponse) SetEndTime(v string) *QuerySilentauthRealnameResponse {
+	s.EndTime = &v
+	return s
+}
+
+type UploadSilentauthFileRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 文件名称，必须带真实扩展名，不含特殊字符及 emoji
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件大小，单位 byte，不超过 20MB
+	FileSize *int64 `json:"file_size,omitempty" xml:"file_size,omitempty" require:"true"`
+	// 文件 MD5 的 base64 编码，PUT 直传请求头须一致
+	ContentMd5 *string `json:"content_md5,omitempty" xml:"content_md5,omitempty" require:"true"`
+	// 文件 MIME 类型，与 PUT 直传请求头一致
+	ContentType *string `json:"content_type,omitempty" xml:"content_type,omitempty" require:"true"`
+	// 是否转 PDF，默认 false，建议本地预转 PDF
+	Convert2Pdf *bool `json:"convert2_pdf,omitempty" xml:"convert2_pdf,omitempty"`
+}
+
+func (s UploadSilentauthFileRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadSilentauthFileRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UploadSilentauthFileRequest) SetAuthToken(v string) *UploadSilentauthFileRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UploadSilentauthFileRequest) SetProductInstanceId(v string) *UploadSilentauthFileRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UploadSilentauthFileRequest) SetFileName(v string) *UploadSilentauthFileRequest {
+	s.FileName = &v
+	return s
+}
+
+func (s *UploadSilentauthFileRequest) SetFileSize(v int64) *UploadSilentauthFileRequest {
+	s.FileSize = &v
+	return s
+}
+
+func (s *UploadSilentauthFileRequest) SetContentMd5(v string) *UploadSilentauthFileRequest {
+	s.ContentMd5 = &v
+	return s
+}
+
+func (s *UploadSilentauthFileRequest) SetContentType(v string) *UploadSilentauthFileRequest {
+	s.ContentType = &v
+	return s
+}
+
+func (s *UploadSilentauthFileRequest) SetConvert2Pdf(v bool) *UploadSilentauthFileRequest {
+	s.Convert2Pdf = &v
+	return s
+}
+
+type UploadSilentauthFileResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 文件ID，线下授权书上传凭此提交
+	FileId *string `json:"file_id,omitempty" xml:"file_id,omitempty"`
+	// 文件上传地址，60分钟内有效，PUT 直传使用
+	UploadUrl *string `json:"upload_url,omitempty" xml:"upload_url,omitempty"`
+}
+
+func (s UploadSilentauthFileResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadSilentauthFileResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UploadSilentauthFileResponse) SetReqMsgId(v string) *UploadSilentauthFileResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UploadSilentauthFileResponse) SetResultCode(v string) *UploadSilentauthFileResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UploadSilentauthFileResponse) SetResultMsg(v string) *UploadSilentauthFileResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UploadSilentauthFileResponse) SetFileId(v string) *UploadSilentauthFileResponse {
+	s.FileId = &v
+	return s
+}
+
+func (s *UploadSilentauthFileResponse) SetUploadUrl(v string) *UploadSilentauthFileResponse {
+	s.UploadUrl = &v
+	return s
+}
+
+type CommitSilentauthFileRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 授权流程ID（OFFLINE 发起的返回值）
+	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty" require:"true"`
+	// 授权书文件ID（盖章后上传取得）
+	// 待上传文件
+	FileObject io.Reader `json:"fileObject,omitempty" xml:"fileObject,omitempty"`
+	// 待上传文件名
+	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
+	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
+	// 电子认证服务协议文件ID
+	CaAgreementFileId *string `json:"ca_agreement_file_id,omitempty" xml:"ca_agreement_file_id,omitempty" require:"true"`
+}
+
+func (s CommitSilentauthFileRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CommitSilentauthFileRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CommitSilentauthFileRequest) SetAuthToken(v string) *CommitSilentauthFileRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CommitSilentauthFileRequest) SetProductInstanceId(v string) *CommitSilentauthFileRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CommitSilentauthFileRequest) SetAuthId(v string) *CommitSilentauthFileRequest {
+	s.AuthId = &v
+	return s
+}
+
+func (s *CommitSilentauthFileRequest) SetFileObject(v io.Reader) *CommitSilentauthFileRequest {
+	s.FileObject = v
+	return s
+}
+
+func (s *CommitSilentauthFileRequest) SetFileObjectName(v string) *CommitSilentauthFileRequest {
+	s.FileObjectName = &v
+	return s
+}
+
+func (s *CommitSilentauthFileRequest) SetFileId(v string) *CommitSilentauthFileRequest {
+	s.FileId = &v
+	return s
+}
+
+func (s *CommitSilentauthFileRequest) SetCaAgreementFileId(v string) *CommitSilentauthFileRequest {
+	s.CaAgreementFileId = &v
+	return s
+}
+
+type CommitSilentauthFileResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s CommitSilentauthFileResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CommitSilentauthFileResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CommitSilentauthFileResponse) SetReqMsgId(v string) *CommitSilentauthFileResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CommitSilentauthFileResponse) SetResultCode(v string) *CommitSilentauthFileResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CommitSilentauthFileResponse) SetResultMsg(v string) *CommitSilentauthFileResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QuerySilentauthCaRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 企业名称
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty" require:"true"`
+	// 法定代表人姓名，RSA公钥加密传输
+	MerchantLegalName *string `json:"merchant_legal_name,omitempty" xml:"merchant_legal_name,omitempty" require:"true"`
+	// 法定代表人证件号，RSA公钥加密传输
+	MerchantLegalIdNumber *string `json:"merchant_legal_id_number,omitempty" xml:"merchant_legal_id_number,omitempty" require:"true"`
+}
+
+func (s QuerySilentauthCaRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySilentauthCaRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySilentauthCaRequest) SetAuthToken(v string) *QuerySilentauthCaRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QuerySilentauthCaRequest) SetProductInstanceId(v string) *QuerySilentauthCaRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QuerySilentauthCaRequest) SetMerchantId(v string) *QuerySilentauthCaRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *QuerySilentauthCaRequest) SetMerchantName(v string) *QuerySilentauthCaRequest {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *QuerySilentauthCaRequest) SetMerchantLegalName(v string) *QuerySilentauthCaRequest {
+	s.MerchantLegalName = &v
+	return s
+}
+
+func (s *QuerySilentauthCaRequest) SetMerchantLegalIdNumber(v string) *QuerySilentauthCaRequest {
+	s.MerchantLegalIdNumber = &v
+	return s
+}
+
+type QuerySilentauthCaResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 企业名称
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// CA证书有效期开始时间
+	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
+	// CA证书有效期结束时间
+	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
+}
+
+func (s QuerySilentauthCaResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySilentauthCaResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySilentauthCaResponse) SetReqMsgId(v string) *QuerySilentauthCaResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QuerySilentauthCaResponse) SetResultCode(v string) *QuerySilentauthCaResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QuerySilentauthCaResponse) SetResultMsg(v string) *QuerySilentauthCaResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QuerySilentauthCaResponse) SetMerchantId(v string) *QuerySilentauthCaResponse {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *QuerySilentauthCaResponse) SetMerchantName(v string) *QuerySilentauthCaResponse {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *QuerySilentauthCaResponse) SetStartTime(v string) *QuerySilentauthCaResponse {
+	s.StartTime = &v
+	return s
+}
+
+func (s *QuerySilentauthCaResponse) SetEndTime(v string) *QuerySilentauthCaResponse {
+	s.EndTime = &v
+	return s
+}
+
+type NotifySilentauthResultRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 授权流程ID
+	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty" require:"true"`
+	// 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+	Status *string `json:"status,omitempty" xml:"status,omitempty" require:"true"`
+	// 授权失败原因，status 为 3 时返回
+	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
+	// 授权生效时间，格式 yyyyMMdd
+	ValidStartTime *string `json:"valid_start_time,omitempty" xml:"valid_start_time,omitempty"`
+	// 授权失效时间，格式 yyyyMMdd
+	ValidEndTime *string `json:"valid_end_time,omitempty" xml:"valid_end_time,omitempty"`
+}
+
+func (s NotifySilentauthResultRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotifySilentauthResultRequest) GoString() string {
+	return s.String()
+}
+
+func (s *NotifySilentauthResultRequest) SetAuthToken(v string) *NotifySilentauthResultRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *NotifySilentauthResultRequest) SetProductInstanceId(v string) *NotifySilentauthResultRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *NotifySilentauthResultRequest) SetAuthId(v string) *NotifySilentauthResultRequest {
+	s.AuthId = &v
+	return s
+}
+
+func (s *NotifySilentauthResultRequest) SetStatus(v string) *NotifySilentauthResultRequest {
+	s.Status = &v
+	return s
+}
+
+func (s *NotifySilentauthResultRequest) SetFailReason(v string) *NotifySilentauthResultRequest {
+	s.FailReason = &v
+	return s
+}
+
+func (s *NotifySilentauthResultRequest) SetValidStartTime(v string) *NotifySilentauthResultRequest {
+	s.ValidStartTime = &v
+	return s
+}
+
+func (s *NotifySilentauthResultRequest) SetValidEndTime(v string) *NotifySilentauthResultRequest {
+	s.ValidEndTime = &v
+	return s
+}
+
+type NotifySilentauthResultResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s NotifySilentauthResultResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s NotifySilentauthResultResponse) GoString() string {
+	return s.String()
+}
+
+func (s *NotifySilentauthResultResponse) SetReqMsgId(v string) *NotifySilentauthResultResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *NotifySilentauthResultResponse) SetResultCode(v string) *NotifySilentauthResultResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *NotifySilentauthResultResponse) SetResultMsg(v string) *NotifySilentauthResultResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type RecordquerySilentauthAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 企业统一社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 企业名称，须与工商登记一致
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// 法定代表人姓名，RSA公钥加密传输
+	MerchantLegalName *string `json:"merchant_legal_name,omitempty" xml:"merchant_legal_name,omitempty"`
+	// 法定代表人证件号，RSA公钥加密传输
+	MerchantLegalIdNumber *string `json:"merchant_legal_id_number,omitempty" xml:"merchant_legal_id_number,omitempty"`
+	// 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
+	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty"`
+}
+
+func (s RecordquerySilentauthAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RecordquerySilentauthAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetAuthToken(v string) *RecordquerySilentauthAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetProductInstanceId(v string) *RecordquerySilentauthAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetMerchantId(v string) *RecordquerySilentauthAuthRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetMerchantName(v string) *RecordquerySilentauthAuthRequest {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetMerchantLegalName(v string) *RecordquerySilentauthAuthRequest {
+	s.MerchantLegalName = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetMerchantLegalIdNumber(v string) *RecordquerySilentauthAuthRequest {
+	s.MerchantLegalIdNumber = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthRequest) SetAuthId(v string) *RecordquerySilentauthAuthRequest {
+	s.AuthId = &v
+	return s
+}
+
+type RecordquerySilentauthAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 组织机构名称
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
+	// 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
+	// 授权生效时间（yyyymmdd）
+	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
+	// 授权失效时间（yyyymmdd）
+	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
+	// 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 授权失败原因，status 为 3 时返回
+	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
+	// 授权资料下载地址
+	FileUrl *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
+	// 授权流程签署链接，链接90天内有效
+	SignUrl *string `json:"sign_url,omitempty" xml:"sign_url,omitempty"`
+}
+
+func (s RecordquerySilentauthAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RecordquerySilentauthAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetReqMsgId(v string) *RecordquerySilentauthAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetResultCode(v string) *RecordquerySilentauthAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetResultMsg(v string) *RecordquerySilentauthAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetMerchantId(v string) *RecordquerySilentauthAuthResponse {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetMerchantName(v string) *RecordquerySilentauthAuthResponse {
+	s.MerchantName = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetStartTime(v string) *RecordquerySilentauthAuthResponse {
+	s.StartTime = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetEndTime(v string) *RecordquerySilentauthAuthResponse {
+	s.EndTime = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetStatus(v string) *RecordquerySilentauthAuthResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetFailReason(v string) *RecordquerySilentauthAuthResponse {
+	s.FailReason = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetFileUrl(v string) *RecordquerySilentauthAuthResponse {
+	s.FileUrl = &v
+	return s
+}
+
+func (s *RecordquerySilentauthAuthResponse) SetSignUrl(v string) *RecordquerySilentauthAuthResponse {
+	s.SignUrl = &v
+	return s
+}
+
+type CloseAcctOrderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 平台的统一社会信用代码，长度大于0小于等于200
+	PlatformId *string `json:"platform_id,omitempty" xml:"platform_id,omitempty" require:"true"`
+	// 签约单号，长度不可超过50
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+}
+
+func (s CloseAcctOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CloseAcctOrderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CloseAcctOrderRequest) SetAuthToken(v string) *CloseAcctOrderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CloseAcctOrderRequest) SetProductInstanceId(v string) *CloseAcctOrderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CloseAcctOrderRequest) SetPlatformId(v string) *CloseAcctOrderRequest {
+	s.PlatformId = &v
+	return s
+}
+
+func (s *CloseAcctOrderRequest) SetOrderId(v string) *CloseAcctOrderRequest {
+	s.OrderId = &v
+	return s
+}
+
+type CloseAcctOrderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s CloseAcctOrderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CloseAcctOrderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CloseAcctOrderResponse) SetReqMsgId(v string) *CloseAcctOrderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CloseAcctOrderResponse) SetResultCode(v string) *CloseAcctOrderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CloseAcctOrderResponse) SetResultMsg(v string) *CloseAcctOrderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type ResetAcctTradeorderbreachRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 平台的统一社会信用代码，长度大于0小于等于200
+	PlatformId *string `json:"platform_id,omitempty" xml:"platform_id,omitempty" require:"true"`
+	// 签约单号，长度不可超过50
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 交易订单号，长度大于6小于50
+	AcctTradeOrderId *string `json:"acct_trade_order_id,omitempty" xml:"acct_trade_order_id,omitempty" require:"true"`
+	// 撤销类型：BREACH_REVOCATION（平台主动撤销违约）、BUYER_WITHDRAW（买家主动撤销违约）
+	RevokeType *string `json:"revoke_type,omitempty" xml:"revoke_type,omitempty" require:"true"`
+	// 撤销描述，长度小于等于64
+	RevokeDesc *string `json:"revoke_desc,omitempty" xml:"revoke_desc,omitempty"`
+}
+
+func (s ResetAcctTradeorderbreachRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ResetAcctTradeorderbreachRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetAuthToken(v string) *ResetAcctTradeorderbreachRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetProductInstanceId(v string) *ResetAcctTradeorderbreachRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetPlatformId(v string) *ResetAcctTradeorderbreachRequest {
+	s.PlatformId = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetOrderId(v string) *ResetAcctTradeorderbreachRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetAcctTradeOrderId(v string) *ResetAcctTradeorderbreachRequest {
+	s.AcctTradeOrderId = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetRevokeType(v string) *ResetAcctTradeorderbreachRequest {
+	s.RevokeType = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachRequest) SetRevokeDesc(v string) *ResetAcctTradeorderbreachRequest {
+	s.RevokeDesc = &v
+	return s
+}
+
+type ResetAcctTradeorderbreachResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s ResetAcctTradeorderbreachResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ResetAcctTradeorderbreachResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ResetAcctTradeorderbreachResponse) SetReqMsgId(v string) *ResetAcctTradeorderbreachResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachResponse) SetResultCode(v string) *ResetAcctTradeorderbreachResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ResetAcctTradeorderbreachResponse) SetResultMsg(v string) *ResetAcctTradeorderbreachResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type CloseAcctTradeorderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 平台的统一社会信用代码，长度大于0小于等于200
+	PlatformId *string `json:"platform_id,omitempty" xml:"platform_id,omitempty" require:"true"`
+	// 签约单号，长度不可超过50
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 交易订单号，长度大于6小于50
+	AcctTradeOrderId *string `json:"acct_trade_order_id,omitempty" xml:"acct_trade_order_id,omitempty" require:"true"`
+	// 关闭原因：PENALTY_PAID_OTHER（违约款已通过其他途径支付）、PLATFORM_TERMINATE（平台终止）
+	CloseReason *string `json:"close_reason,omitempty" xml:"close_reason,omitempty" require:"true"`
+	// 关闭描述，长度小于等于64
+	CloseDesc *string `json:"close_desc,omitempty" xml:"close_desc,omitempty"`
+}
+
+func (s CloseAcctTradeorderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CloseAcctTradeorderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CloseAcctTradeorderRequest) SetAuthToken(v string) *CloseAcctTradeorderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderRequest) SetProductInstanceId(v string) *CloseAcctTradeorderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderRequest) SetPlatformId(v string) *CloseAcctTradeorderRequest {
+	s.PlatformId = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderRequest) SetOrderId(v string) *CloseAcctTradeorderRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderRequest) SetAcctTradeOrderId(v string) *CloseAcctTradeorderRequest {
+	s.AcctTradeOrderId = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderRequest) SetCloseReason(v string) *CloseAcctTradeorderRequest {
+	s.CloseReason = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderRequest) SetCloseDesc(v string) *CloseAcctTradeorderRequest {
+	s.CloseDesc = &v
+	return s
+}
+
+type CloseAcctTradeorderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s CloseAcctTradeorderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CloseAcctTradeorderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CloseAcctTradeorderResponse) SetReqMsgId(v string) *CloseAcctTradeorderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderResponse) SetResultCode(v string) *CloseAcctTradeorderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CloseAcctTradeorderResponse) SetResultMsg(v string) *CloseAcctTradeorderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type ReuseInnerMerchantexpandRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 租户id
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// JDPAY 京东渠道
+	// ALIPAY 支付宝渠道
+	PayChannel *string `json:"pay_channel,omitempty" xml:"pay_channel,omitempty" require:"true"`
+	// traceid
+	TraceId *string `json:"trace_id,omitempty" xml:"trace_id,omitempty" require:"true"`
+}
+
+func (s ReuseInnerMerchantexpandRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ReuseInnerMerchantexpandRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ReuseInnerMerchantexpandRequest) SetAuthToken(v string) *ReuseInnerMerchantexpandRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandRequest) SetProductInstanceId(v string) *ReuseInnerMerchantexpandRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandRequest) SetTenantId(v string) *ReuseInnerMerchantexpandRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandRequest) SetPayChannel(v string) *ReuseInnerMerchantexpandRequest {
+	s.PayChannel = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandRequest) SetTraceId(v string) *ReuseInnerMerchantexpandRequest {
+	s.TraceId = &v
+	return s
+}
+
+type ReuseInnerMerchantexpandResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 应用信息
+	ApplicationInfo *ApplicationInfo `json:"application_info,omitempty" xml:"application_info,omitempty"`
+	// 京东商户控股信息
+	MerchantHoldingInfo *MerchantHoldingInfo `json:"merchant_holding_info,omitempty" xml:"merchant_holding_info,omitempty"`
+	// 京东商户结算信息
+	MerchantSettleInfo *MerchantSettleInfo `json:"merchant_settle_info,omitempty" xml:"merchant_settle_info,omitempty"`
+	// 支付渠道
+	// JDPAY
+	// ALIPAY
+	PayChannel *string `json:"pay_channel,omitempty" xml:"pay_channel,omitempty"`
+	// 开户许可证
+	BankOpeningLicenseFile *FileInfo `json:"bank_opening_license_file,omitempty" xml:"bank_opening_license_file,omitempty"`
+	// 商户和租赁平台合作协议图片
+	CooperationAgreementFile *FileInfo `json:"cooperation_agreement_file,omitempty" xml:"cooperation_agreement_file,omitempty"`
+}
+
+func (s ReuseInnerMerchantexpandResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ReuseInnerMerchantexpandResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetReqMsgId(v string) *ReuseInnerMerchantexpandResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetResultCode(v string) *ReuseInnerMerchantexpandResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetResultMsg(v string) *ReuseInnerMerchantexpandResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetApplicationInfo(v *ApplicationInfo) *ReuseInnerMerchantexpandResponse {
+	s.ApplicationInfo = v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetMerchantHoldingInfo(v *MerchantHoldingInfo) *ReuseInnerMerchantexpandResponse {
+	s.MerchantHoldingInfo = v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetMerchantSettleInfo(v *MerchantSettleInfo) *ReuseInnerMerchantexpandResponse {
+	s.MerchantSettleInfo = v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetPayChannel(v string) *ReuseInnerMerchantexpandResponse {
+	s.PayChannel = &v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetBankOpeningLicenseFile(v *FileInfo) *ReuseInnerMerchantexpandResponse {
+	s.BankOpeningLicenseFile = v
+	return s
+}
+
+func (s *ReuseInnerMerchantexpandResponse) SetCooperationAgreementFile(v *FileInfo) *ReuseInnerMerchantexpandResponse {
+	s.CooperationAgreementFile = v
+	return s
+}
+
+type SubmitSilentauthFileRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// string
+	// 待上传文件
+	FileObject io.Reader `json:"fileObject,omitempty" xml:"fileObject,omitempty"`
+	// 待上传文件名
+	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
+	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
+	// 授权流程 ID
+	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty" require:"true"`
+}
+
+func (s SubmitSilentauthFileRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SubmitSilentauthFileRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SubmitSilentauthFileRequest) SetAuthToken(v string) *SubmitSilentauthFileRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SubmitSilentauthFileRequest) SetProductInstanceId(v string) *SubmitSilentauthFileRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SubmitSilentauthFileRequest) SetFileObject(v io.Reader) *SubmitSilentauthFileRequest {
+	s.FileObject = v
+	return s
+}
+
+func (s *SubmitSilentauthFileRequest) SetFileObjectName(v string) *SubmitSilentauthFileRequest {
+	s.FileObjectName = &v
+	return s
+}
+
+func (s *SubmitSilentauthFileRequest) SetFileId(v string) *SubmitSilentauthFileRequest {
+	s.FileId = &v
+	return s
+}
+
+func (s *SubmitSilentauthFileRequest) SetAuthId(v string) *SubmitSilentauthFileRequest {
+	s.AuthId = &v
+	return s
+}
+
+type SubmitSilentauthFileResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+}
+
+func (s SubmitSilentauthFileResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SubmitSilentauthFileResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SubmitSilentauthFileResponse) SetReqMsgId(v string) *SubmitSilentauthFileResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SubmitSilentauthFileResponse) SetResultCode(v string) *SubmitSilentauthFileResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SubmitSilentauthFileResponse) SetResultMsg(v string) *SubmitSilentauthFileResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+type QueryInnerSigncapabilityRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 租户ID
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 订单ID
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 签署流程ID
+	FlowId *string `json:"flow_id,omitempty" xml:"flow_id,omitempty"`
+	// 能力编码列表，不传返回全部
+	CapabilityCodes []*string `json:"capability_codes,omitempty" xml:"capability_codes,omitempty" type:"Repeated"`
+}
+
+func (s QueryInnerSigncapabilityRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryInnerSigncapabilityRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryInnerSigncapabilityRequest) SetAuthToken(v string) *QueryInnerSigncapabilityRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityRequest) SetProductInstanceId(v string) *QueryInnerSigncapabilityRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityRequest) SetTenantId(v string) *QueryInnerSigncapabilityRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityRequest) SetOrderId(v string) *QueryInnerSigncapabilityRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityRequest) SetFlowId(v string) *QueryInnerSigncapabilityRequest {
+	s.FlowId = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityRequest) SetCapabilityCodes(v []*string) *QueryInnerSigncapabilityRequest {
+	s.CapabilityCodes = v
+	return s
+}
+
+type QueryInnerSigncapabilityResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 配置版本
+	ConfigVersion *string `json:"config_version,omitempty" xml:"config_version,omitempty"`
+	// 能力开关列表
+	Capabilities []*SignCapabilityItem `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Repeated"`
+	// 能力命中原因列表，仅排查用
+	Reasons []*SignCapabilityReason `json:"reasons,omitempty" xml:"reasons,omitempty" type:"Repeated"`
+}
+
+func (s QueryInnerSigncapabilityResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryInnerSigncapabilityResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryInnerSigncapabilityResponse) SetReqMsgId(v string) *QueryInnerSigncapabilityResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityResponse) SetResultCode(v string) *QueryInnerSigncapabilityResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityResponse) SetResultMsg(v string) *QueryInnerSigncapabilityResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityResponse) SetConfigVersion(v string) *QueryInnerSigncapabilityResponse {
+	s.ConfigVersion = &v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityResponse) SetCapabilities(v []*SignCapabilityItem) *QueryInnerSigncapabilityResponse {
+	s.Capabilities = v
+	return s
+}
+
+func (s *QueryInnerSigncapabilityResponse) SetReasons(v []*SignCapabilityReason) *QueryInnerSigncapabilityResponse {
+	s.Reasons = v
+	return s
+}
+
+type CreateInnerIdentitymatchRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 租户ID
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 订单ID
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 签署流程ID
+	FlowId *string `json:"flow_id,omitempty" xml:"flow_id,omitempty" require:"true"`
+	// 小程序授权码（id_verify）
+	AuthCode *string `json:"auth_code,omitempty" xml:"auth_code,omitempty" require:"true"`
+}
+
+func (s CreateInnerIdentitymatchRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateInnerIdentitymatchRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateInnerIdentitymatchRequest) SetAuthToken(v string) *CreateInnerIdentitymatchRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchRequest) SetProductInstanceId(v string) *CreateInnerIdentitymatchRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchRequest) SetTenantId(v string) *CreateInnerIdentitymatchRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchRequest) SetOrderId(v string) *CreateInnerIdentitymatchRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchRequest) SetFlowId(v string) *CreateInnerIdentitymatchRequest {
+	s.FlowId = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchRequest) SetAuthCode(v string) *CreateInnerIdentitymatchRequest {
+	s.AuthCode = &v
+	return s
+}
+
+type CreateInnerIdentitymatchResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 核验结果：PASSED/FAILED/SKIPPED
+	Result *string `json:"result,omitempty" xml:"result,omitempty" require:"true"`
+	// 失败码，仅FAILED时有值
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
+}
+
+func (s CreateInnerIdentitymatchResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateInnerIdentitymatchResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateInnerIdentitymatchResponse) SetReqMsgId(v string) *CreateInnerIdentitymatchResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchResponse) SetResultCode(v string) *CreateInnerIdentitymatchResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchResponse) SetResultMsg(v string) *CreateInnerIdentitymatchResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchResponse) SetResult(v string) *CreateInnerIdentitymatchResponse {
+	s.Result = &v
+	return s
+}
+
+func (s *CreateInnerIdentitymatchResponse) SetReason(v string) *CreateInnerIdentitymatchResponse {
+	s.Reason = &v
+	return s
+}
+
+type CheckInnerIdentitymatchRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 租户ID
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 订单ID
+	OrderId *string `json:"order_id,omitempty" xml:"order_id,omitempty" require:"true"`
+	// 签署流程ID
+	FlowId *string `json:"flow_id,omitempty" xml:"flow_id,omitempty" require:"true"`
+	// 与create阶段相同的授权码，能力开启时必填
+	AuthCode *string `json:"auth_code,omitempty" xml:"auth_code,omitempty"`
+}
+
+func (s CheckInnerIdentitymatchRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CheckInnerIdentitymatchRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CheckInnerIdentitymatchRequest) SetAuthToken(v string) *CheckInnerIdentitymatchRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchRequest) SetProductInstanceId(v string) *CheckInnerIdentitymatchRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchRequest) SetTenantId(v string) *CheckInnerIdentitymatchRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchRequest) SetOrderId(v string) *CheckInnerIdentitymatchRequest {
+	s.OrderId = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchRequest) SetFlowId(v string) *CheckInnerIdentitymatchRequest {
+	s.FlowId = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchRequest) SetAuthCode(v string) *CheckInnerIdentitymatchRequest {
+	s.AuthCode = &v
+	return s
+}
+
+type CheckInnerIdentitymatchResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 校验结果：PASSED/FAILED/SKIPPED
+	Result *string `json:"result,omitempty" xml:"result,omitempty" require:"true"`
+	// 失败码，仅FAILED时有值
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
+}
+
+func (s CheckInnerIdentitymatchResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CheckInnerIdentitymatchResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CheckInnerIdentitymatchResponse) SetReqMsgId(v string) *CheckInnerIdentitymatchResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchResponse) SetResultCode(v string) *CheckInnerIdentitymatchResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchResponse) SetResultMsg(v string) *CheckInnerIdentitymatchResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchResponse) SetResult(v string) *CheckInnerIdentitymatchResponse {
+	s.Result = &v
+	return s
+}
+
+func (s *CheckInnerIdentitymatchResponse) SetReason(v string) *CheckInnerIdentitymatchResponse {
+	s.Reason = &v
 	return s
 }
 
@@ -26244,6 +30712,12 @@ type CreateInnerMerchantpayexpandRequest struct {
 	MerchantSettleInfo *MerchantSettleInfo `json:"merchant_settle_info,omitempty" xml:"merchant_settle_info,omitempty"`
 	// traceId
 	TraceId *string `json:"trace_id,omitempty" xml:"trace_id,omitempty"`
+	// 是否需要开通代扣，默认是
+	NeedWithholding *bool `json:"need_withholding,omitempty" xml:"need_withholding,omitempty"`
+	// 是否需要开通预授权，默认否
+	NeedPreAuthPay *bool `json:"need_pre_auth_pay,omitempty" xml:"need_pre_auth_pay,omitempty"`
+	// 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+	ProductService *string `json:"product_service,omitempty" xml:"product_service,omitempty"`
 }
 
 func (s CreateInnerMerchantpayexpandRequest) String() string {
@@ -26331,6 +30805,21 @@ func (s *CreateInnerMerchantpayexpandRequest) SetMerchantSettleInfo(v *MerchantS
 
 func (s *CreateInnerMerchantpayexpandRequest) SetTraceId(v string) *CreateInnerMerchantpayexpandRequest {
 	s.TraceId = &v
+	return s
+}
+
+func (s *CreateInnerMerchantpayexpandRequest) SetNeedWithholding(v bool) *CreateInnerMerchantpayexpandRequest {
+	s.NeedWithholding = &v
+	return s
+}
+
+func (s *CreateInnerMerchantpayexpandRequest) SetNeedPreAuthPay(v bool) *CreateInnerMerchantpayexpandRequest {
+	s.NeedPreAuthPay = &v
+	return s
+}
+
+func (s *CreateInnerMerchantpayexpandRequest) SetProductService(v string) *CreateInnerMerchantpayexpandRequest {
+	s.ProductService = &v
 	return s
 }
 
@@ -26545,6 +31034,8 @@ type QueryInnerMerchantpayexpandResponse struct {
 	// JDPAY
 	// ALIPAY
 	PayChannel *string `json:"pay_channel,omitempty" xml:"pay_channel,omitempty"`
+	// 商户进件开通服务
+	OpenServiceList []*string `json:"open_service_list,omitempty" xml:"open_service_list,omitempty" type:"Repeated"`
 }
 
 func (s QueryInnerMerchantpayexpandResponse) String() string {
@@ -26632,6 +31123,11 @@ func (s *QueryInnerMerchantpayexpandResponse) SetMerchantSettleInfo(v *MerchantS
 
 func (s *QueryInnerMerchantpayexpandResponse) SetPayChannel(v string) *QueryInnerMerchantpayexpandResponse {
 	s.PayChannel = &v
+	return s
+}
+
+func (s *QueryInnerMerchantpayexpandResponse) SetOpenServiceList(v []*string) *QueryInnerMerchantpayexpandResponse {
+	s.OpenServiceList = v
 	return s
 }
 
@@ -38359,6 +42855,12 @@ type RegisterMerchantexpandMerchantRequest struct {
 	// 商家进件时，可自行选择是否需要开通周期代扣产品，默认开通
 	// false：不开通
 	NeedWithholding *bool `json:"need_withholding,omitempty" xml:"need_withholding,omitempty"`
+	// 是否开通“预授权支付”,默认否
+	NeedPreAuthPay *bool `json:"need_pre_auth_pay,omitempty" xml:"need_pre_auth_pay,omitempty"`
+	// 京东进件参数
+	// PROTOCOL_PAY	协议支付	（默认值）
+	// AGGREGATE_PAY	聚合支付
+	ProductService *string `json:"product_service,omitempty" xml:"product_service,omitempty"`
 }
 
 func (s RegisterMerchantexpandMerchantRequest) String() string {
@@ -38426,6 +42928,16 @@ func (s *RegisterMerchantexpandMerchantRequest) SetRole(v string) *RegisterMerch
 
 func (s *RegisterMerchantexpandMerchantRequest) SetNeedWithholding(v bool) *RegisterMerchantexpandMerchantRequest {
 	s.NeedWithholding = &v
+	return s
+}
+
+func (s *RegisterMerchantexpandMerchantRequest) SetNeedPreAuthPay(v bool) *RegisterMerchantexpandMerchantRequest {
+	s.NeedPreAuthPay = &v
+	return s
+}
+
+func (s *RegisterMerchantexpandMerchantRequest) SetProductService(v string) *RegisterMerchantexpandMerchantRequest {
+	s.ProductService = &v
 	return s
 }
 
@@ -38613,6 +43125,10 @@ type QueryMerchantexpandMerchantResponse struct {
 	PendingEventLink *string `json:"pending_event_link,omitempty" xml:"pending_event_link,omitempty"`
 	// 京东进件成功二级商户id
 	SubMerchantId *string `json:"sub_merchant_id,omitempty" xml:"sub_merchant_id,omitempty"`
+	// 京东支付类型
+	// PROTOCOL_PAY	协议支付
+	// AGGREGATE_PAY	聚合支付
+	ProductService *string `json:"product_service,omitempty" xml:"product_service,omitempty"`
 }
 
 func (s QueryMerchantexpandMerchantResponse) String() string {
@@ -38655,6 +43171,11 @@ func (s *QueryMerchantexpandMerchantResponse) SetPendingEventLink(v string) *Que
 
 func (s *QueryMerchantexpandMerchantResponse) SetSubMerchantId(v string) *QueryMerchantexpandMerchantResponse {
 	s.SubMerchantId = &v
+	return s
+}
+
+func (s *QueryMerchantexpandMerchantResponse) SetProductService(v string) *QueryMerchantexpandMerchantResponse {
+	s.ProductService = &v
 	return s
 }
 
@@ -42973,6 +47494,202 @@ func (s *SaveInnerSppdemandplanResponse) SetAuditStatus(v string) *SaveInnerSppd
 
 func (s *SaveInnerSppdemandplanResponse) SetRunStatus(v string) *SaveInnerSppdemandplanResponse {
 	s.RunStatus = &v
+	return s
+}
+
+type QueryInnerLeadprefilterRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 租户id
+	TenantId *string `json:"tenant_id,omitempty" xml:"tenant_id,omitempty" require:"true"`
+	// 咨询用户标识id
+	LeadId *string `json:"lead_id,omitempty" xml:"lead_id,omitempty" require:"true"`
+	// 咨询用户标识id的类型例如：MOBILE_MD5/MOBILE_SHA256
+	LeadType *string `json:"lead_type,omitempty" xml:"lead_type,omitempty" require:"true"`
+	// 策略id，对应平台上的策略id
+	StrategyId *string `json:"strategy_id,omitempty" xml:"strategy_id,omitempty" require:"true"`
+	// 用于追踪排查问题
+	TraceId *string `json:"trace_id,omitempty" xml:"trace_id,omitempty"`
+}
+
+func (s QueryInnerLeadprefilterRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryInnerLeadprefilterRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetAuthToken(v string) *QueryInnerLeadprefilterRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetProductInstanceId(v string) *QueryInnerLeadprefilterRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetTenantId(v string) *QueryInnerLeadprefilterRequest {
+	s.TenantId = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetLeadId(v string) *QueryInnerLeadprefilterRequest {
+	s.LeadId = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetLeadType(v string) *QueryInnerLeadprefilterRequest {
+	s.LeadType = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetStrategyId(v string) *QueryInnerLeadprefilterRequest {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterRequest) SetTraceId(v string) *QueryInnerLeadprefilterRequest {
+	s.TraceId = &v
+	return s
+}
+
+type QueryInnerLeadprefilterResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 咨询返回值，是：Y，否：N
+	Permit *string `json:"permit,omitempty" xml:"permit,omitempty"`
+}
+
+func (s QueryInnerLeadprefilterResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryInnerLeadprefilterResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryInnerLeadprefilterResponse) SetReqMsgId(v string) *QueryInnerLeadprefilterResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterResponse) SetResultCode(v string) *QueryInnerLeadprefilterResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterResponse) SetResultMsg(v string) *QueryInnerLeadprefilterResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryInnerLeadprefilterResponse) SetPermit(v string) *QueryInnerLeadprefilterResponse {
+	s.Permit = &v
+	return s
+}
+
+type ReportPromotionSubscriberdataRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 订阅方上报唯一ID，同一订阅方下全局唯一，用于幂等
+	ReportId *string `json:"report_id,omitempty" xml:"report_id,omitempty" require:"true" maxLength:"64"`
+	// 商户类型（行业），本期仅 EDUCATION：教育培训
+	MerchantType *string `json:"merchant_type,omitempty" xml:"merchant_type,omitempty" require:"true" maxLength:"32"`
+	// 业务类型，本期仅 AI_COMIC：AI漫剧
+	BusinessType *string `json:"business_type,omitempty" xml:"business_type,omitempty" require:"true" maxLength:"32"`
+	// 用户手机号无盐MD5，32位小写十六进制
+	PhoneMd5 *string `json:"phone_md5,omitempty" xml:"phone_md5,omitempty" require:"true" maxLength:"128"`
+	// 业务扩展参数，JSON对象字符串（扁平单层），按business_type约定key集合。AI_COMIC需含 call_time/is_connected/user_intention
+	BusinessParam *string `json:"business_param,omitempty" xml:"business_param,omitempty" require:"true" maxLength:"2048"`
+}
+
+func (s ReportPromotionSubscriberdataRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ReportPromotionSubscriberdataRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetAuthToken(v string) *ReportPromotionSubscriberdataRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetProductInstanceId(v string) *ReportPromotionSubscriberdataRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetReportId(v string) *ReportPromotionSubscriberdataRequest {
+	s.ReportId = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetMerchantType(v string) *ReportPromotionSubscriberdataRequest {
+	s.MerchantType = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetBusinessType(v string) *ReportPromotionSubscriberdataRequest {
+	s.BusinessType = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetPhoneMd5(v string) *ReportPromotionSubscriberdataRequest {
+	s.PhoneMd5 = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataRequest) SetBusinessParam(v string) *ReportPromotionSubscriberdataRequest {
+	s.BusinessParam = &v
+	return s
+}
+
+type ReportPromotionSubscriberdataResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 回显入参report_id，便于订阅方对账
+	ReportId *string `json:"report_id,omitempty" xml:"report_id,omitempty" maxLength:"64"`
+}
+
+func (s ReportPromotionSubscriberdataResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ReportPromotionSubscriberdataResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ReportPromotionSubscriberdataResponse) SetReqMsgId(v string) *ReportPromotionSubscriberdataResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataResponse) SetResultCode(v string) *ReportPromotionSubscriberdataResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataResponse) SetResultMsg(v string) *ReportPromotionSubscriberdataResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ReportPromotionSubscriberdataResponse) SetReportId(v string) *ReportPromotionSubscriberdataResponse {
+	s.ReportId = &v
 	return s
 }
 
@@ -47451,7 +52168,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.20.24"),
+				"sdk_version":      tea.String("1.20.65"),
 				"_prod_code":       tea.String("ATO"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -48462,6 +53179,1268 @@ func (client *Client) SyncAcctTradeorderbreachEx(request *SyncAcctTradeorderbrea
 	}
 	_result = &SyncAcctTradeorderbreachResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.acct.tradeorderbreach.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租商品信息同步
+//
+// Summary: 短租商品信息同步
+func (client *Client) SyncRentalProduct(request *SyncRentalProductRequest) (_result *SyncRentalProductResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncRentalProductResponse{}
+	_body, _err := client.SyncRentalProductEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租商品信息同步
+//
+// Summary: 短租商品信息同步
+func (client *Client) SyncRentalProductEx(request *SyncRentalProductRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SyncRentalProductResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SyncRentalProductResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.product.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租商品信息查询
+//
+// Summary: 短租商品信息查询
+func (client *Client) QueryRentalProduct(request *QueryRentalProductRequest) (_result *QueryRentalProductResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRentalProductResponse{}
+	_body, _err := client.QueryRentalProductEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租商品信息查询
+//
+// Summary: 短租商品信息查询
+func (client *Client) QueryRentalProductEx(request *QueryRentalProductRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRentalProductResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRentalProductResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.product.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租风控策略配置
+//
+// Summary: 短租风控策略配置
+func (client *Client) ConfigRentalRiskstrategy(request *ConfigRentalRiskstrategyRequest) (_result *ConfigRentalRiskstrategyResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ConfigRentalRiskstrategyResponse{}
+	_body, _err := client.ConfigRentalRiskstrategyEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租风控策略配置
+//
+// Summary: 短租风控策略配置
+func (client *Client) ConfigRentalRiskstrategyEx(request *ConfigRentalRiskstrategyRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ConfigRentalRiskstrategyResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ConfigRentalRiskstrategyResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.riskstrategy.config"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租风控查询
+//
+// Summary: 短租风控查询
+func (client *Client) QueryRentalRisk(request *QueryRentalRiskRequest) (_result *QueryRentalRiskResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRentalRiskResponse{}
+	_body, _err := client.QueryRentalRiskEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租风控查询
+//
+// Summary: 短租风控查询
+func (client *Client) QueryRentalRiskEx(request *QueryRentalRiskRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRentalRiskResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRentalRiskResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.risk.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租签约方案创建
+//
+// Summary: 短租签约方案创建
+func (client *Client) CreateSignScheme(request *CreateSignSchemeRequest) (_result *CreateSignSchemeResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSignSchemeResponse{}
+	_body, _err := client.CreateSignSchemeEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租签约方案创建
+//
+// Summary: 短租签约方案创建
+func (client *Client) CreateSignSchemeEx(request *CreateSignSchemeRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateSignSchemeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CreateSignSchemeResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.sign.scheme.create"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租-签约方案修改
+//
+// Summary: 短租-签约方案修改
+func (client *Client) ModifySignScheme(request *ModifySignSchemeRequest) (_result *ModifySignSchemeResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ModifySignSchemeResponse{}
+	_body, _err := client.ModifySignSchemeEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租-签约方案修改
+//
+// Summary: 短租-签约方案修改
+func (client *Client) ModifySignSchemeEx(request *ModifySignSchemeRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ModifySignSchemeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ModifySignSchemeResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.sign.scheme.modify"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租-发起签约
+//
+// Summary: 短租-发起签约
+func (client *Client) StartSignFlow(request *StartSignFlowRequest) (_result *StartSignFlowResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &StartSignFlowResponse{}
+	_body, _err := client.StartSignFlowEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租-发起签约
+//
+// Summary: 短租-发起签约
+func (client *Client) StartSignFlowEx(request *StartSignFlowRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *StartSignFlowResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &StartSignFlowResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.sign.flow.start"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租-签约进度查询
+//
+// Summary: 短租-签约进度查询
+func (client *Client) QuerySignScheme(request *QuerySignSchemeRequest) (_result *QuerySignSchemeResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QuerySignSchemeResponse{}
+	_body, _err := client.QuerySignSchemeEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租-签约进度查询
+//
+// Summary: 短租-签约进度查询
+func (client *Client) QuerySignSchemeEx(request *QuerySignSchemeRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QuerySignSchemeResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QuerySignSchemeResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.sign.scheme.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租订单创建
+//
+// Summary: 短租订单创建
+func (client *Client) CreateRentalOrder(request *CreateRentalOrderRequest) (_result *CreateRentalOrderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateRentalOrderResponse{}
+	_body, _err := client.CreateRentalOrderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租订单创建
+//
+// Summary: 短租订单创建
+func (client *Client) CreateRentalOrderEx(request *CreateRentalOrderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateRentalOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CreateRentalOrderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.order.create"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租订单信息同步
+//
+// Summary: 短租订单信息同步
+func (client *Client) SyncRentalOrderinfo(request *SyncRentalOrderinfoRequest) (_result *SyncRentalOrderinfoResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncRentalOrderinfoResponse{}
+	_body, _err := client.SyncRentalOrderinfoEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租订单信息同步
+//
+// Summary: 短租订单信息同步
+func (client *Client) SyncRentalOrderinfoEx(request *SyncRentalOrderinfoRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SyncRentalOrderinfoResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SyncRentalOrderinfoResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.orderinfo.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租订单查询
+//
+// Summary: 短租订单查询
+func (client *Client) QueryRentalOrder(request *QueryRentalOrderRequest) (_result *QueryRentalOrderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRentalOrderResponse{}
+	_body, _err := client.QueryRentalOrderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租订单查询
+//
+// Summary: 短租订单查询
+func (client *Client) QueryRentalOrderEx(request *QueryRentalOrderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRentalOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRentalOrderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.order.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租物流信息同步
+//
+// Summary: 短租物流信息同步
+func (client *Client) SyncRentalLogistics(request *SyncRentalLogisticsRequest) (_result *SyncRentalLogisticsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncRentalLogisticsResponse{}
+	_body, _err := client.SyncRentalLogisticsEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租物流信息同步
+//
+// Summary: 短租物流信息同步
+func (client *Client) SyncRentalLogisticsEx(request *SyncRentalLogisticsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SyncRentalLogisticsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SyncRentalLogisticsResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.logistics.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租物流信息查询
+//
+// Summary: 短租物流信息查询
+func (client *Client) QueryRentalLogistics(request *QueryRentalLogisticsRequest) (_result *QueryRentalLogisticsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRentalLogisticsResponse{}
+	_body, _err := client.QueryRentalLogisticsEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租物流信息查询
+//
+// Summary: 短租物流信息查询
+func (client *Client) QueryRentalLogisticsEx(request *QueryRentalLogisticsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRentalLogisticsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRentalLogisticsResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.logistics.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租平台支付单同步
+//
+// Summary: 短租平台支付单同步
+func (client *Client) SyncRentalPayorder(request *SyncRentalPayorderRequest) (_result *SyncRentalPayorderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SyncRentalPayorderResponse{}
+	_body, _err := client.SyncRentalPayorderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租平台支付单同步
+//
+// Summary: 短租平台支付单同步
+func (client *Client) SyncRentalPayorderEx(request *SyncRentalPayorderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SyncRentalPayorderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SyncRentalPayorderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.payorder.sync"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租平台支付单查询
+//
+// Summary: 短租平台支付单查询
+func (client *Client) QueryRentalPayorder(request *QueryRentalPayorderRequest) (_result *QueryRentalPayorderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRentalPayorderResponse{}
+	_body, _err := client.QueryRentalPayorderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租平台支付单查询
+//
+// Summary: 短租平台支付单查询
+func (client *Client) QueryRentalPayorderEx(request *QueryRentalPayorderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRentalPayorderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRentalPayorderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.payorder.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租扣款交易发起
+//
+// Summary: 短租扣款交易发起
+func (client *Client) ExecRentalPay(request *ExecRentalPayRequest) (_result *ExecRentalPayResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExecRentalPayResponse{}
+	_body, _err := client.ExecRentalPayEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租扣款交易发起
+//
+// Summary: 短租扣款交易发起
+func (client *Client) ExecRentalPayEx(request *ExecRentalPayRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ExecRentalPayResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ExecRentalPayResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.pay.exec"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租扣款交易查询
+//
+// Summary: 短租扣款交易查询
+func (client *Client) QueryRentalPay(request *QueryRentalPayRequest) (_result *QueryRentalPayResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRentalPayResponse{}
+	_body, _err := client.QueryRentalPayEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短租扣款交易查询
+//
+// Summary: 短租扣款交易查询
+func (client *Client) QueryRentalPayEx(request *QueryRentalPayRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRentalPayResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRentalPayResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.rental.pay.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权链接获取
+//
+// Summary: e签宝静默授权链接获取
+func (client *Client) CreateSilentauthAuth(request *CreateSilentauthAuthRequest) (_result *CreateSilentauthAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSilentauthAuthResponse{}
+	_body, _err := client.CreateSilentauthAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权链接获取
+//
+// Summary: e签宝静默授权链接获取
+func (client *Client) CreateSilentauthAuthEx(request *CreateSilentauthAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateSilentauthAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CreateSilentauthAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.auth.create"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权状态查询（authId维度）
+//
+// Summary: e签宝静默授权状态查询（authId维度）
+func (client *Client) QuerySilentauthAuth(request *QuerySilentauthAuthRequest) (_result *QuerySilentauthAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QuerySilentauthAuthResponse{}
+	_body, _err := client.QuerySilentauthAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权状态查询（authId维度）
+//
+// Summary: e签宝静默授权状态查询（authId维度）
+func (client *Client) QuerySilentauthAuthEx(request *QuerySilentauthAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QuerySilentauthAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QuerySilentauthAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.auth.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝经办人实名认证发起
+//
+// Summary: e签宝经办人实名认证发起
+func (client *Client) InitSilentauthRealname(request *InitSilentauthRealnameRequest) (_result *InitSilentauthRealnameResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &InitSilentauthRealnameResponse{}
+	_body, _err := client.InitSilentauthRealnameEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝经办人实名认证发起
+//
+// Summary: e签宝经办人实名认证发起
+func (client *Client) InitSilentauthRealnameEx(request *InitSilentauthRealnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *InitSilentauthRealnameResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &InitSilentauthRealnameResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.realname.init"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝经办人实名认证状态查询
+//
+// Summary: e签宝经办人实名认证状态查询
+func (client *Client) QuerySilentauthRealname(request *QuerySilentauthRealnameRequest) (_result *QuerySilentauthRealnameResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QuerySilentauthRealnameResponse{}
+	_body, _err := client.QuerySilentauthRealnameEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝经办人实名认证状态查询
+//
+// Summary: e签宝经办人实名认证状态查询
+func (client *Client) QuerySilentauthRealnameEx(request *QuerySilentauthRealnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QuerySilentauthRealnameResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QuerySilentauthRealnameResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.realname.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝盖章文件上传地址获取
+//
+// Summary: e签宝盖章文件上传地址获取
+func (client *Client) UploadSilentauthFile(request *UploadSilentauthFileRequest) (_result *UploadSilentauthFileResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UploadSilentauthFileResponse{}
+	_body, _err := client.UploadSilentauthFileEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝盖章文件上传地址获取
+//
+// Summary: e签宝盖章文件上传地址获取
+func (client *Client) UploadSilentauthFileEx(request *UploadSilentauthFileRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UploadSilentauthFileResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UploadSilentauthFileResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.file.upload"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝线下盖章授权书提交
+//
+// Summary: e签宝线下盖章授权书提交
+func (client *Client) CommitSilentauthFile(request *CommitSilentauthFileRequest) (_result *CommitSilentauthFileResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CommitSilentauthFileResponse{}
+	_body, _err := client.CommitSilentauthFileEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝线下盖章授权书提交
+//
+// Summary: e签宝线下盖章授权书提交
+func (client *Client) CommitSilentauthFileEx(request *CommitSilentauthFileRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CommitSilentauthFileResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CommitSilentauthFileResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.file.commit"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝CA数字证书有效期查询
+//
+// Summary: e签宝CA数字证书有效期查询
+func (client *Client) QuerySilentauthCa(request *QuerySilentauthCaRequest) (_result *QuerySilentauthCaResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QuerySilentauthCaResponse{}
+	_body, _err := client.QuerySilentauthCaEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝CA数字证书有效期查询
+//
+// Summary: e签宝CA数字证书有效期查询
+func (client *Client) QuerySilentauthCaEx(request *QuerySilentauthCaRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QuerySilentauthCaResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QuerySilentauthCaResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.ca.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权结果通知（TWC推送ATO）
+//
+// Summary: e签宝静默授权结果通知（TWC推送ATO）
+func (client *Client) NotifySilentauthResult(request *NotifySilentauthResultRequest) (_result *NotifySilentauthResultResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &NotifySilentauthResultResponse{}
+	_body, _err := client.NotifySilentauthResultEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权结果通知（TWC推送ATO）
+//
+// Summary: e签宝静默授权结果通知（TWC推送ATO）
+func (client *Client) NotifySilentauthResultEx(request *NotifySilentauthResultRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *NotifySilentauthResultResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &NotifySilentauthResultResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.result.notify"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+//
+// Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+func (client *Client) RecordquerySilentauthAuth(request *RecordquerySilentauthAuthRequest) (_result *RecordquerySilentauthAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RecordquerySilentauthAuthResponse{}
+	_body, _err := client.RecordquerySilentauthAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+//
+// Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+func (client *Client) RecordquerySilentauthAuthEx(request *RecordquerySilentauthAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *RecordquerySilentauthAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &RecordquerySilentauthAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.auth.recordquery"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 签约单关闭
+//
+// Summary: 签约单关闭
+func (client *Client) CloseAcctOrder(request *CloseAcctOrderRequest) (_result *CloseAcctOrderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CloseAcctOrderResponse{}
+	_body, _err := client.CloseAcctOrderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 签约单关闭
+//
+// Summary: 签约单关闭
+func (client *Client) CloseAcctOrderEx(request *CloseAcctOrderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CloseAcctOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CloseAcctOrderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.acct.order.close"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 交易单违约撤销
+//
+// Summary: 交易单违约撤销
+func (client *Client) ResetAcctTradeorderbreach(request *ResetAcctTradeorderbreachRequest) (_result *ResetAcctTradeorderbreachResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ResetAcctTradeorderbreachResponse{}
+	_body, _err := client.ResetAcctTradeorderbreachEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 交易单违约撤销
+//
+// Summary: 交易单违约撤销
+func (client *Client) ResetAcctTradeorderbreachEx(request *ResetAcctTradeorderbreachRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ResetAcctTradeorderbreachResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ResetAcctTradeorderbreachResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.acct.tradeorderbreach.reset"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 交易订单关闭
+//
+// Summary: 交易订单关闭
+func (client *Client) CloseAcctTradeorder(request *CloseAcctTradeorderRequest) (_result *CloseAcctTradeorderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CloseAcctTradeorderResponse{}
+	_body, _err := client.CloseAcctTradeorderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 交易订单关闭
+//
+// Summary: 交易订单关闭
+func (client *Client) CloseAcctTradeorderEx(request *CloseAcctTradeorderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CloseAcctTradeorderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CloseAcctTradeorderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.acct.tradeorder.close"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+//
+// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+//
+// Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+//
+// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+func (client *Client) ReuseInnerMerchantexpand(request *ReuseInnerMerchantexpandRequest) (_result *ReuseInnerMerchantexpandResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ReuseInnerMerchantexpandResponse{}
+	_body, _err := client.ReuseInnerMerchantexpandEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+//
+// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+//
+// Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+//
+// 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+func (client *Client) ReuseInnerMerchantexpandEx(request *ReuseInnerMerchantexpandRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ReuseInnerMerchantexpandResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ReuseInnerMerchantexpandResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.inner.merchantexpand.reuse"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 线下授权书提交
+//
+// Summary: 线下授权书提交
+func (client *Client) SubmitSilentauthFile(request *SubmitSilentauthFileRequest) (_result *SubmitSilentauthFileResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SubmitSilentauthFileResponse{}
+	_body, _err := client.SubmitSilentauthFileEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 线下授权书提交
+//
+// Summary: 线下授权书提交
+func (client *Client) SubmitSilentauthFileEx(request *SubmitSilentauthFileRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SubmitSilentauthFileResponse, _err error) {
+	if !tea.BoolValue(util.IsUnset(request.FileObject)) {
+		uploadReq := &CreateAntcloudGatewayxFileUploadRequest{
+			AuthToken: request.AuthToken,
+			ApiCode:   tea.String("antchain.ato.silentauth.file.submit"),
+			FileName:  request.FileObjectName,
+		}
+		uploadResp, _err := client.CreateAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+
+		if !tea.BoolValue(antchainutil.IsSuccess(uploadResp.ResultCode, tea.String("ok"))) {
+			submitSilentauthFileResponse := &SubmitSilentauthFileResponse{
+				ReqMsgId:   uploadResp.ReqMsgId,
+				ResultCode: uploadResp.ResultCode,
+				ResultMsg:  uploadResp.ResultMsg,
+			}
+			_result = submitSilentauthFileResponse
+			return _result, _err
+		}
+
+		uploadHeaders := antchainutil.ParseUploadHeaders(uploadResp.UploadHeaders)
+		_err = antchainutil.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl)
+		if _err != nil {
+			return _result, _err
+		}
+		request.FileId = uploadResp.FileId
+		request.FileObject = nil
+	}
+
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SubmitSilentauthFileResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.silentauth.file.submit"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询合同签署能力开关
+//
+// Summary: 查询合同签署能力开关
+func (client *Client) QueryInnerSigncapability(request *QueryInnerSigncapabilityRequest) (_result *QueryInnerSigncapabilityResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryInnerSigncapabilityResponse{}
+	_body, _err := client.QueryInnerSigncapabilityEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询合同签署能力开关
+//
+// Summary: 查询合同签署能力开关
+func (client *Client) QueryInnerSigncapabilityEx(request *QueryInnerSigncapabilityRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryInnerSigncapabilityResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryInnerSigncapabilityResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.inner.signcapability.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 创建合并签署实人认证核验
+//
+// Summary: 创建合并签署实人认证核验
+func (client *Client) CreateInnerIdentitymatch(request *CreateInnerIdentitymatchRequest) (_result *CreateInnerIdentitymatchResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateInnerIdentitymatchResponse{}
+	_body, _err := client.CreateInnerIdentitymatchEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 创建合并签署实人认证核验
+//
+// Summary: 创建合并签署实人认证核验
+func (client *Client) CreateInnerIdentitymatchEx(request *CreateInnerIdentitymatchRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateInnerIdentitymatchResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CreateInnerIdentitymatchResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.inner.identitymatch.create"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 校验合并签署实人认证核验结果
+//
+// Summary: 校验合并签署实人认证核验结果
+func (client *Client) CheckInnerIdentitymatch(request *CheckInnerIdentitymatchRequest) (_result *CheckInnerIdentitymatchResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CheckInnerIdentitymatchResponse{}
+	_body, _err := client.CheckInnerIdentitymatchEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 校验合并签署实人认证核验结果
+//
+// Summary: 校验合并签署实人认证核验结果
+func (client *Client) CheckInnerIdentitymatchEx(request *CheckInnerIdentitymatchRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CheckInnerIdentitymatchResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CheckInnerIdentitymatchResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.inner.identitymatch.check"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -59200,6 +65179,78 @@ func (client *Client) SaveInnerSppdemandplanEx(request *SaveInnerSppdemandplanRe
 	}
 	_result = &SaveInnerSppdemandplanResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.inner.sppdemandplan.save"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+//
+// Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+func (client *Client) QueryInnerLeadprefilter(request *QueryInnerLeadprefilterRequest) (_result *QueryInnerLeadprefilterResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryInnerLeadprefilterResponse{}
+	_body, _err := client.QueryInnerLeadprefilterEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+//
+// Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+func (client *Client) QueryInnerLeadprefilterEx(request *QueryInnerLeadprefilterRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryInnerLeadprefilterResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryInnerLeadprefilterResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.inner.leadprefilter.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+//
+// Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+func (client *Client) ReportPromotionSubscriberdata(request *ReportPromotionSubscriberdataRequest) (_result *ReportPromotionSubscriberdataResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ReportPromotionSubscriberdataResponse{}
+	_body, _err := client.ReportPromotionSubscriberdataEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+//
+// Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+func (client *Client) ReportPromotionSubscriberdataEx(request *ReportPromotionSubscriberdataRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ReportPromotionSubscriberdataResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ReportPromotionSubscriberdataResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antchain.ato.promotion.subscriberdata.report"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
