@@ -629,6 +629,87 @@ export class LeasePricePlan extends $tea.Model {
   }
 }
 
+// 第三方签署人
+export class ContractSignThirdSignerModel extends $tea.Model {
+  // 三方机构签章位标签
+  /**
+   * @example
+   * bingfang
+   */
+  tag: string;
+  // 落章顺序
+  /**
+   * @example
+   * 0
+   */
+  signOrder?: number;
+  // 三方机构名称
+  /**
+   * @example
+   * 测试三方企业
+   */
+  orgName: string;
+  // 机构证件类型
+  /**
+   * @example
+   * CRED_ORG_USCC
+   */
+  orgIdType: string;
+  // 三方机构证件号
+  /**
+   * @example
+   * 91301010101010101A
+   */
+  orgIdNumber: string;
+  // 三方机构法人姓名
+  /**
+   * @example
+   * 李先生
+   */
+  orgLegalName?: string;
+  // 三方机构法人证件号
+  /**
+   * @example
+   * 91301010101010101A
+   */
+  orgLegalIdNumber?: string;
+  // 三方机构印章 ID
+  /**
+   * @example
+   * 21214212134123413413
+   */
+  sealId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      tag: 'tag',
+      signOrder: 'sign_order',
+      orgName: 'org_name',
+      orgIdType: 'org_id_type',
+      orgIdNumber: 'org_id_number',
+      orgLegalName: 'org_legal_name',
+      orgLegalIdNumber: 'org_legal_id_number',
+      sealId: 'seal_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      tag: 'string',
+      signOrder: 'number',
+      orgName: 'string',
+      orgIdType: 'string',
+      orgIdNumber: 'string',
+      orgLegalName: 'string',
+      orgLegalIdNumber: 'string',
+      sealId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 静态数据模块详情
 export class StaticDataModuleDetail extends $tea.Model {
   // 描述
@@ -857,6 +938,47 @@ export class SignProductMerchant extends $tea.Model {
   }
 }
 
+// 拉起参数
+export class SignActionInfo extends $tea.Model {
+  // 能力：WITHHOLD 代扣签约 / PREAUTH 预授权冻结 / CONTRACT 合同签署
+  /**
+   * @example
+   * WITHHOLD
+   */
+  capability?: string;
+  // 拉起参数：代扣为支付宝签约串、预授权为 orderStr、合同为签署链接。须原样传给淘宝小程序唤起对应页面；仅代表可拉起，不代表签约成功
+  /**
+   * @example
+   * orderStr
+   */
+  actionUrl?: string;
+  // PENDING 已受理且已返回拉起参数；FAIL 项不再重复返回拉起参数，须重新下单
+  /**
+   * @example
+   * PENDING
+   */
+  initiateResult?: string;
+  static names(): { [key: string]: string } {
+    return {
+      capability: 'capability',
+      actionUrl: 'action_url',
+      initiateResult: 'initiate_result',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      capability: 'string',
+      actionUrl: 'string',
+      initiateResult: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 产品规格定义
 export class ProductSpecConfig extends $tea.Model {
   // 规格名称
@@ -988,6 +1110,60 @@ export class OrderRepayStrategy extends $tea.Model {
   }
 }
 
+// 能力进度
+export class SignCapabilityResult extends $tea.Model {
+  // 能力：PREAUTH / WITHHOLD / CONTRACT
+  /**
+   * @example
+   * PREAUTH
+   */
+  capability?: string;
+  // 能力状态,● NOT_NEEDED：方案不需要该能力（如仅预授权方案的代扣、未开启合同的方案）
+  // ● NOT_STARTED：方案需要但尚未发起
+  // ● PENDING：已发起，结果未知，等待回执或回查
+  // ● SUCCESS：该能力签约成功
+  // ● FAIL：业务拒签或失败，本签约单内不可重试
+  // ● CANCELLED：已取消，不再参与判定
+  /**
+   * @example
+   * NOT_NEEDED
+   */
+  status?: string;
+  // status=FAIL 时的失败码，见后文说明
+  /**
+   * @example
+   * 错误码
+   */
+  failCode?: string;
+  // status=FAIL 时的失败描述
+  /**
+   * @example
+   * 失败信息
+   */
+  failMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      capability: 'capability',
+      status: 'status',
+      failCode: 'fail_code',
+      failMsg: 'fail_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      capability: 'string',
+      status: 'string',
+      failCode: 'string',
+      failMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 进件流程信息
 export class ExpandProcessInfo extends $tea.Model {
   // TENANT_INDIRECT_MAINCLASS(间联类目)
@@ -1025,6 +1201,215 @@ export class ExpandProcessInfo extends $tea.Model {
       processNode: 'string',
       isSubmitted: 'boolean',
       auditStatus: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 建单结果
+export class RentalSignSchemeCreateResp extends $tea.Model {
+  // 签约单号，供对账与排查；后续改方案、发起、查询均以 order_id 定位
+  /**
+   * @example
+   * RS20261112000123
+   */
+  signNo?: string;
+  // 签约单状态，见 SignStatusEnum；创建成功后为 INIT，重复建单回显当前实际状态
+  /**
+   * @example
+   * INIT
+   */
+  signStatus?: string;
+  // 落库的押金方案,DEPOSIT_FREE（仅免押）/ PREAUTH_ONLY（仅预授权）/ FREE_WITH_PREAUTH（免押&预授权）
+  /**
+   * @example
+   * DEPOSIT_FREE
+   */
+  depositType?: string;
+  // 落库的信用减免金额（分），供确认页与合同展示
+  /**
+   * @example
+   * 20000
+   */
+  creditReduceAmount?: number;
+  // 动作集：是否需要预授权冻结（INIT 阶段由改方案重算，发起后不可变）
+  /**
+   * @example
+   * true
+   */
+  needPreauth?: boolean;
+  // 动作集：是否需要代扣签约（含信用减免的方案为 true）
+  /**
+   * @example
+   * true
+   */
+  needWithhold?: boolean;
+  // 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+  /**
+   * @example
+   * true
+   */
+  needContract?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      signNo: 'sign_no',
+      signStatus: 'sign_status',
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      needPreauth: 'need_preauth',
+      needWithhold: 'need_withhold',
+      needContract: 'need_contract',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      signNo: 'string',
+      signStatus: 'string',
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      needPreauth: 'boolean',
+      needWithhold: 'boolean',
+      needContract: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 合同签署上下文
+export class ContractSignContext extends $tea.Model {
+  // 合同名称
+  /**
+   * @example
+   * 测试合同
+   */
+  signFlowTitle: string;
+  // 合同签署完成回跳地址
+  /**
+   * @example
+   * https://m.taobao.com/rental/confirm?orderId=2026111200012345
+   */
+  signedRedirectUrl?: string;
+  // 承租人证件类型, CRED_PSN_CH_IDCARD
+  /**
+   * @example
+   * CRED_PSN_CH_IDCARD
+   */
+  userIdType: string;
+  // 承租人证件号
+  /**
+   * @example
+   * 362202200000000000
+   */
+  userIdNumber: string;
+  // 承租人姓名
+  /**
+   * @example
+   * 张三
+   */
+  userName: string;
+  // 承租人手机号
+  /**
+   * @example
+   * 13361610000
+   */
+  userMobile: string;
+  // 承租人 email
+  /**
+   * @example
+   * justemail@email
+   */
+  userEmail?: string;
+  // 承租人签章位标签
+  /**
+   * @example
+   * jiafang
+   */
+  userTag: string;
+  // 商户企业证件号（统一社会信用代码）
+  /**
+   * @example
+   * 91301010101010101A
+   */
+  merchantIdNumber: string;
+  // 商户企业签章位标签
+  /**
+   * @example
+   * yifang
+   */
+  merchantTag: string;
+  // 落章顺序
+  /**
+   * @example
+   * 0
+   */
+  merchantSignOrder?: number;
+  // 商户名称
+  /**
+   * @example
+   * 测试公司
+   */
+  merchantName?: string;
+  // 三方企业信息
+  /**
+   * @example
+   * {}
+   */
+  thirdSigner?: ContractSignThirdSignerModel[];
+  // 签署的电子合同模板信息，JSONArray格式
+  // 说明：
+  // templateId：配置的模板id
+  // templateArgs：模板配置，其中key=模板文本域中配置的名称
+  // value=需要填充的值
+  // 例如：
+  // 模板f28038577d664015bfc1034c4a125121中的一个文本域字段叫textA，需要替换成“测试值”，则传入
+  // [{"templateId":"f28038577d664015bfc1034c4a125121","templateArgs":{"textA":"测试值"}}]
+  /**
+   * @example
+   * [{"templateId":"f28038577d664015bfc1034c4a125121","templateArgs":{"textA":"测试值"}}]
+   */
+  templateList: string;
+  static names(): { [key: string]: string } {
+    return {
+      signFlowTitle: 'sign_flow_title',
+      signedRedirectUrl: 'signed_redirect_url',
+      userIdType: 'user_id_type',
+      userIdNumber: 'user_id_number',
+      userName: 'user_name',
+      userMobile: 'user_mobile',
+      userEmail: 'user_email',
+      userTag: 'user_tag',
+      merchantIdNumber: 'merchant_id_number',
+      merchantTag: 'merchant_tag',
+      merchantSignOrder: 'merchant_sign_order',
+      merchantName: 'merchant_name',
+      thirdSigner: 'third_signer',
+      templateList: 'template_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      signFlowTitle: 'string',
+      signedRedirectUrl: 'string',
+      userIdType: 'string',
+      userIdNumber: 'string',
+      userName: 'string',
+      userMobile: 'string',
+      userEmail: 'string',
+      userTag: 'string',
+      merchantIdNumber: 'string',
+      merchantTag: 'string',
+      merchantSignOrder: 'number',
+      merchantName: 'string',
+      thirdSigner: { 'type': 'array', 'itemType': ContractSignThirdSignerModel },
+      templateList: 'string',
     };
   }
 
@@ -1307,6 +1692,63 @@ export class OrderInfo extends $tea.Model {
       payChannel: 'string',
       isAllowRejectLoan: 'boolean',
       isNewF: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 押金方案修改请求
+export class RentalSignSchemeModRequest extends $tea.Model {
+  // 押金方案
+  /**
+   * @example
+   * PREAUTH_ONLY
+   */
+  depositType?: string;
+  // 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+  /**
+   * @example
+   * 0
+   */
+  creditReduceAmount?: number;
+  // 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauthAmount ≤ depositAmount；仅免押=0
+  /**
+   * @example
+   * 0
+   */
+  preauthAmount?: number;
+  // 代扣协议额度（分），所有含信用减免的方案必须等于 creditReduceAmount；仅预授权=0
+  /**
+   * @example
+   * 0
+   */
+  withholdQuota?: number;
+  // 签约后允许的超期时长（分钟），必填，大于 0，最大 4320；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+  /**
+   * @example
+   * 1440
+   */
+  signedOverdueMinutes?: number;
+  static names(): { [key: string]: string } {
+    return {
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      preauthAmount: 'preauth_amount',
+      withholdQuota: 'withhold_quota',
+      signedOverdueMinutes: 'signed_overdue_minutes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      preauthAmount: 'number',
+      withholdQuota: 'number',
+      signedOverdueMinutes: 'number',
     };
   }
 
@@ -1716,6 +2158,39 @@ export class RelationPage extends $tea.Model {
       subjectMerchantId: 'string',
       subjectCompanyName: 'string',
       payChannel: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 能力开关项
+export class SignCapabilityItem extends $tea.Model {
+  // 能力编码
+  /**
+   * @example
+   * IDENTITY_MATCH
+   */
+  capabilityCode: string;
+  // 是否开启
+  /**
+   * @example
+   * true
+   */
+  enabled: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      capabilityCode: 'capability_code',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      capabilityCode: 'string',
+      enabled: 'boolean',
     };
   }
 
@@ -2313,7 +2788,7 @@ export class AssetPackagePlanAllocateDetail extends $tea.Model {
 
 // 应用信息
 export class ApplicationInfo extends $tea.Model {
-  // 应用场景（payChannel =JDPAY仅支持MINI_APP）
+  // 应用场景
   // MINI_APP 小程序
   // APP 自有app
   // ALL 两种都有
@@ -2364,6 +2839,13 @@ export class ApplicationInfo extends $tea.Model {
   merchantServiceDesc?: string;
   // 站点信息
   siteInfo?: SiteInfo[];
+  // 应用市场
+  // 当application_scene=APP且是京东进件，该字段必填
+  /**
+   * @example
+   * 应用市场
+   */
+  appStore?: string;
   static names(): { [key: string]: string } {
     return {
       applicationScene: 'application_scene',
@@ -2374,6 +2856,7 @@ export class ApplicationInfo extends $tea.Model {
       merchantServiceName: 'merchant_service_name',
       merchantServiceDesc: 'merchant_service_desc',
       siteInfo: 'site_info',
+      appStore: 'app_store',
     };
   }
 
@@ -2387,6 +2870,7 @@ export class ApplicationInfo extends $tea.Model {
       merchantServiceName: 'string',
       merchantServiceDesc: 'string',
       siteInfo: { 'type': 'array', 'itemType': SiteInfo },
+      appStore: 'string',
     };
   }
 
@@ -3284,6 +3768,12 @@ export class MerchantExpandSummaryPage extends $tea.Model {
    * 2025-12-25 10:00:00
    */
   updateTime: string;
+  // 商户进件开通服务
+  /**
+   * @example
+   * ["聚合支付"]
+   */
+  openServiceList?: string;
   static names(): { [key: string]: string } {
     return {
       payExpandId: 'pay_expand_id',
@@ -3291,6 +3781,7 @@ export class MerchantExpandSummaryPage extends $tea.Model {
       status: 'status',
       createTime: 'create_time',
       updateTime: 'update_time',
+      openServiceList: 'open_service_list',
     };
   }
 
@@ -3301,6 +3792,7 @@ export class MerchantExpandSummaryPage extends $tea.Model {
       status: 'string',
       createTime: 'string',
       updateTime: 'string',
+      openServiceList: 'string',
     };
   }
 
@@ -5100,6 +5592,12 @@ export class MerchantPayChannelInfo extends $tea.Model {
    * ATO_123456789
    */
   payExpandId?: string;
+  // 商户开通服务
+  /**
+   * @example
+   * ["聚合支付"]
+   */
+  openServiceList?: string;
   static names(): { [key: string]: string } {
     return {
       payChannel: 'pay_channel',
@@ -5111,6 +5609,7 @@ export class MerchantPayChannelInfo extends $tea.Model {
       bankAccountType: 'bank_account_type',
       subMerchantId: 'sub_merchant_id',
       payExpandId: 'pay_expand_id',
+      openServiceList: 'open_service_list',
     };
   }
 
@@ -5125,6 +5624,7 @@ export class MerchantPayChannelInfo extends $tea.Model {
       bankAccountType: 'string',
       subMerchantId: 'string',
       payExpandId: 'string',
+      openServiceList: 'string',
     };
   }
 
@@ -5463,6 +5963,111 @@ export class MerchantAgentPage extends $tea.Model {
       tenantId: 'string',
       bizType: 'string',
       payExpandStatus: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 签约进度
+export class RentalSignStatusResp extends $tea.Model {
+  // 订单号
+  /**
+   * @example
+   * 2026111200012345
+   */
+  orderId?: string;
+  // 签约单号
+  /**
+   * @example
+   * RS20261112000123
+   */
+  signNo?: string;
+  // 签约单状态
+  /**
+   * @example
+   * SIGNING
+   */
+  signStatus?: string;
+  // 押金方案
+  /**
+   * @example
+   * FREE_WITH_PREAUTH
+   */
+  depositType?: string;
+  // 商品押金（分）
+  /**
+   * @example
+   * 50000
+   */
+  depositAmount?: number;
+  // 信用减免金额（分）
+  /**
+   * @example
+   * 20000
+   */
+  creditReduceAmount?: number;
+  // 预授权冻结进度；方案不含预授权返回 status=NOT\_NEEDED
+  /**
+   * @example
+   * {}
+   */
+  preauthResult?: SignCapabilityResult;
+  // 代扣签约进度；方案不含代扣返回 status=NOT\_NEEDED。组合方案的代扣与预授权一并发起，二者各自独立收敛
+  /**
+   * @example
+   * {}
+   */
+  withholdResult?: SignCapabilityResult;
+  // 合同签署进度；方案不含合同返回 status=NOT\_NEEDED
+  /**
+   * @example
+   * {}
+   */
+  contractResult?: SignCapabilityResult;
+  // 当前仍有效、可拉起的参数列表，结构与发起签约返回的 actions 相同；无可用拉起参数时为空列表
+  /**
+   * @example
+   * [{}]
+   */
+  actionAvailableList?: SignActionInfo[];
+  // 签约尚未完成的原因说明，由当前子结果与实时回查结果实时生成，不持久化；signStatus=SUCCESS 时为空
+  /**
+   * @example
+   * 原因说明
+   */
+  unmetReason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      orderId: 'order_id',
+      signNo: 'sign_no',
+      signStatus: 'sign_status',
+      depositType: 'deposit_type',
+      depositAmount: 'deposit_amount',
+      creditReduceAmount: 'credit_reduce_amount',
+      preauthResult: 'preauth_result',
+      withholdResult: 'withhold_result',
+      contractResult: 'contract_result',
+      actionAvailableList: 'action_available_list',
+      unmetReason: 'unmet_reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      orderId: 'string',
+      signNo: 'string',
+      signStatus: 'string',
+      depositType: 'string',
+      depositAmount: 'number',
+      creditReduceAmount: 'number',
+      preauthResult: SignCapabilityResult,
+      withholdResult: SignCapabilityResult,
+      contractResult: SignCapabilityResult,
+      actionAvailableList: { 'type': 'array', 'itemType': SignActionInfo },
+      unmetReason: 'string',
     };
   }
 
@@ -6470,6 +7075,39 @@ export class OrderPromiseExcelInfo extends $tea.Model {
   }
 }
 
+// 签约受理结果
+export class RentalSignInitiateResp extends $tea.Model {
+  // 受理后的签约单状态,首次受理为 SIGNING
+  /**
+   * @example
+   * SIGNING
+   */
+  signStatus?: string;
+  // 本次受理返回的拉起参数列表，一个能力一条；空列表表示本次受理没有可返回的拉起参数（如重复受理）
+  /**
+   * @example
+   * [{"capability":"PREAUTH","actionUrl":"orderStr=2026111200012345PREAUTH","initiateResult":"PENDING"},{"capability":"WITHHOLD","actionUrl":"signStr=2026111200012345WITHHOLD","initiateResult":"PENDING"}]
+   */
+  actions?: SignActionInfo[];
+  static names(): { [key: string]: string } {
+    return {
+      signStatus: 'sign_status',
+      actions: 'actions',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      signStatus: 'string',
+      actions: { 'type': 'array', 'itemType': SignActionInfo },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 资产包创建履约计划参数
 export class AssetPackageCreatePromisePlanParams extends $tea.Model {
   // 账期
@@ -7064,6 +7702,71 @@ export class PriceDetail extends $tea.Model {
   }
 }
 
+// 方案快照与动作集
+export class RentalSignSchemeResp extends $tea.Model {
+  // 修改后的押金方案，同入参
+  /**
+   * @example
+   * PREAUTH_ONLY
+   */
+  depositType?: string;
+  // 经校验落库的信用减免金额（分）
+  /**
+   * @example
+   * 0
+   */
+  creditReduceAmount?: number;
+  // 动作集：是否需要预授权冻结
+  /**
+   * @example
+   * true
+   */
+  needPreauth?: boolean;
+  // 动作集：是否需要代扣签约（含信用减免的方案为 true；组合方案的代扣与预授权一并发起）
+  /**
+   * @example
+   * true
+   */
+  needWithhold?: boolean;
+  // 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+  /**
+   * @example
+   * true
+   */
+  needContract?: boolean;
+  // 合同签署完成后的回跳地址，用于小程序在合同签署完成后跳回；由订单快照的回跳配置生成，不经商家传入。本方案不含合同时为空
+  /**
+   * @example
+   * https://m.taobao.com/rental/confirm?orderId=2026111200012345
+   */
+  returnUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      needPreauth: 'need_preauth',
+      needWithhold: 'need_withhold',
+      needContract: 'need_contract',
+      returnUrl: 'return_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      needPreauth: 'boolean',
+      needWithhold: 'boolean',
+      needContract: 'boolean',
+      returnUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 订单消息结构体
 export class OrderMsgInfo extends $tea.Model {
   // 订单id
@@ -7271,6 +7974,63 @@ export class AwardingQueryModel extends $tea.Model {
   }
 }
 
+// 初始押金方案
+export class RentalSignSchemeCreateRequest extends $tea.Model {
+  // 押金方案，见 DepositTypeEnum；须与信用减免、预授权申请额归一结果一致
+  /**
+   * @example
+   * FREE_WITH_PREAUTH
+   */
+  depositType?: string;
+  // 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauthAmount ≤ depositAmount；仅免押=0
+  /**
+   * @example
+   * 20000
+   */
+  preauthAmount?: number;
+  // 代扣协议额度（分），所有含信用减免的方案必须等于 creditReduceAmount；仅预授权=0
+  /**
+   * @example
+   * 30000
+   */
+  withholdQuota?: number;
+  // 签约后允许的超期时长（分钟），必填，大于 0，最大 4320；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+  /**
+   * @example
+   * 4320
+   */
+  signedOverdueMinutes: number;
+  // 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+  /**
+   * @example
+   * 20000
+   */
+  creditReduceAmount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      depositType: 'deposit_type',
+      preauthAmount: 'preauth_amount',
+      withholdQuota: 'withhold_quota',
+      signedOverdueMinutes: 'signed_overdue_minutes',
+      creditReduceAmount: 'credit_reduce_amount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      depositType: 'string',
+      preauthAmount: 'number',
+      withholdQuota: 'number',
+      signedOverdueMinutes: 'number',
+      creditReduceAmount: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 订单用户信息
 export class OrderUserInfo extends $tea.Model {
   // 承租人名称
@@ -7403,6 +8163,76 @@ export class AgreementPage extends $tea.Model {
   }
 }
 
+// 短租风控策略
+export class RentalRiskStrategy extends $tea.Model {
+  // 最小分数
+  /**
+   * @example
+   * 0
+   */
+  minScore: number;
+  // 最大分数
+  /**
+   * @example
+   * 20
+   */
+  maxScore: number;
+  // RATIO（按比例）
+  // FIXED（固定金额）
+  // action==PASS 必填
+  /**
+   * @example
+   * RATIO
+   */
+  freeDepositType?: string;
+  // RATIO 时传 (0,100]，100表示100%，85表示85%；
+  // FIXED 时传金额（分）；
+  // action==PASS 必填
+  /**
+   * @example
+   * 85
+   */
+  freeDepositValue?: number;
+  // PASS 
+  // REJECT
+  /**
+   * @example
+   * PASS
+   */
+  action: string;
+  // 风控区间
+  /**
+   * @example
+   * 1
+   */
+  riskRank: number;
+  static names(): { [key: string]: string } {
+    return {
+      minScore: 'min_score',
+      maxScore: 'max_score',
+      freeDepositType: 'free_deposit_type',
+      freeDepositValue: 'free_deposit_value',
+      action: 'action',
+      riskRank: 'risk_rank',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      minScore: 'number',
+      maxScore: 'number',
+      freeDepositType: 'string',
+      freeDepositValue: 'number',
+      action: 'string',
+      riskRank: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 资方后台融资结果
 export class FundMngLoanApplyResult extends $tea.Model {
   // 放款状态
@@ -7428,6 +8258,39 @@ export class FundMngLoanApplyResult extends $tea.Model {
     return {
       loanApplyStatus: 'string',
       loanFailReason: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 能力命中原因
+export class SignCapabilityReason extends $tea.Model {
+  // 能力编码
+  /**
+   * @example
+   * IDENTITY_MATCH
+   */
+  capabilityCode: string;
+  // 命中原因，仅排查用
+  /**
+   * @example
+   * TENANT_WHITELIST
+   */
+  reason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      capabilityCode: 'capability_code',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      capabilityCode: 'string',
+      reason: 'string',
     };
   }
 
@@ -9206,6 +10069,10 @@ export class SubmitAcctSignflowRequest extends $tea.Model {
   merchantLegalMobile?: string;
   // 0-手绘签名 1-模板印章签名 多种类型时逗号分割，为空不限制
   sealType?: string;
+  // 签署有效期，时间戳，例如：new Date().getTime()
+  signValidity?: string;
+  // 除商户以外的第三方签署信息，需要通过此字段传入，需要使用JSONArray格式。注意其中orgIdNumber、orgLegalName、orgLegalIdNumber需要RSA加密。
+  thirdSigner?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -9226,6 +10093,8 @@ export class SubmitAcctSignflowRequest extends $tea.Model {
       merchantLegalIdNumber: 'merchant_legal_id_number',
       merchantLegalMobile: 'merchant_legal_mobile',
       sealType: 'seal_type',
+      signValidity: 'sign_validity',
+      thirdSigner: 'third_signer',
     };
   }
 
@@ -9249,6 +10118,8 @@ export class SubmitAcctSignflowRequest extends $tea.Model {
       merchantLegalIdNumber: 'string',
       merchantLegalMobile: 'string',
       sealType: 'string',
+      signValidity: 'string',
+      thirdSigner: 'string',
     };
   }
 
@@ -9839,6 +10710,2667 @@ export class SyncAcctTradeorderbreachResponse extends $tea.Model {
       reqMsgId: 'string',
       resultCode: 'string',
       resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalProductRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 商品信息
+  productInfo: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      productInfo: 'product_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      productInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalProductResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalProductRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 商户社会统一信用代码
+  merchantId: string;
+  // 商品id
+  productId: string;
+  // 商品版本
+  productVersion: number;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      productId: 'product_id',
+      productVersion: 'product_version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      productId: 'string',
+      productVersion: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalProductResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 短租商品信息
+  productInfo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      productInfo: 'product_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      productInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ConfigRentalRiskstrategyRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 商户社会统一信用代码
+  merchantId: string;
+  // 短租风控策略
+  rentalStrategyList: RentalRiskStrategy[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      rentalStrategyList: 'rental_strategy_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      rentalStrategyList: { 'type': 'array', 'itemType': RentalRiskStrategy },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ConfigRentalRiskstrategyResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalRiskRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 商户社会统一信用代码
+  merchantId: string;
+  // 身份证号，RSA 加密
+  certNo: string;
+  // 手机号，RSA 加密
+  mobile: string;
+  // 姓名，RSA 加密
+  userName: string;
+  // 单次请求流水号，需要保证唯一
+  // 长度大于6， 小于50
+  flowId: string;
+  // 押金金额（分）
+  depositAmount: number;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      certNo: 'cert_no',
+      mobile: 'mobile',
+      userName: 'user_name',
+      flowId: 'flow_id',
+      depositAmount: 'deposit_amount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      certNo: 'string',
+      mobile: 'string',
+      userName: 'string',
+      flowId: 'string',
+      depositAmount: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalRiskResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 原始评分（0-100）
+  riskScore?: string;
+  // 风控结果 PASS / REJECT
+  riskResult?: string;
+  // 免押额度（分），按商家策略计算
+  freeDepositAmount?: number;
+  // 拒绝原因，REJECT 时返回
+  rejectReason?: string;
+  // 风控区间
+  riskRank?: number;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      riskScore: 'risk_score',
+      riskResult: 'risk_result',
+      freeDepositAmount: 'free_deposit_amount',
+      rejectReason: 'reject_reason',
+      riskRank: 'risk_rank',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      riskScore: 'string',
+      riskResult: 'string',
+      freeDepositAmount: 'number',
+      rejectReason: 'string',
+      riskRank: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateSignSchemeRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号，须为商户名下短租订单且处于已进件状态（未建单）
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  // 押金方案
+  depositType: string;
+  // 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+  creditReduceAmount?: number;
+  // 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauth_amount ≤ depositAmount；仅免押=0
+  preauthAmount?: number;
+  // 签约后允许的超期时长（分钟）；签约完成时随订单域 signed 透传，用于订单侧计算关单时间
+  signedOverdueMinutes: number;
+  // 签约场景：RENTAL（短租）
+  scene: string;
+  // 是否需要合同签署
+  contractEnabled: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      preauthAmount: 'preauth_amount',
+      signedOverdueMinutes: 'signed_overdue_minutes',
+      scene: 'scene',
+      contractEnabled: 'contract_enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      preauthAmount: 'number',
+      signedOverdueMinutes: 'number',
+      scene: 'string',
+      contractEnabled: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateSignSchemeResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 签约单号，供对账与排查；后续改方案、发起、查询均以 order_id 定位
+  signNo?: string;
+  // 签约单状态；创建成功后为 INIT，重复建单回显当前实际状态
+  status?: string;
+  // 落库的押金方案,DEPOSIT_FREE（仅免押）/ PREAUTH_ONLY（仅预授权）/ FREE_WITH_PREAUTH（免押&预授权）
+  depositType?: string;
+  // 落库的信用减免金额（分），供确认页与合同展示
+  creditReduceAmount?: number;
+  // 动作集：是否需要预授权冻结（INIT 阶段由改方案重算，发起后不可变）
+  needPreauth?: boolean;
+  // 动作集：是否需要代扣签约（含信用减免的方案为 true）
+  needWithhold?: boolean;
+  // 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+  needContract?: boolean;
+  // 签约场景: RENTAL（短租）
+  scene?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      signNo: 'sign_no',
+      status: 'status',
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      needPreauth: 'need_preauth',
+      needWithhold: 'need_withhold',
+      needContract: 'need_contract',
+      scene: 'scene',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      signNo: 'string',
+      status: 'string',
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      needPreauth: 'boolean',
+      needWithhold: 'boolean',
+      needContract: 'boolean',
+      scene: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModifySignSchemeRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号，须为商户名下短租订单，且尚未发起签约
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  // 押金方案
+  depositType: string;
+  // 信用减免金额（分）。仅免押=depositAmount，仅预授权=0，免押&预授权 ∈ (0, depositAmount)
+  creditReduceAmount?: number;
+  // 预授权申请冻结额（分）。仅预授权=depositAmount；免押&预授权满足 0 < preauth_amount ≤ depositAmount；仅免押=0
+  preauthAmount?: number;
+  // 签约后允许的超期时长（分钟）；建单/修改落库后用于签约完成时 signed 透传
+  signedOverdueMinutes: number;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      preauthAmount: 'preauth_amount',
+      signedOverdueMinutes: 'signed_overdue_minutes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      preauthAmount: 'number',
+      signedOverdueMinutes: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModifySignSchemeResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 押金方案
+  depositType?: string;
+  // 经校验落库的信用减免金额（分）
+  creditReduceAmount?: number;
+  // 动作集：是否需要预授权冻结
+  needPreauth?: boolean;
+  // 动作集：是否需要代扣签约（含信用减免的方案为 true；组合方案的代扣与预授权一并发起）
+  needWithhold?: boolean;
+  // 动作集：是否需要合同签署（由订单进件时的 contractEnabled 决定，不由本接口修改）
+  needContract?: boolean;
+  // 协议清单，随免押/预授权参与与否变化
+  agreementList?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      depositType: 'deposit_type',
+      creditReduceAmount: 'credit_reduce_amount',
+      needPreauth: 'need_preauth',
+      needWithhold: 'need_withhold',
+      needContract: 'need_contract',
+      agreementList: 'agreement_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      depositType: 'string',
+      creditReduceAmount: 'number',
+      needPreauth: 'boolean',
+      needWithhold: 'boolean',
+      needContract: 'boolean',
+      agreementList: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class StartSignFlowRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号，须为商户名下短租订单且已建签约单
+  orderId: string;
+  // 91XXXXXXXXXXXXXXXX9W
+  merchantId: string;
+  // 签约回调地址
+  returnUrl?: string;
+  // 合同签署上下文
+  contractSignContext?: ContractSignContext;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      returnUrl: 'return_url',
+      contractSignContext: 'contract_sign_context',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      returnUrl: 'string',
+      contractSignContext: ContractSignContext,
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class StartSignFlowResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 受理后的签约单状态
+  status?: string;
+  // 本次受理返回的拉起参数列表，一个能力一条；空列表表示本次受理没有可返回的拉起参数（如重复受理）
+  actions?: SignActionInfo[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      actions: 'actions',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      actions: { 'type': 'array', 'itemType': SignActionInfo },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySignSchemeRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySignSchemeResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 签约单状态
+  status?: string;
+  // 签约场景： RENTAL（短租）
+  scene?: string;
+  // 预授权冻结进度；方案不含预授权返回 status=NOT_NEEDED
+  preauthResult?: SignCapabilityResult;
+  // 代扣签约进度；方案不含代扣返回 status=NOT\_NEEDED。组合方案的代扣与预授权一并发起，二者各自独立收敛
+  withholdResult?: SignCapabilityResult;
+  // 合同签署进度；方案不含合同返回 status=NOT\_NEEDED
+  contractResult?: SignCapabilityResult;
+  // 代扣协议号；方案不含代扣时为空
+  agreementNo?: string;
+  // 合同签署单号；方案不含合同时为空
+  contractSignNo?: string;
+  // 押金方案
+  depositType?: string;
+  // 商品押金（分）
+  depositAmount?: number;
+  // 信用减免金额（分）
+  creditReduceAmount?: number;
+  // 预授权申请冻结额（分），建单/改方案落库的申请额，不参与成功判定
+  preauthAmount?: number;
+  // 预授权实际冻结额（分），签约完成判定的资金依据；方案不含预授权或尚未冻结时为空
+  preauthFrozenAmount?: number;
+  // 签约后超期时长（分钟），建单/改方案落库值，签约完成时随订单域 signed 透传
+  signedOverdueMinutes?: number;
+  // 仍有效、已保存的拉起参数列表，结构与发起签约返回的 actions 相同；无可用拉起参数时为空列表
+  actions?: SignActionInfo[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      scene: 'scene',
+      preauthResult: 'preauth_result',
+      withholdResult: 'withhold_result',
+      contractResult: 'contract_result',
+      agreementNo: 'agreement_no',
+      contractSignNo: 'contract_sign_no',
+      depositType: 'deposit_type',
+      depositAmount: 'deposit_amount',
+      creditReduceAmount: 'credit_reduce_amount',
+      preauthAmount: 'preauth_amount',
+      preauthFrozenAmount: 'preauth_frozen_amount',
+      signedOverdueMinutes: 'signed_overdue_minutes',
+      actions: 'actions',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      scene: 'string',
+      preauthResult: SignCapabilityResult,
+      withholdResult: SignCapabilityResult,
+      contractResult: SignCapabilityResult,
+      agreementNo: 'string',
+      contractSignNo: 'string',
+      depositType: 'string',
+      depositAmount: 'number',
+      creditReduceAmount: 'number',
+      preauthAmount: 'number',
+      preauthFrozenAmount: 'number',
+      signedOverdueMinutes: 'number',
+      actions: { 'type': 'array', 'itemType': SignActionInfo },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateRentalOrderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号，商家自行传入，同租户下唯一
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  // 商户名称
+  merchantName: string;
+  // 订单信息，JSON字符串，RentalOrderInfoRequest定义
+  orderInfo: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      orderInfo: 'order_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      orderInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateRentalOrderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalOrderinfoRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  // 同步动作，见OrderInfoSyncActionEnum
+  action: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      action: 'action',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      action: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalOrderinfoResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalOrderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalOrderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 订单完整信息，RentalOrderFullInfoResp 对象的JSON字符串
+  responseData?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      responseData: 'response_data',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      responseData: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalLogisticsRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  // 物流信息，JSON字符串，RentalLogisticsRequest定义
+  logisticsInfo: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      logisticsInfo: 'logistics_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      logisticsInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalLogisticsResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalLogisticsRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalLogisticsResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 物流信息，RentalLogisticsResp 列表的JSON数组字符串
+  dataList?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      dataList: 'data_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      dataList: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalPayorderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  // 平台支付单信息，JSON字符串，RentalPayOrderRequest定义
+  payOrderInfo: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+      payOrderInfo: 'pay_order_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+      payOrderInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SyncRentalPayorderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalPayorderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单号
+  orderId: string;
+  // 商户社会信用代码
+  merchantId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      merchantId: 'merchant_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      merchantId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalPayorderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 平台支付单信息，RentalPlatformPayOrderResp 列表的JSON数组字符串
+  dataList?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      dataList: 'data_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      dataList: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecRentalPayRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单单号
+  orderId: string;
+  // 商家本次扣款请求号
+  requestNo: string;
+  // 扣款金额(分)
+  deductAmount: number;
+  // 扣款原因
+  deductReason: string;
+  // 扣款类型
+  // WITHHOLD:代扣
+  // PREAUTH:预授权
+  deductType: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      requestNo: 'request_no',
+      deductAmount: 'deduct_amount',
+      deductReason: 'deduct_reason',
+      deductType: 'deduct_type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      requestNo: 'string',
+      deductAmount: 'number',
+      deductReason: 'string',
+      deductType: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecRentalPayResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 我方交易流水号
+  payOrderNo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      payOrderNo: 'pay_order_no',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      payOrderNo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalPayRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订单单号
+  orderId: string;
+  // 商家本次扣款请求号,用于定位指令
+  // 如果传递返回最新的
+  requestNo?: string;
+  // 扣款类型 WITHHOLD:代扣 PREAUTH:预授权
+  deductType: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      orderId: 'order_id',
+      requestNo: 'request_no',
+      deductType: 'deduct_type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      orderId: 'string',
+      requestNo: 'string',
+      deductType: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryRentalPayResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 商家扣款请求号(回显)
+  requestNo?: string;
+  // 交易状态:INIT 待扣款 / SUBMITTED 已提交 / FAILED 扣款失败/ SUCCESS 扣款成功
+  status?: string;
+  // 扣款金额(分)
+  amount?: number;
+  // 实付金额(分),成功时存在
+  realPayAmount?: number;
+  // 实收金额(分),成功时存在
+  realReceiptAmount?: number;
+  // 代扣完成时间,成功时存在
+  payFinish?: string;
+  // 扣款失败原因(失败时)
+  failReason?: string;
+  // 我方流水号
+  payOrderNo?: string;
+  // 支付宝交易流水号
+  payTradeNo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      requestNo: 'request_no',
+      status: 'status',
+      amount: 'amount',
+      realPayAmount: 'real_pay_amount',
+      realReceiptAmount: 'real_receipt_amount',
+      payFinish: 'pay_finish',
+      failReason: 'fail_reason',
+      payOrderNo: 'pay_order_no',
+      payTradeNo: 'pay_trade_no',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      requestNo: 'string',
+      status: 'string',
+      amount: 'number',
+      realPayAmount: 'number',
+      realReceiptAmount: 'number',
+      payFinish: 'string',
+      failReason: 'string',
+      payOrderNo: 'string',
+      payTradeNo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateSilentauthAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 企业统一社会信用代码
+  merchantId: string;
+  // 企业名称，须与工商登记一致
+  merchantName: string;
+  // 法定代表人姓名，RSA公钥加密传输
+  merchantLegalName: string;
+  // 法定代表人证件号，RSA公钥加密传输
+  merchantLegalIdNumber: string;
+  // 授权方式：ONLINE线上电子签署、OFFLINE线下盖章回传
+  authorizedWay: string;
+  // 签署完成后的跳转地址，仅ONLINE生效
+  returnUrl?: string;
+  // 经办人实名认证流程ID，OFFLINE必填
+  userFlowId?: string;
+  // 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+  mobile?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      merchantLegalName: 'merchant_legal_name',
+      merchantLegalIdNumber: 'merchant_legal_id_number',
+      authorizedWay: 'authorized_way',
+      returnUrl: 'return_url',
+      userFlowId: 'user_flow_id',
+      mobile: 'mobile',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      merchantLegalName: 'string',
+      merchantLegalIdNumber: 'string',
+      authorizedWay: 'string',
+      returnUrl: 'string',
+      userFlowId: 'string',
+      mobile: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateSilentauthAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 授权流程ID，后续查询/回传的凭据
+  authId?: string;
+  // 本次授权方式
+  authorizedWay?: string;
+  // 企业统一社会信用代码
+  merchantId?: string;
+  // 企业名称
+  merchantName?: string;
+  // 授权书签署链接，90天内有效，仅ONLINE返回
+  signUrl?: string;
+  // 授权资料下载地址zip，60分钟内有效，仅OFFLINE返回
+  fileUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      authId: 'auth_id',
+      authorizedWay: 'authorized_way',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      signUrl: 'sign_url',
+      fileUrl: 'file_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      authId: 'string',
+      authorizedWay: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      signUrl: 'string',
+      fileUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySilentauthAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 授权流程ID（auth.create 的返回值）
+  authId?: string;
+  // 企业统一社会信用代码
+  merchantId?: string;
+  // 企业名称，须与工商登记一致
+  merchantName?: string;
+  // 法定代表人姓名，RSA公钥加密传输
+  merchantLegalName?: string;
+  // 法定代表人证件号，RSA公钥加密传输
+  merchantLegalIdNumber?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      authId: 'auth_id',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      merchantLegalName: 'merchant_legal_name',
+      merchantLegalIdNumber: 'merchant_legal_id_number',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      authId: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      merchantLegalName: 'string',
+      merchantLegalIdNumber: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySilentauthAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 统一社会信用代码
+  merchantId?: string;
+  // 企业名称
+  merchantName?: string;
+  // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+  status?: number;
+  // 授权失败原因，status 为 3 时返回
+  failReason?: string;
+  // 授权生效时间，格式 yyyyMMdd
+  startTime?: string;
+  // 授权失效时间，格式 yyyyMMdd
+  endTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      status: 'status',
+      failReason: 'fail_reason',
+      startTime: 'start_time',
+      endTime: 'end_time',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      status: 'number',
+      failReason: 'string',
+      startTime: 'string',
+      endTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class InitSilentauthRealnameRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 企业统一社会信用代码
+  merchantId: string;
+  // 企业名称，须与工商登记一致
+  merchantName: string;
+  // 法定代表人姓名，RSA公钥加密传输
+  merchantLegalName: string;
+  // 法定代表人证件号，RSA公钥加密传输
+  merchantLegalIdNumber: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      merchantLegalName: 'merchant_legal_name',
+      merchantLegalIdNumber: 'merchant_legal_id_number',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      merchantLegalName: 'string',
+      merchantLegalIdNumber: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class InitSilentauthRealnameResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 实名认证流程ID，线下授权发起时作为 user_flowid 传入
+  userFlowId?: string;
+  // 支付宝刷脸认证链接，23小时内有效
+  originalUrl?: string;
+  // 统一社会信用代码
+  merchantId?: string;
+  // 企业名
+  merchantName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      userFlowId: 'user_flow_id',
+      originalUrl: 'original_url',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      userFlowId: 'string',
+      originalUrl: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySilentauthRealnameRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 实名认证流程ID（实名认证接口返回值）
+  userFlowId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      userFlowId: 'user_flow_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      userFlowId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySilentauthRealnameResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 认证状态：INIT 已发起、ING 进行中、SUCCESS 已成功、FAIL 已失败
+  status?: string;
+  // 认证失败原因，status 为 FAIL 时返回
+  failReason?: string;
+  // 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+  endTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      failReason: 'fail_reason',
+      endTime: 'end_time',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      failReason: 'string',
+      endTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UploadSilentauthFileRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 文件名称，必须带真实扩展名，不含特殊字符及 emoji
+  fileName: string;
+  // 文件大小，单位 byte，不超过 20MB
+  fileSize: number;
+  // 文件 MD5 的 base64 编码，PUT 直传请求头须一致
+  contentMd5: string;
+  // 文件 MIME 类型，与 PUT 直传请求头一致
+  contentType: string;
+  // 是否转 PDF，默认 false，建议本地预转 PDF
+  convert2Pdf?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      fileName: 'file_name',
+      fileSize: 'file_size',
+      contentMd5: 'content_md5',
+      contentType: 'content_type',
+      convert2Pdf: 'convert2_pdf',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      fileName: 'string',
+      fileSize: 'number',
+      contentMd5: 'string',
+      contentType: 'string',
+      convert2Pdf: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UploadSilentauthFileResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 文件ID，线下授权书上传凭此提交
+  fileId?: string;
+  // 文件上传地址，60分钟内有效，PUT 直传使用
+  uploadUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      fileId: 'file_id',
+      uploadUrl: 'upload_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      fileId: 'string',
+      uploadUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CommitSilentauthFileRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 授权流程ID（OFFLINE 发起的返回值）
+  authId: string;
+  // 授权书文件ID（盖章后上传取得）
+  /**
+   * @remarks
+   * 待上传文件
+   */
+  fileObject?: Readable;
+  /**
+   * @remarks
+   * 待上传文件名
+   */
+  fileObjectName?: string;
+  fileId: string;
+  // 电子认证服务协议文件ID
+  caAgreementFileId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      authId: 'auth_id',
+      fileObject: 'fileObject',
+      fileObjectName: 'fileObjectName',
+      fileId: 'file_id',
+      caAgreementFileId: 'ca_agreement_file_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      authId: 'string',
+      fileObject: 'Readable',
+      fileObjectName: 'string',
+      fileId: 'string',
+      caAgreementFileId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CommitSilentauthFileResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySilentauthCaRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 企业统一社会信用代码
+  merchantId: string;
+  // 企业名称
+  merchantName: string;
+  // 法定代表人姓名，RSA公钥加密传输
+  merchantLegalName: string;
+  // 法定代表人证件号，RSA公钥加密传输
+  merchantLegalIdNumber: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      merchantLegalName: 'merchant_legal_name',
+      merchantLegalIdNumber: 'merchant_legal_id_number',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      merchantLegalName: 'string',
+      merchantLegalIdNumber: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QuerySilentauthCaResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 企业统一社会信用代码
+  merchantId?: string;
+  // 企业名称
+  merchantName?: string;
+  // CA证书有效期开始时间
+  startTime?: string;
+  // CA证书有效期结束时间
+  endTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      startTime: 'start_time',
+      endTime: 'end_time',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      startTime: 'string',
+      endTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class NotifySilentauthResultRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 授权流程ID
+  authId: string;
+  // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+  status: string;
+  // 授权失败原因，status 为 3 时返回
+  failReason?: string;
+  // 授权生效时间，格式 yyyyMMdd
+  validStartTime?: string;
+  // 授权失效时间，格式 yyyyMMdd
+  validEndTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      authId: 'auth_id',
+      status: 'status',
+      failReason: 'fail_reason',
+      validStartTime: 'valid_start_time',
+      validEndTime: 'valid_end_time',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      authId: 'string',
+      status: 'string',
+      failReason: 'string',
+      validStartTime: 'string',
+      validEndTime: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class NotifySilentauthResultResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class RecordquerySilentauthAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 企业统一社会信用代码
+  merchantId?: string;
+  // 企业名称，须与工商登记一致
+  merchantName?: string;
+  // 法定代表人姓名，RSA公钥加密传输
+  merchantLegalName?: string;
+  // 法定代表人证件号，RSA公钥加密传输
+  merchantLegalIdNumber?: string;
+  // 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
+  authId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      merchantLegalName: 'merchant_legal_name',
+      merchantLegalIdNumber: 'merchant_legal_id_number',
+      authId: 'auth_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      merchantLegalName: 'string',
+      merchantLegalIdNumber: 'string',
+      authId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class RecordquerySilentauthAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 组织机构名称
+  merchantId?: string;
+  // 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+  merchantName?: string;
+  // 授权生效时间（yyyymmdd）
+  startTime?: string;
+  // 授权失效时间（yyyymmdd）
+  endTime?: string;
+  // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
+  status?: string;
+  // 授权失败原因，status 为 3 时返回
+  failReason?: string;
+  // 授权资料下载地址
+  fileUrl?: string;
+  // 授权流程签署链接，链接90天内有效
+  signUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      merchantId: 'merchant_id',
+      merchantName: 'merchant_name',
+      startTime: 'start_time',
+      endTime: 'end_time',
+      status: 'status',
+      failReason: 'fail_reason',
+      fileUrl: 'file_url',
+      signUrl: 'sign_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      merchantId: 'string',
+      merchantName: 'string',
+      startTime: 'string',
+      endTime: 'string',
+      status: 'string',
+      failReason: 'string',
+      fileUrl: 'string',
+      signUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CloseAcctOrderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 平台的统一社会信用代码，长度大于0小于等于200
+  platformId: string;
+  // 签约单号，长度不可超过50
+  orderId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      platformId: 'platform_id',
+      orderId: 'order_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      platformId: 'string',
+      orderId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CloseAcctOrderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ResetAcctTradeorderbreachRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 平台的统一社会信用代码，长度大于0小于等于200
+  platformId: string;
+  // 签约单号，长度不可超过50
+  orderId: string;
+  // 交易订单号，长度大于6小于50
+  acctTradeOrderId: string;
+  // 撤销类型：BREACH_REVOCATION（平台主动撤销违约）、BUYER_WITHDRAW（买家主动撤销违约）
+  revokeType: string;
+  // 撤销描述，长度小于等于64
+  revokeDesc?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      platformId: 'platform_id',
+      orderId: 'order_id',
+      acctTradeOrderId: 'acct_trade_order_id',
+      revokeType: 'revoke_type',
+      revokeDesc: 'revoke_desc',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      platformId: 'string',
+      orderId: 'string',
+      acctTradeOrderId: 'string',
+      revokeType: 'string',
+      revokeDesc: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ResetAcctTradeorderbreachResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CloseAcctTradeorderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 平台的统一社会信用代码，长度大于0小于等于200
+  platformId: string;
+  // 签约单号，长度不可超过50
+  orderId: string;
+  // 交易订单号，长度大于6小于50
+  acctTradeOrderId: string;
+  // 关闭原因：PENALTY_PAID_OTHER（违约款已通过其他途径支付）、PLATFORM_TERMINATE（平台终止）
+  closeReason: string;
+  // 关闭描述，长度小于等于64
+  closeDesc?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      platformId: 'platform_id',
+      orderId: 'order_id',
+      acctTradeOrderId: 'acct_trade_order_id',
+      closeReason: 'close_reason',
+      closeDesc: 'close_desc',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      platformId: 'string',
+      orderId: 'string',
+      acctTradeOrderId: 'string',
+      closeReason: 'string',
+      closeDesc: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CloseAcctTradeorderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ReuseInnerMerchantexpandRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 租户id
+  tenantId: string;
+  // JDPAY 京东渠道
+  // ALIPAY 支付宝渠道
+  payChannel: string;
+  // traceid
+  traceId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      tenantId: 'tenant_id',
+      payChannel: 'pay_channel',
+      traceId: 'trace_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      tenantId: 'string',
+      payChannel: 'string',
+      traceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ReuseInnerMerchantexpandResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 应用信息
+  applicationInfo?: ApplicationInfo;
+  // 京东商户控股信息
+  merchantHoldingInfo?: MerchantHoldingInfo;
+  // 京东商户结算信息
+  merchantSettleInfo?: MerchantSettleInfo;
+  // 支付渠道 
+  // JDPAY 
+  // ALIPAY
+  payChannel?: string;
+  // 开户许可证
+  bankOpeningLicenseFile?: FileInfo;
+  // 商户和租赁平台合作协议图片
+  cooperationAgreementFile?: FileInfo;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      applicationInfo: 'application_info',
+      merchantHoldingInfo: 'merchant_holding_info',
+      merchantSettleInfo: 'merchant_settle_info',
+      payChannel: 'pay_channel',
+      bankOpeningLicenseFile: 'bank_opening_license_file',
+      cooperationAgreementFile: 'cooperation_agreement_file',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      applicationInfo: ApplicationInfo,
+      merchantHoldingInfo: MerchantHoldingInfo,
+      merchantSettleInfo: MerchantSettleInfo,
+      payChannel: 'string',
+      bankOpeningLicenseFile: FileInfo,
+      cooperationAgreementFile: FileInfo,
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SubmitSilentauthFileRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // string
+  /**
+   * @remarks
+   * 待上传文件
+   */
+  fileObject?: Readable;
+  /**
+   * @remarks
+   * 待上传文件名
+   */
+  fileObjectName?: string;
+  fileId: string;
+  // 授权流程 ID
+  authId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      fileObject: 'fileObject',
+      fileObjectName: 'fileObjectName',
+      fileId: 'file_id',
+      authId: 'auth_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      fileObject: 'Readable',
+      fileObjectName: 'string',
+      fileId: 'string',
+      authId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SubmitSilentauthFileResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryInnerSigncapabilityRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 租户ID
+  tenantId: string;
+  // 订单ID
+  orderId: string;
+  // 签署流程ID
+  flowId?: string;
+  // 能力编码列表，不传返回全部
+  capabilityCodes?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      tenantId: 'tenant_id',
+      orderId: 'order_id',
+      flowId: 'flow_id',
+      capabilityCodes: 'capability_codes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      tenantId: 'string',
+      orderId: 'string',
+      flowId: 'string',
+      capabilityCodes: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryInnerSigncapabilityResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 配置版本
+  configVersion?: string;
+  // 能力开关列表
+  capabilities?: SignCapabilityItem[];
+  // 能力命中原因列表，仅排查用
+  reasons?: SignCapabilityReason[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      configVersion: 'config_version',
+      capabilities: 'capabilities',
+      reasons: 'reasons',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      configVersion: 'string',
+      capabilities: { 'type': 'array', 'itemType': SignCapabilityItem },
+      reasons: { 'type': 'array', 'itemType': SignCapabilityReason },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateInnerIdentitymatchRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 租户ID
+  tenantId: string;
+  // 订单ID
+  orderId: string;
+  // 签署流程ID
+  flowId: string;
+  // 小程序授权码（id_verify）
+  authCode: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      tenantId: 'tenant_id',
+      orderId: 'order_id',
+      flowId: 'flow_id',
+      authCode: 'auth_code',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      tenantId: 'string',
+      orderId: 'string',
+      flowId: 'string',
+      authCode: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateInnerIdentitymatchResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 核验结果：PASSED/FAILED/SKIPPED
+  result: string;
+  // 失败码，仅FAILED时有值
+  reason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      result: 'result',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      result: 'string',
+      reason: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CheckInnerIdentitymatchRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 租户ID
+  tenantId: string;
+  // 订单ID
+  orderId: string;
+  // 签署流程ID
+  flowId: string;
+  // 与create阶段相同的授权码，能力开启时必填
+  authCode?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      tenantId: 'tenant_id',
+      orderId: 'order_id',
+      flowId: 'flow_id',
+      authCode: 'auth_code',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      tenantId: 'string',
+      orderId: 'string',
+      flowId: 'string',
+      authCode: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CheckInnerIdentitymatchResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 校验结果：PASSED/FAILED/SKIPPED
+  result: string;
+  // 失败码，仅FAILED时有值
+  reason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      result: 'result',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      result: 'string',
+      reason: 'string',
     };
   }
 
@@ -21005,6 +24537,12 @@ export class CreateInnerMerchantpayexpandRequest extends $tea.Model {
   merchantSettleInfo?: MerchantSettleInfo;
   // traceId
   traceId?: string;
+  // 是否需要开通代扣，默认是
+  needWithholding?: boolean;
+  // 是否需要开通预授权，默认否
+  needPreAuthPay?: boolean;
+  // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+  productService?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -21023,6 +24561,9 @@ export class CreateInnerMerchantpayexpandRequest extends $tea.Model {
       merchantHoldingInfo: 'merchant_holding_info',
       merchantSettleInfo: 'merchant_settle_info',
       traceId: 'trace_id',
+      needWithholding: 'need_withholding',
+      needPreAuthPay: 'need_pre_auth_pay',
+      productService: 'product_service',
     };
   }
 
@@ -21044,6 +24585,9 @@ export class CreateInnerMerchantpayexpandRequest extends $tea.Model {
       merchantHoldingInfo: MerchantHoldingInfo,
       merchantSettleInfo: MerchantSettleInfo,
       traceId: 'string',
+      needWithholding: 'boolean',
+      needPreAuthPay: 'boolean',
+      productService: 'string',
     };
   }
 
@@ -21226,6 +24770,8 @@ export class QueryInnerMerchantpayexpandResponse extends $tea.Model {
   // JDPAY
   // ALIPAY
   payChannel?: string;
+  // 商户进件开通服务
+  openServiceList?: string[];
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -21244,6 +24790,7 @@ export class QueryInnerMerchantpayexpandResponse extends $tea.Model {
       merchantHoldingInfo: 'merchant_holding_info',
       merchantSettleInfo: 'merchant_settle_info',
       payChannel: 'pay_channel',
+      openServiceList: 'open_service_list',
     };
   }
 
@@ -21265,6 +24812,7 @@ export class QueryInnerMerchantpayexpandResponse extends $tea.Model {
       merchantHoldingInfo: MerchantHoldingInfo,
       merchantSettleInfo: MerchantSettleInfo,
       payChannel: 'string',
+      openServiceList: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
@@ -30246,6 +33794,12 @@ export class RegisterMerchantexpandMerchantRequest extends $tea.Model {
   // 商家进件时，可自行选择是否需要开通周期代扣产品，默认开通
   // false：不开通
   needWithholding?: boolean;
+  // 是否开通“预授权支付”,默认否
+  needPreAuthPay?: boolean;
+  // 京东进件参数
+  // PROTOCOL_PAY	协议支付	（默认值）
+  // AGGREGATE_PAY	聚合支付
+  productService?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -30260,6 +33814,8 @@ export class RegisterMerchantexpandMerchantRequest extends $tea.Model {
       payChannel: 'pay_channel',
       role: 'role',
       needWithholding: 'need_withholding',
+      needPreAuthPay: 'need_pre_auth_pay',
+      productService: 'product_service',
     };
   }
 
@@ -30277,6 +33833,8 @@ export class RegisterMerchantexpandMerchantRequest extends $tea.Model {
       payChannel: 'string',
       role: 'string',
       needWithholding: 'boolean',
+      needPreAuthPay: 'boolean',
+      productService: 'string',
     };
   }
 
@@ -30438,6 +33996,10 @@ export class QueryMerchantexpandMerchantResponse extends $tea.Model {
   pendingEventLink?: string;
   // 京东进件成功二级商户id
   subMerchantId?: string;
+  // 京东支付类型
+  // PROTOCOL_PAY	协议支付	
+  // AGGREGATE_PAY	聚合支付
+  productService?: string;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -30447,6 +34009,7 @@ export class QueryMerchantexpandMerchantResponse extends $tea.Model {
       failReason: 'fail_reason',
       pendingEventLink: 'pending_event_link',
       subMerchantId: 'sub_merchant_id',
+      productService: 'product_service',
     };
   }
 
@@ -30459,6 +34022,7 @@ export class QueryMerchantexpandMerchantResponse extends $tea.Model {
       failReason: 'string',
       pendingEventLink: 'string',
       subMerchantId: 'string',
+      productService: 'string',
     };
   }
 
@@ -33643,6 +37207,156 @@ export class SaveInnerSppdemandplanResponse extends $tea.Model {
       planId: 'string',
       auditStatus: 'string',
       runStatus: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryInnerLeadprefilterRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 租户id
+  tenantId: string;
+  // 咨询用户标识id
+  leadId: string;
+  // 咨询用户标识id的类型例如：MOBILE_MD5/MOBILE_SHA256
+  leadType: string;
+  // 策略id，对应平台上的策略id
+  strategyId: string;
+  // 用于追踪排查问题
+  traceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      tenantId: 'tenant_id',
+      leadId: 'lead_id',
+      leadType: 'lead_type',
+      strategyId: 'strategy_id',
+      traceId: 'trace_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      tenantId: 'string',
+      leadId: 'string',
+      leadType: 'string',
+      strategyId: 'string',
+      traceId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryInnerLeadprefilterResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 咨询返回值，是：Y，否：N
+  permit?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      permit: 'permit',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      permit: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ReportPromotionSubscriberdataRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 订阅方上报唯一ID，同一订阅方下全局唯一，用于幂等
+  reportId: string;
+  // 商户类型（行业），本期仅 EDUCATION：教育培训
+  merchantType: string;
+  // 业务类型，本期仅 AI_COMIC：AI漫剧
+  businessType: string;
+  // 用户手机号无盐MD5，32位小写十六进制
+  phoneMd5: string;
+  // 业务扩展参数，JSON对象字符串（扁平单层），按business_type约定key集合。AI_COMIC需含 call_time/is_connected/user_intention
+  businessParam: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      reportId: 'report_id',
+      merchantType: 'merchant_type',
+      businessType: 'business_type',
+      phoneMd5: 'phone_md5',
+      businessParam: 'business_param',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      reportId: 'string',
+      merchantType: 'string',
+      businessType: 'string',
+      phoneMd5: 'string',
+      businessParam: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ReportPromotionSubscriberdataResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 回显入参report_id，便于订阅方对账
+  reportId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      reportId: 'report_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      reportId: 'string',
     };
   }
 
@@ -37135,7 +40849,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.20.24",
+          sdk_version: "1.20.65",
           _prod_code: "ATO",
           _prod_channel: "undefined",
         };
@@ -37739,6 +41453,746 @@ export default class Client {
   async syncAcctTradeorderbreachEx(request: SyncAcctTradeorderbreachRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncAcctTradeorderbreachResponse> {
     Util.validateModel(request);
     return $tea.cast<SyncAcctTradeorderbreachResponse>(await this.doRequest("1.0", "antchain.ato.acct.tradeorderbreach.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncAcctTradeorderbreachResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租商品信息同步
+   * Summary: 短租商品信息同步
+   */
+  async syncRentalProduct(request: SyncRentalProductRequest): Promise<SyncRentalProductResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncRentalProductEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租商品信息同步
+   * Summary: 短租商品信息同步
+   */
+  async syncRentalProductEx(request: SyncRentalProductRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncRentalProductResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SyncRentalProductResponse>(await this.doRequest("1.0", "antchain.ato.rental.product.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncRentalProductResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租商品信息查询
+   * Summary: 短租商品信息查询
+   */
+  async queryRentalProduct(request: QueryRentalProductRequest): Promise<QueryRentalProductResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryRentalProductEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租商品信息查询
+   * Summary: 短租商品信息查询
+   */
+  async queryRentalProductEx(request: QueryRentalProductRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryRentalProductResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryRentalProductResponse>(await this.doRequest("1.0", "antchain.ato.rental.product.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryRentalProductResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租风控策略配置
+   * Summary: 短租风控策略配置
+   */
+  async configRentalRiskstrategy(request: ConfigRentalRiskstrategyRequest): Promise<ConfigRentalRiskstrategyResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.configRentalRiskstrategyEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租风控策略配置
+   * Summary: 短租风控策略配置
+   */
+  async configRentalRiskstrategyEx(request: ConfigRentalRiskstrategyRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ConfigRentalRiskstrategyResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ConfigRentalRiskstrategyResponse>(await this.doRequest("1.0", "antchain.ato.rental.riskstrategy.config", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ConfigRentalRiskstrategyResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租风控查询
+   * Summary: 短租风控查询
+   */
+  async queryRentalRisk(request: QueryRentalRiskRequest): Promise<QueryRentalRiskResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryRentalRiskEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租风控查询
+   * Summary: 短租风控查询
+   */
+  async queryRentalRiskEx(request: QueryRentalRiskRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryRentalRiskResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryRentalRiskResponse>(await this.doRequest("1.0", "antchain.ato.rental.risk.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryRentalRiskResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租签约方案创建
+   * Summary: 短租签约方案创建
+   */
+  async createSignScheme(request: CreateSignSchemeRequest): Promise<CreateSignSchemeResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSignSchemeEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租签约方案创建
+   * Summary: 短租签约方案创建
+   */
+  async createSignSchemeEx(request: CreateSignSchemeRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CreateSignSchemeResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CreateSignSchemeResponse>(await this.doRequest("1.0", "antchain.ato.sign.scheme.create", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CreateSignSchemeResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租-签约方案修改
+   * Summary: 短租-签约方案修改
+   */
+  async modifySignScheme(request: ModifySignSchemeRequest): Promise<ModifySignSchemeResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.modifySignSchemeEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租-签约方案修改
+   * Summary: 短租-签约方案修改
+   */
+  async modifySignSchemeEx(request: ModifySignSchemeRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ModifySignSchemeResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ModifySignSchemeResponse>(await this.doRequest("1.0", "antchain.ato.sign.scheme.modify", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ModifySignSchemeResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租-发起签约
+   * Summary: 短租-发起签约
+   */
+  async startSignFlow(request: StartSignFlowRequest): Promise<StartSignFlowResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.startSignFlowEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租-发起签约
+   * Summary: 短租-发起签约
+   */
+  async startSignFlowEx(request: StartSignFlowRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<StartSignFlowResponse> {
+    Util.validateModel(request);
+    return $tea.cast<StartSignFlowResponse>(await this.doRequest("1.0", "antchain.ato.sign.flow.start", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new StartSignFlowResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租-签约进度查询
+   * Summary: 短租-签约进度查询
+   */
+  async querySignScheme(request: QuerySignSchemeRequest): Promise<QuerySignSchemeResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.querySignSchemeEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租-签约进度查询
+   * Summary: 短租-签约进度查询
+   */
+  async querySignSchemeEx(request: QuerySignSchemeRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QuerySignSchemeResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QuerySignSchemeResponse>(await this.doRequest("1.0", "antchain.ato.sign.scheme.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QuerySignSchemeResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租订单创建
+   * Summary: 短租订单创建
+   */
+  async createRentalOrder(request: CreateRentalOrderRequest): Promise<CreateRentalOrderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createRentalOrderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租订单创建
+   * Summary: 短租订单创建
+   */
+  async createRentalOrderEx(request: CreateRentalOrderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CreateRentalOrderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CreateRentalOrderResponse>(await this.doRequest("1.0", "antchain.ato.rental.order.create", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CreateRentalOrderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租订单信息同步
+   * Summary: 短租订单信息同步
+   */
+  async syncRentalOrderinfo(request: SyncRentalOrderinfoRequest): Promise<SyncRentalOrderinfoResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncRentalOrderinfoEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租订单信息同步
+   * Summary: 短租订单信息同步
+   */
+  async syncRentalOrderinfoEx(request: SyncRentalOrderinfoRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncRentalOrderinfoResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SyncRentalOrderinfoResponse>(await this.doRequest("1.0", "antchain.ato.rental.orderinfo.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncRentalOrderinfoResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租订单查询
+   * Summary: 短租订单查询
+   */
+  async queryRentalOrder(request: QueryRentalOrderRequest): Promise<QueryRentalOrderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryRentalOrderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租订单查询
+   * Summary: 短租订单查询
+   */
+  async queryRentalOrderEx(request: QueryRentalOrderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryRentalOrderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryRentalOrderResponse>(await this.doRequest("1.0", "antchain.ato.rental.order.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryRentalOrderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租物流信息同步
+   * Summary: 短租物流信息同步
+   */
+  async syncRentalLogistics(request: SyncRentalLogisticsRequest): Promise<SyncRentalLogisticsResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncRentalLogisticsEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租物流信息同步
+   * Summary: 短租物流信息同步
+   */
+  async syncRentalLogisticsEx(request: SyncRentalLogisticsRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncRentalLogisticsResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SyncRentalLogisticsResponse>(await this.doRequest("1.0", "antchain.ato.rental.logistics.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncRentalLogisticsResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租物流信息查询
+   * Summary: 短租物流信息查询
+   */
+  async queryRentalLogistics(request: QueryRentalLogisticsRequest): Promise<QueryRentalLogisticsResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryRentalLogisticsEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租物流信息查询
+   * Summary: 短租物流信息查询
+   */
+  async queryRentalLogisticsEx(request: QueryRentalLogisticsRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryRentalLogisticsResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryRentalLogisticsResponse>(await this.doRequest("1.0", "antchain.ato.rental.logistics.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryRentalLogisticsResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租平台支付单同步
+   * Summary: 短租平台支付单同步
+   */
+  async syncRentalPayorder(request: SyncRentalPayorderRequest): Promise<SyncRentalPayorderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncRentalPayorderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租平台支付单同步
+   * Summary: 短租平台支付单同步
+   */
+  async syncRentalPayorderEx(request: SyncRentalPayorderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SyncRentalPayorderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SyncRentalPayorderResponse>(await this.doRequest("1.0", "antchain.ato.rental.payorder.sync", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SyncRentalPayorderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租平台支付单查询
+   * Summary: 短租平台支付单查询
+   */
+  async queryRentalPayorder(request: QueryRentalPayorderRequest): Promise<QueryRentalPayorderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryRentalPayorderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租平台支付单查询
+   * Summary: 短租平台支付单查询
+   */
+  async queryRentalPayorderEx(request: QueryRentalPayorderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryRentalPayorderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryRentalPayorderResponse>(await this.doRequest("1.0", "antchain.ato.rental.payorder.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryRentalPayorderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租扣款交易发起
+   * Summary: 短租扣款交易发起
+   */
+  async execRentalPay(request: ExecRentalPayRequest): Promise<ExecRentalPayResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.execRentalPayEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租扣款交易发起
+   * Summary: 短租扣款交易发起
+   */
+  async execRentalPayEx(request: ExecRentalPayRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ExecRentalPayResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ExecRentalPayResponse>(await this.doRequest("1.0", "antchain.ato.rental.pay.exec", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ExecRentalPayResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短租扣款交易查询
+   * Summary: 短租扣款交易查询
+   */
+  async queryRentalPay(request: QueryRentalPayRequest): Promise<QueryRentalPayResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryRentalPayEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短租扣款交易查询
+   * Summary: 短租扣款交易查询
+   */
+  async queryRentalPayEx(request: QueryRentalPayRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryRentalPayResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryRentalPayResponse>(await this.doRequest("1.0", "antchain.ato.rental.pay.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryRentalPayResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权链接获取
+   * Summary: e签宝静默授权链接获取
+   */
+  async createSilentauthAuth(request: CreateSilentauthAuthRequest): Promise<CreateSilentauthAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSilentauthAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权链接获取
+   * Summary: e签宝静默授权链接获取
+   */
+  async createSilentauthAuthEx(request: CreateSilentauthAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CreateSilentauthAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CreateSilentauthAuthResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.auth.create", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CreateSilentauthAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权状态查询（authId维度）
+   * Summary: e签宝静默授权状态查询（authId维度）
+   */
+  async querySilentauthAuth(request: QuerySilentauthAuthRequest): Promise<QuerySilentauthAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.querySilentauthAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权状态查询（authId维度）
+   * Summary: e签宝静默授权状态查询（authId维度）
+   */
+  async querySilentauthAuthEx(request: QuerySilentauthAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QuerySilentauthAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QuerySilentauthAuthResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.auth.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QuerySilentauthAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝经办人实名认证发起
+   * Summary: e签宝经办人实名认证发起
+   */
+  async initSilentauthRealname(request: InitSilentauthRealnameRequest): Promise<InitSilentauthRealnameResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.initSilentauthRealnameEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝经办人实名认证发起
+   * Summary: e签宝经办人实名认证发起
+   */
+  async initSilentauthRealnameEx(request: InitSilentauthRealnameRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<InitSilentauthRealnameResponse> {
+    Util.validateModel(request);
+    return $tea.cast<InitSilentauthRealnameResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.realname.init", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new InitSilentauthRealnameResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝经办人实名认证状态查询
+   * Summary: e签宝经办人实名认证状态查询
+   */
+  async querySilentauthRealname(request: QuerySilentauthRealnameRequest): Promise<QuerySilentauthRealnameResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.querySilentauthRealnameEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝经办人实名认证状态查询
+   * Summary: e签宝经办人实名认证状态查询
+   */
+  async querySilentauthRealnameEx(request: QuerySilentauthRealnameRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QuerySilentauthRealnameResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QuerySilentauthRealnameResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.realname.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QuerySilentauthRealnameResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝盖章文件上传地址获取
+   * Summary: e签宝盖章文件上传地址获取
+   */
+  async uploadSilentauthFile(request: UploadSilentauthFileRequest): Promise<UploadSilentauthFileResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.uploadSilentauthFileEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝盖章文件上传地址获取
+   * Summary: e签宝盖章文件上传地址获取
+   */
+  async uploadSilentauthFileEx(request: UploadSilentauthFileRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UploadSilentauthFileResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UploadSilentauthFileResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.file.upload", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UploadSilentauthFileResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝线下盖章授权书提交
+   * Summary: e签宝线下盖章授权书提交
+   */
+  async commitSilentauthFile(request: CommitSilentauthFileRequest): Promise<CommitSilentauthFileResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.commitSilentauthFileEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝线下盖章授权书提交
+   * Summary: e签宝线下盖章授权书提交
+   */
+  async commitSilentauthFileEx(request: CommitSilentauthFileRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CommitSilentauthFileResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CommitSilentauthFileResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.file.commit", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CommitSilentauthFileResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝CA数字证书有效期查询
+   * Summary: e签宝CA数字证书有效期查询
+   */
+  async querySilentauthCa(request: QuerySilentauthCaRequest): Promise<QuerySilentauthCaResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.querySilentauthCaEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝CA数字证书有效期查询
+   * Summary: e签宝CA数字证书有效期查询
+   */
+  async querySilentauthCaEx(request: QuerySilentauthCaRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QuerySilentauthCaResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QuerySilentauthCaResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.ca.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QuerySilentauthCaResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权结果通知（TWC推送ATO）
+   * Summary: e签宝静默授权结果通知（TWC推送ATO）
+   */
+  async notifySilentauthResult(request: NotifySilentauthResultRequest): Promise<NotifySilentauthResultResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.notifySilentauthResultEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权结果通知（TWC推送ATO）
+   * Summary: e签宝静默授权结果通知（TWC推送ATO）
+   */
+  async notifySilentauthResultEx(request: NotifySilentauthResultRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<NotifySilentauthResultResponse> {
+    Util.validateModel(request);
+    return $tea.cast<NotifySilentauthResultResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.result.notify", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new NotifySilentauthResultResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+   * Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+   */
+  async recordquerySilentauthAuth(request: RecordquerySilentauthAuthRequest): Promise<RecordquerySilentauthAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.recordquerySilentauthAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+   * Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+   */
+  async recordquerySilentauthAuthEx(request: RecordquerySilentauthAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<RecordquerySilentauthAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<RecordquerySilentauthAuthResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.auth.recordquery", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new RecordquerySilentauthAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 签约单关闭
+   * Summary: 签约单关闭
+   */
+  async closeAcctOrder(request: CloseAcctOrderRequest): Promise<CloseAcctOrderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.closeAcctOrderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 签约单关闭
+   * Summary: 签约单关闭
+   */
+  async closeAcctOrderEx(request: CloseAcctOrderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CloseAcctOrderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CloseAcctOrderResponse>(await this.doRequest("1.0", "antchain.ato.acct.order.close", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CloseAcctOrderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 交易单违约撤销
+   * Summary: 交易单违约撤销
+   */
+  async resetAcctTradeorderbreach(request: ResetAcctTradeorderbreachRequest): Promise<ResetAcctTradeorderbreachResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.resetAcctTradeorderbreachEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 交易单违约撤销
+   * Summary: 交易单违约撤销
+   */
+  async resetAcctTradeorderbreachEx(request: ResetAcctTradeorderbreachRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ResetAcctTradeorderbreachResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ResetAcctTradeorderbreachResponse>(await this.doRequest("1.0", "antchain.ato.acct.tradeorderbreach.reset", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ResetAcctTradeorderbreachResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 交易订单关闭
+   * Summary: 交易订单关闭
+   */
+  async closeAcctTradeorder(request: CloseAcctTradeorderRequest): Promise<CloseAcctTradeorderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.closeAcctTradeorderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 交易订单关闭
+   * Summary: 交易订单关闭
+   */
+  async closeAcctTradeorderEx(request: CloseAcctTradeorderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CloseAcctTradeorderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CloseAcctTradeorderResponse>(await this.doRequest("1.0", "antchain.ato.acct.tradeorder.close", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CloseAcctTradeorderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+   * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+   * Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+   * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+   */
+  async reuseInnerMerchantexpand(request: ReuseInnerMerchantexpandRequest): Promise<ReuseInnerMerchantexpandResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.reuseInnerMerchantexpandEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+   * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+   * Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+   * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+   */
+  async reuseInnerMerchantexpandEx(request: ReuseInnerMerchantexpandRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ReuseInnerMerchantexpandResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ReuseInnerMerchantexpandResponse>(await this.doRequest("1.0", "antchain.ato.inner.merchantexpand.reuse", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ReuseInnerMerchantexpandResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 线下授权书提交
+   * Summary: 线下授权书提交
+   */
+  async submitSilentauthFile(request: SubmitSilentauthFileRequest): Promise<SubmitSilentauthFileResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.submitSilentauthFileEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 线下授权书提交
+   * Summary: 线下授权书提交
+   */
+  async submitSilentauthFileEx(request: SubmitSilentauthFileRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SubmitSilentauthFileResponse> {
+    if (!Util.isUnset(request.fileObject)) {
+      let uploadReq = new CreateAntcloudGatewayxFileUploadRequest({
+        authToken: request.authToken,
+        apiCode: "antchain.ato.silentauth.file.submit",
+        fileName: request.fileObjectName,
+      });
+      let uploadResp = await this.createAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+      if (!AntchainUtil.isSuccess(uploadResp.resultCode, "ok")) {
+        let submitSilentauthFileResponse = new SubmitSilentauthFileResponse({
+          reqMsgId: uploadResp.reqMsgId,
+          resultCode: uploadResp.resultCode,
+          resultMsg: uploadResp.resultMsg,
+        });
+        return submitSilentauthFileResponse;
+      }
+
+      let uploadHeaders = AntchainUtil.parseUploadHeaders(uploadResp.uploadHeaders);
+      await AntchainUtil.putObject(request.fileObject, uploadHeaders, uploadResp.uploadUrl);
+      request.fileId = uploadResp.fileId;
+      request.fileObject = null;
+    }
+
+    Util.validateModel(request);
+    return $tea.cast<SubmitSilentauthFileResponse>(await this.doRequest("1.0", "antchain.ato.silentauth.file.submit", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SubmitSilentauthFileResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 查询合同签署能力开关
+   * Summary: 查询合同签署能力开关
+   */
+  async queryInnerSigncapability(request: QueryInnerSigncapabilityRequest): Promise<QueryInnerSigncapabilityResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryInnerSigncapabilityEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 查询合同签署能力开关
+   * Summary: 查询合同签署能力开关
+   */
+  async queryInnerSigncapabilityEx(request: QueryInnerSigncapabilityRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryInnerSigncapabilityResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryInnerSigncapabilityResponse>(await this.doRequest("1.0", "antchain.ato.inner.signcapability.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryInnerSigncapabilityResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 创建合并签署实人认证核验
+   * Summary: 创建合并签署实人认证核验
+   */
+  async createInnerIdentitymatch(request: CreateInnerIdentitymatchRequest): Promise<CreateInnerIdentitymatchResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createInnerIdentitymatchEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 创建合并签署实人认证核验
+   * Summary: 创建合并签署实人认证核验
+   */
+  async createInnerIdentitymatchEx(request: CreateInnerIdentitymatchRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CreateInnerIdentitymatchResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CreateInnerIdentitymatchResponse>(await this.doRequest("1.0", "antchain.ato.inner.identitymatch.create", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CreateInnerIdentitymatchResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 校验合并签署实人认证核验结果
+   * Summary: 校验合并签署实人认证核验结果
+   */
+  async checkInnerIdentitymatch(request: CheckInnerIdentitymatchRequest): Promise<CheckInnerIdentitymatchResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.checkInnerIdentitymatchEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 校验合并签署实人认证核验结果
+   * Summary: 校验合并签署实人认证核验结果
+   */
+  async checkInnerIdentitymatchEx(request: CheckInnerIdentitymatchRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CheckInnerIdentitymatchResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CheckInnerIdentitymatchResponse>(await this.doRequest("1.0", "antchain.ato.inner.identitymatch.check", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CheckInnerIdentitymatchResponse({}));
   }
 
   /**
@@ -44014,6 +48468,48 @@ export default class Client {
   async saveInnerSppdemandplanEx(request: SaveInnerSppdemandplanRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SaveInnerSppdemandplanResponse> {
     Util.validateModel(request);
     return $tea.cast<SaveInnerSppdemandplanResponse>(await this.doRequest("1.0", "antchain.ato.inner.sppdemandplan.save", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SaveInnerSppdemandplanResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+   * Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+   */
+  async queryInnerLeadprefilter(request: QueryInnerLeadprefilterRequest): Promise<QueryInnerLeadprefilterResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryInnerLeadprefilterEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+   * Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+   */
+  async queryInnerLeadprefilterEx(request: QueryInnerLeadprefilterRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryInnerLeadprefilterResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryInnerLeadprefilterResponse>(await this.doRequest("1.0", "antchain.ato.inner.leadprefilter.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryInnerLeadprefilterResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+   * Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+   */
+  async reportPromotionSubscriberdata(request: ReportPromotionSubscriberdataRequest): Promise<ReportPromotionSubscriberdataResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.reportPromotionSubscriberdataEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+   * Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+   */
+  async reportPromotionSubscriberdataEx(request: ReportPromotionSubscriberdataRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ReportPromotionSubscriberdataResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ReportPromotionSubscriberdataResponse>(await this.doRequest("1.0", "antchain.ato.promotion.subscriberdata.report", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ReportPromotionSubscriberdataResponse({}));
   }
 
   /**
