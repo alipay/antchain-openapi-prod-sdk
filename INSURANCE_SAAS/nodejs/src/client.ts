@@ -247,6 +247,55 @@ export class FileNode extends $tea.Model {
   }
 }
 
+// 线索明细
+export class LifeLeadItem extends $tea.Model {
+  // 统一线索ID，批内不可重复
+  /**
+   * @example
+   * 20261214xxxxxxxxxxx
+   */
+  leadId: string;
+  // 加密后的用户标识
+  /**
+   * @example
+   * xxxx
+   */
+  encryptedUserId: string;
+  // 外呼任务ID。蚂蚁据此映射「加V链路」
+  /**
+   * @example
+   * xxxx
+   */
+  taskId: string;
+  // 单条扩展字段（JSON 字符串）
+  /**
+   * @example
+   * {}
+   */
+  extInfo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      leadId: 'lead_id',
+      encryptedUserId: 'encrypted_user_id',
+      taskId: 'task_id',
+      extInfo: 'ext_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      leadId: 'string',
+      encryptedUserId: 'string',
+      taskId: 'string',
+      extInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 媒体统计数据条目
 export class StatisticalDataDTO extends $tea.Model {
   // 项目标识
@@ -2246,6 +2295,322 @@ export class PostbackLeadReceiveResponse extends $tea.Model {
       resultCode: 'string',
       resultMsg: 'string',
       bizResult: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CallbackMktLifeeffectRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 请求id，每一次请求保持唯一；若重复，则更新原数据
+  requestId: string;
+  // 项目ID，待蚂蚁分配
+  projectId: string;
+  // 加密类型：MD5，32位[小]
+  encryptionType?: string;
+  // 加密用户标识，lead_id为空时必填
+  encryptedUserId?: string;
+  // 事件类型（节点类：LIVE_STREAMING_START/LIVE_STREAMING_END/FORM_SUBMIT/POLICY_ISSUE/PREMIUM_PAYMENT/UNDERWRITING/WECHAT_ADDED/FIRST_TOUCH/PLAN_DELIVERED；标签类：LABEL_SMS_SEND/LABEL_ADD/LABEL_RENEWAL_M2/LABEL_RENEWAL_M3/LABEL_INTENTION）
+  nodeType: string;
+  // 事件状态，节点类：0-未完成 1-已完成；标签类：支持1-X格式（X为标签值）
+  nodeStatus: string;
+  // 事件完成时间（yyyy-MM-dd HH:mm:ss）
+  eventTime: string;
+  // 扩展json字段，最大2048字符，用于传递isfrommy数据源、年化保费等扩展信息
+  extInfo?: string;
+  // 统一线索ID
+  leadId: string;
+  // 加V链路，可选类型：LANDING_PAGE_ADD、WECHAT_LINK_ADD、SMS_VERIFY_CODE_ADD、SEAT_DIRECT_ADD
+  leadType?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      requestId: 'request_id',
+      projectId: 'project_id',
+      encryptionType: 'encryption_type',
+      encryptedUserId: 'encrypted_user_id',
+      nodeType: 'node_type',
+      nodeStatus: 'node_status',
+      eventTime: 'event_time',
+      extInfo: 'ext_info',
+      leadId: 'lead_id',
+      leadType: 'lead_type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      requestId: 'string',
+      projectId: 'string',
+      encryptionType: 'string',
+      encryptedUserId: 'string',
+      nodeType: 'string',
+      nodeStatus: 'string',
+      eventTime: 'string',
+      extInfo: 'string',
+      leadId: 'string',
+      leadType: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CallbackMktLifeeffectResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 请求id
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      requestId: 'request_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      requestId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class NotifyMktLifeleadRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 请求id
+  requestId: string;
+  // 保险营销项目ID，由蚂蚁提供
+  projectId: string;
+  // 加密类型：MD5 / SHA256 / MOBILE，整批一致
+  encryptionType: string;
+  // 线索明细
+  leadList: LifeLeadItem[];
+  // 批次级扩展字段
+  extInfo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      requestId: 'request_id',
+      projectId: 'project_id',
+      encryptionType: 'encryption_type',
+      leadList: 'lead_list',
+      extInfo: 'ext_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      requestId: 'string',
+      projectId: 'string',
+      encryptionType: 'string',
+      leadList: { 'type': 'array', 'itemType': LifeLeadItem },
+      extInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class NotifyMktLifeleadResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 回传请求号
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      requestId: 'request_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      requestId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ReceiptMktLifeleadRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 回执请求ID
+  requestId: string;
+  // 保险营销项目ID
+  projectId: string;
+  // 线索接收请求时的请求id，用于命中线索批次
+  registerRequestId: string;
+  // 统一线索ID，须与该批次通知时一致
+  leadId: string;
+  // 外呼任务ID，蚂蚁据此映射加V链路
+  taskId: string;
+  // 服务商外呼流水号
+  outSerialNo?: string;
+  // 外呼回执明细的 JSON 字符串
+  messageDetail: string;
+  // 扩展字段（JSON 字符串）
+  extInfo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      requestId: 'request_id',
+      projectId: 'project_id',
+      registerRequestId: 'register_request_id',
+      leadId: 'lead_id',
+      taskId: 'task_id',
+      outSerialNo: 'out_serial_no',
+      messageDetail: 'message_detail',
+      extInfo: 'ext_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      requestId: 'string',
+      projectId: 'string',
+      registerRequestId: 'string',
+      leadId: 'string',
+      taskId: 'string',
+      outSerialNo: 'string',
+      messageDetail: 'string',
+      extInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ReceiptMktLifeleadResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 回传请求id
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      requestId: 'request_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      requestId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class RegisterMktLifeleadRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 请求id
+  requestId: string;
+  // 保险营销项目ID，由蚂蚁提供
+  projectId: string;
+  // 加密类型：MD5 / SHA256 / MOBILE，整批一致
+  encryptionType: string;
+  // 线索明细
+  leadList: LifeLeadItem[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      requestId: 'request_id',
+      projectId: 'project_id',
+      encryptionType: 'encryption_type',
+      leadList: 'lead_list',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      requestId: 'string',
+      projectId: 'string',
+      encryptionType: 'string',
+      leadList: { 'type': 'array', 'itemType': LifeLeadItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class RegisterMktLifeleadResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 回传请求号
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      requestId: 'request_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      requestId: 'string',
     };
   }
 
@@ -6001,7 +6366,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.13.4",
+          sdk_version: "1.13.9",
           _prod_code: "INSURANCE_SAAS",
           _prod_channel: "undefined",
         };
@@ -6469,6 +6834,90 @@ export default class Client {
 
     Util.validateModel(request);
     return $tea.cast<PostbackLeadReceiveResponse>(await this.doRequest("1.0", "antcloud.insurance.lead.receive.postback", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new PostbackLeadReceiveResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 寿险-营销效果回传
+   * Summary: 寿险-营销效果回传
+   */
+  async callbackMktLifeeffect(request: CallbackMktLifeeffectRequest): Promise<CallbackMktLifeeffectResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.callbackMktLifeeffectEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 寿险-营销效果回传
+   * Summary: 寿险-营销效果回传
+   */
+  async callbackMktLifeeffectEx(request: CallbackMktLifeeffectRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CallbackMktLifeeffectResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CallbackMktLifeeffectResponse>(await this.doRequest("1.0", "antcloud.insurance.mkt.lifeeffect.callback", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CallbackMktLifeeffectResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 寿险营销线索登记
+   * Summary: 寿险营销线索登记
+   */
+  async notifyMktLifelead(request: NotifyMktLifeleadRequest): Promise<NotifyMktLifeleadResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.notifyMktLifeleadEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 寿险营销线索登记
+   * Summary: 寿险营销线索登记
+   */
+  async notifyMktLifeleadEx(request: NotifyMktLifeleadRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<NotifyMktLifeleadResponse> {
+    Util.validateModel(request);
+    return $tea.cast<NotifyMktLifeleadResponse>(await this.doRequest("1.0", "antcloud.insurance.mkt.lifelead.notify", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new NotifyMktLifeleadResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 接收外部服务商外呼回执
+   * Summary: 接收外部服务商外呼回执
+   */
+  async receiptMktLifelead(request: ReceiptMktLifeleadRequest): Promise<ReceiptMktLifeleadResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.receiptMktLifeleadEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 接收外部服务商外呼回执
+   * Summary: 接收外部服务商外呼回执
+   */
+  async receiptMktLifeleadEx(request: ReceiptMktLifeleadRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ReceiptMktLifeleadResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ReceiptMktLifeleadResponse>(await this.doRequest("1.0", "antcloud.insurance.mkt.lifelead.receipt", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ReceiptMktLifeleadResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 寿险营销线索登记
+   * Summary: 寿险营销线索登记
+   */
+  async registerMktLifelead(request: RegisterMktLifeleadRequest): Promise<RegisterMktLifeleadResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.registerMktLifeleadEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 寿险营销线索登记
+   * Summary: 寿险营销线索登记
+   */
+  async registerMktLifeleadEx(request: RegisterMktLifeleadRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<RegisterMktLifeleadResponse> {
+    Util.validateModel(request);
+    return $tea.cast<RegisterMktLifeleadResponse>(await this.doRequest("1.0", "antcloud.insurance.mkt.lifelead.register", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new RegisterMktLifeleadResponse({}));
   }
 
   /**
