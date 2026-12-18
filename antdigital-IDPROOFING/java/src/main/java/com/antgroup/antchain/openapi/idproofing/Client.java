@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.1.21"),
+                    new TeaPair("sdk_version", "1.1.22"),
                     new TeaPair("_prod_code", "IDPROOFING"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -627,5 +627,26 @@ public class Client {
     public QueryZolozmyRaasIdproofingWebhookResponse queryZolozmyRaasIdproofingWebhookEx(QueryZolozmyRaasIdproofingWebhookRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "zolozmy.raas.idproofing.webhook.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryZolozmyRaasIdproofingWebhookResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 墨西哥官方库 马来站点
+     * Summary: 墨西哥官方库 马来站点</p>
+     */
+    public QueryZolozmyRaasMxCurpResponse queryZolozmyRaasMxCurp(QueryZolozmyRaasMxCurpRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryZolozmyRaasMxCurpEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 墨西哥官方库 马来站点
+     * Summary: 墨西哥官方库 马来站点</p>
+     */
+    public QueryZolozmyRaasMxCurpResponse queryZolozmyRaasMxCurpEx(QueryZolozmyRaasMxCurpRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "zolozmy.raas.mx.curp.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryZolozmyRaasMxCurpResponse());
     }
 }
