@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>antdigital-idproofing</artifactId>
-   <version>1.1.20</version>
+   <version>1.1.21</version>
 </dependency>
 ```
 
