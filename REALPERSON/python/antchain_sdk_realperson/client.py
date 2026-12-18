@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.23.7',
+                    'sdk_version': '1.23.8',
                     '_prod_code': 'REALPERSON',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.23.7',
+                    'sdk_version': '1.23.8',
                     '_prod_code': 'REALPERSON',
                     '_prod_channel': 'undefined'
                 }
@@ -5357,6 +5357,62 @@ class Client:
         return TeaCore.from_map(
             realperson_models.QueryCredentialVpResponse(),
             await self.do_request_async('1.0', 'di.realperson.credential.vp.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_mobile_attribution(
+        self,
+        request: realperson_models.QueryMobileAttributionRequest,
+    ) -> realperson_models.QueryMobileAttributionResponse:
+        """
+        Description: 个人手机号归属地查询
+        Summary: 个人手机号归属地查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_mobile_attribution_ex(request, headers, runtime)
+
+    async def query_mobile_attribution_async(
+        self,
+        request: realperson_models.QueryMobileAttributionRequest,
+    ) -> realperson_models.QueryMobileAttributionResponse:
+        """
+        Description: 个人手机号归属地查询
+        Summary: 个人手机号归属地查询
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_mobile_attribution_ex_async(request, headers, runtime)
+
+    def query_mobile_attribution_ex(
+        self,
+        request: realperson_models.QueryMobileAttributionRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> realperson_models.QueryMobileAttributionResponse:
+        """
+        Description: 个人手机号归属地查询
+        Summary: 个人手机号归属地查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            realperson_models.QueryMobileAttributionResponse(),
+            self.do_request('1.0', 'di.realperson.mobile.attribution.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_mobile_attribution_ex_async(
+        self,
+        request: realperson_models.QueryMobileAttributionRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> realperson_models.QueryMobileAttributionResponse:
+        """
+        Description: 个人手机号归属地查询
+        Summary: 个人手机号归属地查询
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            realperson_models.QueryMobileAttributionResponse(),
+            await self.do_request_async('1.0', 'di.realperson.mobile.attribution.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def init_server_willauth(
