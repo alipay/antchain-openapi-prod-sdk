@@ -10138,6 +10138,81 @@ export class QueryCredentialVpResponse extends $tea.Model {
   }
 }
 
+export class QueryMobileAttributionRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 外部请求ID，由调用方自行生成并自行保证唯一，以便问题定位。
+  outerOrderNo: string;
+  // 手机号
+  mobile: string;
+  // 运营商类型
+  carrier?: string;
+  // 扩展信息，预留字段
+  externParam?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      outerOrderNo: 'outer_order_no',
+      mobile: 'mobile',
+      carrier: 'carrier',
+      externParam: 'extern_param',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      outerOrderNo: 'string',
+      mobile: 'string',
+      carrier: 'string',
+      externParam: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryMobileAttributionResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 业务返回信息
+  data?: string;
+  // 扩展字段
+  externInfo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      data: 'data',
+      externInfo: 'extern_info',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      data: 'string',
+      externInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class InitServerWillauthRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -11146,7 +11221,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.23.7",
+          sdk_version: "1.23.8",
           _prod_code: "REALPERSON",
           _prod_channel: "undefined",
         };
@@ -13175,6 +13250,27 @@ export default class Client {
   async queryCredentialVpEx(request: QueryCredentialVpRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryCredentialVpResponse> {
     Util.validateModel(request);
     return $tea.cast<QueryCredentialVpResponse>(await this.doRequest("1.0", "di.realperson.credential.vp.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryCredentialVpResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 个人手机号归属地查询
+   * Summary: 个人手机号归属地查询
+   */
+  async queryMobileAttribution(request: QueryMobileAttributionRequest): Promise<QueryMobileAttributionResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryMobileAttributionEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 个人手机号归属地查询
+   * Summary: 个人手机号归属地查询
+   */
+  async queryMobileAttributionEx(request: QueryMobileAttributionRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryMobileAttributionResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryMobileAttributionResponse>(await this.doRequest("1.0", "di.realperson.mobile.attribution.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryMobileAttributionResponse({}));
   }
 
   /**
