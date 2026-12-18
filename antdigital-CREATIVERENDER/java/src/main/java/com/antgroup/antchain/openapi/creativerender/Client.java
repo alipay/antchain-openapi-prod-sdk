@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "2.2.13"),
+                    new TeaPair("sdk_version", "2.2.14"),
                     new TeaPair("_prod_code", "CREATIVERENDER"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -1014,6 +1014,111 @@ public class Client {
     public QueryAntcloudMarketingagentCreativeMaterialtemplateResponse queryAntcloudMarketingagentCreativeMaterialtemplateEx(QueryAntcloudMarketingagentCreativeMaterialtemplateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antcloud.marketingagent.creative.materialtemplate.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntcloudMarketingagentCreativeMaterialtemplateResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+     * Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。</p>
+     */
+    public ExecAntcloudMarketingagentMixScriptResponse execAntcloudMarketingagentMixScript(ExecAntcloudMarketingagentMixScriptRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.execAntcloudMarketingagentMixScriptEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+     * Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。</p>
+     */
+    public ExecAntcloudMarketingagentMixScriptResponse execAntcloudMarketingagentMixScriptEx(ExecAntcloudMarketingagentMixScriptRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.marketingagent.mix.script.exec", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ExecAntcloudMarketingagentMixScriptResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+     * Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。</p>
+     */
+    public QueryAntcloudMarketingagentMixScriptResponse queryAntcloudMarketingagentMixScript(QueryAntcloudMarketingagentMixScriptRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryAntcloudMarketingagentMixScriptEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+     * Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。</p>
+     */
+    public QueryAntcloudMarketingagentMixScriptResponse queryAntcloudMarketingagentMixScriptEx(QueryAntcloudMarketingagentMixScriptRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.marketingagent.mix.script.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntcloudMarketingagentMixScriptResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+     * Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。</p>
+     */
+    public ExecAntcloudMarketingagentMixRegenerateResponse execAntcloudMarketingagentMixRegenerate(ExecAntcloudMarketingagentMixRegenerateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.execAntcloudMarketingagentMixRegenerateEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+     * Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。</p>
+     */
+    public ExecAntcloudMarketingagentMixRegenerateResponse execAntcloudMarketingagentMixRegenerateEx(ExecAntcloudMarketingagentMixRegenerateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.marketingagent.mix.regenerate.exec", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ExecAntcloudMarketingagentMixRegenerateResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+     * Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。</p>
+     */
+    public ExecAntcloudMarketingagentMixRenderResponse execAntcloudMarketingagentMixRender(ExecAntcloudMarketingagentMixRenderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.execAntcloudMarketingagentMixRenderEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+     * Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。</p>
+     */
+    public ExecAntcloudMarketingagentMixRenderResponse execAntcloudMarketingagentMixRenderEx(ExecAntcloudMarketingagentMixRenderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.marketingagent.mix.render.exec", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ExecAntcloudMarketingagentMixRenderResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+     * Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。</p>
+     */
+    public QueryAntcloudMarketingagentMixRenderResponse queryAntcloudMarketingagentMixRender(QueryAntcloudMarketingagentMixRenderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryAntcloudMarketingagentMixRenderEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+     * Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。</p>
+     */
+    public QueryAntcloudMarketingagentMixRenderResponse queryAntcloudMarketingagentMixRenderEx(QueryAntcloudMarketingagentMixRenderRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antcloud.marketingagent.mix.render.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryAntcloudMarketingagentMixRenderResponse());
     }
 
     /**

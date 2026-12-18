@@ -4,32 +4,17 @@ package com.antgroup.antchain.openapi.creativerender.models;
 import com.aliyun.tea.*;
 
 public class Shot extends TeaModel {
-    // 分镜编号
-    /**
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("shot_number")
-    @Validation(required = true)
     public Long shotNumber;
 
-    // 分镜时间
-    /**
-     * <strong>example:</strong>
-     * <p>8</p>
-     */
-    @NameInMap("shot_duration")
-    @Validation(required = true)
-    public Long shotDuration;
+    @NameInMap("media_id")
+    public String mediaId;
 
-    // 分镜详情
-    /**
-     * <strong>example:</strong>
-     * <p>镜头1 [0-2s] 深夜后厨</p>
-     */
     @NameInMap("shot_detail")
-    @Validation(required = true)
     public String shotDetail;
+
+    @NameInMap("clips")
+    public java.util.List<ShotClip> clips;
 
     public static Shot build(java.util.Map<String, ?> map) throws Exception {
         Shot self = new Shot();
@@ -44,12 +29,12 @@ public class Shot extends TeaModel {
         return this.shotNumber;
     }
 
-    public Shot setShotDuration(Long shotDuration) {
-        this.shotDuration = shotDuration;
+    public Shot setMediaId(String mediaId) {
+        this.mediaId = mediaId;
         return this;
     }
-    public Long getShotDuration() {
-        return this.shotDuration;
+    public String getMediaId() {
+        return this.mediaId;
     }
 
     public Shot setShotDetail(String shotDetail) {
@@ -58,6 +43,14 @@ public class Shot extends TeaModel {
     }
     public String getShotDetail() {
         return this.shotDetail;
+    }
+
+    public Shot setClips(java.util.List<ShotClip> clips) {
+        this.clips = clips;
+        return this;
+    }
+    public java.util.List<ShotClip> getClips() {
+        return this.clips;
     }
 
 }
