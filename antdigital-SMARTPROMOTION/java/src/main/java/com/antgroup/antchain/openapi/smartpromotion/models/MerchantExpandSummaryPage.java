@@ -51,6 +51,14 @@ public class MerchantExpandSummaryPage extends TeaModel {
     @Validation(required = true)
     public String updateTime;
 
+    // 商户进件开通服务
+    /**
+     * <strong>example:</strong>
+     * <p>[&quot;聚合支付&quot;]</p>
+     */
+    @NameInMap("open_service_list")
+    public String openServiceList;
+
     public static MerchantExpandSummaryPage build(java.util.Map<String, ?> map) throws Exception {
         MerchantExpandSummaryPage self = new MerchantExpandSummaryPage();
         return TeaModel.build(map, self);
@@ -94,6 +102,14 @@ public class MerchantExpandSummaryPage extends TeaModel {
     }
     public String getUpdateTime() {
         return this.updateTime;
+    }
+
+    public MerchantExpandSummaryPage setOpenServiceList(String openServiceList) {
+        this.openServiceList = openServiceList;
+        return this;
+    }
+    public String getOpenServiceList() {
+        return this.openServiceList;
     }
 
 }

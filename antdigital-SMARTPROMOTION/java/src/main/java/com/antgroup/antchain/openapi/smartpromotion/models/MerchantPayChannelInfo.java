@@ -81,6 +81,14 @@ public class MerchantPayChannelInfo extends TeaModel {
     @NameInMap("pay_expand_id")
     public String payExpandId;
 
+    // 商户开通服务
+    /**
+     * <strong>example:</strong>
+     * <p>[&quot;聚合支付&quot;]</p>
+     */
+    @NameInMap("open_service_list")
+    public String openServiceList;
+
     public static MerchantPayChannelInfo build(java.util.Map<String, ?> map) throws Exception {
         MerchantPayChannelInfo self = new MerchantPayChannelInfo();
         return TeaModel.build(map, self);
@@ -156,6 +164,14 @@ public class MerchantPayChannelInfo extends TeaModel {
     }
     public String getPayExpandId() {
         return this.payExpandId;
+    }
+
+    public MerchantPayChannelInfo setOpenServiceList(String openServiceList) {
+        this.openServiceList = openServiceList;
+        return this;
+    }
+    public String getOpenServiceList() {
+        return this.openServiceList;
     }
 
 }
