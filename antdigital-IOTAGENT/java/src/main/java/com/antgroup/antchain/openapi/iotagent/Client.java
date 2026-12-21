@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.5.8"),
+                    new TeaPair("sdk_version", "1.5.9"),
                     new TeaPair("_prod_code", "IOTAGENT"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -1557,6 +1557,69 @@ public class Client {
 
     /**
      * <b>description</b> :
+     * <p>Description: I-0166 查询当前租户与智能体可选专家目录
+     * Summary: I-0166 查询当前租户与智能体可选专家目录</p>
+     */
+    public ListBlockchainBotIotagentExpertResponse listBlockchainBotIotagentExpert(ListBlockchainBotIotagentExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listBlockchainBotIotagentExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 查询当前租户与智能体可选专家目录
+     * Summary: I-0166 查询当前租户与智能体可选专家目录</p>
+     */
+    public ListBlockchainBotIotagentExpertResponse listBlockchainBotIotagentExpertEx(ListBlockchainBotIotagentExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotagent.expert.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListBlockchainBotIotagentExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）</p>
+     */
+    public UnbindBlockchainBotIotagentAgentPluginResponse unbindBlockchainBotIotagentAgentPlugin(UnbindBlockchainBotIotagentAgentPluginRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.unbindBlockchainBotIotagentAgentPluginEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）</p>
+     */
+    public UnbindBlockchainBotIotagentAgentPluginResponse unbindBlockchainBotIotagentAgentPluginEx(UnbindBlockchainBotIotagentAgentPluginRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotagent.agent.plugin.unbind", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UnbindBlockchainBotIotagentAgentPluginResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产</p>
+     */
+    public DeleteBlockchainBotIotagentPluginResponse deleteBlockchainBotIotagentPlugin(DeleteBlockchainBotIotagentPluginRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteBlockchainBotIotagentPluginEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产</p>
+     */
+    public DeleteBlockchainBotIotagentPluginResponse deleteBlockchainBotIotagentPluginEx(DeleteBlockchainBotIotagentPluginRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotagent.plugin.delete", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DeleteBlockchainBotIotagentPluginResponse());
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Description: 蚂小财签约状态查询，参考RPC接口文档：<a href="https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp">https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp</a>
      * Summary: 蚂小财签约状态查询，参考RPC接口文档：<a href="https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp">https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp</a></p>
      */
@@ -2498,6 +2561,174 @@ public class Client {
     public ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse listBlockchainBotIotsuccessProductKnowledgebaseContentEx(ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 专家定义分页列表（本客户可维护）
+     * Summary: I-0166 专家定义分页列表（本客户可维护）</p>
+     */
+    public ListBlockchainBotIotsuccessExpertResponse listBlockchainBotIotsuccessExpert(ListBlockchainBotIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 专家定义分页列表（本客户可维护）
+     * Summary: I-0166 专家定义分页列表（本客户可维护）</p>
+     */
+    public ListBlockchainBotIotsuccessExpertResponse listBlockchainBotIotsuccessExpertEx(ListBlockchainBotIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListBlockchainBotIotsuccessExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 专家定义详情
+     * Summary: I-0166 专家定义详情</p>
+     */
+    public DetailBlockchainBotIotsuccessExpertResponse detailBlockchainBotIotsuccessExpert(DetailBlockchainBotIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.detailBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 专家定义详情
+     * Summary: I-0166 专家定义详情</p>
+     */
+    public DetailBlockchainBotIotsuccessExpertResponse detailBlockchainBotIotsuccessExpertEx(DetailBlockchainBotIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.detail", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DetailBlockchainBotIotsuccessExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 可纳入专家的资产分页列表
+     * Summary: I-0166 可纳入专家的资产分页列表</p>
+     */
+    public ListBlockchainBotIotsuccessExpertAssetResponse listBlockchainBotIotsuccessExpertAsset(ListBlockchainBotIotsuccessExpertAssetRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listBlockchainBotIotsuccessExpertAssetEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 可纳入专家的资产分页列表
+     * Summary: I-0166 可纳入专家的资产分页列表</p>
+     */
+    public ListBlockchainBotIotsuccessExpertAssetResponse listBlockchainBotIotsuccessExpertAssetEx(ListBlockchainBotIotsuccessExpertAssetRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.asset.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListBlockchainBotIotsuccessExpertAssetResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 创建专家定义
+     * Summary: I-0166 创建专家定义</p>
+     */
+    public CreateBlockchainBotIotsuccessExpertResponse createBlockchainBotIotsuccessExpert(CreateBlockchainBotIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 创建专家定义
+     * Summary: I-0166 创建专家定义</p>
+     */
+    public CreateBlockchainBotIotsuccessExpertResponse createBlockchainBotIotsuccessExpertEx(CreateBlockchainBotIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateBlockchainBotIotsuccessExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 按修订号整体更新专家定义
+     * Summary: I-0166 按修订号整体更新专家定义</p>
+     */
+    public UpdateBlockchainBotIotsuccessExpertResponse updateBlockchainBotIotsuccessExpert(UpdateBlockchainBotIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 按修订号整体更新专家定义
+     * Summary: I-0166 按修订号整体更新专家定义</p>
+     */
+    public UpdateBlockchainBotIotsuccessExpertResponse updateBlockchainBotIotsuccessExpertEx(UpdateBlockchainBotIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.update", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UpdateBlockchainBotIotsuccessExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 启用或停用专家
+     * Summary: I-0166 启用或停用专家</p>
+     */
+    public SetenabledBlockchainBotIotsuccessExpertResponse setenabledBlockchainBotIotsuccessExpert(SetenabledBlockchainBotIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.setenabledBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 启用或停用专家
+     * Summary: I-0166 启用或停用专家</p>
+     */
+    public SetenabledBlockchainBotIotsuccessExpertResponse setenabledBlockchainBotIotsuccessExpertEx(SetenabledBlockchainBotIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.setenabled", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SetenabledBlockchainBotIotsuccessExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 申请专家包临时上传地址
+     * Summary: I-0166 申请专家包临时上传地址</p>
+     */
+    public UploadBlockchainBotIotsuccessExpertImportResponse uploadBlockchainBotIotsuccessExpertImport(UploadBlockchainBotIotsuccessExpertImportRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.uploadBlockchainBotIotsuccessExpertImportEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 申请专家包临时上传地址
+     * Summary: I-0166 申请专家包临时上传地址</p>
+     */
+    public UploadBlockchainBotIotsuccessExpertImportResponse uploadBlockchainBotIotsuccessExpertImportEx(UploadBlockchainBotIotsuccessExpertImportRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.import.upload", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UploadBlockchainBotIotsuccessExpertImportResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 导入专家包（同请求号幂等）
+     * Summary: I-0166 导入专家包（同请求号幂等）</p>
+     */
+    public ImportBlockchainBotIotsuccessExpertResponse importBlockchainBotIotsuccessExpert(ImportBlockchainBotIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.importBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 导入专家包（同请求号幂等）
+     * Summary: I-0166 导入专家包（同请求号幂等）</p>
+     */
+    public ImportBlockchainBotIotsuccessExpertResponse importBlockchainBotIotsuccessExpertEx(ImportBlockchainBotIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ImportBlockchainBotIotsuccessExpertResponse());
     }
 
     /**
