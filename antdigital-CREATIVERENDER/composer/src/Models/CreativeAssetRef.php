@@ -11,9 +11,11 @@ class CreativeAssetRef extends Model {
         'materialId' => 'material_id',
         'url' => 'url',
         'usageHint' => 'usage_hint',
+        'entityId' => 'entity_id',
     ];
     public function validate() {
         Model::validateRequired('sourceType', $this->sourceType, true);
+        Model::validateRequired('entityId', $this->entityId, true);
     }
     public function toMap() {
         $res = [];
@@ -28,6 +30,9 @@ class CreativeAssetRef extends Model {
         }
         if (null !== $this->usageHint) {
             $res['usage_hint'] = $this->usageHint;
+        }
+        if (null !== $this->entityId) {
+            $res['entity_id'] = $this->entityId;
         }
         return $res;
     }
@@ -48,6 +53,9 @@ class CreativeAssetRef extends Model {
         }
         if(isset($map['usage_hint'])){
             $model->usageHint = $map['usage_hint'];
+        }
+        if(isset($map['entity_id'])){
+            $model->entityId = $map['entity_id'];
         }
         return $model;
     }
@@ -78,5 +86,12 @@ class CreativeAssetRef extends Model {
      * @var string
      */
     public $usageHint;
+
+    // 实体id
+    /**
+     * @example e_xxx
+     * @var string
+     */
+    public $entityId;
 
 }

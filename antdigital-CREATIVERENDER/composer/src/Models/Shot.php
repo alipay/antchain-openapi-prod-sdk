@@ -5,27 +5,35 @@ namespace AntChain\CREATIVERENDER\Models;
 
 use AlibabaCloud\Tea\Model;
 
+use AntChain\CREATIVERENDER\Models\ShotClip;
+
 class Shot extends Model {
     protected $_name = [
         'shotNumber' => 'shot_number',
-        'shotDuration' => 'shot_duration',
+        'mediaId' => 'media_id',
         'shotDetail' => 'shot_detail',
+        'clips' => 'clips',
     ];
-    public function validate() {
-        Model::validateRequired('shotNumber', $this->shotNumber, true);
-        Model::validateRequired('shotDuration', $this->shotDuration, true);
-        Model::validateRequired('shotDetail', $this->shotDetail, true);
-    }
+    public function validate() {}
     public function toMap() {
         $res = [];
         if (null !== $this->shotNumber) {
             $res['shot_number'] = $this->shotNumber;
         }
-        if (null !== $this->shotDuration) {
-            $res['shot_duration'] = $this->shotDuration;
+        if (null !== $this->mediaId) {
+            $res['media_id'] = $this->mediaId;
         }
         if (null !== $this->shotDetail) {
             $res['shot_detail'] = $this->shotDetail;
+        }
+        if (null !== $this->clips) {
+            $res['clips'] = [];
+            if(null !== $this->clips && is_array($this->clips)){
+                $n = 0;
+                foreach($this->clips as $item){
+                    $res['clips'][$n++] = null !== $item ? $item->toMap() : $item;
+                }
+            }
         }
         return $res;
     }
@@ -38,33 +46,45 @@ class Shot extends Model {
         if(isset($map['shot_number'])){
             $model->shotNumber = $map['shot_number'];
         }
-        if(isset($map['shot_duration'])){
-            $model->shotDuration = $map['shot_duration'];
+        if(isset($map['media_id'])){
+            $model->mediaId = $map['media_id'];
         }
         if(isset($map['shot_detail'])){
             $model->shotDetail = $map['shot_detail'];
         }
+        if(isset($map['clips'])){
+            if(!empty($map['clips'])){
+                $model->clips = [];
+                $n = 0;
+                foreach($map['clips'] as $item) {
+                    $model->clips[$n++] = null !== $item ? ShotClip::fromMap($item) : $item;
+                }
+            }
+        }
         return $model;
     }
-    // 分镜编号
     /**
-     * @example 1
+     * @example 
      * @var int
      */
     public $shotNumber;
 
-    // 分镜时间
     /**
-     * @example 8
-     * @var int
+     * @example 
+     * @var string
      */
-    public $shotDuration;
+    public $mediaId;
 
-    // 分镜详情
     /**
-     * @example 镜头1 [0-2s] 深夜后厨
+     * @example 
      * @var string
      */
     public $shotDetail;
+
+    /**
+     * @example 
+     * @var ShotClip[]
+     */
+    public $clips;
 
 }

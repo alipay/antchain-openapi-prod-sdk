@@ -6,8 +6,6 @@ namespace AntChain\CREATIVERENDER\Models;
 use AlibabaCloud\Tea\Model;
 use GuzzleHttp\Psr7\Stream;
 
-use AntChain\CREATIVERENDER\Models\MaterialTemplateData;
-
 class PushAntcloudMarketingagentCreativeMaterialRequest extends Model {
     protected $_name = [
         'authToken' => 'auth_token',
@@ -20,17 +18,6 @@ class PushAntcloudMarketingagentCreativeMaterialRequest extends Model {
         'durationSeconds' => 'duration_seconds',
         'name' => 'name',
         'scene' => 'scene',
-        'industry' => 'industry',
-        'publishPlatforms' => 'publish_platforms',
-        'prompt' => 'prompt',
-        'thumbnailFileid' => 'thumbnail_fileid',
-        'coverIndex' => 'cover_index',
-        'thumbnailOssPath' => 'thumbnail_oss_path',
-        'metadata' => 'metadata',
-        'sourceMessageId' => 'source_message_id',
-        'sourceResultIndex' => 'source_result_index',
-        'templateData' => 'template_data',
-        'itemTemplatesJson' => 'item_templates_json',
     ];
     public function validate() {
         Model::validateRequired('fileId', $this->fileId, true);
@@ -78,39 +65,6 @@ class PushAntcloudMarketingagentCreativeMaterialRequest extends Model {
         if (null !== $this->scene) {
             $res['scene'] = $this->scene;
         }
-        if (null !== $this->industry) {
-            $res['industry'] = $this->industry;
-        }
-        if (null !== $this->publishPlatforms) {
-            $res['publish_platforms'] = $this->publishPlatforms;
-        }
-        if (null !== $this->prompt) {
-            $res['prompt'] = $this->prompt;
-        }
-        if (null !== $this->thumbnailFileid) {
-            $res['thumbnail_fileid'] = $this->thumbnailFileid;
-        }
-        if (null !== $this->coverIndex) {
-            $res['cover_index'] = $this->coverIndex;
-        }
-        if (null !== $this->thumbnailOssPath) {
-            $res['thumbnail_oss_path'] = $this->thumbnailOssPath;
-        }
-        if (null !== $this->metadata) {
-            $res['metadata'] = $this->metadata;
-        }
-        if (null !== $this->sourceMessageId) {
-            $res['source_message_id'] = $this->sourceMessageId;
-        }
-        if (null !== $this->sourceResultIndex) {
-            $res['source_result_index'] = $this->sourceResultIndex;
-        }
-        if (null !== $this->templateData) {
-            $res['template_data'] = null !== $this->templateData ? $this->templateData->toMap() : null;
-        }
-        if (null !== $this->itemTemplatesJson) {
-            $res['item_templates_json'] = $this->itemTemplatesJson;
-        }
         return $res;
     }
     /**
@@ -155,39 +109,6 @@ class PushAntcloudMarketingagentCreativeMaterialRequest extends Model {
         if(isset($map['scene'])){
             $model->scene = $map['scene'];
         }
-        if(isset($map['industry'])){
-            $model->industry = $map['industry'];
-        }
-        if(isset($map['publish_platforms'])){
-            $model->publishPlatforms = $map['publish_platforms'];
-        }
-        if(isset($map['prompt'])){
-            $model->prompt = $map['prompt'];
-        }
-        if(isset($map['thumbnail_fileid'])){
-            $model->thumbnailFileid = $map['thumbnail_fileid'];
-        }
-        if(isset($map['cover_index'])){
-            $model->coverIndex = $map['cover_index'];
-        }
-        if(isset($map['thumbnail_oss_path'])){
-            $model->thumbnailOssPath = $map['thumbnail_oss_path'];
-        }
-        if(isset($map['metadata'])){
-            $model->metadata = $map['metadata'];
-        }
-        if(isset($map['source_message_id'])){
-            $model->sourceMessageId = $map['source_message_id'];
-        }
-        if(isset($map['source_result_index'])){
-            $model->sourceResultIndex = $map['source_result_index'];
-        }
-        if(isset($map['template_data'])){
-            $model->templateData = MaterialTemplateData::fromMap($map['template_data']);
-        }
-        if(isset($map['item_templates_json'])){
-            $model->itemTemplatesJson = $map['item_templates_json'];
-        }
         return $model;
     }
     // OAuth模式下的授权token
@@ -220,25 +141,25 @@ class PushAntcloudMarketingagentCreativeMaterialRequest extends Model {
      */
     public $productCode;
 
-    // 素材用途
+    // 素材用途，必填，二选一。INPUT_ELEMENT（输入元素）用于登记创作时直接使用的素材，例如商品原图。REFERENCE_STYLE（参考样式）用于登记供创作时参考风格或构图的素材，例如参考海报。
     /**
      * @var string
      */
     public $materialUsage;
 
-    // 素材形式（单个素材还是素材包）
+    // 固定传 SINGLE，每次登记一个文件。
     /**
      * @var string
      */
     public $materialForm;
 
-    // 素材文件格式
+    // 素材文件类型，须与上传文件的扩展名匹配。可选 IMAGE（图片）、VIDEO（视频）、FONT（字体）、ANIMATION（动画）、AUDIO（音频）。
     /**
      * @var string
      */
     public $materialType;
 
-    // 素材空间类型（平台空间、企业空间、个人空间），不同空间下权限不一样
+    // 素材登记的目标空间。可选 PERSONAL（个人空间）、ENTERPRISE（企业空间）、PLATFORM（平台空间）。写入企业空间或平台空间需具备对应空间的素材管理权限。
     /**
      * @var string
      */
@@ -256,76 +177,14 @@ class PushAntcloudMarketingagentCreativeMaterialRequest extends Model {
      */
     public $name;
 
-    // 使用场景编码
+    // 素材使用场景，可省略。填写时选一个编码。
+    // 图片与营销场景可选 PRODUCT_IMAGE（商品主图）、PRODUCT_DETAIL_IMAGE（商品详情图）、PRODUCT_ORIGINAL_IMAGE（商品原图）、BANNER（横幅／店招）、SHORT_VIDEO_COVER（自媒体封面）、POSTER（海报／营销活动图）、DIGITAL_HUMAN_IMAGE（数字人形象）、STORE_LOGO（店招／标志）、VIDEO_STICKER（直播贴片）、IMG_OPT（图片优化）。
+    // 基金长图与卡片可选 FUND_LONG_IMAGE（基金长图）、SHELF_CARD（货架卡）、FULL_SCREEN_CARD（霸屏卡）、DIRECT_CARD（直达卡）。
+    // 视频业务场景可选 GENERAL_VIDEO（通用视频，兼容 GENERAL）、STORE_PROMOTION_VIDEO（门店推广视频，兼容 STORE_PROMO）、PROMOTION_CAMPAIGN_VIDEO（营销活动视频，兼容 SALE_EVENT）、STORE_VISIT_VIDEO（探店视频，兼容 STORE_VISIT）、PRODUCT_PROMOTION_VIDEO（商品推广视频，兼容 PRODUCT_PROMO）。
+    // 其他取值有 FONT（字体）、AUDIO（音频）、VIDEO（视频）、IP_IMAGE（IP 形象）、BRAND_VI（品牌视觉识别）、QR_CODE（二维码）、OTHER（其他）。
     /**
      * @var string
      */
     public $scene;
-
-    // 行业编码
-    /**
-     * @var string
-     */
-    public $industry;
-
-    // 多个投放平台编码用英文逗号分隔
-    /**
-     * @var string
-     */
-    public $publishPlatforms;
-
-    // 生图模板复用时回填的提示词；仅 GENERATION_TEMPLATE 使用
-    /**
-     * @var string
-     */
-    public $prompt;
-
-    // 单文件视频缩略图 AFTS fileId
-    /**
-     * @var string
-     */
-    public $thumbnailFileid;
-
-    // 封面文件下标，从 0 开始；素材包默认 0
-    /**
-     * @var int
-     */
-    public $coverIndex;
-
-    // 视频缩略图的受管 OSS 路径
-    /**
-     * @var string
-     */
-    public $thumbnailOssPath;
-
-    // 逐文件媒体信息，传 JSON 数组字符串；素材包的时长和缩略图从这里取
-    /**
-     * @var string
-     */
-    public $metadata;
-
-    // 从生成结果保存时必传
-    /**
-     * @var string
-     */
-    public $sourceMessageId;
-
-    // 1，选第二个生成结果；默认 0
-    /**
-     * @var int
-     */
-    public $sourceResultIndex;
-
-    // 来源消息保存时必传；普通上传选填
-    /**
-     * @var MaterialTemplateData
-     */
-    public $templateData;
-
-    // 模版json
-    /**
-     * @var string
-     */
-    public $itemTemplatesJson;
 
 }

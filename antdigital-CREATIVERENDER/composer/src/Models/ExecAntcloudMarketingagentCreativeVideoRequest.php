@@ -22,6 +22,11 @@ class ExecAntcloudMarketingagentCreativeVideoRequest extends Model {
         'expandScript' => 'expand_script',
         'generateSubtitle' => 'generate_subtitle',
         'mediaRefs' => 'media_refs',
+        'fancyText' => 'fancy_text',
+        'videoStyle' => 'video_style',
+        'voicePersona' => 'voice_persona',
+        'bgmMode' => 'bgm_mode',
+        'bgmStyle' => 'bgm_style',
     ];
     public function validate() {
         Model::validateRequired('prompt', $this->prompt, true);
@@ -75,6 +80,21 @@ class ExecAntcloudMarketingagentCreativeVideoRequest extends Model {
                     $res['media_refs'][$n++] = null !== $item ? $item->toMap() : $item;
                 }
             }
+        }
+        if (null !== $this->fancyText) {
+            $res['fancy_text'] = $this->fancyText;
+        }
+        if (null !== $this->videoStyle) {
+            $res['video_style'] = $this->videoStyle;
+        }
+        if (null !== $this->voicePersona) {
+            $res['voice_persona'] = $this->voicePersona;
+        }
+        if (null !== $this->bgmMode) {
+            $res['bgm_mode'] = $this->bgmMode;
+        }
+        if (null !== $this->bgmStyle) {
+            $res['bgm_style'] = $this->bgmStyle;
         }
         return $res;
     }
@@ -131,6 +151,21 @@ class ExecAntcloudMarketingagentCreativeVideoRequest extends Model {
                     $model->mediaRefs[$n++] = null !== $item ? CreativeVideoAssetRef::fromMap($item) : $item;
                 }
             }
+        }
+        if(isset($map['fancy_text'])){
+            $model->fancyText = $map['fancy_text'];
+        }
+        if(isset($map['video_style'])){
+            $model->videoStyle = $map['video_style'];
+        }
+        if(isset($map['voice_persona'])){
+            $model->voicePersona = $map['voice_persona'];
+        }
+        if(isset($map['bgm_mode'])){
+            $model->bgmMode = $map['bgm_mode'];
+        }
+        if(isset($map['bgm_style'])){
+            $model->bgmStyle = $map['bgm_style'];
         }
         return $model;
     }
@@ -205,5 +240,35 @@ class ExecAntcloudMarketingagentCreativeVideoRequest extends Model {
      * @var CreativeVideoAssetRef[]
      */
     public $mediaRefs;
+
+    // 是否开启花字
+    /**
+     * @var bool
+     */
+    public $fancyText;
+
+    // 视频风格，可选值为 AI_RECOMMEND（AI推荐，默认）、FOOD_BLOGGER（美食博主风）、LIFE_RECORD（生活记录风）、QUALITY_STORE_VISIT（品质探店风）。
+    /**
+     * @var string
+     */
+    public $videoStyle;
+
+    // 配音人设，可选值为 AI_RECOMMEND（AI推荐，默认）、LIVELY_FEMALE（活泼小姐姐）、WARM_FEMALE（温暖女声）、STEADY_MALE（沉稳男声）。
+    /**
+     * @var string
+     */
+    public $voicePersona;
+
+    // 背景音乐模式，支持 AI_RECOMMEND（AI 推荐，默认）、NONE（无背景音乐）和 CUSTOM（指定风格）。CUSTOM 时必须传 bgm_style，其余模式不能传 bgm_style。
+    /**
+     * @var string
+     */
+    public $bgmMode;
+
+    // 背景音乐风格，仅在 bgm_mode 为 CUSTOM 时必填。支持 LIGHT_WARM（轻快温暖）、FRESH_NATURAL（清新自然）、ENERGETIC（活力动感）、SOOTHING（舒缓治愈）、QUALITY_ATMOSPHERE（质感氛围）。
+    /**
+     * @var string
+     */
+    public $bgmStyle;
 
 }

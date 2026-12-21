@@ -6,7 +6,6 @@ namespace AntChain\CREATIVERENDER\Models;
 use AlibabaCloud\Tea\Model;
 
 use AntChain\CREATIVERENDER\Models\CreativeAssetRef;
-use AntChain\CREATIVERENDER\Models\AssistantExtra;
 use AntChain\CREATIVERENDER\Models\MapStruct;
 
 class ExecAntcloudMarketingagentCreativeChatRequest extends Model {
@@ -101,7 +100,7 @@ class ExecAntcloudMarketingagentCreativeChatRequest extends Model {
                 $model->inputElements = [];
                 $n = 0;
                 foreach($map['input_elements'] as $item) {
-                    $model->inputElements[$n++] = null !== $item ? AssistantExtra::fromMap($item) : $item;
+                    $model->inputElements[$n++] = null !== $item ? CreativeAssetRef::fromMap($item) : $item;
                 }
             }
         }
@@ -160,7 +159,7 @@ class ExecAntcloudMarketingagentCreativeChatRequest extends Model {
 
     // 输入元素
     /**
-     * @var AssistantExtra[]
+     * @var CreativeAssetRef[]
      */
     public $inputElements;
 

@@ -70,6 +70,20 @@ use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentVideotemplateAnalys
 use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentVideotemplateAnalysisResponse;
 use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentVideotemplateAnalysisRequest;
 use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentVideotemplateAnalysisResponse;
+use AntChain\CREATIVERENDER\Models\PushAntcloudMarketingagentCreativeMaterialtemplateRequest;
+use AntChain\CREATIVERENDER\Models\PushAntcloudMarketingagentCreativeMaterialtemplateResponse;
+use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentCreativeMaterialtemplateRequest;
+use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentCreativeMaterialtemplateResponse;
+use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixScriptRequest;
+use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixScriptResponse;
+use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentMixScriptRequest;
+use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentMixScriptResponse;
+use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixRegenerateRequest;
+use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixRegenerateResponse;
+use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixRenderRequest;
+use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixRenderResponse;
+use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentMixRenderRequest;
+use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentMixRenderResponse;
 use AntChain\CREATIVERENDER\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
@@ -207,7 +221,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "2.2.5",
+                    "sdk_version" => "2.2.14",
                     "_prod_code" => "CREATIVERENDER",
                     "_prod_channel" => "default"
                 ];
@@ -1110,6 +1124,201 @@ class Client {
     public function queryAntcloudMarketingagentVideotemplateAnalysisEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return QueryAntcloudMarketingagentVideotemplateAnalysisResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.videotemplate.analysis.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+     * Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+     * @param PushAntcloudMarketingagentCreativeMaterialtemplateRequest $request
+     * @return PushAntcloudMarketingagentCreativeMaterialtemplateResponse
+     */
+    public function pushAntcloudMarketingagentCreativeMaterialtemplate($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->pushAntcloudMarketingagentCreativeMaterialtemplateEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+     * Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+     * @param PushAntcloudMarketingagentCreativeMaterialtemplateRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return PushAntcloudMarketingagentCreativeMaterialtemplateResponse
+     */
+    public function pushAntcloudMarketingagentCreativeMaterialtemplateEx($request, $headers, $runtime){
+        if (!Utils::isUnset($request->fileObject)) {
+            $uploadReq = new CreateAntcloudGatewayxFileUploadRequest([
+                "authToken" => $request->authToken,
+                "apiCode" => "antcloud.marketingagent.creative.materialtemplate.push",
+                "fileName" => $request->fileObjectName
+            ]);
+            $uploadResp = $this->createAntcloudGatewayxFileUploadEx($uploadReq, $headers, $runtime);
+            if (!UtilClient::isSuccess($uploadResp->resultCode, "ok")) {
+                $pushAntcloudMarketingagentCreativeMaterialtemplateResponse = new PushAntcloudMarketingagentCreativeMaterialtemplateResponse([
+                    "reqMsgId" => $uploadResp->reqMsgId,
+                    "resultCode" => $uploadResp->resultCode,
+                    "resultMsg" => $uploadResp->resultMsg
+                ]);
+                return $pushAntcloudMarketingagentCreativeMaterialtemplateResponse;
+            }
+            $uploadHeaders = UtilClient::parseUploadHeaders($uploadResp->uploadHeaders);
+            UtilClient::putObject($request->fileObject, $uploadHeaders, $uploadResp->uploadUrl);
+            $request->fileId = $uploadResp->fileId;
+            $request->fileObject = null;
+        }
+        Utils::validateModel($request);
+        return PushAntcloudMarketingagentCreativeMaterialtemplateResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.creative.materialtemplate.push", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+     * Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+     * @param QueryAntcloudMarketingagentCreativeMaterialtemplateRequest $request
+     * @return QueryAntcloudMarketingagentCreativeMaterialtemplateResponse
+     */
+    public function queryAntcloudMarketingagentCreativeMaterialtemplate($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryAntcloudMarketingagentCreativeMaterialtemplateEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+     * Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+     * @param QueryAntcloudMarketingagentCreativeMaterialtemplateRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryAntcloudMarketingagentCreativeMaterialtemplateResponse
+     */
+    public function queryAntcloudMarketingagentCreativeMaterialtemplateEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryAntcloudMarketingagentCreativeMaterialtemplateResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.creative.materialtemplate.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+     * Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+     * @param ExecAntcloudMarketingagentMixScriptRequest $request
+     * @return ExecAntcloudMarketingagentMixScriptResponse
+     */
+    public function execAntcloudMarketingagentMixScript($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->execAntcloudMarketingagentMixScriptEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+     * Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+     * @param ExecAntcloudMarketingagentMixScriptRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ExecAntcloudMarketingagentMixScriptResponse
+     */
+    public function execAntcloudMarketingagentMixScriptEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ExecAntcloudMarketingagentMixScriptResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.mix.script.exec", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+     * Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+     * @param QueryAntcloudMarketingagentMixScriptRequest $request
+     * @return QueryAntcloudMarketingagentMixScriptResponse
+     */
+    public function queryAntcloudMarketingagentMixScript($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryAntcloudMarketingagentMixScriptEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+     * Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+     * @param QueryAntcloudMarketingagentMixScriptRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryAntcloudMarketingagentMixScriptResponse
+     */
+    public function queryAntcloudMarketingagentMixScriptEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryAntcloudMarketingagentMixScriptResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.mix.script.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+     * Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+     * @param ExecAntcloudMarketingagentMixRegenerateRequest $request
+     * @return ExecAntcloudMarketingagentMixRegenerateResponse
+     */
+    public function execAntcloudMarketingagentMixRegenerate($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->execAntcloudMarketingagentMixRegenerateEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+     * Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+     * @param ExecAntcloudMarketingagentMixRegenerateRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ExecAntcloudMarketingagentMixRegenerateResponse
+     */
+    public function execAntcloudMarketingagentMixRegenerateEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ExecAntcloudMarketingagentMixRegenerateResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.mix.regenerate.exec", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+     * Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+     * @param ExecAntcloudMarketingagentMixRenderRequest $request
+     * @return ExecAntcloudMarketingagentMixRenderResponse
+     */
+    public function execAntcloudMarketingagentMixRender($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->execAntcloudMarketingagentMixRenderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+     * Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+     * @param ExecAntcloudMarketingagentMixRenderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ExecAntcloudMarketingagentMixRenderResponse
+     */
+    public function execAntcloudMarketingagentMixRenderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ExecAntcloudMarketingagentMixRenderResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.mix.render.exec", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+     * Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+     * @param QueryAntcloudMarketingagentMixRenderRequest $request
+     * @return QueryAntcloudMarketingagentMixRenderResponse
+     */
+    public function queryAntcloudMarketingagentMixRender($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryAntcloudMarketingagentMixRenderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+     * Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+     * @param QueryAntcloudMarketingagentMixRenderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryAntcloudMarketingagentMixRenderResponse
+     */
+    public function queryAntcloudMarketingagentMixRenderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryAntcloudMarketingagentMixRenderResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.mix.render.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
