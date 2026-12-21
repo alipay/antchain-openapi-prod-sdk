@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.4.1"),
+                    new TeaPair("sdk_version", "1.5.0"),
                     new TeaPair("_prod_code", "BILLING"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -359,7 +359,7 @@ public class Client {
     /**
      * <b>description</b> :
      * <p>Description: 根据租户ID、实例ID、时间查询一个月内明细账单
-     * Summary: 明细账单查询</p>
+     * Summary: 根据租户ID、实例ID、时间查询一个月内明细账单</p>
      */
     public PagequeryBillInstanceResponse pagequeryBillInstance(PagequeryBillInstanceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -370,7 +370,7 @@ public class Client {
     /**
      * <b>description</b> :
      * <p>Description: 根据租户ID、实例ID、时间查询一个月内明细账单
-     * Summary: 明细账单查询</p>
+     * Summary: 根据租户ID、实例ID、时间查询一个月内明细账单</p>
      */
     public PagequeryBillInstanceResponse pagequeryBillInstanceEx(PagequeryBillInstanceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);

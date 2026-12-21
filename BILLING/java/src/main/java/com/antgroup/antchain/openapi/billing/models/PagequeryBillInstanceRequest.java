@@ -38,6 +38,14 @@ public class PagequeryBillInstanceRequest extends TeaModel {
     @Validation(required = true)
     public Boolean needZeroBill;
 
+    // 毫秒数时间-表示要查询的开始时间，与fee_end_time_in_milli_second成对传入，可指定查询某天内的账单记录,如2026-12-21 15:00:00到2026-12-21 16:00:00的账单，条件为左闭右开
+    @NameInMap("fee_start_time_in_milli_second")
+    public String feeStartTimeInMilliSecond;
+
+    // 毫秒数时间-表示要查询的开始时间，与fee_start_time_in_milli_second成对传入，可指定查询某天内的账单记录,如2026-12-21 15:00:00到2026-12-21 16:00:00的账单，条件为左闭右开
+    @NameInMap("fee_end_time_in_milli_second")
+    public String feeEndTimeInMilliSecond;
+
     public static PagequeryBillInstanceRequest build(java.util.Map<String, ?> map) throws Exception {
         PagequeryBillInstanceRequest self = new PagequeryBillInstanceRequest();
         return TeaModel.build(map, self);
@@ -97,6 +105,22 @@ public class PagequeryBillInstanceRequest extends TeaModel {
     }
     public Boolean getNeedZeroBill() {
         return this.needZeroBill;
+    }
+
+    public PagequeryBillInstanceRequest setFeeStartTimeInMilliSecond(String feeStartTimeInMilliSecond) {
+        this.feeStartTimeInMilliSecond = feeStartTimeInMilliSecond;
+        return this;
+    }
+    public String getFeeStartTimeInMilliSecond() {
+        return this.feeStartTimeInMilliSecond;
+    }
+
+    public PagequeryBillInstanceRequest setFeeEndTimeInMilliSecond(String feeEndTimeInMilliSecond) {
+        this.feeEndTimeInMilliSecond = feeEndTimeInMilliSecond;
+        return this;
+    }
+    public String getFeeEndTimeInMilliSecond() {
+        return this.feeEndTimeInMilliSecond;
     }
 
 }
