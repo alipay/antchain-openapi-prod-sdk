@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '2.2.5',
+                    'sdk_version': '2.2.14',
                     '_prod_code': 'CREATIVERENDER',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '2.2.5',
+                    'sdk_version': '2.2.14',
                     '_prod_code': 'CREATIVERENDER',
                     '_prod_channel': 'default'
                 }
@@ -2129,6 +2129,434 @@ class Client:
         return TeaCore.from_map(
             creativerender_models.QueryAntcloudMarketingagentVideotemplateAnalysisResponse(),
             await self.do_request_async('1.0', 'antcloud.marketingagent.videotemplate.analysis.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def push_antcloud_marketingagent_creative_materialtemplate(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateRequest,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.push_antcloud_marketingagent_creative_materialtemplate_ex(request, headers, runtime)
+
+    async def push_antcloud_marketingagent_creative_materialtemplate_async(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateRequest,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.push_antcloud_marketingagent_creative_materialtemplate_ex_async(request, headers, runtime)
+
+    def push_antcloud_marketingagent_creative_materialtemplate_ex(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = creativerender_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antcloud.marketingagent.creative.materialtemplate.push',
+                file_name=request.file_object_name
+            )
+            upload_resp = self.create_antcloud_gatewayx_file_upload_ex(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                push_antcloud_marketingagent_creative_materialtemplate_response = creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return push_antcloud_marketingagent_creative_materialtemplate_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            AntchainUtils.put_object(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.creative.materialtemplate.push', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def push_antcloud_marketingagent_creative_materialtemplate_ex_async(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = creativerender_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antcloud.marketingagent.creative.materialtemplate.push',
+                file_name=request.file_object_name
+            )
+            upload_resp = await self.create_antcloud_gatewayx_file_upload_ex_async(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                push_antcloud_marketingagent_creative_materialtemplate_response = creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return push_antcloud_marketingagent_creative_materialtemplate_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            await AntchainUtils.put_object_async(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.PushAntcloudMarketingagentCreativeMaterialtemplateResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.creative.materialtemplate.push', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_antcloud_marketingagent_creative_materialtemplate(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateRequest,
+    ) -> creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_antcloud_marketingagent_creative_materialtemplate_ex(request, headers, runtime)
+
+    async def query_antcloud_marketingagent_creative_materialtemplate_async(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateRequest,
+    ) -> creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_antcloud_marketingagent_creative_materialtemplate_ex_async(request, headers, runtime)
+
+    def query_antcloud_marketingagent_creative_materialtemplate_ex(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.creative.materialtemplate.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_antcloud_marketingagent_creative_materialtemplate_ex_async(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateResponse:
+        """
+        Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.QueryAntcloudMarketingagentCreativeMaterialtemplateResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.creative.materialtemplate.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def exec_antcloud_marketingagent_mix_script(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixScriptRequest,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.exec_antcloud_marketingagent_mix_script_ex(request, headers, runtime)
+
+    async def exec_antcloud_marketingagent_mix_script_async(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixScriptRequest,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.exec_antcloud_marketingagent_mix_script_ex_async(request, headers, runtime)
+
+    def exec_antcloud_marketingagent_mix_script_ex(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixScriptRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.ExecAntcloudMarketingagentMixScriptResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.mix.script.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def exec_antcloud_marketingagent_mix_script_ex_async(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixScriptRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.ExecAntcloudMarketingagentMixScriptResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.mix.script.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_antcloud_marketingagent_mix_script(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixScriptRequest,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_antcloud_marketingagent_mix_script_ex(request, headers, runtime)
+
+    async def query_antcloud_marketingagent_mix_script_async(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixScriptRequest,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_antcloud_marketingagent_mix_script_ex_async(request, headers, runtime)
+
+    def query_antcloud_marketingagent_mix_script_ex(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixScriptRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.QueryAntcloudMarketingagentMixScriptResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.mix.script.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_antcloud_marketingagent_mix_script_ex_async(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixScriptRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixScriptResponse:
+        """
+        Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.QueryAntcloudMarketingagentMixScriptResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.mix.script.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def exec_antcloud_marketingagent_mix_regenerate(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRegenerateRequest,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRegenerateResponse:
+        """
+        Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.exec_antcloud_marketingagent_mix_regenerate_ex(request, headers, runtime)
+
+    async def exec_antcloud_marketingagent_mix_regenerate_async(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRegenerateRequest,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRegenerateResponse:
+        """
+        Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.exec_antcloud_marketingagent_mix_regenerate_ex_async(request, headers, runtime)
+
+    def exec_antcloud_marketingagent_mix_regenerate_ex(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRegenerateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRegenerateResponse:
+        """
+        Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.ExecAntcloudMarketingagentMixRegenerateResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.mix.regenerate.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def exec_antcloud_marketingagent_mix_regenerate_ex_async(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRegenerateRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRegenerateResponse:
+        """
+        Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.ExecAntcloudMarketingagentMixRegenerateResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.mix.regenerate.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def exec_antcloud_marketingagent_mix_render(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRenderRequest,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.exec_antcloud_marketingagent_mix_render_ex(request, headers, runtime)
+
+    async def exec_antcloud_marketingagent_mix_render_async(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRenderRequest,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.exec_antcloud_marketingagent_mix_render_ex_async(request, headers, runtime)
+
+    def exec_antcloud_marketingagent_mix_render_ex(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRenderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.ExecAntcloudMarketingagentMixRenderResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.mix.render.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def exec_antcloud_marketingagent_mix_render_ex_async(
+        self,
+        request: creativerender_models.ExecAntcloudMarketingagentMixRenderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.ExecAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.ExecAntcloudMarketingagentMixRenderResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.mix.render.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_antcloud_marketingagent_mix_render(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixRenderRequest,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_antcloud_marketingagent_mix_render_ex(request, headers, runtime)
+
+    async def query_antcloud_marketingagent_mix_render_async(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixRenderRequest,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_antcloud_marketingagent_mix_render_ex_async(request, headers, runtime)
+
+    def query_antcloud_marketingagent_mix_render_ex(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixRenderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.QueryAntcloudMarketingagentMixRenderResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.mix.render.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_antcloud_marketingagent_mix_render_ex_async(
+        self,
+        request: creativerender_models.QueryAntcloudMarketingagentMixRenderRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.QueryAntcloudMarketingagentMixRenderResponse:
+        """
+        Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.QueryAntcloudMarketingagentMixRenderResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.mix.render.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_antcloud_gatewayx_file_upload(
