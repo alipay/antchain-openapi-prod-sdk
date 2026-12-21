@@ -235,6 +235,70 @@ export class Part extends $tea.Model {
   }
 }
 
+// 镜头引用的素材切片
+export class ShotClip extends $tea.Model {
+  clipId?: string;
+  frameUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      clipId: 'clip_id',
+      frameUrl: 'frame_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      clipId: 'string',
+      frameUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 素材切片信息
+export class Clip extends $tea.Model {
+  clipId?: string;
+  frameUrl?: string;
+  inSec?: number;
+  outSec?: number;
+  caption?: string;
+  aesScore?: number;
+  subjectTag?: string;
+  cutBy?: string;
+  static names(): { [key: string]: string } {
+    return {
+      clipId: 'clip_id',
+      frameUrl: 'frame_url',
+      inSec: 'in_sec',
+      outSec: 'out_sec',
+      caption: 'caption',
+      aesScore: 'aes_score',
+      subjectTag: 'subject_tag',
+      cutBy: 'cut_by',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      clipId: 'string',
+      frameUrl: 'string',
+      inSec: 'number',
+      outSec: 'number',
+      caption: 'string',
+      aesScore: 'number',
+      subjectTag: 'string',
+      cutBy: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // Message is one unit of communication between client and server.
 export class Message extends $tea.Model {
   // Parts is the container of the message content.
@@ -274,39 +338,27 @@ export class Message extends $tea.Model {
   }
 }
 
-// 分镜信息
+// 逐镜脚本
 export class Shot extends $tea.Model {
-  // 分镜编号
-  /**
-   * @example
-   * 1
-   */
-  shotNumber: number;
-  // 分镜时间
-  /**
-   * @example
-   * 8
-   */
-  shotDuration: number;
-  // 分镜详情
-  /**
-   * @example
-   * 镜头1 [0-2s] 深夜后厨
-   */
-  shotDetail: string;
+  shotNumber?: number;
+  mediaId?: string;
+  shotDetail?: string;
+  clips?: ShotClip[];
   static names(): { [key: string]: string } {
     return {
       shotNumber: 'shot_number',
-      shotDuration: 'shot_duration',
+      mediaId: 'media_id',
       shotDetail: 'shot_detail',
+      clips: 'clips',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       shotNumber: 'number',
-      shotDuration: 'number',
+      mediaId: 'string',
       shotDetail: 'string',
+      clips: { 'type': 'array', 'itemType': ShotClip },
     };
   }
 
@@ -461,6 +513,53 @@ export class CreativeTemplateAssetRef extends $tea.Model {
   }
 }
 
+// 逐素材解析结果
+export class MediaItem extends $tea.Model {
+  mediaId?: string;
+  entityId?: string;
+  type?: string;
+  mediaUrl?: string;
+  mediaCaption?: string;
+  usable?: boolean;
+  optimize?: string;
+  evalResult?: string;
+  weight?: number;
+  clips?: Clip[];
+  static names(): { [key: string]: string } {
+    return {
+      mediaId: 'media_id',
+      entityId: 'entity_id',
+      type: 'type',
+      mediaUrl: 'media_url',
+      mediaCaption: 'media_caption',
+      usable: 'usable',
+      optimize: 'optimize',
+      evalResult: 'eval_result',
+      weight: 'weight',
+      clips: 'clips',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mediaId: 'string',
+      entityId: 'string',
+      type: 'string',
+      mediaUrl: 'string',
+      mediaCaption: 'string',
+      usable: 'boolean',
+      optimize: 'string',
+      evalResult: 'string',
+      weight: 'number',
+      clips: { 'type': 'array', 'itemType': Clip },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // Artifacts represent task outputs.
 export class Artifact extends $tea.Model {
   // The content of the artifact. Must contain at least one part.
@@ -503,6 +602,35 @@ export class TaskStatus extends $tea.Model {
     return {
       state: 'string',
       message: Message,
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 素材解析汇总
+export class MediaReport extends $tea.Model {
+  imageCount?: number;
+  videoCount?: number;
+  audioCount?: number;
+  items?: MediaItem[];
+  static names(): { [key: string]: string } {
+    return {
+      imageCount: 'image_count',
+      videoCount: 'video_count',
+      audioCount: 'audio_count',
+      items: 'items',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      imageCount: 'number',
+      videoCount: 'number',
+      audioCount: 'number',
+      items: { 'type': 'array', 'itemType': MediaItem },
     };
   }
 
@@ -635,12 +763,19 @@ export class CreativeAssetRef extends $tea.Model {
    * 二维码保持清晰
    */
   usageHint?: string;
+  // 实体id
+  /**
+   * @example
+   * e_xxx
+   */
+  entityId: string;
   static names(): { [key: string]: string } {
     return {
       sourceType: 'source_type',
       materialId: 'material_id',
       url: 'url',
       usageHint: 'usage_hint',
+      entityId: 'entity_id',
     };
   }
 
@@ -650,6 +785,7 @@ export class CreativeAssetRef extends $tea.Model {
       materialId: 'string',
       url: 'string',
       usageHint: 'string',
+      entityId: 'string',
     };
   }
 
@@ -1088,6 +1224,64 @@ export class Task extends $tea.Model {
   }
 }
 
+// 未生成成片的脚本
+export class FailedScript extends $tea.Model {
+  scriptIndex?: number;
+  status?: string;
+  errorMessage?: string;
+  static names(): { [key: string]: string } {
+    return {
+      scriptIndex: 'script_index',
+      status: 'status',
+      errorMessage: 'error_message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      scriptIndex: 'number',
+      status: 'string',
+      errorMessage: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 混剪脚本
+export class MixScript extends $tea.Model {
+  scriptIndex?: number;
+  summary?: string;
+  needOriginal?: boolean;
+  direction?: string;
+  shots?: Shot[];
+  static names(): { [key: string]: string } {
+    return {
+      scriptIndex: 'script_index',
+      summary: 'summary',
+      needOriginal: 'need_original',
+      direction: 'direction',
+      shots: 'shots',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      scriptIndex: 'number',
+      summary: 'string',
+      needOriginal: 'boolean',
+      direction: 'string',
+      shots: { 'type': 'array', 'itemType': Shot },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 键值对
 export class XNameValuePair extends $tea.Model {
   // 键名
@@ -1241,7 +1435,7 @@ export class ExecAntcloudMarketingagentCreativeChatRequest extends $tea.Model {
   // 参考样式
   referenceStyle?: CreativeAssetRef;
   // 输入元素
-  inputElements?: AssistantExtra[];
+  inputElements?: CreativeAssetRef[];
   // 使用场景
   scene?: string;
   // 生图宽度
@@ -1275,7 +1469,7 @@ export class ExecAntcloudMarketingagentCreativeChatRequest extends $tea.Model {
       entryType: 'string',
       prompt: 'string',
       referenceStyle: CreativeAssetRef,
-      inputElements: { 'type': 'array', 'itemType': AssistantExtra },
+      inputElements: { 'type': 'array', 'itemType': CreativeAssetRef },
       scene: 'string',
       width: 'number',
       height: 'number',
@@ -1618,6 +1812,16 @@ export class ExecAntcloudMarketingagentCreativeVideoRequest extends $tea.Model {
   generateSubtitle?: boolean;
   // 统一多模态参考素材；entity_id 与 prompt 中 @{名称,entityId} 对应。source_type 支持 MATERIAL、AFTS、URL；URL 时 path 传外部可访问的绝对 URL，与 input_elements 的外部 URL 用法一致。后端需校验 URL 并解析/转存供算法访问。与 input_elements 不可同时非空；支持图片、音频、视频及跨模态实体绑定。纯音频输入不支持，音频+视频可用。
   mediaRefs?: CreativeVideoAssetRef[];
+  // 是否开启花字
+  fancyText?: boolean;
+  // 视频风格，可选值为 AI_RECOMMEND（AI推荐，默认）、FOOD_BLOGGER（美食博主风）、LIFE_RECORD（生活记录风）、QUALITY_STORE_VISIT（品质探店风）。
+  videoStyle?: string;
+  // 配音人设，可选值为 AI_RECOMMEND（AI推荐，默认）、LIVELY_FEMALE（活泼小姐姐）、WARM_FEMALE（温暖女声）、STEADY_MALE（沉稳男声）。
+  voicePersona?: string;
+  // 背景音乐模式，支持 AI_RECOMMEND（AI 推荐，默认）、NONE（无背景音乐）和 CUSTOM（指定风格）。CUSTOM 时必须传 bgm_style，其余模式不能传 bgm_style。
+  bgmMode?: string;
+  // 背景音乐风格，仅在 bgm_mode 为 CUSTOM 时必填。支持 LIGHT_WARM（轻快温暖）、FRESH_NATURAL（清新自然）、ENERGETIC（活力动感）、SOOTHING（舒缓治愈）、QUALITY_ATMOSPHERE（质感氛围）。
+  bgmStyle?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -1632,6 +1836,11 @@ export class ExecAntcloudMarketingagentCreativeVideoRequest extends $tea.Model {
       expandScript: 'expand_script',
       generateSubtitle: 'generate_subtitle',
       mediaRefs: 'media_refs',
+      fancyText: 'fancy_text',
+      videoStyle: 'video_style',
+      voicePersona: 'voice_persona',
+      bgmMode: 'bgm_mode',
+      bgmStyle: 'bgm_style',
     };
   }
 
@@ -1649,6 +1858,11 @@ export class ExecAntcloudMarketingagentCreativeVideoRequest extends $tea.Model {
       expandScript: 'boolean',
       generateSubtitle: 'boolean',
       mediaRefs: { 'type': 'array', 'itemType': CreativeVideoAssetRef },
+      fancyText: 'boolean',
+      videoStyle: 'string',
+      voicePersona: 'string',
+      bgmMode: 'string',
+      bgmStyle: 'string',
     };
   }
 
@@ -2732,42 +2946,24 @@ export class PushAntcloudMarketingagentCreativeMaterialRequest extends $tea.Mode
   fileId: string;
   // 产品类型
   productCode: string;
-  // 素材用途
+  // 素材用途，必填，二选一。INPUT_ELEMENT（输入元素）用于登记创作时直接使用的素材，例如商品原图。REFERENCE_STYLE（参考样式）用于登记供创作时参考风格或构图的素材，例如参考海报。
   materialUsage: string;
-  // 素材形式（单个素材还是素材包）
+  // 固定传 SINGLE，每次登记一个文件。
   materialForm: string;
-  // 素材文件格式
+  // 素材文件类型，须与上传文件的扩展名匹配。可选 IMAGE（图片）、VIDEO（视频）、FONT（字体）、ANIMATION（动画）、AUDIO（音频）。
   materialType: string;
-  // 素材空间类型（平台空间、企业空间、个人空间），不同空间下权限不一样
+  // 素材登记的目标空间。可选 PERSONAL（个人空间）、ENTERPRISE（企业空间）、PLATFORM（平台空间）。写入企业空间或平台空间需具备对应空间的素材管理权限。
   spaceType: string;
   // 后续要做 AI 解析就要传,单文件音视频时长
   durationSeconds?: string;
   // 素材名， 不传用文件名
   name?: string;
-  // 使用场景编码
+  // 素材使用场景，可省略。填写时选一个编码。
+  // 图片与营销场景可选 PRODUCT_IMAGE（商品主图）、PRODUCT_DETAIL_IMAGE（商品详情图）、PRODUCT_ORIGINAL_IMAGE（商品原图）、BANNER（横幅／店招）、SHORT_VIDEO_COVER（自媒体封面）、POSTER（海报／营销活动图）、DIGITAL_HUMAN_IMAGE（数字人形象）、STORE_LOGO（店招／标志）、VIDEO_STICKER（直播贴片）、IMG_OPT（图片优化）。
+  // 基金长图与卡片可选 FUND_LONG_IMAGE（基金长图）、SHELF_CARD（货架卡）、FULL_SCREEN_CARD（霸屏卡）、DIRECT_CARD（直达卡）。
+  // 视频业务场景可选 GENERAL_VIDEO（通用视频，兼容 GENERAL）、STORE_PROMOTION_VIDEO（门店推广视频，兼容 STORE_PROMO）、PROMOTION_CAMPAIGN_VIDEO（营销活动视频，兼容 SALE_EVENT）、STORE_VISIT_VIDEO（探店视频，兼容 STORE_VISIT）、PRODUCT_PROMOTION_VIDEO（商品推广视频，兼容 PRODUCT_PROMO）。
+  // 其他取值有 FONT（字体）、AUDIO（音频）、VIDEO（视频）、IP_IMAGE（IP 形象）、BRAND_VI（品牌视觉识别）、QR_CODE（二维码）、OTHER（其他）。
   scene?: string;
-  // 行业编码
-  industry?: string;
-  // 多个投放平台编码用英文逗号分隔
-  publishPlatforms?: string;
-  // 生图模板复用时回填的提示词；仅 GENERATION_TEMPLATE 使用
-  prompt?: string;
-  // 单文件视频缩略图 AFTS fileId
-  thumbnailFileid?: string;
-  // 封面文件下标，从 0 开始；素材包默认 0
-  coverIndex?: number;
-  // 视频缩略图的受管 OSS 路径
-  thumbnailOssPath?: string;
-  // 逐文件媒体信息，传 JSON 数组字符串；素材包的时长和缩略图从这里取
-  metadata?: string;
-  // 从生成结果保存时必传
-  sourceMessageId?: string;
-  // 1，选第二个生成结果；默认 0
-  sourceResultIndex?: number;
-  // 来源消息保存时必传；普通上传选填
-  templateData?: MaterialTemplateData;
-  // 模版json
-  itemTemplatesJson?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -2782,17 +2978,6 @@ export class PushAntcloudMarketingagentCreativeMaterialRequest extends $tea.Mode
       durationSeconds: 'duration_seconds',
       name: 'name',
       scene: 'scene',
-      industry: 'industry',
-      publishPlatforms: 'publish_platforms',
-      prompt: 'prompt',
-      thumbnailFileid: 'thumbnail_fileid',
-      coverIndex: 'cover_index',
-      thumbnailOssPath: 'thumbnail_oss_path',
-      metadata: 'metadata',
-      sourceMessageId: 'source_message_id',
-      sourceResultIndex: 'source_result_index',
-      templateData: 'template_data',
-      itemTemplatesJson: 'item_templates_json',
     };
   }
 
@@ -2810,17 +2995,6 @@ export class PushAntcloudMarketingagentCreativeMaterialRequest extends $tea.Mode
       durationSeconds: 'string',
       name: 'string',
       scene: 'string',
-      industry: 'string',
-      publishPlatforms: 'string',
-      prompt: 'string',
-      thumbnailFileid: 'string',
-      coverIndex: 'number',
-      thumbnailOssPath: 'string',
-      metadata: 'string',
-      sourceMessageId: 'string',
-      sourceResultIndex: 'number',
-      templateData: MaterialTemplateData,
-      itemTemplatesJson: 'string',
     };
   }
 
@@ -2838,36 +3012,12 @@ export class PushAntcloudMarketingagentCreativeMaterialResponse extends $tea.Mod
   resultMsg?: string;
   // 素材id
   materialId?: string;
-  // 产品码
-  productCode?: string;
-  // 素材格式类型
-  materialType?: string;
-  // 素材形式（素材包还是单素材）
-  materialForm?: string;
-  // 名称
-  name?: string;
-  // 素材大小
-  sizeBytes?: number;
-  // 文件url
-  fileUrl?: string;
-  // 模版元数据
-  templateData?: MaterialTemplateData;
-  // 时长，单位秒
-  durationSeconds?: string;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
       resultCode: 'result_code',
       resultMsg: 'result_msg',
       materialId: 'material_id',
-      productCode: 'product_code',
-      materialType: 'material_type',
-      materialForm: 'material_form',
-      name: 'name',
-      sizeBytes: 'size_bytes',
-      fileUrl: 'file_url',
-      templateData: 'template_data',
-      durationSeconds: 'duration_seconds',
     };
   }
 
@@ -2877,14 +3027,6 @@ export class PushAntcloudMarketingagentCreativeMaterialResponse extends $tea.Mod
       resultCode: 'string',
       resultMsg: 'string',
       materialId: 'string',
-      productCode: 'string',
-      materialType: 'string',
-      materialForm: 'string',
-      name: 'string',
-      sizeBytes: 'number',
-      fileUrl: 'string',
-      templateData: MaterialTemplateData,
-      durationSeconds: 'string',
     };
   }
 
@@ -3537,6 +3679,588 @@ export class QueryAntcloudMarketingagentVideotemplateAnalysisResponse extends $t
   }
 }
 
+export class PushAntcloudMarketingagentCreativeMaterialtemplateRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // string
+  /**
+   * @remarks
+   * 待上传文件
+   */
+  fileObject?: Readable;
+  /**
+   * @remarks
+   * 待上传文件名
+   */
+  fileObjectName?: string;
+  fileId: string;
+  // Creative 产品编码。可选 RETAIL（零售）或 FUND（基金）。
+  productCode: string;
+  // 固定传 VIDEO。支持 MP4、MOV、WEBM，文件扩展名须与类型一致，单文件最大 100 MiB。
+  materialType: string;
+  // 目标空间。可选 PERSONAL（个人空间）、ENTERPRISE（企业空间）、PLATFORM（平台空间）。写入企业空间或平台空间需要对应空间的素材管理权限。
+  spaceType: string;
+  // 视频实际时长，必填。以秒为单位传十进制字符串，取值大于 0 且不超过 30，支持小数。
+  durationSeconds: string;
+  // 每次上传视频均必填，由调用方生成，最多 64 个字符。同一用户在同一租户重试同一次上传时沿用原值，以复用原任务。新文件或新请求使用新值。
+  requestId: string;
+  // 模板展示名称。省略时使用上传文件的原文件名。
+  name?: string;
+  // 选填一个视频场景。GENERAL_VIDEO（通用视频，兼容 GENERAL）、STORE_PROMOTION_VIDEO（门店推广视频，兼容 STORE_PROMO）、PROMOTION_CAMPAIGN_VIDEO（营销活动视频，兼容 SALE_EVENT）、STORE_VISIT_VIDEO（探店视频，兼容 STORE_VISIT）、PRODUCT_PROMOTION_VIDEO（商品推广视频，兼容 PRODUCT_PROMO）。
+  scene?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      fileObject: 'fileObject',
+      fileObjectName: 'fileObjectName',
+      fileId: 'file_id',
+      productCode: 'product_code',
+      materialType: 'material_type',
+      spaceType: 'space_type',
+      durationSeconds: 'duration_seconds',
+      requestId: 'request_id',
+      name: 'name',
+      scene: 'scene',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      fileObject: 'Readable',
+      fileObjectName: 'string',
+      fileId: 'string',
+      productCode: 'string',
+      materialType: 'string',
+      spaceType: 'string',
+      durationSeconds: 'string',
+      requestId: 'string',
+      name: 'string',
+      scene: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class PushAntcloudMarketingagentCreativeMaterialtemplateResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 上传受理后唯一的业务出参。调用 antcloud.marketingagent.creative.materialtemplate.query 查询任务。查询确认处理成功并将模板存为参考素材后，才返回可引用的 material_id。上传时不登记参考素材。
+  taskId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntcloudMarketingagentCreativeMaterialtemplateRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 模板上传接口 antcloud.marketingagent.creative.materialtemplate.push 受理视频 AI 解析后返回的任务 ID。仅原发起用户在同一租户下可查询。任务不存在、无权访问或来源不符时统一返回 NOT_FOUND。
+  taskId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      taskId: 'task_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      taskId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntcloudMarketingagentCreativeMaterialtemplateResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // PENDING（排队中）、PROCESSING（处理中）、FAILED（处理失败）、SUBMIT_UNKNOWN（提交结果待核查，请勿重复提交）。查询时确认任务处理成功后，才存为参考素材；保存成功返回 COMPLETED 和 material_id。其他状态只返回 status。
+  status?: string;
+  // 仅当 status 为 COMPLETED 时返回。查询确认处理成功后，将模板存为参考素材（REFERENCE_STYLE）所得的素材 ID，可用于后续创作引用。按 task_id 仅保存一份，重复或并发查询均复用同一 material_id。
+  materialId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      status: 'status',
+      materialId: 'material_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      status: 'string',
+      materialId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecAntcloudMarketingagentMixScriptRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 混剪主题描述；引用素材使用 @{名称,entityId}，保留原始换行
+  prompt: string;
+  // 混剪场景：THEME（主题编排）/ REMAKE（复刻混剪）
+  scene: string;
+  // 参与混剪的素材列表，至少 1 项，可为图片、视频、音频
+  mediaRefs: CreativeVideoAssetRef[];
+  // REMAKE 场景必填且 material_type 必须为 VIDEO；THEME 场景不能传
+  refVideo?: CreativeVideoAssetRef;
+  // 生成脚本条数，1~20，默认 5
+  videoCount?: number;
+  // 单条成片目标时长，10~60 秒，默认 15
+  duration?: number;
+  // 画幅，默认 9:16
+  ratio?: string;
+  // 分辨率档位 480 / 720 / 1080，默认 720
+  resolution?: number;
+  // 是否生成配音，默认 true
+  generateAudio?: boolean;
+  // 是否生成字幕，默认 true；显式传 false 才关闭
+  generateSubtitle?: boolean;
+  // 配音人设：AI_RECOMMEND（默认）/ STEADY_MALE / WARM_FEMALE / LIVELY_FEMALE
+  voicePersona?: string;
+  // 背景音乐模式：AI_RECOMMEND（默认）/ CUSTOM / NONE
+  bgmMode?: string;
+  // bgm_mode=CUSTOM 时必填：LIGHT_WARM / FRESH_NATURAL / ENERGETIC / SOOTHING / QUALITY_ATMOSPHERE
+  bgmStyle?: string;
+  // 视频模型 ID；不传由服务端按配置选择默认模型
+  videoModel?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      prompt: 'prompt',
+      scene: 'scene',
+      mediaRefs: 'media_refs',
+      refVideo: 'ref_video',
+      videoCount: 'video_count',
+      duration: 'duration',
+      ratio: 'ratio',
+      resolution: 'resolution',
+      generateAudio: 'generate_audio',
+      generateSubtitle: 'generate_subtitle',
+      voicePersona: 'voice_persona',
+      bgmMode: 'bgm_mode',
+      bgmStyle: 'bgm_style',
+      videoModel: 'video_model',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      prompt: 'string',
+      scene: 'string',
+      mediaRefs: { 'type': 'array', 'itemType': CreativeVideoAssetRef },
+      refVideo: CreativeVideoAssetRef,
+      videoCount: 'number',
+      duration: 'number',
+      ratio: 'string',
+      resolution: 'number',
+      generateAudio: 'boolean',
+      generateSubtitle: 'boolean',
+      voicePersona: 'string',
+      bgmMode: 'string',
+      bgmStyle: 'string',
+      videoModel: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecAntcloudMarketingagentMixScriptResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 脚本任务标识，用于查询脚本和后续重生成、出片；按不透明字符串原样保存
+  taskId?: string;
+  // 受理成功为 PROCESSING；参数被拒时按 result_code / result_msg 处理
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntcloudMarketingagentMixScriptRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // mix.script.exec 或 mix.regenerate.exec 返回的脚本 task_id
+  taskId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      taskId: 'task_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      taskId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntcloudMarketingagentMixScriptResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 脚本任务 ID
+  taskId?: string;
+  // PROCESSING / COMPLETED / FAILED / SUBMIT_UNKNOWN
+  status?: string;
+  // 脚本版本；首次为 1，每次重生成加 1
+  scriptVersion?: number;
+  // 本次任务生成脚本条数
+  videoCount?: number;
+  // 素材解析汇总
+  mediaReport?: MediaReport;
+  // 混剪脚本列表
+  scripts?: MixScript[];
+  // 复刻场景的参考视频拆解详情；THEME 为空或不返回
+  analysisDetail?: string;
+  // 复刻场景的原片逐镜拆解；THEME 为空或不返回
+  originalStoryboards?: string;
+  // 本次脚本阶段费用，整数；向上取整，未知时不返回
+  currentCredit?: number;
+  // FAILED 或 SUBMIT_UNKNOWN 时的脱敏失败原因
+  errorMessage?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+      scriptVersion: 'script_version',
+      videoCount: 'video_count',
+      mediaReport: 'media_report',
+      scripts: 'scripts',
+      analysisDetail: 'analysis_detail',
+      originalStoryboards: 'original_storyboards',
+      currentCredit: 'current_credit',
+      errorMessage: 'error_message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+      scriptVersion: 'number',
+      videoCount: 'number',
+      mediaReport: MediaReport,
+      scripts: { 'type': 'array', 'itemType': MixScript },
+      analysisDetail: 'string',
+      originalStoryboards: 'string',
+      currentCredit: 'number',
+      errorMessage: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecAntcloudMarketingagentMixRegenerateRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 作为基底的脚本任务 ID；须为当前最新已完成脚本
+  scriptTaskId: string;
+  // all（全部重写）/ partial（局部重写）
+  regenScope: string;
+  // partial 时必填，从 1 开始、不可重复，且必须存在于脚本快照；all 时不能传
+  scriptIndexes?: number[];
+  // 重写方向，例如“更强调价格优势，节奏更快”
+  optimizationDirection?: string;
+  // 新的主题描述；不传沿用基底脚本的主题
+  prompt?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      scriptTaskId: 'script_task_id',
+      regenScope: 'regen_scope',
+      scriptIndexes: 'script_indexes',
+      optimizationDirection: 'optimization_direction',
+      prompt: 'prompt',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      scriptTaskId: 'string',
+      regenScope: 'string',
+      scriptIndexes: { 'type': 'array', 'itemType': 'number' },
+      optimizationDirection: 'string',
+      prompt: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecAntcloudMarketingagentMixRegenerateResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 新的脚本任务标识，用于查询脚本和后续重生成、出片
+  taskId?: string;
+  // 受理成功为 PROCESSING；参数被拒时按 result_code / result_msg 处理
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecAntcloudMarketingagentMixRenderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 已完成的脚本任务 ID
+  scriptTaskId: string;
+  // 要出片的脚本序号，从 1 开始、不可重复且必须存在于脚本快照；不传为全量出片
+  scriptIndexes?: number[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      scriptTaskId: 'script_task_id',
+      scriptIndexes: 'script_indexes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      scriptTaskId: 'string',
+      scriptIndexes: { 'type': 'array', 'itemType': 'number' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecAntcloudMarketingagentMixRenderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 视频渲染任务标识，用于查询
+  taskId?: string;
+  // 受理成功为 PROCESSING；参数被拒时按 result_code / result_msg 处理
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntcloudMarketingagentMixRenderRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // mix.render.exec 返回的渲染 task_id
+  taskId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      taskId: 'task_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      taskId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAntcloudMarketingagentMixRenderResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 渲染任务 ID
+  taskId?: string;
+  // PROCESSING / COMPLETED / FAILED / SUBMIT_UNKNOWN
+  status?: string;
+  // 成功生成的成片列表，按脚本序号升序返回
+  outputs?: VideoOutput[];
+  // 未生成成片的脚本列表
+  failedScripts?: FailedScript[];
+  // 成功生成视频条数
+  generatedCount?: number;
+  // 仅本次渲染阶段费用，整数；向上取整，未知时不返回
+  currentCredit?: number;
+  // FAILED 或 SUBMIT_UNKNOWN 时的脱敏失败原因
+  errorMessage?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      taskId: 'task_id',
+      status: 'status',
+      outputs: 'outputs',
+      failedScripts: 'failed_scripts',
+      generatedCount: 'generated_count',
+      currentCredit: 'current_credit',
+      errorMessage: 'error_message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      taskId: 'string',
+      status: 'string',
+      outputs: { 'type': 'array', 'itemType': VideoOutput },
+      failedScripts: { 'type': 'array', 'itemType': FailedScript },
+      generatedCount: 'number',
+      currentCredit: 'number',
+      errorMessage: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAntcloudGatewayxFileUploadRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -3742,7 +4466,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "2.2.5",
+          sdk_version: "2.2.14",
           _prod_code: "CREATIVERENDER",
           _prod_channel: "default",
         };
@@ -4552,6 +5276,175 @@ export default class Client {
   async queryAntcloudMarketingagentVideotemplateAnalysisEx(request: QueryAntcloudMarketingagentVideotemplateAnalysisRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntcloudMarketingagentVideotemplateAnalysisResponse> {
     Util.validateModel(request);
     return $tea.cast<QueryAntcloudMarketingagentVideotemplateAnalysisResponse>(await this.doRequest("1.0", "antcloud.marketingagent.videotemplate.analysis.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntcloudMarketingagentVideotemplateAnalysisResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+   * Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+   */
+  async pushAntcloudMarketingagentCreativeMaterialtemplate(request: PushAntcloudMarketingagentCreativeMaterialtemplateRequest): Promise<PushAntcloudMarketingagentCreativeMaterialtemplateResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.pushAntcloudMarketingagentCreativeMaterialtemplateEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+   * Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+   */
+  async pushAntcloudMarketingagentCreativeMaterialtemplateEx(request: PushAntcloudMarketingagentCreativeMaterialtemplateRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<PushAntcloudMarketingagentCreativeMaterialtemplateResponse> {
+    if (!Util.isUnset(request.fileObject)) {
+      let uploadReq = new CreateAntcloudGatewayxFileUploadRequest({
+        authToken: request.authToken,
+        apiCode: "antcloud.marketingagent.creative.materialtemplate.push",
+        fileName: request.fileObjectName,
+      });
+      let uploadResp = await this.createAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+      if (!AntchainUtil.isSuccess(uploadResp.resultCode, "ok")) {
+        let pushAntcloudMarketingagentCreativeMaterialtemplateResponse = new PushAntcloudMarketingagentCreativeMaterialtemplateResponse({
+          reqMsgId: uploadResp.reqMsgId,
+          resultCode: uploadResp.resultCode,
+          resultMsg: uploadResp.resultMsg,
+        });
+        return pushAntcloudMarketingagentCreativeMaterialtemplateResponse;
+      }
+
+      let uploadHeaders = AntchainUtil.parseUploadHeaders(uploadResp.uploadHeaders);
+      await AntchainUtil.putObject(request.fileObject, uploadHeaders, uploadResp.uploadUrl);
+      request.fileId = uploadResp.fileId;
+      request.fileObject = null;
+    }
+
+    Util.validateModel(request);
+    return $tea.cast<PushAntcloudMarketingagentCreativeMaterialtemplateResponse>(await this.doRequest("1.0", "antcloud.marketingagent.creative.materialtemplate.push", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new PushAntcloudMarketingagentCreativeMaterialtemplateResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+   * Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+   */
+  async queryAntcloudMarketingagentCreativeMaterialtemplate(request: QueryAntcloudMarketingagentCreativeMaterialtemplateRequest): Promise<QueryAntcloudMarketingagentCreativeMaterialtemplateResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryAntcloudMarketingagentCreativeMaterialtemplateEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+   * Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+   */
+  async queryAntcloudMarketingagentCreativeMaterialtemplateEx(request: QueryAntcloudMarketingagentCreativeMaterialtemplateRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntcloudMarketingagentCreativeMaterialtemplateResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryAntcloudMarketingagentCreativeMaterialtemplateResponse>(await this.doRequest("1.0", "antcloud.marketingagent.creative.materialtemplate.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntcloudMarketingagentCreativeMaterialtemplateResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+   * Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+   */
+  async execAntcloudMarketingagentMixScript(request: ExecAntcloudMarketingagentMixScriptRequest): Promise<ExecAntcloudMarketingagentMixScriptResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.execAntcloudMarketingagentMixScriptEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+   * Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+   */
+  async execAntcloudMarketingagentMixScriptEx(request: ExecAntcloudMarketingagentMixScriptRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ExecAntcloudMarketingagentMixScriptResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ExecAntcloudMarketingagentMixScriptResponse>(await this.doRequest("1.0", "antcloud.marketingagent.mix.script.exec", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ExecAntcloudMarketingagentMixScriptResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+   * Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+   */
+  async queryAntcloudMarketingagentMixScript(request: QueryAntcloudMarketingagentMixScriptRequest): Promise<QueryAntcloudMarketingagentMixScriptResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryAntcloudMarketingagentMixScriptEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+   * Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+   */
+  async queryAntcloudMarketingagentMixScriptEx(request: QueryAntcloudMarketingagentMixScriptRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntcloudMarketingagentMixScriptResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryAntcloudMarketingagentMixScriptResponse>(await this.doRequest("1.0", "antcloud.marketingagent.mix.script.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntcloudMarketingagentMixScriptResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+   * Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+   */
+  async execAntcloudMarketingagentMixRegenerate(request: ExecAntcloudMarketingagentMixRegenerateRequest): Promise<ExecAntcloudMarketingagentMixRegenerateResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.execAntcloudMarketingagentMixRegenerateEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+   * Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+   */
+  async execAntcloudMarketingagentMixRegenerateEx(request: ExecAntcloudMarketingagentMixRegenerateRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ExecAntcloudMarketingagentMixRegenerateResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ExecAntcloudMarketingagentMixRegenerateResponse>(await this.doRequest("1.0", "antcloud.marketingagent.mix.regenerate.exec", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ExecAntcloudMarketingagentMixRegenerateResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+   * Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+   */
+  async execAntcloudMarketingagentMixRender(request: ExecAntcloudMarketingagentMixRenderRequest): Promise<ExecAntcloudMarketingagentMixRenderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.execAntcloudMarketingagentMixRenderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+   * Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+   */
+  async execAntcloudMarketingagentMixRenderEx(request: ExecAntcloudMarketingagentMixRenderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ExecAntcloudMarketingagentMixRenderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ExecAntcloudMarketingagentMixRenderResponse>(await this.doRequest("1.0", "antcloud.marketingagent.mix.render.exec", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ExecAntcloudMarketingagentMixRenderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+   * Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+   */
+  async queryAntcloudMarketingagentMixRender(request: QueryAntcloudMarketingagentMixRenderRequest): Promise<QueryAntcloudMarketingagentMixRenderResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryAntcloudMarketingagentMixRenderEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+   * Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+   */
+  async queryAntcloudMarketingagentMixRenderEx(request: QueryAntcloudMarketingagentMixRenderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntcloudMarketingagentMixRenderResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryAntcloudMarketingagentMixRenderResponse>(await this.doRequest("1.0", "antcloud.marketingagent.mix.render.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntcloudMarketingagentMixRenderResponse({}));
   }
 
   /**
