@@ -69,6 +69,31 @@ namespace AntChain.SDK.CREATIVERENDER.Models
         [Validation(Required=false)]
         public List<CreativeVideoAssetRef> MediaRefs { get; set; }
 
+        // 是否开启花字
+        [NameInMap("fancy_text")]
+        [Validation(Required=false)]
+        public bool? FancyText { get; set; }
+
+        // 视频风格，可选值为 AI_RECOMMEND（AI推荐，默认）、FOOD_BLOGGER（美食博主风）、LIFE_RECORD（生活记录风）、QUALITY_STORE_VISIT（品质探店风）。
+        [NameInMap("video_style")]
+        [Validation(Required=false)]
+        public string VideoStyle { get; set; }
+
+        // 配音人设，可选值为 AI_RECOMMEND（AI推荐，默认）、LIVELY_FEMALE（活泼小姐姐）、WARM_FEMALE（温暖女声）、STEADY_MALE（沉稳男声）。
+        [NameInMap("voice_persona")]
+        [Validation(Required=false)]
+        public string VoicePersona { get; set; }
+
+        // 背景音乐模式，支持 AI_RECOMMEND（AI 推荐，默认）、NONE（无背景音乐）和 CUSTOM（指定风格）。CUSTOM 时必须传 bgm_style，其余模式不能传 bgm_style。
+        [NameInMap("bgm_mode")]
+        [Validation(Required=false)]
+        public string BgmMode { get; set; }
+
+        // 背景音乐风格，仅在 bgm_mode 为 CUSTOM 时必填。支持 LIGHT_WARM（轻快温暖）、FRESH_NATURAL（清新自然）、ENERGETIC（活力动感）、SOOTHING（舒缓治愈）、QUALITY_ATMOSPHERE（质感氛围）。
+        [NameInMap("bgm_style")]
+        [Validation(Required=false)]
+        public string BgmStyle { get; set; }
+
     }
 
 }

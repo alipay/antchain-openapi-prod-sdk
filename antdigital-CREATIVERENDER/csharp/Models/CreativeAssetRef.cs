@@ -46,6 +46,15 @@ namespace AntChain.SDK.CREATIVERENDER.Models
         [Validation(Required=false)]
         public string UsageHint { get; set; }
 
+        // 实体id
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>e_xxx</para>
+        /// </summary>
+        [NameInMap("entity_id")]
+        [Validation(Required=true)]
+        public string EntityId { get; set; }
+
     }
 
 }

@@ -37,7 +37,7 @@ namespace AntChain.SDK.CREATIVERENDER.Models
         // 输入元素
         [NameInMap("input_elements")]
         [Validation(Required=false)]
-        public List<AssistantExtra> InputElements { get; set; }
+        public List<CreativeAssetRef> InputElements { get; set; }
 
         // 使用场景
         [NameInMap("scene")]

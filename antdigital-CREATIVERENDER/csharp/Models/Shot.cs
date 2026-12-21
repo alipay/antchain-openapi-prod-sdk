@@ -8,34 +8,23 @@ using Tea;
 
 namespace AntChain.SDK.CREATIVERENDER.Models
 {
-    // 分镜信息
+    // 逐镜脚本
     public class Shot : TeaModel {
-        // 分镜编号
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>1</para>
-        /// </summary>
         [NameInMap("shot_number")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public long? ShotNumber { get; set; }
 
-        // 分镜时间
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>8</para>
-        /// </summary>
-        [NameInMap("shot_duration")]
-        [Validation(Required=true)]
-        public long? ShotDuration { get; set; }
+        [NameInMap("media_id")]
+        [Validation(Required=false)]
+        public string MediaId { get; set; }
 
-        // 分镜详情
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>镜头1 [0-2s] 深夜后厨</para>
-        /// </summary>
         [NameInMap("shot_detail")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string ShotDetail { get; set; }
+
+        [NameInMap("clips")]
+        [Validation(Required=false)]
+        public List<ShotClip> Clips { get; set; }
 
     }
 
