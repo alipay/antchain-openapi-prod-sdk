@@ -240,6 +240,90 @@ func (s *Part) SetData(v *DataPart) *Part {
 	return s
 }
 
+// 镜头引用的素材切片
+type ShotClip struct {
+	ClipId   *string `json:"clip_id,omitempty" xml:"clip_id,omitempty"`
+	FrameUrl *string `json:"frame_url,omitempty" xml:"frame_url,omitempty"`
+}
+
+func (s ShotClip) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ShotClip) GoString() string {
+	return s.String()
+}
+
+func (s *ShotClip) SetClipId(v string) *ShotClip {
+	s.ClipId = &v
+	return s
+}
+
+func (s *ShotClip) SetFrameUrl(v string) *ShotClip {
+	s.FrameUrl = &v
+	return s
+}
+
+// 素材切片信息
+type Clip struct {
+	ClipId     *string `json:"clip_id,omitempty" xml:"clip_id,omitempty"`
+	FrameUrl   *string `json:"frame_url,omitempty" xml:"frame_url,omitempty"`
+	InSec      *int64  `json:"in_sec,omitempty" xml:"in_sec,omitempty"`
+	OutSec     *int64  `json:"out_sec,omitempty" xml:"out_sec,omitempty"`
+	Caption    *string `json:"caption,omitempty" xml:"caption,omitempty"`
+	AesScore   *int64  `json:"aes_score,omitempty" xml:"aes_score,omitempty"`
+	SubjectTag *string `json:"subject_tag,omitempty" xml:"subject_tag,omitempty"`
+	CutBy      *string `json:"cut_by,omitempty" xml:"cut_by,omitempty"`
+}
+
+func (s Clip) String() string {
+	return tea.Prettify(s)
+}
+
+func (s Clip) GoString() string {
+	return s.String()
+}
+
+func (s *Clip) SetClipId(v string) *Clip {
+	s.ClipId = &v
+	return s
+}
+
+func (s *Clip) SetFrameUrl(v string) *Clip {
+	s.FrameUrl = &v
+	return s
+}
+
+func (s *Clip) SetInSec(v int64) *Clip {
+	s.InSec = &v
+	return s
+}
+
+func (s *Clip) SetOutSec(v int64) *Clip {
+	s.OutSec = &v
+	return s
+}
+
+func (s *Clip) SetCaption(v string) *Clip {
+	s.Caption = &v
+	return s
+}
+
+func (s *Clip) SetAesScore(v int64) *Clip {
+	s.AesScore = &v
+	return s
+}
+
+func (s *Clip) SetSubjectTag(v string) *Clip {
+	s.SubjectTag = &v
+	return s
+}
+
+func (s *Clip) SetCutBy(v string) *Clip {
+	s.CutBy = &v
+	return s
+}
+
 // Message is one unit of communication between client and server.
 type Message struct {
 	// Parts is the container of the message content.
@@ -281,23 +365,12 @@ func (s *Message) SetContextId(v string) *Message {
 	return s
 }
 
-// 分镜信息
+// 逐镜脚本
 type Shot struct {
-	// 分镜编号
-	// example:
-	//
-	// 1
-	ShotNumber *int64 `json:"shot_number,omitempty" xml:"shot_number,omitempty" require:"true"`
-	// 分镜时间
-	// example:
-	//
-	// 8
-	ShotDuration *int64 `json:"shot_duration,omitempty" xml:"shot_duration,omitempty" require:"true"`
-	// 分镜详情
-	// example:
-	//
-	// 镜头1 [0-2s] 深夜后厨
-	ShotDetail *string `json:"shot_detail,omitempty" xml:"shot_detail,omitempty" require:"true"`
+	ShotNumber *int64      `json:"shot_number,omitempty" xml:"shot_number,omitempty"`
+	MediaId    *string     `json:"media_id,omitempty" xml:"media_id,omitempty"`
+	ShotDetail *string     `json:"shot_detail,omitempty" xml:"shot_detail,omitempty"`
+	Clips      []*ShotClip `json:"clips,omitempty" xml:"clips,omitempty" type:"Repeated"`
 }
 
 func (s Shot) String() string {
@@ -313,13 +386,18 @@ func (s *Shot) SetShotNumber(v int64) *Shot {
 	return s
 }
 
-func (s *Shot) SetShotDuration(v int64) *Shot {
-	s.ShotDuration = &v
+func (s *Shot) SetMediaId(v string) *Shot {
+	s.MediaId = &v
 	return s
 }
 
 func (s *Shot) SetShotDetail(v string) *Shot {
 	s.ShotDetail = &v
+	return s
+}
+
+func (s *Shot) SetClips(v []*ShotClip) *Shot {
+	s.Clips = v
 	return s
 }
 
@@ -487,6 +565,78 @@ func (s *CreativeTemplateAssetRef) SetUsageHint(v string) *CreativeTemplateAsset
 	return s
 }
 
+// 逐素材解析结果
+type MediaItem struct {
+	MediaId      *string `json:"media_id,omitempty" xml:"media_id,omitempty"`
+	EntityId     *string `json:"entity_id,omitempty" xml:"entity_id,omitempty"`
+	Type         *string `json:"type,omitempty" xml:"type,omitempty"`
+	MediaUrl     *string `json:"media_url,omitempty" xml:"media_url,omitempty"`
+	MediaCaption *string `json:"media_caption,omitempty" xml:"media_caption,omitempty"`
+	Usable       *bool   `json:"usable,omitempty" xml:"usable,omitempty"`
+	Optimize     *string `json:"optimize,omitempty" xml:"optimize,omitempty"`
+	EvalResult   *string `json:"eval_result,omitempty" xml:"eval_result,omitempty"`
+	Weight       *int64  `json:"weight,omitempty" xml:"weight,omitempty"`
+	Clips        []*Clip `json:"clips,omitempty" xml:"clips,omitempty" type:"Repeated"`
+}
+
+func (s MediaItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s MediaItem) GoString() string {
+	return s.String()
+}
+
+func (s *MediaItem) SetMediaId(v string) *MediaItem {
+	s.MediaId = &v
+	return s
+}
+
+func (s *MediaItem) SetEntityId(v string) *MediaItem {
+	s.EntityId = &v
+	return s
+}
+
+func (s *MediaItem) SetType(v string) *MediaItem {
+	s.Type = &v
+	return s
+}
+
+func (s *MediaItem) SetMediaUrl(v string) *MediaItem {
+	s.MediaUrl = &v
+	return s
+}
+
+func (s *MediaItem) SetMediaCaption(v string) *MediaItem {
+	s.MediaCaption = &v
+	return s
+}
+
+func (s *MediaItem) SetUsable(v bool) *MediaItem {
+	s.Usable = &v
+	return s
+}
+
+func (s *MediaItem) SetOptimize(v string) *MediaItem {
+	s.Optimize = &v
+	return s
+}
+
+func (s *MediaItem) SetEvalResult(v string) *MediaItem {
+	s.EvalResult = &v
+	return s
+}
+
+func (s *MediaItem) SetWeight(v int64) *MediaItem {
+	s.Weight = &v
+	return s
+}
+
+func (s *MediaItem) SetClips(v []*Clip) *MediaItem {
+	s.Clips = v
+	return s
+}
+
 // Artifacts represent task outputs.
 type Artifact struct {
 	// The content of the artifact. Must contain at least one part.
@@ -532,6 +682,42 @@ func (s *TaskStatus) SetState(v string) *TaskStatus {
 
 func (s *TaskStatus) SetMessage(v *Message) *TaskStatus {
 	s.Message = v
+	return s
+}
+
+// 素材解析汇总
+type MediaReport struct {
+	ImageCount *int64       `json:"image_count,omitempty" xml:"image_count,omitempty"`
+	VideoCount *int64       `json:"video_count,omitempty" xml:"video_count,omitempty"`
+	AudioCount *int64       `json:"audio_count,omitempty" xml:"audio_count,omitempty"`
+	Items      []*MediaItem `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+}
+
+func (s MediaReport) String() string {
+	return tea.Prettify(s)
+}
+
+func (s MediaReport) GoString() string {
+	return s.String()
+}
+
+func (s *MediaReport) SetImageCount(v int64) *MediaReport {
+	s.ImageCount = &v
+	return s
+}
+
+func (s *MediaReport) SetVideoCount(v int64) *MediaReport {
+	s.VideoCount = &v
+	return s
+}
+
+func (s *MediaReport) SetAudioCount(v int64) *MediaReport {
+	s.AudioCount = &v
+	return s
+}
+
+func (s *MediaReport) SetItems(v []*MediaItem) *MediaReport {
+	s.Items = v
 	return s
 }
 
@@ -661,6 +847,11 @@ type CreativeAssetRef struct {
 	//
 	// 二维码保持清晰
 	UsageHint *string `json:"usage_hint,omitempty" xml:"usage_hint,omitempty"`
+	// 实体id
+	// example:
+	//
+	// e_xxx
+	EntityId *string `json:"entity_id,omitempty" xml:"entity_id,omitempty" require:"true"`
 }
 
 func (s CreativeAssetRef) String() string {
@@ -688,6 +879,11 @@ func (s *CreativeAssetRef) SetUrl(v string) *CreativeAssetRef {
 
 func (s *CreativeAssetRef) SetUsageHint(v string) *CreativeAssetRef {
 	s.UsageHint = &v
+	return s
+}
+
+func (s *CreativeAssetRef) SetEntityId(v string) *CreativeAssetRef {
+	s.EntityId = &v
 	return s
 }
 
@@ -1177,6 +1373,78 @@ func (s *Task) SetArtifacts(v []*Artifact) *Task {
 	return s
 }
 
+// 未生成成片的脚本
+type FailedScript struct {
+	ScriptIndex  *int64  `json:"script_index,omitempty" xml:"script_index,omitempty"`
+	Status       *string `json:"status,omitempty" xml:"status,omitempty"`
+	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
+}
+
+func (s FailedScript) String() string {
+	return tea.Prettify(s)
+}
+
+func (s FailedScript) GoString() string {
+	return s.String()
+}
+
+func (s *FailedScript) SetScriptIndex(v int64) *FailedScript {
+	s.ScriptIndex = &v
+	return s
+}
+
+func (s *FailedScript) SetStatus(v string) *FailedScript {
+	s.Status = &v
+	return s
+}
+
+func (s *FailedScript) SetErrorMessage(v string) *FailedScript {
+	s.ErrorMessage = &v
+	return s
+}
+
+// 混剪脚本
+type MixScript struct {
+	ScriptIndex  *int64  `json:"script_index,omitempty" xml:"script_index,omitempty"`
+	Summary      *string `json:"summary,omitempty" xml:"summary,omitempty"`
+	NeedOriginal *bool   `json:"need_original,omitempty" xml:"need_original,omitempty"`
+	Direction    *string `json:"direction,omitempty" xml:"direction,omitempty"`
+	Shots        []*Shot `json:"shots,omitempty" xml:"shots,omitempty" type:"Repeated"`
+}
+
+func (s MixScript) String() string {
+	return tea.Prettify(s)
+}
+
+func (s MixScript) GoString() string {
+	return s.String()
+}
+
+func (s *MixScript) SetScriptIndex(v int64) *MixScript {
+	s.ScriptIndex = &v
+	return s
+}
+
+func (s *MixScript) SetSummary(v string) *MixScript {
+	s.Summary = &v
+	return s
+}
+
+func (s *MixScript) SetNeedOriginal(v bool) *MixScript {
+	s.NeedOriginal = &v
+	return s
+}
+
+func (s *MixScript) SetDirection(v string) *MixScript {
+	s.Direction = &v
+	return s
+}
+
+func (s *MixScript) SetShots(v []*Shot) *MixScript {
+	s.Shots = v
+	return s
+}
+
 // 键值对
 type XNameValuePair struct {
 	// 键名
@@ -1376,7 +1644,7 @@ type ExecAntcloudMarketingagentCreativeChatRequest struct {
 	// 参考样式
 	ReferenceStyle *CreativeAssetRef `json:"reference_style,omitempty" xml:"reference_style,omitempty"`
 	// 输入元素
-	InputElements []*AssistantExtra `json:"input_elements,omitempty" xml:"input_elements,omitempty" type:"Repeated"`
+	InputElements []*CreativeAssetRef `json:"input_elements,omitempty" xml:"input_elements,omitempty" type:"Repeated"`
 	// 使用场景
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
 	// 生图宽度
@@ -1422,7 +1690,7 @@ func (s *ExecAntcloudMarketingagentCreativeChatRequest) SetReferenceStyle(v *Cre
 	return s
 }
 
-func (s *ExecAntcloudMarketingagentCreativeChatRequest) SetInputElements(v []*AssistantExtra) *ExecAntcloudMarketingagentCreativeChatRequest {
+func (s *ExecAntcloudMarketingagentCreativeChatRequest) SetInputElements(v []*CreativeAssetRef) *ExecAntcloudMarketingagentCreativeChatRequest {
 	s.InputElements = v
 	return s
 }
@@ -1890,6 +2158,16 @@ type ExecAntcloudMarketingagentCreativeVideoRequest struct {
 	GenerateSubtitle *bool `json:"generate_subtitle,omitempty" xml:"generate_subtitle,omitempty"`
 	// 统一多模态参考素材；entity_id 与 prompt 中 @{名称,entityId} 对应。source_type 支持 MATERIAL、AFTS、URL；URL 时 path 传外部可访问的绝对 URL，与 input_elements 的外部 URL 用法一致。后端需校验 URL 并解析/转存供算法访问。与 input_elements 不可同时非空；支持图片、音频、视频及跨模态实体绑定。纯音频输入不支持，音频+视频可用。
 	MediaRefs []*CreativeVideoAssetRef `json:"media_refs,omitempty" xml:"media_refs,omitempty" type:"Repeated"`
+	// 是否开启花字
+	FancyText *bool `json:"fancy_text,omitempty" xml:"fancy_text,omitempty"`
+	// 视频风格，可选值为 AI_RECOMMEND（AI推荐，默认）、FOOD_BLOGGER（美食博主风）、LIFE_RECORD（生活记录风）、QUALITY_STORE_VISIT（品质探店风）。
+	VideoStyle *string `json:"video_style,omitempty" xml:"video_style,omitempty"`
+	// 配音人设，可选值为 AI_RECOMMEND（AI推荐，默认）、LIVELY_FEMALE（活泼小姐姐）、WARM_FEMALE（温暖女声）、STEADY_MALE（沉稳男声）。
+	VoicePersona *string `json:"voice_persona,omitempty" xml:"voice_persona,omitempty"`
+	// 背景音乐模式，支持 AI_RECOMMEND（AI 推荐，默认）、NONE（无背景音乐）和 CUSTOM（指定风格）。CUSTOM 时必须传 bgm_style，其余模式不能传 bgm_style。
+	BgmMode *string `json:"bgm_mode,omitempty" xml:"bgm_mode,omitempty"`
+	// 背景音乐风格，仅在 bgm_mode 为 CUSTOM 时必填。支持 LIGHT_WARM（轻快温暖）、FRESH_NATURAL（清新自然）、ENERGETIC（活力动感）、SOOTHING（舒缓治愈）、QUALITY_ATMOSPHERE（质感氛围）。
+	BgmStyle *string `json:"bgm_style,omitempty" xml:"bgm_style,omitempty"`
 }
 
 func (s ExecAntcloudMarketingagentCreativeVideoRequest) String() string {
@@ -1957,6 +2235,31 @@ func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetGenerateSubtitle(v b
 
 func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetMediaRefs(v []*CreativeVideoAssetRef) *ExecAntcloudMarketingagentCreativeVideoRequest {
 	s.MediaRefs = v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetFancyText(v bool) *ExecAntcloudMarketingagentCreativeVideoRequest {
+	s.FancyText = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetVideoStyle(v string) *ExecAntcloudMarketingagentCreativeVideoRequest {
+	s.VideoStyle = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetVoicePersona(v string) *ExecAntcloudMarketingagentCreativeVideoRequest {
+	s.VoicePersona = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetBgmMode(v string) *ExecAntcloudMarketingagentCreativeVideoRequest {
+	s.BgmMode = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentCreativeVideoRequest) SetBgmStyle(v string) *ExecAntcloudMarketingagentCreativeVideoRequest {
+	s.BgmStyle = &v
 	return s
 }
 
@@ -3311,42 +3614,24 @@ type PushAntcloudMarketingagentCreativeMaterialRequest struct {
 	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
 	// 产品类型
 	ProductCode *string `json:"product_code,omitempty" xml:"product_code,omitempty" require:"true"`
-	// 素材用途
+	// 素材用途，必填，二选一。INPUT_ELEMENT（输入元素）用于登记创作时直接使用的素材，例如商品原图。REFERENCE_STYLE（参考样式）用于登记供创作时参考风格或构图的素材，例如参考海报。
 	MaterialUsage *string `json:"material_usage,omitempty" xml:"material_usage,omitempty" require:"true"`
-	// 素材形式（单个素材还是素材包）
+	// 固定传 SINGLE，每次登记一个文件。
 	MaterialForm *string `json:"material_form,omitempty" xml:"material_form,omitempty" require:"true"`
-	// 素材文件格式
+	// 素材文件类型，须与上传文件的扩展名匹配。可选 IMAGE（图片）、VIDEO（视频）、FONT（字体）、ANIMATION（动画）、AUDIO（音频）。
 	MaterialType *string `json:"material_type,omitempty" xml:"material_type,omitempty" require:"true"`
-	// 素材空间类型（平台空间、企业空间、个人空间），不同空间下权限不一样
+	// 素材登记的目标空间。可选 PERSONAL（个人空间）、ENTERPRISE（企业空间）、PLATFORM（平台空间）。写入企业空间或平台空间需具备对应空间的素材管理权限。
 	SpaceType *string `json:"space_type,omitempty" xml:"space_type,omitempty" require:"true"`
 	// 后续要做 AI 解析就要传,单文件音视频时长
 	DurationSeconds *string `json:"duration_seconds,omitempty" xml:"duration_seconds,omitempty"`
 	// 素材名， 不传用文件名
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// 使用场景编码
+	// 素材使用场景，可省略。填写时选一个编码。
+	// 图片与营销场景可选 PRODUCT_IMAGE（商品主图）、PRODUCT_DETAIL_IMAGE（商品详情图）、PRODUCT_ORIGINAL_IMAGE（商品原图）、BANNER（横幅／店招）、SHORT_VIDEO_COVER（自媒体封面）、POSTER（海报／营销活动图）、DIGITAL_HUMAN_IMAGE（数字人形象）、STORE_LOGO（店招／标志）、VIDEO_STICKER（直播贴片）、IMG_OPT（图片优化）。
+	// 基金长图与卡片可选 FUND_LONG_IMAGE（基金长图）、SHELF_CARD（货架卡）、FULL_SCREEN_CARD（霸屏卡）、DIRECT_CARD（直达卡）。
+	// 视频业务场景可选 GENERAL_VIDEO（通用视频，兼容 GENERAL）、STORE_PROMOTION_VIDEO（门店推广视频，兼容 STORE_PROMO）、PROMOTION_CAMPAIGN_VIDEO（营销活动视频，兼容 SALE_EVENT）、STORE_VISIT_VIDEO（探店视频，兼容 STORE_VISIT）、PRODUCT_PROMOTION_VIDEO（商品推广视频，兼容 PRODUCT_PROMO）。
+	// 其他取值有 FONT（字体）、AUDIO（音频）、VIDEO（视频）、IP_IMAGE（IP 形象）、BRAND_VI（品牌视觉识别）、QR_CODE（二维码）、OTHER（其他）。
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// 行业编码
-	Industry *string `json:"industry,omitempty" xml:"industry,omitempty"`
-	// 多个投放平台编码用英文逗号分隔
-	PublishPlatforms *string `json:"publish_platforms,omitempty" xml:"publish_platforms,omitempty"`
-	// 生图模板复用时回填的提示词；仅 GENERATION_TEMPLATE 使用
-	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// 单文件视频缩略图 AFTS fileId
-	ThumbnailFileid *string `json:"thumbnail_fileid,omitempty" xml:"thumbnail_fileid,omitempty"`
-	// 封面文件下标，从 0 开始；素材包默认 0
-	CoverIndex *int64 `json:"cover_index,omitempty" xml:"cover_index,omitempty"`
-	// 视频缩略图的受管 OSS 路径
-	ThumbnailOssPath *string `json:"thumbnail_oss_path,omitempty" xml:"thumbnail_oss_path,omitempty"`
-	// 逐文件媒体信息，传 JSON 数组字符串；素材包的时长和缩略图从这里取
-	Metadata *string `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// 从生成结果保存时必传
-	SourceMessageId *string `json:"source_message_id,omitempty" xml:"source_message_id,omitempty"`
-	// 1，选第二个生成结果；默认 0
-	SourceResultIndex *int64 `json:"source_result_index,omitempty" xml:"source_result_index,omitempty"`
-	// 来源消息保存时必传；普通上传选填
-	TemplateData *MaterialTemplateData `json:"template_data,omitempty" xml:"template_data,omitempty"`
-	// 模版json
-	ItemTemplatesJson *string `json:"item_templates_json,omitempty" xml:"item_templates_json,omitempty"`
 }
 
 func (s PushAntcloudMarketingagentCreativeMaterialRequest) String() string {
@@ -3417,61 +3702,6 @@ func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetScene(v string) *
 	return s
 }
 
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetIndustry(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.Industry = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetPublishPlatforms(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.PublishPlatforms = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetPrompt(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.Prompt = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetThumbnailFileid(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.ThumbnailFileid = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetCoverIndex(v int64) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.CoverIndex = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetThumbnailOssPath(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.ThumbnailOssPath = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetMetadata(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.Metadata = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetSourceMessageId(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.SourceMessageId = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetSourceResultIndex(v int64) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.SourceResultIndex = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetTemplateData(v *MaterialTemplateData) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.TemplateData = v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialRequest) SetItemTemplatesJson(v string) *PushAntcloudMarketingagentCreativeMaterialRequest {
-	s.ItemTemplatesJson = &v
-	return s
-}
-
 type PushAntcloudMarketingagentCreativeMaterialResponse struct {
 	// 请求唯一ID，用于链路跟踪和问题排查
 	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
@@ -3481,22 +3711,6 @@ type PushAntcloudMarketingagentCreativeMaterialResponse struct {
 	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
 	// 素材id
 	MaterialId *string `json:"material_id,omitempty" xml:"material_id,omitempty"`
-	// 产品码
-	ProductCode *string `json:"product_code,omitempty" xml:"product_code,omitempty"`
-	// 素材格式类型
-	MaterialType *string `json:"material_type,omitempty" xml:"material_type,omitempty"`
-	// 素材形式（素材包还是单素材）
-	MaterialForm *string `json:"material_form,omitempty" xml:"material_form,omitempty"`
-	// 名称
-	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// 素材大小
-	SizeBytes *int64 `json:"size_bytes,omitempty" xml:"size_bytes,omitempty"`
-	// 文件url
-	FileUrl *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
-	// 模版元数据
-	TemplateData *MaterialTemplateData `json:"template_data,omitempty" xml:"template_data,omitempty"`
-	// 时长，单位秒
-	DurationSeconds *string `json:"duration_seconds,omitempty" xml:"duration_seconds,omitempty"`
 }
 
 func (s PushAntcloudMarketingagentCreativeMaterialResponse) String() string {
@@ -3524,46 +3738,6 @@ func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetResultMsg(v stri
 
 func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetMaterialId(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
 	s.MaterialId = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetProductCode(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.ProductCode = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetMaterialType(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.MaterialType = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetMaterialForm(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.MaterialForm = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetName(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.Name = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetSizeBytes(v int64) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.SizeBytes = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetFileUrl(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.FileUrl = &v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetTemplateData(v *MaterialTemplateData) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.TemplateData = v
-	return s
-}
-
-func (s *PushAntcloudMarketingagentCreativeMaterialResponse) SetDurationSeconds(v string) *PushAntcloudMarketingagentCreativeMaterialResponse {
-	s.DurationSeconds = &v
 	return s
 }
 
@@ -4401,6 +4575,776 @@ func (s *QueryAntcloudMarketingagentVideotemplateAnalysisResponse) SetErrorMessa
 	return s
 }
 
+type PushAntcloudMarketingagentCreativeMaterialtemplateRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// string
+	// 待上传文件
+	FileObject io.Reader `json:"fileObject,omitempty" xml:"fileObject,omitempty"`
+	// 待上传文件名
+	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
+	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
+	// Creative 产品编码。可选 RETAIL（零售）或 FUND（基金）。
+	ProductCode *string `json:"product_code,omitempty" xml:"product_code,omitempty" require:"true"`
+	// 固定传 VIDEO。支持 MP4、MOV、WEBM，文件扩展名须与类型一致，单文件最大 100 MiB。
+	MaterialType *string `json:"material_type,omitempty" xml:"material_type,omitempty" require:"true"`
+	// 目标空间。可选 PERSONAL（个人空间）、ENTERPRISE（企业空间）、PLATFORM（平台空间）。写入企业空间或平台空间需要对应空间的素材管理权限。
+	SpaceType *string `json:"space_type,omitempty" xml:"space_type,omitempty" require:"true"`
+	// 视频实际时长，必填。以秒为单位传十进制字符串，取值大于 0 且不超过 30，支持小数。
+	DurationSeconds *string `json:"duration_seconds,omitempty" xml:"duration_seconds,omitempty" require:"true"`
+	// 每次上传视频均必填，由调用方生成，最多 64 个字符。同一用户在同一租户重试同一次上传时沿用原值，以复用原任务。新文件或新请求使用新值。
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 模板展示名称。省略时使用上传文件的原文件名。
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// 选填一个视频场景。GENERAL_VIDEO（通用视频，兼容 GENERAL）、STORE_PROMOTION_VIDEO（门店推广视频，兼容 STORE_PROMO）、PROMOTION_CAMPAIGN_VIDEO（营销活动视频，兼容 SALE_EVENT）、STORE_VISIT_VIDEO（探店视频，兼容 STORE_VISIT）、PRODUCT_PROMOTION_VIDEO（商品推广视频，兼容 PRODUCT_PROMO）。
+	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
+}
+
+func (s PushAntcloudMarketingagentCreativeMaterialtemplateRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAntcloudMarketingagentCreativeMaterialtemplateRequest) GoString() string {
+	return s.String()
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetAuthToken(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetFileObject(v io.Reader) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.FileObject = v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetFileObjectName(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.FileObjectName = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetFileId(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.FileId = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetProductCode(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.ProductCode = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetMaterialType(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.MaterialType = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetSpaceType(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.SpaceType = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetDurationSeconds(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.DurationSeconds = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetRequestId(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetName(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) SetScene(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.Scene = &v
+	return s
+}
+
+type PushAntcloudMarketingagentCreativeMaterialtemplateResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 上传受理后唯一的业务出参。调用 antcloud.marketingagent.creative.materialtemplate.query 查询任务。查询确认处理成功并将模板存为参考素材后，才返回可引用的 material_id。上传时不登记参考素材。
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
+}
+
+func (s PushAntcloudMarketingagentCreativeMaterialtemplateResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAntcloudMarketingagentCreativeMaterialtemplateResponse) GoString() string {
+	return s.String()
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateResponse) SetReqMsgId(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateResponse) SetResultCode(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateResponse) SetResultMsg(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeMaterialtemplateResponse) SetTaskId(v string) *PushAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.TaskId = &v
+	return s
+}
+
+type QueryAntcloudMarketingagentCreativeMaterialtemplateRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 模板上传接口 antcloud.marketingagent.creative.materialtemplate.push 受理视频 AI 解析后返回的任务 ID。仅原发起用户在同一租户下可查询。任务不存在、无权访问或来源不符时统一返回 NOT_FOUND。
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+}
+
+func (s QueryAntcloudMarketingagentCreativeMaterialtemplateRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntcloudMarketingagentCreativeMaterialtemplateRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateRequest) SetAuthToken(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateRequest) SetTaskId(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateRequest {
+	s.TaskId = &v
+	return s
+}
+
+type QueryAntcloudMarketingagentCreativeMaterialtemplateResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// PENDING（排队中）、PROCESSING（处理中）、FAILED（处理失败）、SUBMIT_UNKNOWN（提交结果待核查，请勿重复提交）。查询时确认任务处理成功后，才存为参考素材；保存成功返回 COMPLETED 和 material_id。其他状态只返回 status。
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 仅当 status 为 COMPLETED 时返回。查询确认处理成功后，将模板存为参考素材（REFERENCE_STYLE）所得的素材 ID，可用于后续创作引用。按 task_id 仅保存一份，重复或并发查询均复用同一 material_id。
+	MaterialId *string `json:"material_id,omitempty" xml:"material_id,omitempty"`
+}
+
+func (s QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) SetReqMsgId(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) SetResultCode(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) SetResultMsg(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) SetStatus(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse) SetMaterialId(v string) *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse {
+	s.MaterialId = &v
+	return s
+}
+
+type ExecAntcloudMarketingagentMixScriptRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 混剪主题描述；引用素材使用 @{名称,entityId}，保留原始换行
+	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty" require:"true"`
+	// 混剪场景：THEME（主题编排）/ REMAKE（复刻混剪）
+	Scene *string `json:"scene,omitempty" xml:"scene,omitempty" require:"true"`
+	// 参与混剪的素材列表，至少 1 项，可为图片、视频、音频
+	MediaRefs []*CreativeVideoAssetRef `json:"media_refs,omitempty" xml:"media_refs,omitempty" require:"true" type:"Repeated"`
+	// REMAKE 场景必填且 material_type 必须为 VIDEO；THEME 场景不能传
+	RefVideo *CreativeVideoAssetRef `json:"ref_video,omitempty" xml:"ref_video,omitempty"`
+	// 生成脚本条数，1~20，默认 5
+	VideoCount *int64 `json:"video_count,omitempty" xml:"video_count,omitempty"`
+	// 单条成片目标时长，10~60 秒，默认 15
+	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
+	// 画幅，默认 9:16
+	Ratio *string `json:"ratio,omitempty" xml:"ratio,omitempty"`
+	// 分辨率档位 480 / 720 / 1080，默认 720
+	Resolution *int64 `json:"resolution,omitempty" xml:"resolution,omitempty"`
+	// 是否生成配音，默认 true
+	GenerateAudio *bool `json:"generate_audio,omitempty" xml:"generate_audio,omitempty"`
+	// 是否生成字幕，默认 true；显式传 false 才关闭
+	GenerateSubtitle *bool `json:"generate_subtitle,omitempty" xml:"generate_subtitle,omitempty"`
+	// 配音人设：AI_RECOMMEND（默认）/ STEADY_MALE / WARM_FEMALE / LIVELY_FEMALE
+	VoicePersona *string `json:"voice_persona,omitempty" xml:"voice_persona,omitempty"`
+	// 背景音乐模式：AI_RECOMMEND（默认）/ CUSTOM / NONE
+	BgmMode *string `json:"bgm_mode,omitempty" xml:"bgm_mode,omitempty"`
+	// bgm_mode=CUSTOM 时必填：LIGHT_WARM / FRESH_NATURAL / ENERGETIC / SOOTHING / QUALITY_ATMOSPHERE
+	BgmStyle *string `json:"bgm_style,omitempty" xml:"bgm_style,omitempty"`
+	// 视频模型 ID；不传由服务端按配置选择默认模型
+	VideoModel *string `json:"video_model,omitempty" xml:"video_model,omitempty"`
+}
+
+func (s ExecAntcloudMarketingagentMixScriptRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecAntcloudMarketingagentMixScriptRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetAuthToken(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetPrompt(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.Prompt = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetScene(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.Scene = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetMediaRefs(v []*CreativeVideoAssetRef) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.MediaRefs = v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetRefVideo(v *CreativeVideoAssetRef) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.RefVideo = v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetVideoCount(v int64) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.VideoCount = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetDuration(v int64) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.Duration = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetRatio(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.Ratio = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetResolution(v int64) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.Resolution = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetGenerateAudio(v bool) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.GenerateAudio = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetGenerateSubtitle(v bool) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.GenerateSubtitle = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetVoicePersona(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.VoicePersona = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetBgmMode(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.BgmMode = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetBgmStyle(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.BgmStyle = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptRequest) SetVideoModel(v string) *ExecAntcloudMarketingagentMixScriptRequest {
+	s.VideoModel = &v
+	return s
+}
+
+type ExecAntcloudMarketingagentMixScriptResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 脚本任务标识，用于查询脚本和后续重生成、出片；按不透明字符串原样保存
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
+	// 受理成功为 PROCESSING；参数被拒时按 result_code / result_msg 处理
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ExecAntcloudMarketingagentMixScriptResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecAntcloudMarketingagentMixScriptResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptResponse) SetReqMsgId(v string) *ExecAntcloudMarketingagentMixScriptResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptResponse) SetResultCode(v string) *ExecAntcloudMarketingagentMixScriptResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptResponse) SetResultMsg(v string) *ExecAntcloudMarketingagentMixScriptResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptResponse) SetTaskId(v string) *ExecAntcloudMarketingagentMixScriptResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixScriptResponse) SetStatus(v string) *ExecAntcloudMarketingagentMixScriptResponse {
+	s.Status = &v
+	return s
+}
+
+type QueryAntcloudMarketingagentMixScriptRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// mix.script.exec 或 mix.regenerate.exec 返回的脚本 task_id
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+}
+
+func (s QueryAntcloudMarketingagentMixScriptRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntcloudMarketingagentMixScriptRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptRequest) SetAuthToken(v string) *QueryAntcloudMarketingagentMixScriptRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptRequest) SetTaskId(v string) *QueryAntcloudMarketingagentMixScriptRequest {
+	s.TaskId = &v
+	return s
+}
+
+type QueryAntcloudMarketingagentMixScriptResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 脚本任务 ID
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
+	// PROCESSING / COMPLETED / FAILED / SUBMIT_UNKNOWN
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 脚本版本；首次为 1，每次重生成加 1
+	ScriptVersion *int64 `json:"script_version,omitempty" xml:"script_version,omitempty"`
+	// 本次任务生成脚本条数
+	VideoCount *int64 `json:"video_count,omitempty" xml:"video_count,omitempty"`
+	// 素材解析汇总
+	MediaReport *MediaReport `json:"media_report,omitempty" xml:"media_report,omitempty"`
+	// 混剪脚本列表
+	Scripts []*MixScript `json:"scripts,omitempty" xml:"scripts,omitempty" type:"Repeated"`
+	// 复刻场景的参考视频拆解详情；THEME 为空或不返回
+	AnalysisDetail *string `json:"analysis_detail,omitempty" xml:"analysis_detail,omitempty"`
+	// 复刻场景的原片逐镜拆解；THEME 为空或不返回
+	OriginalStoryboards *string `json:"original_storyboards,omitempty" xml:"original_storyboards,omitempty"`
+	// 本次脚本阶段费用，整数；向上取整，未知时不返回
+	CurrentCredit *int64 `json:"current_credit,omitempty" xml:"current_credit,omitempty"`
+	// FAILED 或 SUBMIT_UNKNOWN 时的脱敏失败原因
+	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
+}
+
+func (s QueryAntcloudMarketingagentMixScriptResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntcloudMarketingagentMixScriptResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetReqMsgId(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetResultCode(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetResultMsg(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetTaskId(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetStatus(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetScriptVersion(v int64) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.ScriptVersion = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetVideoCount(v int64) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.VideoCount = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetMediaReport(v *MediaReport) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.MediaReport = v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetScripts(v []*MixScript) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.Scripts = v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetAnalysisDetail(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.AnalysisDetail = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetOriginalStoryboards(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.OriginalStoryboards = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetCurrentCredit(v int64) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.CurrentCredit = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixScriptResponse) SetErrorMessage(v string) *QueryAntcloudMarketingagentMixScriptResponse {
+	s.ErrorMessage = &v
+	return s
+}
+
+type ExecAntcloudMarketingagentMixRegenerateRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 作为基底的脚本任务 ID；须为当前最新已完成脚本
+	ScriptTaskId *string `json:"script_task_id,omitempty" xml:"script_task_id,omitempty" require:"true"`
+	// all（全部重写）/ partial（局部重写）
+	RegenScope *string `json:"regen_scope,omitempty" xml:"regen_scope,omitempty" require:"true"`
+	// partial 时必填，从 1 开始、不可重复，且必须存在于脚本快照；all 时不能传
+	ScriptIndexes []*int64 `json:"script_indexes,omitempty" xml:"script_indexes,omitempty" type:"Repeated"`
+	// 重写方向，例如“更强调价格优势，节奏更快”
+	OptimizationDirection *string `json:"optimization_direction,omitempty" xml:"optimization_direction,omitempty"`
+	// 新的主题描述；不传沿用基底脚本的主题
+	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
+}
+
+func (s ExecAntcloudMarketingagentMixRegenerateRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecAntcloudMarketingagentMixRegenerateRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateRequest) SetAuthToken(v string) *ExecAntcloudMarketingagentMixRegenerateRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateRequest) SetScriptTaskId(v string) *ExecAntcloudMarketingagentMixRegenerateRequest {
+	s.ScriptTaskId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateRequest) SetRegenScope(v string) *ExecAntcloudMarketingagentMixRegenerateRequest {
+	s.RegenScope = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateRequest) SetScriptIndexes(v []*int64) *ExecAntcloudMarketingagentMixRegenerateRequest {
+	s.ScriptIndexes = v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateRequest) SetOptimizationDirection(v string) *ExecAntcloudMarketingagentMixRegenerateRequest {
+	s.OptimizationDirection = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateRequest) SetPrompt(v string) *ExecAntcloudMarketingagentMixRegenerateRequest {
+	s.Prompt = &v
+	return s
+}
+
+type ExecAntcloudMarketingagentMixRegenerateResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 新的脚本任务标识，用于查询脚本和后续重生成、出片
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
+	// 受理成功为 PROCESSING；参数被拒时按 result_code / result_msg 处理
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ExecAntcloudMarketingagentMixRegenerateResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecAntcloudMarketingagentMixRegenerateResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateResponse) SetReqMsgId(v string) *ExecAntcloudMarketingagentMixRegenerateResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateResponse) SetResultCode(v string) *ExecAntcloudMarketingagentMixRegenerateResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateResponse) SetResultMsg(v string) *ExecAntcloudMarketingagentMixRegenerateResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateResponse) SetTaskId(v string) *ExecAntcloudMarketingagentMixRegenerateResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRegenerateResponse) SetStatus(v string) *ExecAntcloudMarketingagentMixRegenerateResponse {
+	s.Status = &v
+	return s
+}
+
+type ExecAntcloudMarketingagentMixRenderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 已完成的脚本任务 ID
+	ScriptTaskId *string `json:"script_task_id,omitempty" xml:"script_task_id,omitempty" require:"true"`
+	// 要出片的脚本序号，从 1 开始、不可重复且必须存在于脚本快照；不传为全量出片
+	ScriptIndexes []*int64 `json:"script_indexes,omitempty" xml:"script_indexes,omitempty" type:"Repeated"`
+}
+
+func (s ExecAntcloudMarketingagentMixRenderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecAntcloudMarketingagentMixRenderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderRequest) SetAuthToken(v string) *ExecAntcloudMarketingagentMixRenderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderRequest) SetScriptTaskId(v string) *ExecAntcloudMarketingagentMixRenderRequest {
+	s.ScriptTaskId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderRequest) SetScriptIndexes(v []*int64) *ExecAntcloudMarketingagentMixRenderRequest {
+	s.ScriptIndexes = v
+	return s
+}
+
+type ExecAntcloudMarketingagentMixRenderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 视频渲染任务标识，用于查询
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
+	// 受理成功为 PROCESSING；参数被拒时按 result_code / result_msg 处理
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ExecAntcloudMarketingagentMixRenderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecAntcloudMarketingagentMixRenderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderResponse) SetReqMsgId(v string) *ExecAntcloudMarketingagentMixRenderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderResponse) SetResultCode(v string) *ExecAntcloudMarketingagentMixRenderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderResponse) SetResultMsg(v string) *ExecAntcloudMarketingagentMixRenderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderResponse) SetTaskId(v string) *ExecAntcloudMarketingagentMixRenderResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *ExecAntcloudMarketingagentMixRenderResponse) SetStatus(v string) *ExecAntcloudMarketingagentMixRenderResponse {
+	s.Status = &v
+	return s
+}
+
+type QueryAntcloudMarketingagentMixRenderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// mix.render.exec 返回的渲染 task_id
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
+}
+
+func (s QueryAntcloudMarketingagentMixRenderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntcloudMarketingagentMixRenderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderRequest) SetAuthToken(v string) *QueryAntcloudMarketingagentMixRenderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderRequest) SetTaskId(v string) *QueryAntcloudMarketingagentMixRenderRequest {
+	s.TaskId = &v
+	return s
+}
+
+type QueryAntcloudMarketingagentMixRenderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 渲染任务 ID
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
+	// PROCESSING / COMPLETED / FAILED / SUBMIT_UNKNOWN
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 成功生成的成片列表，按脚本序号升序返回
+	Outputs []*VideoOutput `json:"outputs,omitempty" xml:"outputs,omitempty" type:"Repeated"`
+	// 未生成成片的脚本列表
+	FailedScripts []*FailedScript `json:"failed_scripts,omitempty" xml:"failed_scripts,omitempty" type:"Repeated"`
+	// 成功生成视频条数
+	GeneratedCount *int64 `json:"generated_count,omitempty" xml:"generated_count,omitempty"`
+	// 仅本次渲染阶段费用，整数；向上取整，未知时不返回
+	CurrentCredit *int64 `json:"current_credit,omitempty" xml:"current_credit,omitempty"`
+	// FAILED 或 SUBMIT_UNKNOWN 时的脱敏失败原因
+	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
+}
+
+func (s QueryAntcloudMarketingagentMixRenderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryAntcloudMarketingagentMixRenderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetReqMsgId(v string) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetResultCode(v string) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetResultMsg(v string) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetTaskId(v string) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.TaskId = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetStatus(v string) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetOutputs(v []*VideoOutput) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.Outputs = v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetFailedScripts(v []*FailedScript) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.FailedScripts = v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetGeneratedCount(v int64) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.GeneratedCount = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetCurrentCredit(v int64) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.CurrentCredit = &v
+	return s
+}
+
+func (s *QueryAntcloudMarketingagentMixRenderResponse) SetErrorMessage(v string) *QueryAntcloudMarketingagentMixRenderResponse {
+	s.ErrorMessage = &v
+	return s
+}
+
 type CreateAntcloudGatewayxFileUploadRequest struct {
 	// OAuth模式下的授权token
 	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -4651,7 +5595,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("2.2.5"),
+				"sdk_version":      tea.String("2.2.14"),
 				"_prod_code":       tea.String("CREATIVERENDER"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -5950,6 +6894,288 @@ func (client *Client) QueryAntcloudMarketingagentVideotemplateAnalysisEx(request
 	}
 	_result = &QueryAntcloudMarketingagentVideotemplateAnalysisResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.videotemplate.analysis.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+//
+// Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+func (client *Client) PushAntcloudMarketingagentCreativeMaterialtemplate(request *PushAntcloudMarketingagentCreativeMaterialtemplateRequest) (_result *PushAntcloudMarketingagentCreativeMaterialtemplateResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PushAntcloudMarketingagentCreativeMaterialtemplateResponse{}
+	_body, _err := client.PushAntcloudMarketingagentCreativeMaterialtemplateEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+//
+// Summary: 每次上传一个视频文件，由 AI 解析视频分镜。受理后仅返回 task_id。调用方查询任务时，服务端确认解析成功才将其存为参考素材并返回 material_id。
+func (client *Client) PushAntcloudMarketingagentCreativeMaterialtemplateEx(request *PushAntcloudMarketingagentCreativeMaterialtemplateRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *PushAntcloudMarketingagentCreativeMaterialtemplateResponse, _err error) {
+	if !tea.BoolValue(util.IsUnset(request.FileObject)) {
+		uploadReq := &CreateAntcloudGatewayxFileUploadRequest{
+			AuthToken: request.AuthToken,
+			ApiCode:   tea.String("antcloud.marketingagent.creative.materialtemplate.push"),
+			FileName:  request.FileObjectName,
+		}
+		uploadResp, _err := client.CreateAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+
+		if !tea.BoolValue(antchainutil.IsSuccess(uploadResp.ResultCode, tea.String("ok"))) {
+			pushAntcloudMarketingagentCreativeMaterialtemplateResponse := &PushAntcloudMarketingagentCreativeMaterialtemplateResponse{
+				ReqMsgId:   uploadResp.ReqMsgId,
+				ResultCode: uploadResp.ResultCode,
+				ResultMsg:  uploadResp.ResultMsg,
+			}
+			_result = pushAntcloudMarketingagentCreativeMaterialtemplateResponse
+			return _result, _err
+		}
+
+		uploadHeaders := antchainutil.ParseUploadHeaders(uploadResp.UploadHeaders)
+		_err = antchainutil.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl)
+		if _err != nil {
+			return _result, _err
+		}
+		request.FileId = uploadResp.FileId
+		request.FileObject = nil
+	}
+
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &PushAntcloudMarketingagentCreativeMaterialtemplateResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.creative.materialtemplate.push"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+//
+// Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+func (client *Client) QueryAntcloudMarketingagentCreativeMaterialtemplate(request *QueryAntcloudMarketingagentCreativeMaterialtemplateRequest) (_result *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryAntcloudMarketingagentCreativeMaterialtemplateResponse{}
+	_body, _err := client.QueryAntcloudMarketingagentCreativeMaterialtemplateEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+//
+// Summary: 查询视频的 AI 解析任务。仅原用户在同一租户下可查。查询确认解析成功后才存为参考素材，保存成功返回 COMPLETED 和 material_id。重复查询复用同一素材。分镜及解析明细仅服务端可见。
+func (client *Client) QueryAntcloudMarketingagentCreativeMaterialtemplateEx(request *QueryAntcloudMarketingagentCreativeMaterialtemplateRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryAntcloudMarketingagentCreativeMaterialtemplateResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryAntcloudMarketingagentCreativeMaterialtemplateResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.creative.materialtemplate.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+//
+// Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+func (client *Client) ExecAntcloudMarketingagentMixScript(request *ExecAntcloudMarketingagentMixScriptRequest) (_result *ExecAntcloudMarketingagentMixScriptResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExecAntcloudMarketingagentMixScriptResponse{}
+	_body, _err := client.ExecAntcloudMarketingagentMixScriptEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+//
+// Summary: 提交混剪脚本任务：根据素材和主题生成混剪脚本，受理后返回 task_id 用于查询。
+func (client *Client) ExecAntcloudMarketingagentMixScriptEx(request *ExecAntcloudMarketingagentMixScriptRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ExecAntcloudMarketingagentMixScriptResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ExecAntcloudMarketingagentMixScriptResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.mix.script.exec"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+//
+// Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+func (client *Client) QueryAntcloudMarketingagentMixScript(request *QueryAntcloudMarketingagentMixScriptRequest) (_result *QueryAntcloudMarketingagentMixScriptResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryAntcloudMarketingagentMixScriptResponse{}
+	_body, _err := client.QueryAntcloudMarketingagentMixScriptEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+//
+// Summary: 查询混剪脚本任务：按 task_id 查询脚本生成状态、脚本列表与素材解析结果。
+func (client *Client) QueryAntcloudMarketingagentMixScriptEx(request *QueryAntcloudMarketingagentMixScriptRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryAntcloudMarketingagentMixScriptResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryAntcloudMarketingagentMixScriptResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.mix.script.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+//
+// Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+func (client *Client) ExecAntcloudMarketingagentMixRegenerate(request *ExecAntcloudMarketingagentMixRegenerateRequest) (_result *ExecAntcloudMarketingagentMixRegenerateResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExecAntcloudMarketingagentMixRegenerateResponse{}
+	_body, _err := client.ExecAntcloudMarketingagentMixRegenerateEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+//
+// Summary: 重生成混剪脚本：基于最新已完成脚本任务全量或局部重写脚本。
+func (client *Client) ExecAntcloudMarketingagentMixRegenerateEx(request *ExecAntcloudMarketingagentMixRegenerateRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ExecAntcloudMarketingagentMixRegenerateResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ExecAntcloudMarketingagentMixRegenerateResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.mix.regenerate.exec"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+//
+// Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+func (client *Client) ExecAntcloudMarketingagentMixRender(request *ExecAntcloudMarketingagentMixRenderRequest) (_result *ExecAntcloudMarketingagentMixRenderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExecAntcloudMarketingagentMixRenderResponse{}
+	_body, _err := client.ExecAntcloudMarketingagentMixRenderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+//
+// Summary: 提交混剪视频渲染任务：按已完成脚本任务生成成片，效果参数沿用脚本快照。
+func (client *Client) ExecAntcloudMarketingagentMixRenderEx(request *ExecAntcloudMarketingagentMixRenderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ExecAntcloudMarketingagentMixRenderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ExecAntcloudMarketingagentMixRenderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.mix.render.exec"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+//
+// Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+func (client *Client) QueryAntcloudMarketingagentMixRender(request *QueryAntcloudMarketingagentMixRenderRequest) (_result *QueryAntcloudMarketingagentMixRenderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryAntcloudMarketingagentMixRenderResponse{}
+	_body, _err := client.QueryAntcloudMarketingagentMixRenderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+//
+// Summary: 查询混剪视频渲染结果：按 task_id 查询成片、失败脚本与渲染阶段费用。
+func (client *Client) QueryAntcloudMarketingagentMixRenderEx(request *QueryAntcloudMarketingagentMixRenderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryAntcloudMarketingagentMixRenderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryAntcloudMarketingagentMixRenderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.mix.render.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
