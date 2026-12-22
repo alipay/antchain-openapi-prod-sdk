@@ -4261,6 +4261,232 @@ export class QueryAntcloudMarketingagentMixRenderResponse extends $tea.Model {
   }
 }
 
+export class InitAntcloudMarketingagentCreativeChunkRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 文件名
+  fileName: string;
+  // 文件总字节数
+  totalBytes: number;
+  // 调用方幂等请求ID
+  requestId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      fileName: 'file_name',
+      totalBytes: 'total_bytes',
+      requestId: 'request_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      fileName: 'string',
+      totalBytes: 'number',
+      requestId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class InitAntcloudMarketingagentCreativeChunkResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 已上传分片序号列表（从0开始）
+  uploadedIndices?: number[];
+  // 分片上传会话ID
+  uploadId?: string;
+  // 每片字节数（默认8MiB）
+  chunkSize?: number;
+  // 总分片数
+  totalChunks?: number;
+  // 会话状态：ACTIVE/COMPLETED/EXPIRED
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      uploadedIndices: 'uploaded_indices',
+      uploadId: 'upload_id',
+      chunkSize: 'chunk_size',
+      totalChunks: 'total_chunks',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      uploadedIndices: { 'type': 'array', 'itemType': 'number' },
+      uploadId: 'string',
+      chunkSize: 'number',
+      totalChunks: 'number',
+      status: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class PushAntcloudMarketingagentCreativeChunkRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // string
+  /**
+   * @remarks
+   * 待上传文件
+   */
+  fileObject?: Readable;
+  /**
+   * @remarks
+   * 待上传文件名
+   */
+  fileObjectName?: string;
+  fileId: string;
+  // 分片上传会话ID
+  uploadId: string;
+  // 分片序号（从0开始）
+  index: number;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      fileObject: 'fileObject',
+      fileObjectName: 'fileObjectName',
+      fileId: 'file_id',
+      uploadId: 'upload_id',
+      index: 'index',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      fileObject: 'Readable',
+      fileObjectName: 'string',
+      fileId: 'string',
+      uploadId: 'string',
+      index: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class PushAntcloudMarketingagentCreativeChunkResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 已接收分片数
+  receivedChunks?: number;
+  // 总分片数
+  totalChunks?: number;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      receivedChunks: 'received_chunks',
+      totalChunks: 'total_chunks',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      receivedChunks: 'number',
+      totalChunks: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SaveAntcloudMarketingagentCreativeChunkRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  // 分片上传会话ID
+  uploadId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      uploadId: 'upload_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      uploadId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SaveAntcloudMarketingagentCreativeChunkResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // AFTS文件ID
+  fileId?: string;
+  // 最终OSS文件路径
+  ossFilePath?: string;
+  // 文件访问地址
+  accessUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      fileId: 'file_id',
+      ossFilePath: 'oss_file_path',
+      accessUrl: 'access_url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      fileId: 'string',
+      ossFilePath: 'string',
+      accessUrl: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAntcloudGatewayxFileUploadRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -4466,7 +4692,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "2.2.15",
+          sdk_version: "2.2.16",
           _prod_code: "CREATIVERENDER",
           _prod_channel: "default",
         };
@@ -5445,6 +5671,91 @@ export default class Client {
   async queryAntcloudMarketingagentMixRenderEx(request: QueryAntcloudMarketingagentMixRenderRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryAntcloudMarketingagentMixRenderResponse> {
     Util.validateModel(request);
     return $tea.cast<QueryAntcloudMarketingagentMixRenderResponse>(await this.doRequest("1.0", "antcloud.marketingagent.mix.render.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryAntcloudMarketingagentMixRenderResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: OSS Multipart 分片上传：初始化上传会话
+   * Summary: OSS Multipart 分片上传：初始化上传会话
+   */
+  async initAntcloudMarketingagentCreativeChunk(request: InitAntcloudMarketingagentCreativeChunkRequest): Promise<InitAntcloudMarketingagentCreativeChunkResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.initAntcloudMarketingagentCreativeChunkEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: OSS Multipart 分片上传：初始化上传会话
+   * Summary: OSS Multipart 分片上传：初始化上传会话
+   */
+  async initAntcloudMarketingagentCreativeChunkEx(request: InitAntcloudMarketingagentCreativeChunkRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<InitAntcloudMarketingagentCreativeChunkResponse> {
+    Util.validateModel(request);
+    return $tea.cast<InitAntcloudMarketingagentCreativeChunkResponse>(await this.doRequest("1.0", "antcloud.marketingagent.creative.chunk.init", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new InitAntcloudMarketingagentCreativeChunkResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: OSS Multipart 分片上传：提交单个分片
+   * Summary: OSS Multipart 分片上传：提交单个分片
+   */
+  async pushAntcloudMarketingagentCreativeChunk(request: PushAntcloudMarketingagentCreativeChunkRequest): Promise<PushAntcloudMarketingagentCreativeChunkResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.pushAntcloudMarketingagentCreativeChunkEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: OSS Multipart 分片上传：提交单个分片
+   * Summary: OSS Multipart 分片上传：提交单个分片
+   */
+  async pushAntcloudMarketingagentCreativeChunkEx(request: PushAntcloudMarketingagentCreativeChunkRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<PushAntcloudMarketingagentCreativeChunkResponse> {
+    if (!Util.isUnset(request.fileObject)) {
+      let uploadReq = new CreateAntcloudGatewayxFileUploadRequest({
+        authToken: request.authToken,
+        apiCode: "antcloud.marketingagent.creative.chunk.push",
+        fileName: request.fileObjectName,
+      });
+      let uploadResp = await this.createAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+      if (!AntchainUtil.isSuccess(uploadResp.resultCode, "ok")) {
+        let pushAntcloudMarketingagentCreativeChunkResponse = new PushAntcloudMarketingagentCreativeChunkResponse({
+          reqMsgId: uploadResp.reqMsgId,
+          resultCode: uploadResp.resultCode,
+          resultMsg: uploadResp.resultMsg,
+        });
+        return pushAntcloudMarketingagentCreativeChunkResponse;
+      }
+
+      let uploadHeaders = AntchainUtil.parseUploadHeaders(uploadResp.uploadHeaders);
+      await AntchainUtil.putObject(request.fileObject, uploadHeaders, uploadResp.uploadUrl);
+      request.fileId = uploadResp.fileId;
+      request.fileObject = null;
+    }
+
+    Util.validateModel(request);
+    return $tea.cast<PushAntcloudMarketingagentCreativeChunkResponse>(await this.doRequest("1.0", "antcloud.marketingagent.creative.chunk.push", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new PushAntcloudMarketingagentCreativeChunkResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: OSS Multipart 分片上传：合并并确认完成
+   * Summary: OSS Multipart 分片上传：合并并确认完成
+   */
+  async saveAntcloudMarketingagentCreativeChunk(request: SaveAntcloudMarketingagentCreativeChunkRequest): Promise<SaveAntcloudMarketingagentCreativeChunkResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.saveAntcloudMarketingagentCreativeChunkEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: OSS Multipart 分片上传：合并并确认完成
+   * Summary: OSS Multipart 分片上传：合并并确认完成
+   */
+  async saveAntcloudMarketingagentCreativeChunkEx(request: SaveAntcloudMarketingagentCreativeChunkRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SaveAntcloudMarketingagentCreativeChunkResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SaveAntcloudMarketingagentCreativeChunkResponse>(await this.doRequest("1.0", "antcloud.marketingagent.creative.chunk.save", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SaveAntcloudMarketingagentCreativeChunkResponse({}));
   }
 
   /**
