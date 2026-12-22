@@ -5345,6 +5345,289 @@ func (s *QueryAntcloudMarketingagentMixRenderResponse) SetErrorMessage(v string)
 	return s
 }
 
+type InitAntcloudMarketingagentCreativeChunkRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 文件名
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件总字节数
+	TotalBytes *int64 `json:"total_bytes,omitempty" xml:"total_bytes,omitempty" require:"true"`
+	// 调用方幂等请求ID
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+}
+
+func (s InitAntcloudMarketingagentCreativeChunkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s InitAntcloudMarketingagentCreativeChunkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkRequest) SetAuthToken(v string) *InitAntcloudMarketingagentCreativeChunkRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkRequest) SetFileName(v string) *InitAntcloudMarketingagentCreativeChunkRequest {
+	s.FileName = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkRequest) SetTotalBytes(v int64) *InitAntcloudMarketingagentCreativeChunkRequest {
+	s.TotalBytes = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkRequest) SetRequestId(v string) *InitAntcloudMarketingagentCreativeChunkRequest {
+	s.RequestId = &v
+	return s
+}
+
+type InitAntcloudMarketingagentCreativeChunkResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 已上传分片序号列表（从0开始）
+	UploadedIndices []*int64 `json:"uploaded_indices,omitempty" xml:"uploaded_indices,omitempty" type:"Repeated"`
+	// 分片上传会话ID
+	UploadId *string `json:"upload_id,omitempty" xml:"upload_id,omitempty"`
+	// 每片字节数（默认8MiB）
+	ChunkSize *int64 `json:"chunk_size,omitempty" xml:"chunk_size,omitempty"`
+	// 总分片数
+	TotalChunks *int64 `json:"total_chunks,omitempty" xml:"total_chunks,omitempty"`
+	// 会话状态：ACTIVE/COMPLETED/EXPIRED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s InitAntcloudMarketingagentCreativeChunkResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s InitAntcloudMarketingagentCreativeChunkResponse) GoString() string {
+	return s.String()
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetReqMsgId(v string) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetResultCode(v string) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetResultMsg(v string) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetUploadedIndices(v []*int64) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.UploadedIndices = v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetUploadId(v string) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.UploadId = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetChunkSize(v int64) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.ChunkSize = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetTotalChunks(v int64) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.TotalChunks = &v
+	return s
+}
+
+func (s *InitAntcloudMarketingagentCreativeChunkResponse) SetStatus(v string) *InitAntcloudMarketingagentCreativeChunkResponse {
+	s.Status = &v
+	return s
+}
+
+type PushAntcloudMarketingagentCreativeChunkRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// string
+	// 待上传文件
+	FileObject io.Reader `json:"fileObject,omitempty" xml:"fileObject,omitempty"`
+	// 待上传文件名
+	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
+	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
+	// 分片上传会话ID
+	UploadId *string `json:"upload_id,omitempty" xml:"upload_id,omitempty" require:"true"`
+	// 分片序号（从0开始）
+	Index *int64 `json:"index,omitempty" xml:"index,omitempty" require:"true"`
+}
+
+func (s PushAntcloudMarketingagentCreativeChunkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAntcloudMarketingagentCreativeChunkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkRequest) SetAuthToken(v string) *PushAntcloudMarketingagentCreativeChunkRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkRequest) SetFileObject(v io.Reader) *PushAntcloudMarketingagentCreativeChunkRequest {
+	s.FileObject = v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkRequest) SetFileObjectName(v string) *PushAntcloudMarketingagentCreativeChunkRequest {
+	s.FileObjectName = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkRequest) SetFileId(v string) *PushAntcloudMarketingagentCreativeChunkRequest {
+	s.FileId = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkRequest) SetUploadId(v string) *PushAntcloudMarketingagentCreativeChunkRequest {
+	s.UploadId = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkRequest) SetIndex(v int64) *PushAntcloudMarketingagentCreativeChunkRequest {
+	s.Index = &v
+	return s
+}
+
+type PushAntcloudMarketingagentCreativeChunkResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 已接收分片数
+	ReceivedChunks *int64 `json:"received_chunks,omitempty" xml:"received_chunks,omitempty"`
+	// 总分片数
+	TotalChunks *int64 `json:"total_chunks,omitempty" xml:"total_chunks,omitempty"`
+}
+
+func (s PushAntcloudMarketingagentCreativeChunkResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PushAntcloudMarketingagentCreativeChunkResponse) GoString() string {
+	return s.String()
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkResponse) SetReqMsgId(v string) *PushAntcloudMarketingagentCreativeChunkResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkResponse) SetResultCode(v string) *PushAntcloudMarketingagentCreativeChunkResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkResponse) SetResultMsg(v string) *PushAntcloudMarketingagentCreativeChunkResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkResponse) SetReceivedChunks(v int64) *PushAntcloudMarketingagentCreativeChunkResponse {
+	s.ReceivedChunks = &v
+	return s
+}
+
+func (s *PushAntcloudMarketingagentCreativeChunkResponse) SetTotalChunks(v int64) *PushAntcloudMarketingagentCreativeChunkResponse {
+	s.TotalChunks = &v
+	return s
+}
+
+type SaveAntcloudMarketingagentCreativeChunkRequest struct {
+	// OAuth模式下的授权token
+	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	// 分片上传会话ID
+	UploadId *string `json:"upload_id,omitempty" xml:"upload_id,omitempty" require:"true"`
+}
+
+func (s SaveAntcloudMarketingagentCreativeChunkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SaveAntcloudMarketingagentCreativeChunkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkRequest) SetAuthToken(v string) *SaveAntcloudMarketingagentCreativeChunkRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkRequest) SetUploadId(v string) *SaveAntcloudMarketingagentCreativeChunkRequest {
+	s.UploadId = &v
+	return s
+}
+
+type SaveAntcloudMarketingagentCreativeChunkResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// AFTS文件ID
+	FileId *string `json:"file_id,omitempty" xml:"file_id,omitempty"`
+	// 最终OSS文件路径
+	OssFilePath *string `json:"oss_file_path,omitempty" xml:"oss_file_path,omitempty"`
+	// 文件访问地址
+	AccessUrl *string `json:"access_url,omitempty" xml:"access_url,omitempty"`
+}
+
+func (s SaveAntcloudMarketingagentCreativeChunkResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SaveAntcloudMarketingagentCreativeChunkResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkResponse) SetReqMsgId(v string) *SaveAntcloudMarketingagentCreativeChunkResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkResponse) SetResultCode(v string) *SaveAntcloudMarketingagentCreativeChunkResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkResponse) SetResultMsg(v string) *SaveAntcloudMarketingagentCreativeChunkResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkResponse) SetFileId(v string) *SaveAntcloudMarketingagentCreativeChunkResponse {
+	s.FileId = &v
+	return s
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkResponse) SetOssFilePath(v string) *SaveAntcloudMarketingagentCreativeChunkResponse {
+	s.OssFilePath = &v
+	return s
+}
+
+func (s *SaveAntcloudMarketingagentCreativeChunkResponse) SetAccessUrl(v string) *SaveAntcloudMarketingagentCreativeChunkResponse {
+	s.AccessUrl = &v
+	return s
+}
+
 type CreateAntcloudGatewayxFileUploadRequest struct {
 	// OAuth模式下的授权token
 	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -5595,7 +5878,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("2.2.15"),
+				"sdk_version":      tea.String("2.2.16"),
 				"_prod_code":       tea.String("CREATIVERENDER"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -7176,6 +7459,144 @@ func (client *Client) QueryAntcloudMarketingagentMixRenderEx(request *QueryAntcl
 	}
 	_result = &QueryAntcloudMarketingagentMixRenderResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.mix.render.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: OSS Multipart 分片上传：初始化上传会话
+//
+// Summary: OSS Multipart 分片上传：初始化上传会话
+func (client *Client) InitAntcloudMarketingagentCreativeChunk(request *InitAntcloudMarketingagentCreativeChunkRequest) (_result *InitAntcloudMarketingagentCreativeChunkResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &InitAntcloudMarketingagentCreativeChunkResponse{}
+	_body, _err := client.InitAntcloudMarketingagentCreativeChunkEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: OSS Multipart 分片上传：初始化上传会话
+//
+// Summary: OSS Multipart 分片上传：初始化上传会话
+func (client *Client) InitAntcloudMarketingagentCreativeChunkEx(request *InitAntcloudMarketingagentCreativeChunkRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *InitAntcloudMarketingagentCreativeChunkResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &InitAntcloudMarketingagentCreativeChunkResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.creative.chunk.init"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: OSS Multipart 分片上传：提交单个分片
+//
+// Summary: OSS Multipart 分片上传：提交单个分片
+func (client *Client) PushAntcloudMarketingagentCreativeChunk(request *PushAntcloudMarketingagentCreativeChunkRequest) (_result *PushAntcloudMarketingagentCreativeChunkResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PushAntcloudMarketingagentCreativeChunkResponse{}
+	_body, _err := client.PushAntcloudMarketingagentCreativeChunkEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: OSS Multipart 分片上传：提交单个分片
+//
+// Summary: OSS Multipart 分片上传：提交单个分片
+func (client *Client) PushAntcloudMarketingagentCreativeChunkEx(request *PushAntcloudMarketingagentCreativeChunkRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *PushAntcloudMarketingagentCreativeChunkResponse, _err error) {
+	if !tea.BoolValue(util.IsUnset(request.FileObject)) {
+		uploadReq := &CreateAntcloudGatewayxFileUploadRequest{
+			AuthToken: request.AuthToken,
+			ApiCode:   tea.String("antcloud.marketingagent.creative.chunk.push"),
+			FileName:  request.FileObjectName,
+		}
+		uploadResp, _err := client.CreateAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+
+		if !tea.BoolValue(antchainutil.IsSuccess(uploadResp.ResultCode, tea.String("ok"))) {
+			pushAntcloudMarketingagentCreativeChunkResponse := &PushAntcloudMarketingagentCreativeChunkResponse{
+				ReqMsgId:   uploadResp.ReqMsgId,
+				ResultCode: uploadResp.ResultCode,
+				ResultMsg:  uploadResp.ResultMsg,
+			}
+			_result = pushAntcloudMarketingagentCreativeChunkResponse
+			return _result, _err
+		}
+
+		uploadHeaders := antchainutil.ParseUploadHeaders(uploadResp.UploadHeaders)
+		_err = antchainutil.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl)
+		if _err != nil {
+			return _result, _err
+		}
+		request.FileId = uploadResp.FileId
+		request.FileObject = nil
+	}
+
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &PushAntcloudMarketingagentCreativeChunkResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.creative.chunk.push"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: OSS Multipart 分片上传：合并并确认完成
+//
+// Summary: OSS Multipart 分片上传：合并并确认完成
+func (client *Client) SaveAntcloudMarketingagentCreativeChunk(request *SaveAntcloudMarketingagentCreativeChunkRequest) (_result *SaveAntcloudMarketingagentCreativeChunkResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SaveAntcloudMarketingagentCreativeChunkResponse{}
+	_body, _err := client.SaveAntcloudMarketingagentCreativeChunkEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: OSS Multipart 分片上传：合并并确认完成
+//
+// Summary: OSS Multipart 分片上传：合并并确认完成
+func (client *Client) SaveAntcloudMarketingagentCreativeChunkEx(request *SaveAntcloudMarketingagentCreativeChunkRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SaveAntcloudMarketingagentCreativeChunkResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SaveAntcloudMarketingagentCreativeChunkResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antcloud.marketingagent.creative.chunk.save"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
