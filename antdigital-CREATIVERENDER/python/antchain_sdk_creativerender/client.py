@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '2.2.15',
+                    'sdk_version': '2.2.16',
                     '_prod_code': 'CREATIVERENDER',
                     '_prod_channel': 'default'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '2.2.15',
+                    'sdk_version': '2.2.16',
                     '_prod_code': 'CREATIVERENDER',
                     '_prod_channel': 'default'
                 }
@@ -2557,6 +2557,210 @@ class Client:
         return TeaCore.from_map(
             creativerender_models.QueryAntcloudMarketingagentMixRenderResponse(),
             await self.do_request_async('1.0', 'antcloud.marketingagent.mix.render.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def init_antcloud_marketingagent_creative_chunk(
+        self,
+        request: creativerender_models.InitAntcloudMarketingagentCreativeChunkRequest,
+    ) -> creativerender_models.InitAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：初始化上传会话
+        Summary: OSS Multipart 分片上传：初始化上传会话
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.init_antcloud_marketingagent_creative_chunk_ex(request, headers, runtime)
+
+    async def init_antcloud_marketingagent_creative_chunk_async(
+        self,
+        request: creativerender_models.InitAntcloudMarketingagentCreativeChunkRequest,
+    ) -> creativerender_models.InitAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：初始化上传会话
+        Summary: OSS Multipart 分片上传：初始化上传会话
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.init_antcloud_marketingagent_creative_chunk_ex_async(request, headers, runtime)
+
+    def init_antcloud_marketingagent_creative_chunk_ex(
+        self,
+        request: creativerender_models.InitAntcloudMarketingagentCreativeChunkRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.InitAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：初始化上传会话
+        Summary: OSS Multipart 分片上传：初始化上传会话
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.InitAntcloudMarketingagentCreativeChunkResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.creative.chunk.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def init_antcloud_marketingagent_creative_chunk_ex_async(
+        self,
+        request: creativerender_models.InitAntcloudMarketingagentCreativeChunkRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.InitAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：初始化上传会话
+        Summary: OSS Multipart 分片上传：初始化上传会话
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.InitAntcloudMarketingagentCreativeChunkResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.creative.chunk.init', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def push_antcloud_marketingagent_creative_chunk(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeChunkRequest,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：提交单个分片
+        Summary: OSS Multipart 分片上传：提交单个分片
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.push_antcloud_marketingagent_creative_chunk_ex(request, headers, runtime)
+
+    async def push_antcloud_marketingagent_creative_chunk_async(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeChunkRequest,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：提交单个分片
+        Summary: OSS Multipart 分片上传：提交单个分片
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.push_antcloud_marketingagent_creative_chunk_ex_async(request, headers, runtime)
+
+    def push_antcloud_marketingagent_creative_chunk_ex(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeChunkRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：提交单个分片
+        Summary: OSS Multipart 分片上传：提交单个分片
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = creativerender_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antcloud.marketingagent.creative.chunk.push',
+                file_name=request.file_object_name
+            )
+            upload_resp = self.create_antcloud_gatewayx_file_upload_ex(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                push_antcloud_marketingagent_creative_chunk_response = creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return push_antcloud_marketingagent_creative_chunk_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            AntchainUtils.put_object(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.creative.chunk.push', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def push_antcloud_marketingagent_creative_chunk_ex_async(
+        self,
+        request: creativerender_models.PushAntcloudMarketingagentCreativeChunkRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：提交单个分片
+        Summary: OSS Multipart 分片上传：提交单个分片
+        """
+        if not UtilClient.is_unset(request.file_object):
+            upload_req = creativerender_models.CreateAntcloudGatewayxFileUploadRequest(
+                auth_token=request.auth_token,
+                api_code='antcloud.marketingagent.creative.chunk.push',
+                file_name=request.file_object_name
+            )
+            upload_resp = await self.create_antcloud_gatewayx_file_upload_ex_async(upload_req, headers, runtime)
+            if not AntchainUtils.is_success(upload_resp.result_code, 'ok'):
+                push_antcloud_marketingagent_creative_chunk_response = creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse(
+                    req_msg_id=upload_resp.req_msg_id,
+                    result_code=upload_resp.result_code,
+                    result_msg=upload_resp.result_msg
+                )
+                return push_antcloud_marketingagent_creative_chunk_response
+            upload_headers = AntchainUtils.parse_upload_headers(upload_resp.upload_headers)
+            await AntchainUtils.put_object_async(request.file_object, upload_headers, upload_resp.upload_url)
+            request.file_id = upload_resp.file_id
+            request.file_object = None
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.PushAntcloudMarketingagentCreativeChunkResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.creative.chunk.push', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def save_antcloud_marketingagent_creative_chunk(
+        self,
+        request: creativerender_models.SaveAntcloudMarketingagentCreativeChunkRequest,
+    ) -> creativerender_models.SaveAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：合并并确认完成
+        Summary: OSS Multipart 分片上传：合并并确认完成
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.save_antcloud_marketingagent_creative_chunk_ex(request, headers, runtime)
+
+    async def save_antcloud_marketingagent_creative_chunk_async(
+        self,
+        request: creativerender_models.SaveAntcloudMarketingagentCreativeChunkRequest,
+    ) -> creativerender_models.SaveAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：合并并确认完成
+        Summary: OSS Multipart 分片上传：合并并确认完成
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.save_antcloud_marketingagent_creative_chunk_ex_async(request, headers, runtime)
+
+    def save_antcloud_marketingagent_creative_chunk_ex(
+        self,
+        request: creativerender_models.SaveAntcloudMarketingagentCreativeChunkRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.SaveAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：合并并确认完成
+        Summary: OSS Multipart 分片上传：合并并确认完成
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.SaveAntcloudMarketingagentCreativeChunkResponse(),
+            self.do_request('1.0', 'antcloud.marketingagent.creative.chunk.save', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def save_antcloud_marketingagent_creative_chunk_ex_async(
+        self,
+        request: creativerender_models.SaveAntcloudMarketingagentCreativeChunkRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> creativerender_models.SaveAntcloudMarketingagentCreativeChunkResponse:
+        """
+        Description: OSS Multipart 分片上传：合并并确认完成
+        Summary: OSS Multipart 分片上传：合并并确认完成
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            creativerender_models.SaveAntcloudMarketingagentCreativeChunkResponse(),
+            await self.do_request_async('1.0', 'antcloud.marketingagent.creative.chunk.save', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_antcloud_gatewayx_file_upload(

@@ -6300,6 +6300,353 @@ class QueryAntcloudMarketingagentMixRenderResponse(TeaModel):
         return self
 
 
+class InitAntcloudMarketingagentCreativeChunkRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        file_name: str = None,
+        total_bytes: int = None,
+        request_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # 文件名
+        self.file_name = file_name
+        # 文件总字节数
+        self.total_bytes = total_bytes
+        # 调用方幂等请求ID
+        self.request_id = request_id
+
+    def validate(self):
+        self.validate_required(self.file_name, 'file_name')
+        self.validate_required(self.total_bytes, 'total_bytes')
+        self.validate_required(self.request_id, 'request_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.file_name is not None:
+            result['file_name'] = self.file_name
+        if self.total_bytes is not None:
+            result['total_bytes'] = self.total_bytes
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('file_name') is not None:
+            self.file_name = m.get('file_name')
+        if m.get('total_bytes') is not None:
+            self.total_bytes = m.get('total_bytes')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        return self
+
+
+class InitAntcloudMarketingagentCreativeChunkResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        uploaded_indices: List[int] = None,
+        upload_id: str = None,
+        chunk_size: int = None,
+        total_chunks: int = None,
+        status: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 已上传分片序号列表（从0开始）
+        self.uploaded_indices = uploaded_indices
+        # 分片上传会话ID
+        self.upload_id = upload_id
+        # 每片字节数（默认8MiB）
+        self.chunk_size = chunk_size
+        # 总分片数
+        self.total_chunks = total_chunks
+        # 会话状态：ACTIVE/COMPLETED/EXPIRED
+        self.status = status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.uploaded_indices is not None:
+            result['uploaded_indices'] = self.uploaded_indices
+        if self.upload_id is not None:
+            result['upload_id'] = self.upload_id
+        if self.chunk_size is not None:
+            result['chunk_size'] = self.chunk_size
+        if self.total_chunks is not None:
+            result['total_chunks'] = self.total_chunks
+        if self.status is not None:
+            result['status'] = self.status
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('uploaded_indices') is not None:
+            self.uploaded_indices = m.get('uploaded_indices')
+        if m.get('upload_id') is not None:
+            self.upload_id = m.get('upload_id')
+        if m.get('chunk_size') is not None:
+            self.chunk_size = m.get('chunk_size')
+        if m.get('total_chunks') is not None:
+            self.total_chunks = m.get('total_chunks')
+        if m.get('status') is not None:
+            self.status = m.get('status')
+        return self
+
+
+class PushAntcloudMarketingagentCreativeChunkRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        file_object: BinaryIO = None,
+        file_object_name: str = None,
+        file_id: str = None,
+        upload_id: str = None,
+        index: int = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # string
+        # 待上传文件
+        self.file_object = file_object
+        # 待上传文件名
+        self.file_object_name = file_object_name
+        self.file_id = file_id
+        # 分片上传会话ID
+        self.upload_id = upload_id
+        # 分片序号（从0开始）
+        self.index = index
+
+    def validate(self):
+        self.validate_required(self.file_id, 'file_id')
+        self.validate_required(self.upload_id, 'upload_id')
+        self.validate_required(self.index, 'index')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.file_object is not None:
+            result['fileObject'] = self.file_object
+        if self.file_object_name is not None:
+            result['fileObjectName'] = self.file_object_name
+        if self.file_id is not None:
+            result['file_id'] = self.file_id
+        if self.upload_id is not None:
+            result['upload_id'] = self.upload_id
+        if self.index is not None:
+            result['index'] = self.index
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('fileObject') is not None:
+            self.file_object = m.get('fileObject')
+        if m.get('fileObjectName') is not None:
+            self.file_object_name = m.get('fileObjectName')
+        if m.get('file_id') is not None:
+            self.file_id = m.get('file_id')
+        if m.get('upload_id') is not None:
+            self.upload_id = m.get('upload_id')
+        if m.get('index') is not None:
+            self.index = m.get('index')
+        return self
+
+
+class PushAntcloudMarketingagentCreativeChunkResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        received_chunks: int = None,
+        total_chunks: int = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 已接收分片数
+        self.received_chunks = received_chunks
+        # 总分片数
+        self.total_chunks = total_chunks
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.received_chunks is not None:
+            result['received_chunks'] = self.received_chunks
+        if self.total_chunks is not None:
+            result['total_chunks'] = self.total_chunks
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('received_chunks') is not None:
+            self.received_chunks = m.get('received_chunks')
+        if m.get('total_chunks') is not None:
+            self.total_chunks = m.get('total_chunks')
+        return self
+
+
+class SaveAntcloudMarketingagentCreativeChunkRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        upload_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        # 分片上传会话ID
+        self.upload_id = upload_id
+
+    def validate(self):
+        self.validate_required(self.upload_id, 'upload_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.upload_id is not None:
+            result['upload_id'] = self.upload_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('upload_id') is not None:
+            self.upload_id = m.get('upload_id')
+        return self
+
+
+class SaveAntcloudMarketingagentCreativeChunkResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        file_id: str = None,
+        oss_file_path: str = None,
+        access_url: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # AFTS文件ID
+        self.file_id = file_id
+        # 最终OSS文件路径
+        self.oss_file_path = oss_file_path
+        # 文件访问地址
+        self.access_url = access_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.file_id is not None:
+            result['file_id'] = self.file_id
+        if self.oss_file_path is not None:
+            result['oss_file_path'] = self.oss_file_path
+        if self.access_url is not None:
+            result['access_url'] = self.access_url
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('file_id') is not None:
+            self.file_id = m.get('file_id')
+        if m.get('oss_file_path') is not None:
+            self.oss_file_path = m.get('oss_file_path')
+        if m.get('access_url') is not None:
+            self.access_url = m.get('access_url')
+        return self
+
+
 class CreateAntcloudGatewayxFileUploadRequest(TeaModel):
     def __init__(
         self,
