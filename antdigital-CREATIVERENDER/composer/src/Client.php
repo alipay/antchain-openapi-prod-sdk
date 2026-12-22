@@ -84,6 +84,12 @@ use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixRenderRequest;
 use AntChain\CREATIVERENDER\Models\ExecAntcloudMarketingagentMixRenderResponse;
 use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentMixRenderRequest;
 use AntChain\CREATIVERENDER\Models\QueryAntcloudMarketingagentMixRenderResponse;
+use AntChain\CREATIVERENDER\Models\InitAntcloudMarketingagentCreativeChunkRequest;
+use AntChain\CREATIVERENDER\Models\InitAntcloudMarketingagentCreativeChunkResponse;
+use AntChain\CREATIVERENDER\Models\PushAntcloudMarketingagentCreativeChunkRequest;
+use AntChain\CREATIVERENDER\Models\PushAntcloudMarketingagentCreativeChunkResponse;
+use AntChain\CREATIVERENDER\Models\SaveAntcloudMarketingagentCreativeChunkRequest;
+use AntChain\CREATIVERENDER\Models\SaveAntcloudMarketingagentCreativeChunkResponse;
 use AntChain\CREATIVERENDER\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
@@ -221,7 +227,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "2.2.15",
+                    "sdk_version" => "2.2.16",
                     "_prod_code" => "CREATIVERENDER",
                     "_prod_channel" => "default"
                 ];
@@ -1319,6 +1325,101 @@ class Client {
     public function queryAntcloudMarketingagentMixRenderEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return QueryAntcloudMarketingagentMixRenderResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.mix.render.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: OSS Multipart 分片上传：初始化上传会话
+     * Summary: OSS Multipart 分片上传：初始化上传会话
+     * @param InitAntcloudMarketingagentCreativeChunkRequest $request
+     * @return InitAntcloudMarketingagentCreativeChunkResponse
+     */
+    public function initAntcloudMarketingagentCreativeChunk($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->initAntcloudMarketingagentCreativeChunkEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: OSS Multipart 分片上传：初始化上传会话
+     * Summary: OSS Multipart 分片上传：初始化上传会话
+     * @param InitAntcloudMarketingagentCreativeChunkRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return InitAntcloudMarketingagentCreativeChunkResponse
+     */
+    public function initAntcloudMarketingagentCreativeChunkEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return InitAntcloudMarketingagentCreativeChunkResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.creative.chunk.init", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: OSS Multipart 分片上传：提交单个分片
+     * Summary: OSS Multipart 分片上传：提交单个分片
+     * @param PushAntcloudMarketingagentCreativeChunkRequest $request
+     * @return PushAntcloudMarketingagentCreativeChunkResponse
+     */
+    public function pushAntcloudMarketingagentCreativeChunk($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->pushAntcloudMarketingagentCreativeChunkEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: OSS Multipart 分片上传：提交单个分片
+     * Summary: OSS Multipart 分片上传：提交单个分片
+     * @param PushAntcloudMarketingagentCreativeChunkRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return PushAntcloudMarketingagentCreativeChunkResponse
+     */
+    public function pushAntcloudMarketingagentCreativeChunkEx($request, $headers, $runtime){
+        if (!Utils::isUnset($request->fileObject)) {
+            $uploadReq = new CreateAntcloudGatewayxFileUploadRequest([
+                "authToken" => $request->authToken,
+                "apiCode" => "antcloud.marketingagent.creative.chunk.push",
+                "fileName" => $request->fileObjectName
+            ]);
+            $uploadResp = $this->createAntcloudGatewayxFileUploadEx($uploadReq, $headers, $runtime);
+            if (!UtilClient::isSuccess($uploadResp->resultCode, "ok")) {
+                $pushAntcloudMarketingagentCreativeChunkResponse = new PushAntcloudMarketingagentCreativeChunkResponse([
+                    "reqMsgId" => $uploadResp->reqMsgId,
+                    "resultCode" => $uploadResp->resultCode,
+                    "resultMsg" => $uploadResp->resultMsg
+                ]);
+                return $pushAntcloudMarketingagentCreativeChunkResponse;
+            }
+            $uploadHeaders = UtilClient::parseUploadHeaders($uploadResp->uploadHeaders);
+            UtilClient::putObject($request->fileObject, $uploadHeaders, $uploadResp->uploadUrl);
+            $request->fileId = $uploadResp->fileId;
+            $request->fileObject = null;
+        }
+        Utils::validateModel($request);
+        return PushAntcloudMarketingagentCreativeChunkResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.creative.chunk.push", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: OSS Multipart 分片上传：合并并确认完成
+     * Summary: OSS Multipart 分片上传：合并并确认完成
+     * @param SaveAntcloudMarketingagentCreativeChunkRequest $request
+     * @return SaveAntcloudMarketingagentCreativeChunkResponse
+     */
+    public function saveAntcloudMarketingagentCreativeChunk($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->saveAntcloudMarketingagentCreativeChunkEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: OSS Multipart 分片上传：合并并确认完成
+     * Summary: OSS Multipart 分片上传：合并并确认完成
+     * @param SaveAntcloudMarketingagentCreativeChunkRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SaveAntcloudMarketingagentCreativeChunkResponse
+     */
+    public function saveAntcloudMarketingagentCreativeChunkEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SaveAntcloudMarketingagentCreativeChunkResponse::fromMap($this->doRequest("1.0", "antcloud.marketingagent.creative.chunk.save", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
