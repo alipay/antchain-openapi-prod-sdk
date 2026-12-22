@@ -158,7 +158,7 @@ namespace AntChain.SDK.CREATIVERENDER
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "2.2.15"},
+                        {"sdk_version", "2.2.16"},
                         {"_prod_code", "CREATIVERENDER"},
                         {"_prod_channel", "default"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.CREATIVERENDER
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "2.2.15"},
+                        {"sdk_version", "2.2.16"},
                         {"_prod_code", "CREATIVERENDER"},
                         {"_prod_channel", "default"},
                     };
@@ -2399,6 +2399,192 @@ namespace AntChain.SDK.CREATIVERENDER
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<QueryAntcloudMarketingagentMixRenderResponse>(await DoRequestAsync("1.0", "antcloud.marketingagent.mix.render.query", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：初始化上传会话
+        /// Summary: OSS Multipart 分片上传：初始化上传会话</para>
+        /// </description>
+        public InitAntcloudMarketingagentCreativeChunkResponse InitAntcloudMarketingagentCreativeChunk(InitAntcloudMarketingagentCreativeChunkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return InitAntcloudMarketingagentCreativeChunkEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：初始化上传会话
+        /// Summary: OSS Multipart 分片上传：初始化上传会话</para>
+        /// </description>
+        public async Task<InitAntcloudMarketingagentCreativeChunkResponse> InitAntcloudMarketingagentCreativeChunkAsync(InitAntcloudMarketingagentCreativeChunkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await InitAntcloudMarketingagentCreativeChunkExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：初始化上传会话
+        /// Summary: OSS Multipart 分片上传：初始化上传会话</para>
+        /// </description>
+        public InitAntcloudMarketingagentCreativeChunkResponse InitAntcloudMarketingagentCreativeChunkEx(InitAntcloudMarketingagentCreativeChunkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<InitAntcloudMarketingagentCreativeChunkResponse>(DoRequest("1.0", "antcloud.marketingagent.creative.chunk.init", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：初始化上传会话
+        /// Summary: OSS Multipart 分片上传：初始化上传会话</para>
+        /// </description>
+        public async Task<InitAntcloudMarketingagentCreativeChunkResponse> InitAntcloudMarketingagentCreativeChunkExAsync(InitAntcloudMarketingagentCreativeChunkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<InitAntcloudMarketingagentCreativeChunkResponse>(await DoRequestAsync("1.0", "antcloud.marketingagent.creative.chunk.init", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：提交单个分片
+        /// Summary: OSS Multipart 分片上传：提交单个分片</para>
+        /// </description>
+        public PushAntcloudMarketingagentCreativeChunkResponse PushAntcloudMarketingagentCreativeChunk(PushAntcloudMarketingagentCreativeChunkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return PushAntcloudMarketingagentCreativeChunkEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：提交单个分片
+        /// Summary: OSS Multipart 分片上传：提交单个分片</para>
+        /// </description>
+        public async Task<PushAntcloudMarketingagentCreativeChunkResponse> PushAntcloudMarketingagentCreativeChunkAsync(PushAntcloudMarketingagentCreativeChunkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await PushAntcloudMarketingagentCreativeChunkExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：提交单个分片
+        /// Summary: OSS Multipart 分片上传：提交单个分片</para>
+        /// </description>
+        public PushAntcloudMarketingagentCreativeChunkResponse PushAntcloudMarketingagentCreativeChunkEx(PushAntcloudMarketingagentCreativeChunkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileObject))
+            {
+                CreateAntcloudGatewayxFileUploadRequest uploadReq = new CreateAntcloudGatewayxFileUploadRequest
+                {
+                    AuthToken = request.AuthToken,
+                    ApiCode = "antcloud.marketingagent.creative.chunk.push",
+                    FileName = request.FileObjectName,
+                };
+                CreateAntcloudGatewayxFileUploadResponse uploadResp = CreateAntcloudGatewayxFileUploadEx(uploadReq, headers, runtime);
+                if (!AntChain.AlipayUtil.AntchainUtils.IsSuccess(uploadResp.ResultCode, "ok"))
+                {
+                    PushAntcloudMarketingagentCreativeChunkResponse pushAntcloudMarketingagentCreativeChunkResponse = new PushAntcloudMarketingagentCreativeChunkResponse
+                    {
+                        ReqMsgId = uploadResp.ReqMsgId,
+                        ResultCode = uploadResp.ResultCode,
+                        ResultMsg = uploadResp.ResultMsg,
+                    };
+                    return pushAntcloudMarketingagentCreativeChunkResponse;
+                }
+                Dictionary<string, string> uploadHeaders = AntChain.AlipayUtil.AntchainUtils.ParseUploadHeaders(uploadResp.UploadHeaders);
+                AntChain.AlipayUtil.AntchainUtils.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl);
+                request.FileId = uploadResp.FileId;
+                request.FileObject = null;
+            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<PushAntcloudMarketingagentCreativeChunkResponse>(DoRequest("1.0", "antcloud.marketingagent.creative.chunk.push", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：提交单个分片
+        /// Summary: OSS Multipart 分片上传：提交单个分片</para>
+        /// </description>
+        public async Task<PushAntcloudMarketingagentCreativeChunkResponse> PushAntcloudMarketingagentCreativeChunkExAsync(PushAntcloudMarketingagentCreativeChunkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileObject))
+            {
+                CreateAntcloudGatewayxFileUploadRequest uploadReq = new CreateAntcloudGatewayxFileUploadRequest
+                {
+                    AuthToken = request.AuthToken,
+                    ApiCode = "antcloud.marketingagent.creative.chunk.push",
+                    FileName = request.FileObjectName,
+                };
+                CreateAntcloudGatewayxFileUploadResponse uploadResp = await CreateAntcloudGatewayxFileUploadExAsync(uploadReq, headers, runtime);
+                if (!AntChain.AlipayUtil.AntchainUtils.IsSuccess(uploadResp.ResultCode, "ok"))
+                {
+                    PushAntcloudMarketingagentCreativeChunkResponse pushAntcloudMarketingagentCreativeChunkResponse = new PushAntcloudMarketingagentCreativeChunkResponse
+                    {
+                        ReqMsgId = uploadResp.ReqMsgId,
+                        ResultCode = uploadResp.ResultCode,
+                        ResultMsg = uploadResp.ResultMsg,
+                    };
+                    return pushAntcloudMarketingagentCreativeChunkResponse;
+                }
+                Dictionary<string, string> uploadHeaders = AntChain.AlipayUtil.AntchainUtils.ParseUploadHeaders(uploadResp.UploadHeaders);
+                AntChain.AlipayUtil.AntchainUtils.PutObject(request.FileObject, uploadHeaders, uploadResp.UploadUrl);
+                request.FileId = uploadResp.FileId;
+                request.FileObject = null;
+            }
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<PushAntcloudMarketingagentCreativeChunkResponse>(await DoRequestAsync("1.0", "antcloud.marketingagent.creative.chunk.push", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：合并并确认完成
+        /// Summary: OSS Multipart 分片上传：合并并确认完成</para>
+        /// </description>
+        public SaveAntcloudMarketingagentCreativeChunkResponse SaveAntcloudMarketingagentCreativeChunk(SaveAntcloudMarketingagentCreativeChunkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SaveAntcloudMarketingagentCreativeChunkEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：合并并确认完成
+        /// Summary: OSS Multipart 分片上传：合并并确认完成</para>
+        /// </description>
+        public async Task<SaveAntcloudMarketingagentCreativeChunkResponse> SaveAntcloudMarketingagentCreativeChunkAsync(SaveAntcloudMarketingagentCreativeChunkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SaveAntcloudMarketingagentCreativeChunkExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：合并并确认完成
+        /// Summary: OSS Multipart 分片上传：合并并确认完成</para>
+        /// </description>
+        public SaveAntcloudMarketingagentCreativeChunkResponse SaveAntcloudMarketingagentCreativeChunkEx(SaveAntcloudMarketingagentCreativeChunkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SaveAntcloudMarketingagentCreativeChunkResponse>(DoRequest("1.0", "antcloud.marketingagent.creative.chunk.save", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: OSS Multipart 分片上传：合并并确认完成
+        /// Summary: OSS Multipart 分片上传：合并并确认完成</para>
+        /// </description>
+        public async Task<SaveAntcloudMarketingagentCreativeChunkResponse> SaveAntcloudMarketingagentCreativeChunkExAsync(SaveAntcloudMarketingagentCreativeChunkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SaveAntcloudMarketingagentCreativeChunkResponse>(await DoRequestAsync("1.0", "antcloud.marketingagent.creative.chunk.save", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
