@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.0.0"),
+                    new TeaPair("sdk_version", "1.0.1"),
                     new TeaPair("_prod_code", "AE_ZOLOZRAAS"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -190,8 +190,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: genai detect
-     * Summary: genai detect</p>
+     * <p>Description: GenAI Detection 同步 detect 接口
+     * Summary: GenAI Detection 同步 detect 接口</p>
      */
     public DetectGenaidetectionResponse detectGenaidetection(DetectGenaidetectionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -201,11 +201,53 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: genai detect
-     * Summary: genai detect</p>
+     * <p>Description: GenAI Detection 同步 detect 接口
+     * Summary: GenAI Detection 同步 detect 接口</p>
      */
     public DetectGenaidetectionResponse detectGenaidetectionEx(DetectGenaidetectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antdigital.aezolozraas.genaidetection.detect", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DetectGenaidetectionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: GenAI Detection 异步 detect 接口
+     * Summary: GenAI Detection 异步 detect 接口</p>
+     */
+    public AsyncdetectGenaidetectionResponse asyncdetectGenaidetection(AsyncdetectGenaidetectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.asyncdetectGenaidetectionEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: GenAI Detection 异步 detect 接口
+     * Summary: GenAI Detection 异步 detect 接口</p>
+     */
+    public AsyncdetectGenaidetectionResponse asyncdetectGenaidetectionEx(AsyncdetectGenaidetectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.aezolozraas.genaidetection.asyncdetect", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new AsyncdetectGenaidetectionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: GenAI Detection 异步检查结果接口
+     * Summary: GenAI Detection 异步检查结果接口</p>
+     */
+    public AsynccheckresultGenaidetectionResponse asynccheckresultGenaidetection(AsynccheckresultGenaidetectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.asynccheckresultGenaidetectionEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: GenAI Detection 异步检查结果接口
+     * Summary: GenAI Detection 异步检查结果接口</p>
+     */
+    public AsynccheckresultGenaidetectionResponse asynccheckresultGenaidetectionEx(AsynccheckresultGenaidetectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.aezolozraas.genaidetection.asynccheckresult", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new AsynccheckresultGenaidetectionResponse());
     }
 }
