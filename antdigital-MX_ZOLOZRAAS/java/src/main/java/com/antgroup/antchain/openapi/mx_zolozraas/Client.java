@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.0.2"),
+                    new TeaPair("sdk_version", "1.0.3"),
                     new TeaPair("_prod_code", "MX_ZOLOZRAAS"),
                     new TeaPair("_prod_channel", "default")
                 );
@@ -249,5 +249,47 @@ public class Client {
     public AsynccheckresultGenaidetectionResponse asynccheckresultGenaidetectionEx(AsynccheckresultGenaidetectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "antdigital.mxzolozraas.genaidetection.asynccheckresult", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new AsynccheckresultGenaidetectionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: init API V1
+     * Summary: init API V1</p>
+     */
+    public InitRealidVoneResponse initRealidVone(InitRealidVoneRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.initRealidVoneEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: init API V1
+     * Summary: init API V1</p>
+     */
+    public InitRealidVoneResponse initRealidVoneEx(InitRealidVoneRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.mxzolozraas.realid.vone.init", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new InitRealidVoneResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: checkResult API V1
+     * Summary: checkResult API V1</p>
+     */
+    public CheckRealidVoneResponse checkRealidVone(CheckRealidVoneRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.checkRealidVoneEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: checkResult API V1
+     * Summary: checkResult API V1</p>
+     */
+    public CheckRealidVoneResponse checkRealidVoneEx(CheckRealidVoneRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "antdigital.mxzolozraas.realid.vone.check", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CheckRealidVoneResponse());
     }
 }
