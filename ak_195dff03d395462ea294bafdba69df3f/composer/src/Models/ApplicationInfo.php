@@ -17,6 +17,7 @@ class ApplicationInfo extends Model {
         'merchantServiceName' => 'merchant_service_name',
         'merchantServiceDesc' => 'merchant_service_desc',
         'siteInfo' => 'site_info',
+        'appStore' => 'app_store',
     ];
     public function validate() {}
     public function toMap() {
@@ -50,6 +51,9 @@ class ApplicationInfo extends Model {
                     $res['site_info'][$n++] = null !== $item ? $item->toMap() : $item;
                 }
             }
+        }
+        if (null !== $this->appStore) {
+            $res['app_store'] = $this->appStore;
         }
         return $res;
     }
@@ -89,9 +93,12 @@ class ApplicationInfo extends Model {
                 }
             }
         }
+        if(isset($map['app_store'])){
+            $model->appStore = $map['app_store'];
+        }
         return $model;
     }
-    // 应用场景（payChannel =JDPAY仅支持MINI_APP）
+    // 应用场景
     // MINI_APP 小程序
     // APP 自有app
     // ALL 两种都有
@@ -153,5 +160,13 @@ class ApplicationInfo extends Model {
      * @var SiteInfo[]
      */
     public $siteInfo;
+
+    // 应用市场
+    // 当application_scene=APP且是京东进件，该字段必填
+    /**
+     * @example 应用市场
+     * @var string
+     */
+    public $appStore;
 
 }

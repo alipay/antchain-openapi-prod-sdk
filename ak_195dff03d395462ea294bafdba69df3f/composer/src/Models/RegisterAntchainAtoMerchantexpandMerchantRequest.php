@@ -26,6 +26,7 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest extends Model {
         'role' => 'role',
         'needWithholding' => 'need_withholding',
         'needPreAuthPay' => 'need_pre_auth_pay',
+        'productService' => 'product_service',
     ];
     public function validate() {
         Model::validateRequired('companyInfo', $this->companyInfo, true);
@@ -73,6 +74,9 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest extends Model {
         if (null !== $this->needPreAuthPay) {
             $res['need_pre_auth_pay'] = $this->needPreAuthPay;
         }
+        if (null !== $this->productService) {
+            $res['product_service'] = $this->productService;
+        }
         return $res;
     }
     /**
@@ -119,6 +123,9 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest extends Model {
         }
         if(isset($map['need_pre_auth_pay'])){
             $model->needPreAuthPay = $map['need_pre_auth_pay'];
+        }
+        if(isset($map['product_service'])){
+            $model->productService = $map['product_service'];
         }
         return $model;
     }
@@ -204,5 +211,13 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest extends Model {
      * @var bool
      */
     public $needPreAuthPay;
+
+    // 京东进件参数
+    // PROTOCOL_PAY	协议支付	（默认值）
+    // AGGREGATE_PAY	聚合支付
+    /**
+     * @var string
+     */
+    public $productService;
 
 }
