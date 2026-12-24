@@ -40,11 +40,11 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     @NameInMap("return_url")
     public String returnUrl;
 
-    // 经办人实名认证流程ID，OFFLINE必填
+    // 法人实名认证流程ID，OFFLINE必填
     @NameInMap("user_flow_id")
     public String userFlowId;
 
-    // 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+    // 法人手机号 首次调用接口必传
     @NameInMap("mobile")
     public String mobile;
 

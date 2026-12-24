@@ -11,19 +11,19 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 企业统一社会信用代码
+    // 企业统一社会信用代码（企业四要素）
     @NameInMap("merchant_id")
     public String merchantId;
 
-    // 企业名称，须与工商登记一致
+    // 企业名称，须与工商登记一致（企业四要素）
     @NameInMap("merchant_name")
     public String merchantName;
 
-    // 法定代表人姓名，RSA公钥加密传输
+    // 法定代表人姓名，RSA公钥加密传输（企业四要素）
     @NameInMap("merchant_legal_name")
     public String merchantLegalName;
 
-    // 法定代表人证件号，RSA公钥加密传输
+    // 法定代表人证件号，RSA公钥加密传输（企业四要素）
     @NameInMap("merchant_legal_id_number")
     public String merchantLegalIdNumber;
 

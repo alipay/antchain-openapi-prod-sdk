@@ -16,19 +16,19 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("result_msg")
     public String resultMsg;
 
-    // 组织机构名称
+    // 企业统一社会信用代码
     @NameInMap("merchant_id")
     public String merchantId;
 
-    // 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+    // 企业名称，须与工商登记一致
     @NameInMap("merchant_name")
     public String merchantName;
 
-    // 授权生效时间（yyyymmdd）
+    // 授权生效时间（yyyy-mm-dd）
     @NameInMap("start_time")
     public String startTime;
 
-    // 授权失效时间（yyyymmdd）
+    // 授权失效时间（yyyy-mm-dd）
     @NameInMap("end_time")
     public String endTime;
 
@@ -41,10 +41,12 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     public String failReason;
 
     // 授权资料下载地址
+    // 授权类型为OFFLINE且状态=1时
     @NameInMap("file_url")
     public String fileUrl;
 
     // 授权流程签署链接，链接90天内有效
+    // 授权状态为ONLINE且status=1时
     @NameInMap("sign_url")
     public String signUrl;
 
