@@ -37,6 +37,12 @@ public class QueryAntchainAtoMerchantexpandMerchantResponse extends TeaModel {
     @NameInMap("sub_merchant_id")
     public String subMerchantId;
 
+    // 京东支付类型
+    // PROTOCOL_PAY	协议支付	
+    // AGGREGATE_PAY	聚合支付
+    @NameInMap("product_service")
+    public String productService;
+
     public static QueryAntchainAtoMerchantexpandMerchantResponse build(java.util.Map<String, ?> map) throws Exception {
         QueryAntchainAtoMerchantexpandMerchantResponse self = new QueryAntchainAtoMerchantexpandMerchantResponse();
         return TeaModel.build(map, self);
@@ -96,6 +102,14 @@ public class QueryAntchainAtoMerchantexpandMerchantResponse extends TeaModel {
     }
     public String getSubMerchantId() {
         return this.subMerchantId;
+    }
+
+    public QueryAntchainAtoMerchantexpandMerchantResponse setProductService(String productService) {
+        this.productService = productService;
+        return this;
+    }
+    public String getProductService() {
+        return this.productService;
     }
 
 }

@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>ak_195dff03d395462ea294bafdba69df3f</artifactId>
-   <version>1.8.8</version>
+   <version>1.8.9</version>
 </dependency>
 ```
 
