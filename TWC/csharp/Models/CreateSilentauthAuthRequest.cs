@@ -18,7 +18,7 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 机构账号ID，ATO 路径可不传（由来源商户建号解析）
+        // 机构账号ID
         [NameInMap("organization_id")]
         [Validation(Required=false)]
         public string OrganizationId { get; set; }
@@ -33,12 +33,12 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=true)]
         public string IdNumber { get; set; }
 
-        // 法定代表人姓名，RSA加密传入
+        // 法定代表人姓名（非加密传入）
         [NameInMap("legal_person")]
         [Validation(Required=false)]
         public string LegalPerson { get; set; }
 
-        // 法定代表人证件号，RSA加密传入
+        // 法定代表人证件号（非加密传入）
         [NameInMap("legal_person_id")]
         [Validation(Required=false)]
         public string LegalPersonId { get; set; }

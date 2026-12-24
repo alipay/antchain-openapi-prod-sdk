@@ -158,7 +158,7 @@ namespace AntChain.SDK.TWC
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.13.49"},
+                        {"sdk_version", "1.13.50"},
                         {"_prod_code", "TWC"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.TWC
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.13.49"},
+                        {"sdk_version", "1.13.50"},
                         {"_prod_code", "TWC"},
                         {"_prod_channel", "undefined"},
                     };
@@ -17937,8 +17937,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 经办人支付宝刷脸实名发起
-        /// Summary: 经办人支付宝刷脸实名发起</para>
+        /// <para>Description: 经办人支付宝刷脸实名
+        /// Summary: 经办人支付宝刷脸实名</para>
         /// </description>
         public InitSilentauthRealnameResponse InitSilentauthRealname(InitSilentauthRealnameRequest request)
         {
@@ -17949,8 +17949,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 经办人支付宝刷脸实名发起
-        /// Summary: 经办人支付宝刷脸实名发起</para>
+        /// <para>Description: 经办人支付宝刷脸实名
+        /// Summary: 经办人支付宝刷脸实名</para>
         /// </description>
         public async Task<InitSilentauthRealnameResponse> InitSilentauthRealnameAsync(InitSilentauthRealnameRequest request)
         {
@@ -17961,8 +17961,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 经办人支付宝刷脸实名发起
-        /// Summary: 经办人支付宝刷脸实名发起</para>
+        /// <para>Description: 经办人支付宝刷脸实名
+        /// Summary: 经办人支付宝刷脸实名</para>
         /// </description>
         public InitSilentauthRealnameResponse InitSilentauthRealnameEx(InitSilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -17972,8 +17972,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 经办人支付宝刷脸实名发起
-        /// Summary: 经办人支付宝刷脸实名发起</para>
+        /// <para>Description: 经办人支付宝刷脸实名
+        /// Summary: 经办人支付宝刷脸实名</para>
         /// </description>
         public async Task<InitSilentauthRealnameResponse> InitSilentauthRealnameExAsync(InitSilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -18213,8 +18213,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-        /// Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</para>
+        /// <para>Description: 默授权有效记录查询
+        /// Summary: 默授权有效记录查询</para>
         /// </description>
         public RecordquerySilentauthAuthResponse RecordquerySilentauthAuth(RecordquerySilentauthAuthRequest request)
         {
@@ -18225,8 +18225,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-        /// Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</para>
+        /// <para>Description: 默授权有效记录查询
+        /// Summary: 默授权有效记录查询</para>
         /// </description>
         public async Task<RecordquerySilentauthAuthResponse> RecordquerySilentauthAuthAsync(RecordquerySilentauthAuthRequest request)
         {
@@ -18237,8 +18237,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-        /// Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</para>
+        /// <para>Description: 默授权有效记录查询
+        /// Summary: 默授权有效记录查询</para>
         /// </description>
         public RecordquerySilentauthAuthResponse RecordquerySilentauthAuthEx(RecordquerySilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -18248,8 +18248,8 @@ namespace AntChain.SDK.TWC
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-        /// Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</para>
+        /// <para>Description: 默授权有效记录查询
+        /// Summary: 默授权有效记录查询</para>
         /// </description>
         public async Task<RecordquerySilentauthAuthResponse> RecordquerySilentauthAuthExAsync(RecordquerySilentauthAuthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {

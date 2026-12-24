@@ -28,17 +28,17 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=false)]
         public string IdNumber { get; set; }
 
-        // 法定代表人姓名（ATO已解密明文传入）
+        // 法定代表人姓名
         [NameInMap("legal_person")]
         [Validation(Required=false)]
         public string LegalPerson { get; set; }
 
-        // 法定代表人证件号（ATO已解密明文传入）
+        // 法定代表人证件号
         [NameInMap("legal_person_id")]
         [Validation(Required=false)]
         public string LegalPersonId { get; set; }
 
-        // 企业账号，twc直连商户必传
+        // 企业账号
         [NameInMap("organization_id")]
         [Validation(Required=false)]
         public string OrganizationId { get; set; }

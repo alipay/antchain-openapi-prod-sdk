@@ -37,7 +37,7 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=true)]
         public string FileId { get; set; }
 
-        // 授权流程ID
+        // authorized_way=OFFLINE时静默授权链接获取接口返回的auth_id
         [NameInMap("auth_id")]
         [Validation(Required=true)]
         public string AuthId { get; set; }

@@ -39,12 +39,12 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=false)]
         public string Name { get; set; }
 
-        // 证书有效期开始时间
+        // CA证书有效期开始时间（yyyy-mm-dd）
         [NameInMap("start_time")]
         [Validation(Required=false)]
         public string StartTime { get; set; }
 
-        // 证书有效期结束时间
+        // CA证书有效期结束时间（yyyy-mm-dd）
         [NameInMap("end_time")]
         [Validation(Required=false)]
         public string EndTime { get; set; }

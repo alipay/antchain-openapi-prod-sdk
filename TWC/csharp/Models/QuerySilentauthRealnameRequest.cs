@@ -18,7 +18,7 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=false)]
         public string ProductInstanceId { get; set; }
 
-        // 实名认证流程ID
+        // 实名认证流程ID（实名认证接口返回值）
         [NameInMap("user_flow_id")]
         [Validation(Required=true)]
         public string UserFlowId { get; set; }

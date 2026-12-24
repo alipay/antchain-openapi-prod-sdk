@@ -34,12 +34,14 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=false)]
         public string IdNumber { get; set; }
 
-        // 授权生效时间（yyyymmdd）
+        // 授权生效时间
+        // 格式：yyyy-mm-dd
         [NameInMap("start_time")]
         [Validation(Required=false)]
         public string StartTime { get; set; }
 
-        // 授权失效时间（yyyymmdd）
+        // 授权失效时间
+        // 格式：yyyy-mm-dd
         [NameInMap("end_time")]
         [Validation(Required=false)]
         public string EndTime { get; set; }
@@ -55,11 +57,13 @@ namespace AntChain.SDK.TWC.Models
         public string FailReason { get; set; }
 
         // 授权资料下载地址
+        // 授权类型为OFFLINE授权状态=1时返回
         [NameInMap("file_url")]
         [Validation(Required=false)]
         public string FileUrl { get; set; }
 
         // 授权流程签署链接，链接90天内有效
+        // 授权类型为ONLINE授权状态=1时返回
         [NameInMap("sign_url")]
         [Validation(Required=false)]
         public string SignUrl { get; set; }

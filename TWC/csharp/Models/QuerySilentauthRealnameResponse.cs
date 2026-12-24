@@ -34,7 +34,7 @@ namespace AntChain.SDK.TWC.Models
         [Validation(Required=false)]
         public string FailReason { get; set; }
 
-        // 流程完成时间，30分钟窗口起点
+        // 流程完成时间（yyyy-mm-dd hh:mm:ss）
         [NameInMap("end_time")]
         [Validation(Required=false)]
         public string EndTime { get; set; }
