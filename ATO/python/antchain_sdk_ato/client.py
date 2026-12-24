@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.20.65',
+                    'sdk_version': '1.20.67',
                     '_prod_code': 'ATO',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.20.65',
+                    'sdk_version': '1.20.67',
                     '_prod_code': 'ATO',
                     '_prod_channel': 'undefined'
                 }
@@ -2824,8 +2824,8 @@ class Client:
         request: ato_models.InitSilentauthRealnameRequest,
     ) -> ato_models.InitSilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证发起
-        Summary: e签宝经办人实名认证发起
+        Description: e签宝法人实名认证发起
+        Summary: e签宝法人实名认证发起
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -2836,8 +2836,8 @@ class Client:
         request: ato_models.InitSilentauthRealnameRequest,
     ) -> ato_models.InitSilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证发起
-        Summary: e签宝经办人实名认证发起
+        Description: e签宝法人实名认证发起
+        Summary: e签宝法人实名认证发起
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -2850,8 +2850,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> ato_models.InitSilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证发起
-        Summary: e签宝经办人实名认证发起
+        Description: e签宝法人实名认证发起
+        Summary: e签宝法人实名认证发起
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -2866,8 +2866,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> ato_models.InitSilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证发起
-        Summary: e签宝经办人实名认证发起
+        Description: e签宝法人实名认证发起
+        Summary: e签宝法人实名认证发起
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -2880,8 +2880,8 @@ class Client:
         request: ato_models.QuerySilentauthRealnameRequest,
     ) -> ato_models.QuerySilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证状态查询
-        Summary: e签宝经办人实名认证状态查询
+        Description: e签宝法人实名认证状态查询
+        Summary: e签宝法人实名认证状态查询
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -2892,8 +2892,8 @@ class Client:
         request: ato_models.QuerySilentauthRealnameRequest,
     ) -> ato_models.QuerySilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证状态查询
-        Summary: e签宝经办人实名认证状态查询
+        Description: e签宝法人实名认证状态查询
+        Summary: e签宝法人实名认证状态查询
         """
         runtime = util_models.RuntimeOptions()
         headers = {}
@@ -2906,8 +2906,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> ato_models.QuerySilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证状态查询
-        Summary: e签宝经办人实名认证状态查询
+        Description: e签宝法人实名认证状态查询
+        Summary: e签宝法人实名认证状态查询
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
@@ -2922,8 +2922,8 @@ class Client:
         runtime: util_models.RuntimeOptions,
     ) -> ato_models.QuerySilentauthRealnameResponse:
         """
-        Description: e签宝经办人实名认证状态查询
-        Summary: e签宝经办人实名认证状态查询
+        Description: e签宝法人实名认证状态查询
+        Summary: e签宝法人实名认证状态查询
         """
         UtilClient.validate_model(request)
         return TeaCore.from_map(
