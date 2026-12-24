@@ -79,6 +79,13 @@ namespace AntChain.SDK.Ak_195dff03d395462ea294bafdba69df3f.Models
         [Validation(Required=false)]
         public bool? NeedPreAuthPay { get; set; }
 
+        // 京东进件参数
+        // PROTOCOL_PAY	协议支付	（默认值）
+        // AGGREGATE_PAY	聚合支付
+        [NameInMap("product_service")]
+        [Validation(Required=false)]
+        public string ProductService { get; set; }
+
     }
 
 }

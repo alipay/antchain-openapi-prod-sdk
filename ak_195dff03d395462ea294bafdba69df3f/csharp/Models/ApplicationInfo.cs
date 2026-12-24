@@ -10,7 +10,7 @@ namespace AntChain.SDK.Ak_195dff03d395462ea294bafdba69df3f.Models
 {
     // 应用信息
     public class ApplicationInfo : TeaModel {
-        // 应用场景（payChannel =JDPAY仅支持MINI_APP）
+        // 应用场景
         // MINI_APP 小程序
         // APP 自有app
         // ALL 两种都有
@@ -84,6 +84,16 @@ namespace AntChain.SDK.Ak_195dff03d395462ea294bafdba69df3f.Models
         [NameInMap("site_info")]
         [Validation(Required=false)]
         public List<SiteInfo> SiteInfo { get; set; }
+
+        // 应用市场
+        // 当application_scene=APP且是京东进件，该字段必填
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>应用市场</para>
+        /// </summary>
+        [NameInMap("app_store")]
+        [Validation(Required=false)]
+        public string AppStore { get; set; }
 
     }
 
