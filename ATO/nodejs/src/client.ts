@@ -12037,9 +12037,9 @@ export class CreateSilentauthAuthRequest extends $tea.Model {
   authorizedWay: string;
   // 签署完成后的跳转地址，仅ONLINE生效
   returnUrl?: string;
-  // 经办人实名认证流程ID，OFFLINE必填
+  // 法人实名认证流程ID，OFFLINE必填
   userFlowId?: string;
-  // 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+  // 法人手机号 首次调用接口必传
   mobile?: string;
   static names(): { [key: string]: string } {
     return {
@@ -12344,7 +12344,7 @@ export class QuerySilentauthRealnameResponse extends $tea.Model {
   status?: string;
   // 认证失败原因，status 为 FAIL 时返回
   failReason?: string;
-  // 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+  // 流程完成时间（yyyy-mm-dd hh:mm:ss）
   endTime?: string;
   static names(): { [key: string]: string } {
     return {
@@ -12579,9 +12579,9 @@ export class QuerySilentauthCaResponse extends $tea.Model {
   merchantId?: string;
   // 企业名称
   merchantName?: string;
-  // CA证书有效期开始时间
+  // CA证书有效期开始时间（yyyy-mm-dd）
   startTime?: string;
-  // CA证书有效期结束时间
+  // CA证书有效期结束时间（yyyy-mm-dd）
   endTime?: string;
   static names(): { [key: string]: string } {
     return {
@@ -12687,13 +12687,13 @@ export class RecordquerySilentauthAuthRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 企业统一社会信用代码
+  // 企业统一社会信用代码（企业四要素）
   merchantId?: string;
-  // 企业名称，须与工商登记一致
+  // 企业名称，须与工商登记一致（企业四要素）
   merchantName?: string;
-  // 法定代表人姓名，RSA公钥加密传输
+  // 法定代表人姓名，RSA公钥加密传输（企业四要素）
   merchantLegalName?: string;
-  // 法定代表人证件号，RSA公钥加密传输
+  // 法定代表人证件号，RSA公钥加密传输（企业四要素）
   merchantLegalIdNumber?: string;
   // 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
   authId?: string;
@@ -12733,21 +12733,23 @@ export class RecordquerySilentauthAuthResponse extends $tea.Model {
   resultCode?: string;
   // 异常信息的文本描述
   resultMsg?: string;
-  // 组织机构名称
+  // 企业统一社会信用代码
   merchantId?: string;
-  // 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+  // 企业名称，须与工商登记一致
   merchantName?: string;
-  // 授权生效时间（yyyymmdd）
+  // 授权生效时间（yyyy-mm-dd）
   startTime?: string;
-  // 授权失效时间（yyyymmdd）
+  // 授权失效时间（yyyy-mm-dd）
   endTime?: string;
   // 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
   status?: string;
   // 授权失败原因，status 为 3 时返回
   failReason?: string;
   // 授权资料下载地址
+  // 授权类型为OFFLINE且状态=1时
   fileUrl?: string;
   // 授权流程签署链接，链接90天内有效
+  // 授权状态为ONLINE且status=1时
   signUrl?: string;
   static names(): { [key: string]: string } {
     return {
@@ -40849,7 +40851,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.20.65",
+          sdk_version: "1.20.67",
           _prod_code: "ATO",
           _prod_channel: "undefined",
         };
@@ -41856,8 +41858,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: e签宝经办人实名认证发起
-   * Summary: e签宝经办人实名认证发起
+   * Description: e签宝法人实名认证发起
+   * Summary: e签宝法人实名认证发起
    */
   async initSilentauthRealname(request: InitSilentauthRealnameRequest): Promise<InitSilentauthRealnameResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -41867,8 +41869,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: e签宝经办人实名认证发起
-   * Summary: e签宝经办人实名认证发起
+   * Description: e签宝法人实名认证发起
+   * Summary: e签宝法人实名认证发起
    */
   async initSilentauthRealnameEx(request: InitSilentauthRealnameRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<InitSilentauthRealnameResponse> {
     Util.validateModel(request);
@@ -41877,8 +41879,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: e签宝经办人实名认证状态查询
-   * Summary: e签宝经办人实名认证状态查询
+   * Description: e签宝法人实名认证状态查询
+   * Summary: e签宝法人实名认证状态查询
    */
   async querySilentauthRealname(request: QuerySilentauthRealnameRequest): Promise<QuerySilentauthRealnameResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -41888,8 +41890,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: e签宝经办人实名认证状态查询
-   * Summary: e签宝经办人实名认证状态查询
+   * Description: e签宝法人实名认证状态查询
+   * Summary: e签宝法人实名认证状态查询
    */
   async querySilentauthRealnameEx(request: QuerySilentauthRealnameRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QuerySilentauthRealnameResponse> {
     Util.validateModel(request);
