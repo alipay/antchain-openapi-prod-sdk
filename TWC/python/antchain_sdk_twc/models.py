@@ -64916,15 +64916,15 @@ class CreateSilentauthAuthRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 机构账号ID，ATO 路径可不传（由来源商户建号解析）
+        # 机构账号ID
         self.organization_id = organization_id
         # 企业名称
         self.name = name
         # 统一社会信用代码
         self.id_number = id_number
-        # 法定代表人姓名，RSA加密传入
+        # 法定代表人姓名（非加密传入）
         self.legal_person = legal_person
-        # 法定代表人证件号，RSA加密传入
+        # 法定代表人证件号（非加密传入）
         self.legal_person_id = legal_person_id
         # 授权方式：ONLINE、OFFLINE
         self.authorized_way = authorized_way
@@ -65019,15 +65019,15 @@ class CreateSilentauthAuthResponse(TeaModel):
         self.result_msg = result_msg
         # 授权流程ID
         self.auth_id = auth_id
-        # 授权方式
+        # 授权方式：ONLINE、OFFLINE
         self.authorized_way = authorized_way
         # 签署链接，仅 ONLINE 返回
         self.sign_url = sign_url
         # 授权资料下载地址，仅 OFFLINE 返回
         self.file_url = file_url
-        # 企业名
+        # 企业名对应入参字段name
         self.merchant_name = merchant_name
-        # 企业统一社会信用代码
+        # 企业统一社会信用代码对应入参字段id_number
         self.merchant_id = merchant_id
         # 机构号
         self.organization_id = organization_id
@@ -65342,7 +65342,7 @@ class QuerySilentauthRealnameRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 实名认证流程ID
+        # 实名认证流程ID（实名认证接口返回值）
         self.user_flow_id = user_flow_id
 
     def validate(self):
@@ -65393,7 +65393,7 @@ class QuerySilentauthRealnameResponse(TeaModel):
         self.status = status
         # 失败原因，FAIL 时返回
         self.fail_reason = fail_reason
-        # 流程完成时间，30分钟窗口起点
+        # 流程完成时间（yyyy-mm-dd hh:mm:ss）
         self.end_time = end_time
 
     def validate(self):
@@ -65756,9 +65756,9 @@ class QuerySilentauthCaResponse(TeaModel):
         self.id_number = id_number
         # 企业名称
         self.name = name
-        # 证书有效期开始时间
+        # CA证书有效期开始时间（yyyy-mm-dd）
         self.start_time = start_time
-        # 证书有效期结束时间
+        # CA证书有效期结束时间（yyyy-mm-dd）
         self.end_time = end_time
 
     def validate(self):
@@ -65972,11 +65972,11 @@ class RecordquerySilentauthAuthRequest(TeaModel):
         self.name = name
         # 统一社会信用代码
         self.id_number = id_number
-        # 法定代表人姓名（ATO已解密明文传入）
+        # 法定代表人姓名
         self.legal_person = legal_person
-        # 法定代表人证件号（ATO已解密明文传入）
+        # 法定代表人证件号
         self.legal_person_id = legal_person_id
-        # 企业账号，twc直连商户必传
+        # 企业账号
         self.organization_id = organization_id
         # 授权id
         self.auth_id = auth_id
@@ -66054,17 +66054,21 @@ class RecordquerySilentauthAuthResponse(TeaModel):
         self.name = name
         # 组织机构证件号
         self.id_number = id_number
-        # 授权生效时间（yyyymmdd）
+        # 授权生效时间
+        # 格式：yyyy-mm-dd
         self.start_time = start_time
-        # 授权失效时间（yyyymmdd）
+        # 授权失效时间
+        # 格式：yyyy-mm-dd
         self.end_time = end_time
         # 授权状态：1 进行中、2 成功、3 失败、4 取消
         self.status = status
         # 失败原因，status 为 3 时返回
         self.fail_reason = fail_reason
         # 授权资料下载地址
+        # 授权类型为OFFLINE授权状态=1时返回
         self.file_url = file_url
         # 授权流程签署链接，链接90天内有效
+        # 授权类型为ONLINE授权状态=1时返回
         self.sign_url = sign_url
 
     def validate(self):
@@ -66146,7 +66150,7 @@ class SubmitSilentauthFileRequest(TeaModel):
         # 待上传文件名
         self.file_object_name = file_object_name
         self.file_id = file_id
-        # 授权流程ID
+        # authorized_way=OFFLINE时静默授权链接获取接口返回的auth_id
         self.auth_id = auth_id
 
     def validate(self):
