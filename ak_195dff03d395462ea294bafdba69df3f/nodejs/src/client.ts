@@ -1212,7 +1212,7 @@ export class ActivePayOrder extends $tea.Model {
 
 // 应用信息
 export class ApplicationInfo extends $tea.Model {
-  // 应用场景（payChannel =JDPAY仅支持MINI_APP）
+  // 应用场景
   // MINI_APP 小程序
   // APP 自有app
   // ALL 两种都有
@@ -1263,6 +1263,13 @@ export class ApplicationInfo extends $tea.Model {
   merchantServiceDesc?: string;
   // 站点信息
   siteInfo?: SiteInfo[];
+  // 应用市场
+  // 当application_scene=APP且是京东进件，该字段必填
+  /**
+   * @example
+   * 应用市场
+   */
+  appStore?: string;
   static names(): { [key: string]: string } {
     return {
       applicationScene: 'application_scene',
@@ -1273,6 +1280,7 @@ export class ApplicationInfo extends $tea.Model {
       merchantServiceName: 'merchant_service_name',
       merchantServiceDesc: 'merchant_service_desc',
       siteInfo: 'site_info',
+      appStore: 'app_store',
     };
   }
 
@@ -1286,6 +1294,7 @@ export class ApplicationInfo extends $tea.Model {
       merchantServiceName: 'string',
       merchantServiceDesc: 'string',
       siteInfo: { 'type': 'array', 'itemType': SiteInfo },
+      appStore: 'string',
     };
   }
 
@@ -5921,6 +5930,10 @@ export class RegisterAntchainAtoMerchantexpandMerchantRequest extends $tea.Model
   needWithholding?: boolean;
   // 是否开通“预授权支付”,默认否
   needPreAuthPay?: boolean;
+  // 京东进件参数
+  // PROTOCOL_PAY	协议支付	（默认值）
+  // AGGREGATE_PAY	聚合支付
+  productService?: string;
   static names(): { [key: string]: string } {
     return {
       authToken: 'auth_token',
@@ -5936,6 +5949,7 @@ export class RegisterAntchainAtoMerchantexpandMerchantRequest extends $tea.Model
       role: 'role',
       needWithholding: 'need_withholding',
       needPreAuthPay: 'need_pre_auth_pay',
+      productService: 'product_service',
     };
   }
 
@@ -5954,6 +5968,7 @@ export class RegisterAntchainAtoMerchantexpandMerchantRequest extends $tea.Model
       role: 'string',
       needWithholding: 'boolean',
       needPreAuthPay: 'boolean',
+      productService: 'string',
     };
   }
 
@@ -6115,6 +6130,10 @@ export class QueryAntchainAtoMerchantexpandMerchantResponse extends $tea.Model {
   pendingEventLink?: string;
   // 京东进件成功二级商户id
   subMerchantId?: string;
+  // 京东支付类型
+  // PROTOCOL_PAY	协议支付	
+  // AGGREGATE_PAY	聚合支付
+  productService?: string;
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -6124,6 +6143,7 @@ export class QueryAntchainAtoMerchantexpandMerchantResponse extends $tea.Model {
       failReason: 'fail_reason',
       pendingEventLink: 'pending_event_link',
       subMerchantId: 'sub_merchant_id',
+      productService: 'product_service',
     };
   }
 
@@ -6136,6 +6156,7 @@ export class QueryAntchainAtoMerchantexpandMerchantResponse extends $tea.Model {
       failReason: 'string',
       pendingEventLink: 'string',
       subMerchantId: 'string',
+      productService: 'string',
     };
   }
 
@@ -10728,7 +10749,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.8.8",
+          sdk_version: "1.8.9",
           _prod_code: "ak_195dff03d395462ea294bafdba69df3f",
           _prod_channel: "saas",
         };
