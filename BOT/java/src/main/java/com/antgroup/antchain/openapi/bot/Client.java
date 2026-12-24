@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.23.2"),
+                    new TeaPair("sdk_version", "1.23.3"),
                     new TeaPair("_prod_code", "BOT"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -5506,6 +5506,153 @@ public class Client {
 
     /**
      * <b>description</b> :
+     * <p>Description: 发送短信验证码
+     * Summary: 发送短信验证码</p>
+     */
+    public PublishUcAuthResponse publishUcAuth(PublishUcAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.publishUcAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 发送短信验证码
+     * Summary: 发送短信验证码</p>
+     */
+    public PublishUcAuthResponse publishUcAuthEx(PublishUcAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.uc.auth.publish", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new PublishUcAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 短信验证码登录
+     * Summary: 短信验证码登录</p>
+     */
+    public LoginUcAuthResponse loginUcAuth(LoginUcAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.loginUcAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 短信验证码登录
+     * Summary: 短信验证码登录</p>
+     */
+    public LoginUcAuthResponse loginUcAuthEx(LoginUcAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.uc.auth.login", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new LoginUcAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 合作方票据换会话
+     * Summary: 合作方票据换会话</p>
+     */
+    public ExecUcAuthResponse execUcAuth(ExecUcAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.execUcAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 合作方票据换会话
+     * Summary: 合作方票据换会话</p>
+     */
+    public ExecUcAuthResponse execUcAuthEx(ExecUcAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.uc.auth.exec", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ExecUcAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 退出登录
+     * Summary: 退出登录</p>
+     */
+    public LogoutUcAuthResponse logoutUcAuth(LogoutUcAuthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.logoutUcAuthEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 退出登录
+     * Summary: 退出登录</p>
+     */
+    public LogoutUcAuthResponse logoutUcAuthEx(LogoutUcAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.uc.auth.logout", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new LogoutUcAuthResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询设备 / 操作回执
+     * Summary: 查询设备 / 操作回执</p>
+     */
+    public QueryIotxDevicesResponse queryIotxDevices(QueryIotxDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryIotxDevicesEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询设备 / 操作回执
+     * Summary: 查询设备 / 操作回执</p>
+     */
+    public QueryIotxDevicesResponse queryIotxDevicesEx(QueryIotxDevicesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotx.devices.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryIotxDevicesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 绑定设备
+     * Summary: 绑定设备</p>
+     */
+    public BindIotxDevicesResponse bindIotxDevices(BindIotxDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.bindIotxDevicesEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 绑定设备
+     * Summary: 绑定设备</p>
+     */
+    public BindIotxDevicesResponse bindIotxDevicesEx(BindIotxDevicesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotx.devices.bind", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new BindIotxDevicesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 解绑设备
+     * Summary: 解绑设备</p>
+     */
+    public UnbindIotxDevicesResponse unbindIotxDevices(UnbindIotxDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.unbindIotxDevicesEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 解绑设备
+     * Summary: 解绑设备</p>
+     */
+    public UnbindIotxDevicesResponse unbindIotxDevicesEx(UnbindIotxDevicesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotx.devices.unbind", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UnbindIotxDevicesResponse());
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Description: 根据设备串号查询采购设备
      * Summary: 根据设备串号查询采购设备</p>
      */
@@ -6720,6 +6867,27 @@ public class Client {
     public ImportIotsuccessExpertResponse importIotsuccessExpertEx(ImportIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ImportIotsuccessExpertResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 删除客户专家及其自有内置资产
+     * Summary: I-0166 删除客户专家及其自有内置资产</p>
+     */
+    public DeleteIotsuccessExpertResponse deleteIotsuccessExpert(DeleteIotsuccessExpertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteIotsuccessExpertEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: I-0166 删除客户专家及其自有内置资产
+     * Summary: I-0166 删除客户专家及其自有内置资产</p>
+     */
+    public DeleteIotsuccessExpertResponse deleteIotsuccessExpertEx(DeleteIotsuccessExpertRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.delete", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DeleteIotsuccessExpertResponse());
     }
 
     /**
