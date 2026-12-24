@@ -158,7 +158,7 @@ namespace AntChain.SDK.IOTAGENT
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.5.8"},
+                        {"sdk_version", "1.5.9"},
                         {"_prod_code", "IOTAGENT"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.IOTAGENT
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.5.8"},
+                        {"sdk_version", "1.5.9"},
                         {"_prod_code", "IOTAGENT"},
                         {"_prod_channel", "undefined"},
                     };
@@ -3355,6 +3355,144 @@ namespace AntChain.SDK.IOTAGENT
 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <para>Description: I-0166 查询当前租户与智能体可选专家目录
+        /// Summary: I-0166 查询当前租户与智能体可选专家目录</para>
+        /// </description>
+        public ListBlockchainBotIotagentExpertResponse ListBlockchainBotIotagentExpert(ListBlockchainBotIotagentExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListBlockchainBotIotagentExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 查询当前租户与智能体可选专家目录
+        /// Summary: I-0166 查询当前租户与智能体可选专家目录</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotagentExpertResponse> ListBlockchainBotIotagentExpertAsync(ListBlockchainBotIotagentExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListBlockchainBotIotagentExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 查询当前租户与智能体可选专家目录
+        /// Summary: I-0166 查询当前租户与智能体可选专家目录</para>
+        /// </description>
+        public ListBlockchainBotIotagentExpertResponse ListBlockchainBotIotagentExpertEx(ListBlockchainBotIotagentExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotagentExpertResponse>(DoRequest("1.0", "blockchain.bot.iotagent.expert.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 查询当前租户与智能体可选专家目录
+        /// Summary: I-0166 查询当前租户与智能体可选专家目录</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotagentExpertResponse> ListBlockchainBotIotagentExpertExAsync(ListBlockchainBotIotagentExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotagentExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotagent.expert.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        /// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）</para>
+        /// </description>
+        public UnbindBlockchainBotIotagentAgentPluginResponse UnbindBlockchainBotIotagentAgentPlugin(UnbindBlockchainBotIotagentAgentPluginRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UnbindBlockchainBotIotagentAgentPluginEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        /// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）</para>
+        /// </description>
+        public async Task<UnbindBlockchainBotIotagentAgentPluginResponse> UnbindBlockchainBotIotagentAgentPluginAsync(UnbindBlockchainBotIotagentAgentPluginRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UnbindBlockchainBotIotagentAgentPluginExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        /// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）</para>
+        /// </description>
+        public UnbindBlockchainBotIotagentAgentPluginResponse UnbindBlockchainBotIotagentAgentPluginEx(UnbindBlockchainBotIotagentAgentPluginRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UnbindBlockchainBotIotagentAgentPluginResponse>(DoRequest("1.0", "blockchain.bot.iotagent.agent.plugin.unbind", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        /// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）</para>
+        /// </description>
+        public async Task<UnbindBlockchainBotIotagentAgentPluginResponse> UnbindBlockchainBotIotagentAgentPluginExAsync(UnbindBlockchainBotIotagentAgentPluginRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UnbindBlockchainBotIotagentAgentPluginResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotagent.agent.plugin.unbind", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        /// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产</para>
+        /// </description>
+        public DeleteBlockchainBotIotagentPluginResponse DeleteBlockchainBotIotagentPlugin(DeleteBlockchainBotIotagentPluginRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteBlockchainBotIotagentPluginEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        /// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产</para>
+        /// </description>
+        public async Task<DeleteBlockchainBotIotagentPluginResponse> DeleteBlockchainBotIotagentPluginAsync(DeleteBlockchainBotIotagentPluginRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteBlockchainBotIotagentPluginExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        /// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产</para>
+        /// </description>
+        public DeleteBlockchainBotIotagentPluginResponse DeleteBlockchainBotIotagentPluginEx(DeleteBlockchainBotIotagentPluginRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DeleteBlockchainBotIotagentPluginResponse>(DoRequest("1.0", "blockchain.bot.iotagent.plugin.delete", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        /// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产</para>
+        /// </description>
+        public async Task<DeleteBlockchainBotIotagentPluginResponse> DeleteBlockchainBotIotagentPluginExAsync(DeleteBlockchainBotIotagentPluginRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DeleteBlockchainBotIotagentPluginResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotagent.plugin.delete", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
         /// <para>Description: 蚂小财签约状态查询，参考RPC接口文档：<a href="https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp">https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp</a>
         /// Summary: 蚂小财签约状态查询，参考RPC接口文档：<a href="https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp">https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp</a></para>
         /// </description>
@@ -5421,6 +5559,374 @@ namespace AntChain.SDK.IOTAGENT
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             return TeaModel.ToObject<ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义分页列表（本客户可维护）
+        /// Summary: I-0166 专家定义分页列表（本客户可维护）</para>
+        /// </description>
+        public ListBlockchainBotIotsuccessExpertResponse ListBlockchainBotIotsuccessExpert(ListBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义分页列表（本客户可维护）
+        /// Summary: I-0166 专家定义分页列表（本客户可维护）</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotsuccessExpertResponse> ListBlockchainBotIotsuccessExpertAsync(ListBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListBlockchainBotIotsuccessExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义分页列表（本客户可维护）
+        /// Summary: I-0166 专家定义分页列表（本客户可维护）</para>
+        /// </description>
+        public ListBlockchainBotIotsuccessExpertResponse ListBlockchainBotIotsuccessExpertEx(ListBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotsuccessExpertResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义分页列表（本客户可维护）
+        /// Summary: I-0166 专家定义分页列表（本客户可维护）</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotsuccessExpertResponse> ListBlockchainBotIotsuccessExpertExAsync(ListBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotsuccessExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义详情
+        /// Summary: I-0166 专家定义详情</para>
+        /// </description>
+        public DetailBlockchainBotIotsuccessExpertResponse DetailBlockchainBotIotsuccessExpert(DetailBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DetailBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义详情
+        /// Summary: I-0166 专家定义详情</para>
+        /// </description>
+        public async Task<DetailBlockchainBotIotsuccessExpertResponse> DetailBlockchainBotIotsuccessExpertAsync(DetailBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DetailBlockchainBotIotsuccessExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义详情
+        /// Summary: I-0166 专家定义详情</para>
+        /// </description>
+        public DetailBlockchainBotIotsuccessExpertResponse DetailBlockchainBotIotsuccessExpertEx(DetailBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DetailBlockchainBotIotsuccessExpertResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.detail", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 专家定义详情
+        /// Summary: I-0166 专家定义详情</para>
+        /// </description>
+        public async Task<DetailBlockchainBotIotsuccessExpertResponse> DetailBlockchainBotIotsuccessExpertExAsync(DetailBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<DetailBlockchainBotIotsuccessExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.detail", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 可纳入专家的资产分页列表
+        /// Summary: I-0166 可纳入专家的资产分页列表</para>
+        /// </description>
+        public ListBlockchainBotIotsuccessExpertAssetResponse ListBlockchainBotIotsuccessExpertAsset(ListBlockchainBotIotsuccessExpertAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListBlockchainBotIotsuccessExpertAssetEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 可纳入专家的资产分页列表
+        /// Summary: I-0166 可纳入专家的资产分页列表</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotsuccessExpertAssetResponse> ListBlockchainBotIotsuccessExpertAssetAsync(ListBlockchainBotIotsuccessExpertAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListBlockchainBotIotsuccessExpertAssetExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 可纳入专家的资产分页列表
+        /// Summary: I-0166 可纳入专家的资产分页列表</para>
+        /// </description>
+        public ListBlockchainBotIotsuccessExpertAssetResponse ListBlockchainBotIotsuccessExpertAssetEx(ListBlockchainBotIotsuccessExpertAssetRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotsuccessExpertAssetResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.asset.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 可纳入专家的资产分页列表
+        /// Summary: I-0166 可纳入专家的资产分页列表</para>
+        /// </description>
+        public async Task<ListBlockchainBotIotsuccessExpertAssetResponse> ListBlockchainBotIotsuccessExpertAssetExAsync(ListBlockchainBotIotsuccessExpertAssetRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ListBlockchainBotIotsuccessExpertAssetResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.asset.list", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 创建专家定义
+        /// Summary: I-0166 创建专家定义</para>
+        /// </description>
+        public CreateBlockchainBotIotsuccessExpertResponse CreateBlockchainBotIotsuccessExpert(CreateBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 创建专家定义
+        /// Summary: I-0166 创建专家定义</para>
+        /// </description>
+        public async Task<CreateBlockchainBotIotsuccessExpertResponse> CreateBlockchainBotIotsuccessExpertAsync(CreateBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateBlockchainBotIotsuccessExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 创建专家定义
+        /// Summary: I-0166 创建专家定义</para>
+        /// </description>
+        public CreateBlockchainBotIotsuccessExpertResponse CreateBlockchainBotIotsuccessExpertEx(CreateBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateBlockchainBotIotsuccessExpertResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 创建专家定义
+        /// Summary: I-0166 创建专家定义</para>
+        /// </description>
+        public async Task<CreateBlockchainBotIotsuccessExpertResponse> CreateBlockchainBotIotsuccessExpertExAsync(CreateBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<CreateBlockchainBotIotsuccessExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.create", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 按修订号整体更新专家定义
+        /// Summary: I-0166 按修订号整体更新专家定义</para>
+        /// </description>
+        public UpdateBlockchainBotIotsuccessExpertResponse UpdateBlockchainBotIotsuccessExpert(UpdateBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 按修订号整体更新专家定义
+        /// Summary: I-0166 按修订号整体更新专家定义</para>
+        /// </description>
+        public async Task<UpdateBlockchainBotIotsuccessExpertResponse> UpdateBlockchainBotIotsuccessExpertAsync(UpdateBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateBlockchainBotIotsuccessExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 按修订号整体更新专家定义
+        /// Summary: I-0166 按修订号整体更新专家定义</para>
+        /// </description>
+        public UpdateBlockchainBotIotsuccessExpertResponse UpdateBlockchainBotIotsuccessExpertEx(UpdateBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UpdateBlockchainBotIotsuccessExpertResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.update", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 按修订号整体更新专家定义
+        /// Summary: I-0166 按修订号整体更新专家定义</para>
+        /// </description>
+        public async Task<UpdateBlockchainBotIotsuccessExpertResponse> UpdateBlockchainBotIotsuccessExpertExAsync(UpdateBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UpdateBlockchainBotIotsuccessExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.update", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 启用或停用专家
+        /// Summary: I-0166 启用或停用专家</para>
+        /// </description>
+        public SetenabledBlockchainBotIotsuccessExpertResponse SetenabledBlockchainBotIotsuccessExpert(SetenabledBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SetenabledBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 启用或停用专家
+        /// Summary: I-0166 启用或停用专家</para>
+        /// </description>
+        public async Task<SetenabledBlockchainBotIotsuccessExpertResponse> SetenabledBlockchainBotIotsuccessExpertAsync(SetenabledBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SetenabledBlockchainBotIotsuccessExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 启用或停用专家
+        /// Summary: I-0166 启用或停用专家</para>
+        /// </description>
+        public SetenabledBlockchainBotIotsuccessExpertResponse SetenabledBlockchainBotIotsuccessExpertEx(SetenabledBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SetenabledBlockchainBotIotsuccessExpertResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.setenabled", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 启用或停用专家
+        /// Summary: I-0166 启用或停用专家</para>
+        /// </description>
+        public async Task<SetenabledBlockchainBotIotsuccessExpertResponse> SetenabledBlockchainBotIotsuccessExpertExAsync(SetenabledBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<SetenabledBlockchainBotIotsuccessExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.setenabled", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 申请专家包临时上传地址
+        /// Summary: I-0166 申请专家包临时上传地址</para>
+        /// </description>
+        public UploadBlockchainBotIotsuccessExpertImportResponse UploadBlockchainBotIotsuccessExpertImport(UploadBlockchainBotIotsuccessExpertImportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UploadBlockchainBotIotsuccessExpertImportEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 申请专家包临时上传地址
+        /// Summary: I-0166 申请专家包临时上传地址</para>
+        /// </description>
+        public async Task<UploadBlockchainBotIotsuccessExpertImportResponse> UploadBlockchainBotIotsuccessExpertImportAsync(UploadBlockchainBotIotsuccessExpertImportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UploadBlockchainBotIotsuccessExpertImportExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 申请专家包临时上传地址
+        /// Summary: I-0166 申请专家包临时上传地址</para>
+        /// </description>
+        public UploadBlockchainBotIotsuccessExpertImportResponse UploadBlockchainBotIotsuccessExpertImportEx(UploadBlockchainBotIotsuccessExpertImportRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UploadBlockchainBotIotsuccessExpertImportResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.import.upload", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 申请专家包临时上传地址
+        /// Summary: I-0166 申请专家包临时上传地址</para>
+        /// </description>
+        public async Task<UploadBlockchainBotIotsuccessExpertImportResponse> UploadBlockchainBotIotsuccessExpertImportExAsync(UploadBlockchainBotIotsuccessExpertImportRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<UploadBlockchainBotIotsuccessExpertImportResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.import.upload", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 导入专家包（同请求号幂等）
+        /// Summary: I-0166 导入专家包（同请求号幂等）</para>
+        /// </description>
+        public ImportBlockchainBotIotsuccessExpertResponse ImportBlockchainBotIotsuccessExpert(ImportBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ImportBlockchainBotIotsuccessExpertEx(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 导入专家包（同请求号幂等）
+        /// Summary: I-0166 导入专家包（同请求号幂等）</para>
+        /// </description>
+        public async Task<ImportBlockchainBotIotsuccessExpertResponse> ImportBlockchainBotIotsuccessExpertAsync(ImportBlockchainBotIotsuccessExpertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ImportBlockchainBotIotsuccessExpertExAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 导入专家包（同请求号幂等）
+        /// Summary: I-0166 导入专家包（同请求号幂等）</para>
+        /// </description>
+        public ImportBlockchainBotIotsuccessExpertResponse ImportBlockchainBotIotsuccessExpertEx(ImportBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ImportBlockchainBotIotsuccessExpertResponse>(DoRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
+        }
+
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Description: I-0166 导入专家包（同请求号幂等）
+        /// Summary: I-0166 导入专家包（同请求号幂等）</para>
+        /// </description>
+        public async Task<ImportBlockchainBotIotsuccessExpertResponse> ImportBlockchainBotIotsuccessExpertExAsync(ImportBlockchainBotIotsuccessExpertRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            return TeaModel.ToObject<ImportBlockchainBotIotsuccessExpertResponse>(await DoRequestAsync("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", "/gateway.do", request.ToMap(), headers, runtime));
         }
 
         /// <term><b>Description:</b></term>
