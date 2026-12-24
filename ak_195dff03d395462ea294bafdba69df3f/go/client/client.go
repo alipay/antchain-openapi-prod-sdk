@@ -1340,7 +1340,7 @@ func (s *ActivePayOrder) SetMultiPayDetail(v []*SingleTermDetail) *ActivePayOrde
 
 // 应用信息
 type ApplicationInfo struct {
-	// 应用场景（payChannel =JDPAY仅支持MINI_APP）
+	// 应用场景
 	// MINI_APP 小程序
 	// APP 自有app
 	// ALL 两种都有
@@ -1384,6 +1384,12 @@ type ApplicationInfo struct {
 	MerchantServiceDesc *string `json:"merchant_service_desc,omitempty" xml:"merchant_service_desc,omitempty"`
 	// 站点信息
 	SiteInfo []*SiteInfo `json:"site_info,omitempty" xml:"site_info,omitempty" type:"Repeated"`
+	// 应用市场
+	// 当application_scene=APP且是京东进件，该字段必填
+	// example:
+	//
+	// 应用市场
+	AppStore *string `json:"app_store,omitempty" xml:"app_store,omitempty"`
 }
 
 func (s ApplicationInfo) String() string {
@@ -1431,6 +1437,11 @@ func (s *ApplicationInfo) SetMerchantServiceDesc(v string) *ApplicationInfo {
 
 func (s *ApplicationInfo) SetSiteInfo(v []*SiteInfo) *ApplicationInfo {
 	s.SiteInfo = v
+	return s
+}
+
+func (s *ApplicationInfo) SetAppStore(v string) *ApplicationInfo {
+	s.AppStore = &v
 	return s
 }
 
@@ -7403,6 +7414,10 @@ type RegisterAntchainAtoMerchantexpandMerchantRequest struct {
 	NeedWithholding *bool `json:"need_withholding,omitempty" xml:"need_withholding,omitempty"`
 	// 是否开通“预授权支付”,默认否
 	NeedPreAuthPay *bool `json:"need_pre_auth_pay,omitempty" xml:"need_pre_auth_pay,omitempty"`
+	// 京东进件参数
+	// PROTOCOL_PAY	协议支付	（默认值）
+	// AGGREGATE_PAY	聚合支付
+	ProductService *string `json:"product_service,omitempty" xml:"product_service,omitempty"`
 }
 
 func (s RegisterAntchainAtoMerchantexpandMerchantRequest) String() string {
@@ -7475,6 +7490,11 @@ func (s *RegisterAntchainAtoMerchantexpandMerchantRequest) SetNeedWithholding(v 
 
 func (s *RegisterAntchainAtoMerchantexpandMerchantRequest) SetNeedPreAuthPay(v bool) *RegisterAntchainAtoMerchantexpandMerchantRequest {
 	s.NeedPreAuthPay = &v
+	return s
+}
+
+func (s *RegisterAntchainAtoMerchantexpandMerchantRequest) SetProductService(v string) *RegisterAntchainAtoMerchantexpandMerchantRequest {
+	s.ProductService = &v
 	return s
 }
 
@@ -7662,6 +7682,10 @@ type QueryAntchainAtoMerchantexpandMerchantResponse struct {
 	PendingEventLink *string `json:"pending_event_link,omitempty" xml:"pending_event_link,omitempty"`
 	// 京东进件成功二级商户id
 	SubMerchantId *string `json:"sub_merchant_id,omitempty" xml:"sub_merchant_id,omitempty"`
+	// 京东支付类型
+	// PROTOCOL_PAY	协议支付
+	// AGGREGATE_PAY	聚合支付
+	ProductService *string `json:"product_service,omitempty" xml:"product_service,omitempty"`
 }
 
 func (s QueryAntchainAtoMerchantexpandMerchantResponse) String() string {
@@ -7704,6 +7728,11 @@ func (s *QueryAntchainAtoMerchantexpandMerchantResponse) SetPendingEventLink(v s
 
 func (s *QueryAntchainAtoMerchantexpandMerchantResponse) SetSubMerchantId(v string) *QueryAntchainAtoMerchantexpandMerchantResponse {
 	s.SubMerchantId = &v
+	return s
+}
+
+func (s *QueryAntchainAtoMerchantexpandMerchantResponse) SetProductService(v string) *QueryAntchainAtoMerchantexpandMerchantResponse {
+	s.ProductService = &v
 	return s
 }
 
@@ -13692,7 +13721,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.8.8"),
+				"sdk_version":      tea.String("1.8.9"),
 				"_prod_code":       tea.String("ak_195dff03d395462ea294bafdba69df3f"),
 				"_prod_channel":    tea.String("saas"),
 			}
