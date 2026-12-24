@@ -1253,8 +1253,9 @@ class ApplicationInfo(TeaModel):
         merchant_service_name: str = None,
         merchant_service_desc: str = None,
         site_info: List[SiteInfo] = None,
+        app_store: str = None,
     ):
-        # 应用场景（payChannel =JDPAY仅支持MINI_APP）
+        # 应用场景
         # MINI_APP 小程序
         # APP 自有app
         # ALL 两种都有
@@ -1277,6 +1278,9 @@ class ApplicationInfo(TeaModel):
         self.merchant_service_desc = merchant_service_desc
         # 站点信息
         self.site_info = site_info
+        # 应用市场
+        # 当application_scene=APP且是京东进件，该字段必填
+        self.app_store = app_store
 
     def validate(self):
         if self.site_info:
@@ -1308,6 +1312,8 @@ class ApplicationInfo(TeaModel):
         if self.site_info is not None:
             for k in self.site_info:
                 result['site_info'].append(k.to_map() if k else None)
+        if self.app_store is not None:
+            result['app_store'] = self.app_store
         return result
 
     def from_map(self, m: dict = None):
@@ -1331,6 +1337,8 @@ class ApplicationInfo(TeaModel):
             for k in m.get('site_info'):
                 temp_model = SiteInfo()
                 self.site_info.append(temp_model.from_map(k))
+        if m.get('app_store') is not None:
+            self.app_store = m.get('app_store')
         return self
 
 
@@ -8721,6 +8729,7 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest(TeaModel):
         role: str = None,
         need_withholding: bool = None,
         need_pre_auth_pay: bool = None,
+        product_service: str = None,
     ):
         # OAuth模式下的授权token
         self.auth_token = auth_token
@@ -8753,6 +8762,10 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest(TeaModel):
         self.need_withholding = need_withholding
         # 是否开通“预授权支付”,默认否
         self.need_pre_auth_pay = need_pre_auth_pay
+        # 京东进件参数
+        # PROTOCOL_PAY	协议支付	（默认值）
+        # AGGREGATE_PAY	聚合支付
+        self.product_service = product_service
 
     def validate(self):
         self.validate_required(self.company_info, 'company_info')
@@ -8801,6 +8814,8 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest(TeaModel):
             result['need_withholding'] = self.need_withholding
         if self.need_pre_auth_pay is not None:
             result['need_pre_auth_pay'] = self.need_pre_auth_pay
+        if self.product_service is not None:
+            result['product_service'] = self.product_service
         return result
 
     def from_map(self, m: dict = None):
@@ -8836,6 +8851,8 @@ class RegisterAntchainAtoMerchantexpandMerchantRequest(TeaModel):
             self.need_withholding = m.get('need_withholding')
         if m.get('need_pre_auth_pay') is not None:
             self.need_pre_auth_pay = m.get('need_pre_auth_pay')
+        if m.get('product_service') is not None:
+            self.product_service = m.get('product_service')
         return self
 
 
@@ -9054,6 +9071,7 @@ class QueryAntchainAtoMerchantexpandMerchantResponse(TeaModel):
         fail_reason: str = None,
         pending_event_link: str = None,
         sub_merchant_id: str = None,
+        product_service: str = None,
     ):
         # 请求唯一ID，用于链路跟踪和问题排查
         self.req_msg_id = req_msg_id
@@ -9074,6 +9092,10 @@ class QueryAntchainAtoMerchantexpandMerchantResponse(TeaModel):
         self.pending_event_link = pending_event_link
         # 京东进件成功二级商户id
         self.sub_merchant_id = sub_merchant_id
+        # 京东支付类型
+        # PROTOCOL_PAY	协议支付
+        # AGGREGATE_PAY	聚合支付
+        self.product_service = product_service
 
     def validate(self):
         pass
@@ -9098,6 +9120,8 @@ class QueryAntchainAtoMerchantexpandMerchantResponse(TeaModel):
             result['pending_event_link'] = self.pending_event_link
         if self.sub_merchant_id is not None:
             result['sub_merchant_id'] = self.sub_merchant_id
+        if self.product_service is not None:
+            result['product_service'] = self.product_service
         return result
 
     def from_map(self, m: dict = None):
@@ -9116,6 +9140,8 @@ class QueryAntchainAtoMerchantexpandMerchantResponse(TeaModel):
             self.pending_event_link = m.get('pending_event_link')
         if m.get('sub_merchant_id') is not None:
             self.sub_merchant_id = m.get('sub_merchant_id')
+        if m.get('product_service') is not None:
+            self.product_service = m.get('product_service')
         return self
 
 
