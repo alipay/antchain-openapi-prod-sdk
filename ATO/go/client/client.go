@@ -14099,9 +14099,9 @@ type CreateSilentauthAuthRequest struct {
 	AuthorizedWay *string `json:"authorized_way,omitempty" xml:"authorized_way,omitempty" require:"true"`
 	// 签署完成后的跳转地址，仅ONLINE生效
 	ReturnUrl *string `json:"return_url,omitempty" xml:"return_url,omitempty"`
-	// 经办人实名认证流程ID，OFFLINE必填
+	// 法人实名认证流程ID，OFFLINE必填
 	UserFlowId *string `json:"user_flow_id,omitempty" xml:"user_flow_id,omitempty"`
-	// 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+	// 法人手机号 首次调用接口必传
 	Mobile *string `json:"mobile,omitempty" xml:"mobile,omitempty"`
 }
 
@@ -14524,7 +14524,7 @@ type QuerySilentauthRealnameResponse struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// 认证失败原因，status 为 FAIL 时返回
 	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
-	// 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+	// 流程完成时间（yyyy-mm-dd hh:mm:ss）
 	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
 }
 
@@ -14825,9 +14825,9 @@ type QuerySilentauthCaResponse struct {
 	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
 	// 企业名称
 	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
-	// CA证书有效期开始时间
+	// CA证书有效期开始时间（yyyy-mm-dd）
 	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
-	// CA证书有效期结束时间
+	// CA证书有效期结束时间（yyyy-mm-dd）
 	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
 }
 
@@ -14969,13 +14969,13 @@ type RecordquerySilentauthAuthRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 企业统一社会信用代码
+	// 企业统一社会信用代码（企业四要素）
 	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
-	// 企业名称，须与工商登记一致
+	// 企业名称，须与工商登记一致（企业四要素）
 	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
-	// 法定代表人姓名，RSA公钥加密传输
+	// 法定代表人姓名，RSA公钥加密传输（企业四要素）
 	MerchantLegalName *string `json:"merchant_legal_name,omitempty" xml:"merchant_legal_name,omitempty"`
-	// 法定代表人证件号，RSA公钥加密传输
+	// 法定代表人证件号，RSA公钥加密传输（企业四要素）
 	MerchantLegalIdNumber *string `json:"merchant_legal_id_number,omitempty" xml:"merchant_legal_id_number,omitempty"`
 	// 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
 	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty"`
@@ -15031,21 +15031,23 @@ type RecordquerySilentauthAuthResponse struct {
 	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
 	// 异常信息的文本描述
 	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
-	// 组织机构名称
+	// 企业统一社会信用代码
 	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
-	// 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+	// 企业名称，须与工商登记一致
 	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
-	// 授权生效时间（yyyymmdd）
+	// 授权生效时间（yyyy-mm-dd）
 	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
-	// 授权失效时间（yyyymmdd）
+	// 授权失效时间（yyyy-mm-dd）
 	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
 	// 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// 授权失败原因，status 为 3 时返回
 	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
 	// 授权资料下载地址
+	// 授权类型为OFFLINE且状态=1时
 	FileUrl *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
 	// 授权流程签署链接，链接90天内有效
+	// 授权状态为ONLINE且status=1时
 	SignUrl *string `json:"sign_url,omitempty" xml:"sign_url,omitempty"`
 }
 
@@ -52168,7 +52170,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.20.65"),
+				"sdk_version":      tea.String("1.20.67"),
 				"_prod_code":       tea.String("ATO"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -53872,9 +53874,9 @@ func (client *Client) QuerySilentauthAuthEx(request *QuerySilentauthAuthRequest,
 
 // Description:
 //
-// Description: e签宝经办人实名认证发起
+// Description: e签宝法人实名认证发起
 //
-// Summary: e签宝经办人实名认证发起
+// Summary: e签宝法人实名认证发起
 func (client *Client) InitSilentauthRealname(request *InitSilentauthRealnameRequest) (_result *InitSilentauthRealnameResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -53889,9 +53891,9 @@ func (client *Client) InitSilentauthRealname(request *InitSilentauthRealnameRequ
 
 // Description:
 //
-// Description: e签宝经办人实名认证发起
+// Description: e签宝法人实名认证发起
 //
-// Summary: e签宝经办人实名认证发起
+// Summary: e签宝法人实名认证发起
 func (client *Client) InitSilentauthRealnameEx(request *InitSilentauthRealnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *InitSilentauthRealnameResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -53908,9 +53910,9 @@ func (client *Client) InitSilentauthRealnameEx(request *InitSilentauthRealnameRe
 
 // Description:
 //
-// Description: e签宝经办人实名认证状态查询
+// Description: e签宝法人实名认证状态查询
 //
-// Summary: e签宝经办人实名认证状态查询
+// Summary: e签宝法人实名认证状态查询
 func (client *Client) QuerySilentauthRealname(request *QuerySilentauthRealnameRequest) (_result *QuerySilentauthRealnameResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -53925,9 +53927,9 @@ func (client *Client) QuerySilentauthRealname(request *QuerySilentauthRealnameRe
 
 // Description:
 //
-// Description: e签宝经办人实名认证状态查询
+// Description: e签宝法人实名认证状态查询
 //
-// Summary: e签宝经办人实名认证状态查询
+// Summary: e签宝法人实名认证状态查询
 func (client *Client) QuerySilentauthRealnameEx(request *QuerySilentauthRealnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QuerySilentauthRealnameResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
