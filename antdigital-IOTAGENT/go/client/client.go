@@ -3331,6 +3331,78 @@ func (s *Data) SetRemaining(v int64) *Data {
 	return s
 }
 
+// 专家摘要项（I-0166）
+type OpenApiExpertItem struct {
+	// 专家插件ID，即 ai_plugin.plugin_id，客户端按不透明字符串透传
+	// example:
+	//
+	// computer-use
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 专家名称
+	// example:
+	//
+	// 电脑操作专家
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	// example:
+	//
+	// 使用已授权的客户端工具检查页面
+	Description *string `json:"description,omitempty" xml:"description,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	// example:
+	//
+	// 1
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 是否可召唤
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	// example:
+	//
+	// READY
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertItem) SetExpertId(v string) *OpenApiExpertItem {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetName(v string) *OpenApiExpertItem {
+	s.Name = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetDescription(v string) *OpenApiExpertItem {
+	s.Description = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetRevision(v string) *OpenApiExpertItem {
+	s.Revision = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetEnabled(v bool) *OpenApiExpertItem {
+	s.Enabled = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetAvailability(v string) *OpenApiExpertItem {
+	s.Availability = &v
+	return s
+}
+
 // JT设备所关联实体设备信息
 type RelatedEntity struct {
 	// 所关联实体的类型
@@ -5157,6 +5229,58 @@ func (s *Device) SetDeviceStatus(v string) *Device {
 
 func (s *Device) SetTrustiotDeviceId(v int64) *Device {
 	s.TrustiotDeviceId = &v
+	return s
+}
+
+// 导入专家包生成或复用的资产项（I-0166）
+type OpenApiExpertImportAssetItem struct {
+	// 专家包内依赖声明的 localId
+	// example:
+	//
+	// computer
+	LocalId *string `json:"local_id,omitempty" xml:"local_id,omitempty" require:"true"`
+	// 新建或复用的资产插件ID
+	// example:
+	//
+	// computer-endpoint-mcp
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+	// 资产类型：SKILL/MCP
+	// example:
+	//
+	// MCP
+	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 是否复用已有资产（false 为本次新建）
+	// example:
+	//
+	// false
+	Reused *bool `json:"reused,omitempty" xml:"reused,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertImportAssetItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertImportAssetItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertImportAssetItem) SetLocalId(v string) *OpenApiExpertImportAssetItem {
+	s.LocalId = &v
+	return s
+}
+
+func (s *OpenApiExpertImportAssetItem) SetPluginId(v string) *OpenApiExpertImportAssetItem {
+	s.PluginId = &v
+	return s
+}
+
+func (s *OpenApiExpertImportAssetItem) SetType(v string) *OpenApiExpertImportAssetItem {
+	s.Type = &v
+	return s
+}
+
+func (s *OpenApiExpertImportAssetItem) SetReused(v bool) *OpenApiExpertImportAssetItem {
+	s.Reused = &v
 	return s
 }
 
@@ -11032,6 +11156,45 @@ func (s *RegByDeviceIdParm) SetCorpName(v string) *RegByDeviceIdParm {
 	return s
 }
 
+// 专家目录摘要
+type ExpertCatalogItem struct {
+	// 专家ID
+	// example:
+	//
+	// expert_xxxxxxxx
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 专家名称
+	// example:
+	//
+	// 客服专家
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+}
+
+func (s ExpertCatalogItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExpertCatalogItem) GoString() string {
+	return s.String()
+}
+
+func (s *ExpertCatalogItem) SetExpertId(v string) *ExpertCatalogItem {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *ExpertCatalogItem) SetName(v string) *ExpertCatalogItem {
+	s.Name = &v
+	return s
+}
+
+func (s *ExpertCatalogItem) SetDescription(v string) *ExpertCatalogItem {
+	s.Description = &v
+	return s
+}
+
 // Sdk分页查询结果
 type SdkPageResponse struct {
 	// 页数
@@ -16006,6 +16169,58 @@ func (s *SendCollectorResult) SetErrorMsg(v string) *SendCollectorResult {
 
 func (s *SendCollectorResult) SetExtraInfo(v string) *SendCollectorResult {
 	s.ExtraInfo = &v
+	return s
+}
+
+// 可纳入专家的资产摘要项（I-0166）
+type OpenApiExpertAssetItem struct {
+	// 资产插件ID
+	// example:
+	//
+	// computer-endpoint-mcp
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+	// 资产名称
+	// example:
+	//
+	// 电脑操作端点
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 资产类型：SKILL/MCP
+	// example:
+	//
+	// MCP
+	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 资产修订号
+	// example:
+	//
+	// 3
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertAssetItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertAssetItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertAssetItem) SetPluginId(v string) *OpenApiExpertAssetItem {
+	s.PluginId = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetItem) SetName(v string) *OpenApiExpertAssetItem {
+	s.Name = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetItem) SetType(v string) *OpenApiExpertAssetItem {
+	s.Type = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetItem) SetRevision(v string) *OpenApiExpertAssetItem {
+	s.Revision = &v
 	return s
 }
 
@@ -24960,6 +25175,244 @@ func (s *UsageBlockchainBotIotagentSessionTurnResponse) SetUsageByBillingItem(v 
 	return s
 }
 
+type ListBlockchainBotIotagentExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 智能体ID，须归属当前实例且非 Team
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+}
+
+func (s ListBlockchainBotIotagentExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotagentExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotagentExpertRequest) SetAuthToken(v string) *ListBlockchainBotIotagentExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentExpertRequest) SetProductInstanceId(v string) *ListBlockchainBotIotagentExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentExpertRequest) SetInstanceId(v string) *ListBlockchainBotIotagentExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentExpertRequest) SetAgentId(v string) *ListBlockchainBotIotagentExpertRequest {
+	s.AgentId = &v
+	return s
+}
+
+type ListBlockchainBotIotagentExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 可选专家摘要列表（expert_id、name、description）
+	Experts []*ExpertCatalogItem `json:"experts,omitempty" xml:"experts,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ListBlockchainBotIotagentExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotagentExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotagentExpertResponse) SetReqMsgId(v string) *ListBlockchainBotIotagentExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentExpertResponse) SetResultCode(v string) *ListBlockchainBotIotagentExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentExpertResponse) SetResultMsg(v string) *ListBlockchainBotIotagentExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotagentExpertResponse) SetExperts(v []*ExpertCatalogItem) *ListBlockchainBotIotagentExpertResponse {
+	s.Experts = v
+	return s
+}
+
+type UnbindBlockchainBotIotagentAgentPluginRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 智能体ID
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 插件ID（SKILL/MCP 资产 ID）
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+}
+
+func (s UnbindBlockchainBotIotagentAgentPluginRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnbindBlockchainBotIotagentAgentPluginRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginRequest) SetAuthToken(v string) *UnbindBlockchainBotIotagentAgentPluginRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginRequest) SetProductInstanceId(v string) *UnbindBlockchainBotIotagentAgentPluginRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginRequest) SetInstanceId(v string) *UnbindBlockchainBotIotagentAgentPluginRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginRequest) SetAgentId(v string) *UnbindBlockchainBotIotagentAgentPluginRequest {
+	s.AgentId = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginRequest) SetPluginId(v string) *UnbindBlockchainBotIotagentAgentPluginRequest {
+	s.PluginId = &v
+	return s
+}
+
+type UnbindBlockchainBotIotagentAgentPluginResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 解绑成功标记，已解绑场景同样返回 true
+	Unbound *bool `json:"unbound,omitempty" xml:"unbound,omitempty" require:"true"`
+}
+
+func (s UnbindBlockchainBotIotagentAgentPluginResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnbindBlockchainBotIotagentAgentPluginResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginResponse) SetReqMsgId(v string) *UnbindBlockchainBotIotagentAgentPluginResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginResponse) SetResultCode(v string) *UnbindBlockchainBotIotagentAgentPluginResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginResponse) SetResultMsg(v string) *UnbindBlockchainBotIotagentAgentPluginResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UnbindBlockchainBotIotagentAgentPluginResponse) SetUnbound(v bool) *UnbindBlockchainBotIotagentAgentPluginResponse {
+	s.Unbound = &v
+	return s
+}
+
+type DeleteBlockchainBotIotagentPluginRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 插件ID（SKILL/MCP 资产 ID）
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+}
+
+func (s DeleteBlockchainBotIotagentPluginRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteBlockchainBotIotagentPluginRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteBlockchainBotIotagentPluginRequest) SetAuthToken(v string) *DeleteBlockchainBotIotagentPluginRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentPluginRequest) SetProductInstanceId(v string) *DeleteBlockchainBotIotagentPluginRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentPluginRequest) SetInstanceId(v string) *DeleteBlockchainBotIotagentPluginRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentPluginRequest) SetPluginId(v string) *DeleteBlockchainBotIotagentPluginRequest {
+	s.PluginId = &v
+	return s
+}
+
+type DeleteBlockchainBotIotagentPluginResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 删除成功标记
+	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty" require:"true"`
+}
+
+func (s DeleteBlockchainBotIotagentPluginResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteBlockchainBotIotagentPluginResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteBlockchainBotIotagentPluginResponse) SetReqMsgId(v string) *DeleteBlockchainBotIotagentPluginResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentPluginResponse) SetResultCode(v string) *DeleteBlockchainBotIotagentPluginResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentPluginResponse) SetResultMsg(v string) *DeleteBlockchainBotIotagentPluginResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DeleteBlockchainBotIotagentPluginResponse) SetDeleted(v bool) *DeleteBlockchainBotIotagentPluginResponse {
+	s.Deleted = &v
+	return s
+}
+
 type QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -29478,6 +29931,965 @@ func (s *ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse) SetItem
 	return s
 }
 
+type ListBlockchainBotIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 页码，从1开始
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty"`
+	// 每页条数，上限100
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+	// 名称或说明关键字
+	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+}
+
+func (s ListBlockchainBotIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotsuccessExpertRequest) SetAuthToken(v string) *ListBlockchainBotIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertRequest) SetProductInstanceId(v string) *ListBlockchainBotIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertRequest) SetInstanceId(v string) *ListBlockchainBotIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertRequest) SetPageNum(v int64) *ListBlockchainBotIotsuccessExpertRequest {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertRequest) SetPageSize(v int64) *ListBlockchainBotIotsuccessExpertRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertRequest) SetKeyword(v string) *ListBlockchainBotIotsuccessExpertRequest {
+	s.Keyword = &v
+	return s
+}
+
+type ListBlockchainBotIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家摘要列表
+	Items []*OpenApiExpertItem `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+	// 总数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 页码
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty" require:"true"`
+	// 每页条数
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+}
+
+func (s ListBlockchainBotIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetReqMsgId(v string) *ListBlockchainBotIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetResultCode(v string) *ListBlockchainBotIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetResultMsg(v string) *ListBlockchainBotIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetItems(v []*OpenApiExpertItem) *ListBlockchainBotIotsuccessExpertResponse {
+	s.Items = v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetTotal(v int64) *ListBlockchainBotIotsuccessExpertResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetPageNum(v int64) *ListBlockchainBotIotsuccessExpertResponse {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertResponse) SetPageSize(v int64) *ListBlockchainBotIotsuccessExpertResponse {
+	s.PageSize = &v
+	return s
+}
+
+type DetailBlockchainBotIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+}
+
+func (s DetailBlockchainBotIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DetailBlockchainBotIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertRequest) SetAuthToken(v string) *DetailBlockchainBotIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertRequest) SetProductInstanceId(v string) *DetailBlockchainBotIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertRequest) SetInstanceId(v string) *DetailBlockchainBotIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertRequest) SetExpertId(v string) *DetailBlockchainBotIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+type DetailBlockchainBotIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 专家名称
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty" require:"true"`
+	// 本轮召唤时注入主Agent的专家指令
+	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty" require:"true"`
+	// 已授权Skill资产引用
+	SkillPluginIds []*string `json:"skill_plugin_ids,omitempty" xml:"skill_plugin_ids,omitempty" require:"true" type:"Repeated"`
+	// 已授权MCP资产引用
+	McpPluginIds []*string `json:"mcp_plugin_ids,omitempty" xml:"mcp_plugin_ids,omitempty" require:"true" type:"Repeated"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 是否可召唤
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s DetailBlockchainBotIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DetailBlockchainBotIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetReqMsgId(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetResultCode(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetResultMsg(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetExpertId(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetName(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.Name = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetDescription(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.Description = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetInstructions(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.Instructions = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetSkillPluginIds(v []*string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.SkillPluginIds = v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetMcpPluginIds(v []*string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.McpPluginIds = v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetRevision(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetEnabled(v bool) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.Enabled = &v
+	return s
+}
+
+func (s *DetailBlockchainBotIotsuccessExpertResponse) SetAvailability(v string) *DetailBlockchainBotIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+type ListBlockchainBotIotsuccessExpertAssetRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 资产类型：SKILL/MCP
+	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 页码，从1开始
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty"`
+	// 每页条数，上限100
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+	// 名称或说明关键字
+	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+}
+
+func (s ListBlockchainBotIotsuccessExpertAssetRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotsuccessExpertAssetRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetAuthToken(v string) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetProductInstanceId(v string) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetInstanceId(v string) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetType(v string) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.Type = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetPageNum(v int64) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetPageSize(v int64) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetRequest) SetKeyword(v string) *ListBlockchainBotIotsuccessExpertAssetRequest {
+	s.Keyword = &v
+	return s
+}
+
+type ListBlockchainBotIotsuccessExpertAssetResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 可纳入目标范围的资产摘要列表
+	Items []*OpenApiExpertAssetItem `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+	// 总数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 页码
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty" require:"true"`
+	// 每页条数
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+}
+
+func (s ListBlockchainBotIotsuccessExpertAssetResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListBlockchainBotIotsuccessExpertAssetResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetReqMsgId(v string) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetResultCode(v string) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetResultMsg(v string) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetItems(v []*OpenApiExpertAssetItem) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.Items = v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetTotal(v int64) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetPageNum(v int64) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListBlockchainBotIotsuccessExpertAssetResponse) SetPageSize(v int64) *ListBlockchainBotIotsuccessExpertAssetResponse {
+	s.PageSize = &v
+	return s
+}
+
+type CreateBlockchainBotIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家名称
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// 本轮召唤时注入主Agent的专家指令
+	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty" require:"true"`
+	// 已授权Skill资产引用，去重数组，允许为空
+	SkillPluginIds []*string `json:"skill_plugin_ids,omitempty" xml:"skill_plugin_ids,omitempty" type:"Repeated"`
+	// 已授权MCP资产引用，去重数组，允许为空
+	McpPluginIds []*string `json:"mcp_plugin_ids,omitempty" xml:"mcp_plugin_ids,omitempty" type:"Repeated"`
+}
+
+func (s CreateBlockchainBotIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBlockchainBotIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetAuthToken(v string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetProductInstanceId(v string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetInstanceId(v string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetName(v string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetDescription(v string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetInstructions(v string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.Instructions = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetSkillPluginIds(v []*string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.SkillPluginIds = v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertRequest) SetMcpPluginIds(v []*string) *CreateBlockchainBotIotsuccessExpertRequest {
+	s.McpPluginIds = v
+	return s
+}
+
+type CreateBlockchainBotIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s CreateBlockchainBotIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateBlockchainBotIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertResponse) SetReqMsgId(v string) *CreateBlockchainBotIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertResponse) SetResultCode(v string) *CreateBlockchainBotIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertResponse) SetResultMsg(v string) *CreateBlockchainBotIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertResponse) SetExpertId(v string) *CreateBlockchainBotIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertResponse) SetRevision(v string) *CreateBlockchainBotIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *CreateBlockchainBotIotsuccessExpertResponse) SetAvailability(v string) *CreateBlockchainBotIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+type UpdateBlockchainBotIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 更新时携带的乐观修订号
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty" require:"true"`
+	// 专家名称
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// 本轮召唤时注入主Agent的专家指令
+	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty" require:"true"`
+	// 已授权Skill资产引用，去重数组，允许为空
+	SkillPluginIds []*string `json:"skill_plugin_ids,omitempty" xml:"skill_plugin_ids,omitempty" type:"Repeated"`
+	// 已授权MCP资产引用，去重数组，允许为空
+	McpPluginIds []*string `json:"mcp_plugin_ids,omitempty" xml:"mcp_plugin_ids,omitempty" type:"Repeated"`
+}
+
+func (s UpdateBlockchainBotIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateBlockchainBotIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetAuthToken(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetProductInstanceId(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetInstanceId(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetExpertId(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetExpectedRevision(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetName(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetDescription(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetInstructions(v string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.Instructions = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetSkillPluginIds(v []*string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.SkillPluginIds = v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertRequest) SetMcpPluginIds(v []*string) *UpdateBlockchainBotIotsuccessExpertRequest {
+	s.McpPluginIds = v
+	return s
+}
+
+type UpdateBlockchainBotIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s UpdateBlockchainBotIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateBlockchainBotIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertResponse) SetReqMsgId(v string) *UpdateBlockchainBotIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertResponse) SetResultCode(v string) *UpdateBlockchainBotIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertResponse) SetResultMsg(v string) *UpdateBlockchainBotIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertResponse) SetExpertId(v string) *UpdateBlockchainBotIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertResponse) SetRevision(v string) *UpdateBlockchainBotIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *UpdateBlockchainBotIotsuccessExpertResponse) SetAvailability(v string) *UpdateBlockchainBotIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+type SetenabledBlockchainBotIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 更新时携带的乐观修订号
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty" require:"true"`
+	// 是否启用
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+}
+
+func (s SetenabledBlockchainBotIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SetenabledBlockchainBotIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertRequest) SetAuthToken(v string) *SetenabledBlockchainBotIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertRequest) SetProductInstanceId(v string) *SetenabledBlockchainBotIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertRequest) SetInstanceId(v string) *SetenabledBlockchainBotIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertRequest) SetExpertId(v string) *SetenabledBlockchainBotIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertRequest) SetExpectedRevision(v string) *SetenabledBlockchainBotIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertRequest) SetEnabled(v bool) *SetenabledBlockchainBotIotsuccessExpertRequest {
+	s.Enabled = &v
+	return s
+}
+
+type SetenabledBlockchainBotIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 是否启用
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+}
+
+func (s SetenabledBlockchainBotIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SetenabledBlockchainBotIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertResponse) SetReqMsgId(v string) *SetenabledBlockchainBotIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertResponse) SetResultCode(v string) *SetenabledBlockchainBotIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertResponse) SetResultMsg(v string) *SetenabledBlockchainBotIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertResponse) SetExpertId(v string) *SetenabledBlockchainBotIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertResponse) SetRevision(v string) *SetenabledBlockchainBotIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *SetenabledBlockchainBotIotsuccessExpertResponse) SetEnabled(v bool) *SetenabledBlockchainBotIotsuccessExpertResponse {
+	s.Enabled = &v
+	return s
+}
+
+type UploadBlockchainBotIotsuccessExpertImportRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家包ZIP文件名
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件字节数
+	ContentLength *int64 `json:"content_length,omitempty" xml:"content_length,omitempty" require:"true"`
+	// 文件SHA-256摘要，十六进制小写
+	Sha256 *string `json:"sha256,omitempty" xml:"sha256,omitempty" require:"true"`
+}
+
+func (s UploadBlockchainBotIotsuccessExpertImportRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadBlockchainBotIotsuccessExpertImportRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportRequest) SetAuthToken(v string) *UploadBlockchainBotIotsuccessExpertImportRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportRequest) SetProductInstanceId(v string) *UploadBlockchainBotIotsuccessExpertImportRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportRequest) SetInstanceId(v string) *UploadBlockchainBotIotsuccessExpertImportRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportRequest) SetFileName(v string) *UploadBlockchainBotIotsuccessExpertImportRequest {
+	s.FileName = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportRequest) SetContentLength(v int64) *UploadBlockchainBotIotsuccessExpertImportRequest {
+	s.ContentLength = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportRequest) SetSha256(v string) *UploadBlockchainBotIotsuccessExpertImportRequest {
+	s.Sha256 = &v
+	return s
+}
+
+type UploadBlockchainBotIotsuccessExpertImportResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 上传标识
+	UploadId *string `json:"upload_id,omitempty" xml:"upload_id,omitempty" require:"true"`
+	// 短期上传地址，只允许写入指定临时对象
+	UploadUrl *string `json:"upload_url,omitempty" xml:"upload_url,omitempty" require:"true"`
+	// 地址过期时间（毫秒时间戳字符串）
+	ExpiresAt *string `json:"expires_at,omitempty" xml:"expires_at,omitempty" require:"true"`
+}
+
+func (s UploadBlockchainBotIotsuccessExpertImportResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadBlockchainBotIotsuccessExpertImportResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportResponse) SetReqMsgId(v string) *UploadBlockchainBotIotsuccessExpertImportResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportResponse) SetResultCode(v string) *UploadBlockchainBotIotsuccessExpertImportResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportResponse) SetResultMsg(v string) *UploadBlockchainBotIotsuccessExpertImportResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportResponse) SetUploadId(v string) *UploadBlockchainBotIotsuccessExpertImportResponse {
+	s.UploadId = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportResponse) SetUploadUrl(v string) *UploadBlockchainBotIotsuccessExpertImportResponse {
+	s.UploadUrl = &v
+	return s
+}
+
+func (s *UploadBlockchainBotIotsuccessExpertImportResponse) SetExpiresAt(v string) *UploadBlockchainBotIotsuccessExpertImportResponse {
+	s.ExpiresAt = &v
+	return s
+}
+
+type ImportBlockchainBotIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 已确认暂存文件的fileId：先经现有 files/uploadurl 上传 ZIP、files/confirm 确认后取得
+	// 待上传文件
+	FileObject io.Reader `json:"fileObject,omitempty" xml:"fileObject,omitempty"`
+	// 待上传文件名
+	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
+	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
+	// 导入请求号，认证租户与目标操作内唯一；同号同摘要回原结果，同号不同摘要拒绝
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 更新已有专家时携带的专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty"`
+	// 更新已有专家时携带的乐观修订号
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty"`
+}
+
+func (s ImportBlockchainBotIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ImportBlockchainBotIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetAuthToken(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetProductInstanceId(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetInstanceId(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetFileObject(v io.Reader) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.FileObject = v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetFileObjectName(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.FileObjectName = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetFileId(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.FileId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetRequestId(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetExpertId(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertRequest) SetExpectedRevision(v string) *ImportBlockchainBotIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+type ImportBlockchainBotIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+	// 导入或复用的资产映射
+	Assets []*OpenApiExpertImportAssetItem `json:"assets,omitempty" xml:"assets,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ImportBlockchainBotIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ImportBlockchainBotIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetReqMsgId(v string) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetResultCode(v string) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetResultMsg(v string) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetExpertId(v string) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetRevision(v string) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetAvailability(v string) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+func (s *ImportBlockchainBotIotsuccessExpertResponse) SetAssets(v []*OpenApiExpertImportAssetItem) *ImportBlockchainBotIotsuccessExpertResponse {
+	s.Assets = v
+	return s
+}
+
 type CreateAntcloudGatewayxFileUploadRequest struct {
 	// OAuth模式下的授权token
 	AuthToken *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -29728,7 +31140,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.5.8"),
+				"sdk_version":      tea.String("1.5.9"),
 				"_prod_code":       tea.String("IOTAGENT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -32116,6 +33528,114 @@ func (client *Client) UsageBlockchainBotIotagentSessionTurnEx(request *UsageBloc
 
 // Description:
 //
+// Description: I-0166 查询当前租户与智能体可选专家目录
+//
+// Summary: I-0166 查询当前租户与智能体可选专家目录
+func (client *Client) ListBlockchainBotIotagentExpert(request *ListBlockchainBotIotagentExpertRequest) (_result *ListBlockchainBotIotagentExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListBlockchainBotIotagentExpertResponse{}
+	_body, _err := client.ListBlockchainBotIotagentExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 查询当前租户与智能体可选专家目录
+//
+// Summary: I-0166 查询当前租户与智能体可选专家目录
+func (client *Client) ListBlockchainBotIotagentExpertEx(request *ListBlockchainBotIotagentExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListBlockchainBotIotagentExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListBlockchainBotIotagentExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.expert.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+//
+// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+func (client *Client) UnbindBlockchainBotIotagentAgentPlugin(request *UnbindBlockchainBotIotagentAgentPluginRequest) (_result *UnbindBlockchainBotIotagentAgentPluginResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UnbindBlockchainBotIotagentAgentPluginResponse{}
+	_body, _err := client.UnbindBlockchainBotIotagentAgentPluginEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+//
+// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+func (client *Client) UnbindBlockchainBotIotagentAgentPluginEx(request *UnbindBlockchainBotIotagentAgentPluginRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UnbindBlockchainBotIotagentAgentPluginResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UnbindBlockchainBotIotagentAgentPluginResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.agent.plugin.unbind"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+//
+// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+func (client *Client) DeleteBlockchainBotIotagentPlugin(request *DeleteBlockchainBotIotagentPluginRequest) (_result *DeleteBlockchainBotIotagentPluginResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteBlockchainBotIotagentPluginResponse{}
+	_body, _err := client.DeleteBlockchainBotIotagentPluginEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+//
+// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+func (client *Client) DeleteBlockchainBotIotagentPluginEx(request *DeleteBlockchainBotIotagentPluginRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteBlockchainBotIotagentPluginResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DeleteBlockchainBotIotagentPluginResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.plugin.delete"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
 // Description: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
 //
 // Summary: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
@@ -33727,6 +35247,294 @@ func (client *Client) ListBlockchainBotIotsuccessProductKnowledgebaseContentEx(r
 	}
 	_result = &ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.product.knowledgebase.content.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义分页列表（本客户可维护）
+//
+// Summary: I-0166 专家定义分页列表（本客户可维护）
+func (client *Client) ListBlockchainBotIotsuccessExpert(request *ListBlockchainBotIotsuccessExpertRequest) (_result *ListBlockchainBotIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.ListBlockchainBotIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义分页列表（本客户可维护）
+//
+// Summary: I-0166 专家定义分页列表（本客户可维护）
+func (client *Client) ListBlockchainBotIotsuccessExpertEx(request *ListBlockchainBotIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListBlockchainBotIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义详情
+//
+// Summary: I-0166 专家定义详情
+func (client *Client) DetailBlockchainBotIotsuccessExpert(request *DetailBlockchainBotIotsuccessExpertRequest) (_result *DetailBlockchainBotIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DetailBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DetailBlockchainBotIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义详情
+//
+// Summary: I-0166 专家定义详情
+func (client *Client) DetailBlockchainBotIotsuccessExpertEx(request *DetailBlockchainBotIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DetailBlockchainBotIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DetailBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.detail"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 可纳入专家的资产分页列表
+//
+// Summary: I-0166 可纳入专家的资产分页列表
+func (client *Client) ListBlockchainBotIotsuccessExpertAsset(request *ListBlockchainBotIotsuccessExpertAssetRequest) (_result *ListBlockchainBotIotsuccessExpertAssetResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListBlockchainBotIotsuccessExpertAssetResponse{}
+	_body, _err := client.ListBlockchainBotIotsuccessExpertAssetEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 可纳入专家的资产分页列表
+//
+// Summary: I-0166 可纳入专家的资产分页列表
+func (client *Client) ListBlockchainBotIotsuccessExpertAssetEx(request *ListBlockchainBotIotsuccessExpertAssetRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListBlockchainBotIotsuccessExpertAssetResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListBlockchainBotIotsuccessExpertAssetResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.asset.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 创建专家定义
+//
+// Summary: I-0166 创建专家定义
+func (client *Client) CreateBlockchainBotIotsuccessExpert(request *CreateBlockchainBotIotsuccessExpertRequest) (_result *CreateBlockchainBotIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.CreateBlockchainBotIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 创建专家定义
+//
+// Summary: I-0166 创建专家定义
+func (client *Client) CreateBlockchainBotIotsuccessExpertEx(request *CreateBlockchainBotIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateBlockchainBotIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CreateBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.create"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 按修订号整体更新专家定义
+//
+// Summary: I-0166 按修订号整体更新专家定义
+func (client *Client) UpdateBlockchainBotIotsuccessExpert(request *UpdateBlockchainBotIotsuccessExpertRequest) (_result *UpdateBlockchainBotIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.UpdateBlockchainBotIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 按修订号整体更新专家定义
+//
+// Summary: I-0166 按修订号整体更新专家定义
+func (client *Client) UpdateBlockchainBotIotsuccessExpertEx(request *UpdateBlockchainBotIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateBlockchainBotIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UpdateBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.update"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 启用或停用专家
+//
+// Summary: I-0166 启用或停用专家
+func (client *Client) SetenabledBlockchainBotIotsuccessExpert(request *SetenabledBlockchainBotIotsuccessExpertRequest) (_result *SetenabledBlockchainBotIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SetenabledBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.SetenabledBlockchainBotIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 启用或停用专家
+//
+// Summary: I-0166 启用或停用专家
+func (client *Client) SetenabledBlockchainBotIotsuccessExpertEx(request *SetenabledBlockchainBotIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SetenabledBlockchainBotIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SetenabledBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.setenabled"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 申请专家包临时上传地址
+//
+// Summary: I-0166 申请专家包临时上传地址
+func (client *Client) UploadBlockchainBotIotsuccessExpertImport(request *UploadBlockchainBotIotsuccessExpertImportRequest) (_result *UploadBlockchainBotIotsuccessExpertImportResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UploadBlockchainBotIotsuccessExpertImportResponse{}
+	_body, _err := client.UploadBlockchainBotIotsuccessExpertImportEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 申请专家包临时上传地址
+//
+// Summary: I-0166 申请专家包临时上传地址
+func (client *Client) UploadBlockchainBotIotsuccessExpertImportEx(request *UploadBlockchainBotIotsuccessExpertImportRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UploadBlockchainBotIotsuccessExpertImportResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UploadBlockchainBotIotsuccessExpertImportResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.import.upload"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 导入专家包（同请求号幂等）
+//
+// Summary: I-0166 导入专家包（同请求号幂等）
+func (client *Client) ImportBlockchainBotIotsuccessExpert(request *ImportBlockchainBotIotsuccessExpertRequest) (_result *ImportBlockchainBotIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ImportBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.ImportBlockchainBotIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 导入专家包（同请求号幂等）
+//
+// Summary: I-0166 导入专家包（同请求号幂等）
+func (client *Client) ImportBlockchainBotIotsuccessExpertEx(request *ImportBlockchainBotIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ImportBlockchainBotIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ImportBlockchainBotIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.import"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
