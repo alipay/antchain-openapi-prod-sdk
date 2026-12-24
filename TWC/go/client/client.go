@@ -55756,15 +55756,15 @@ type CreateSilentauthAuthRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 机构账号ID，ATO 路径可不传（由来源商户建号解析）
+	// 机构账号ID
 	OrganizationId *string `json:"organization_id,omitempty" xml:"organization_id,omitempty"`
 	// 企业名称
 	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
 	// 统一社会信用代码
 	IdNumber *string `json:"id_number,omitempty" xml:"id_number,omitempty" require:"true"`
-	// 法定代表人姓名，RSA加密传入
+	// 法定代表人姓名（非加密传入）
 	LegalPerson *string `json:"legal_person,omitempty" xml:"legal_person,omitempty"`
-	// 法定代表人证件号，RSA加密传入
+	// 法定代表人证件号（非加密传入）
 	LegalPersonId *string `json:"legal_person_id,omitempty" xml:"legal_person_id,omitempty"`
 	// 授权方式：ONLINE、OFFLINE
 	AuthorizedWay *string `json:"authorized_way,omitempty" xml:"authorized_way,omitempty" require:"true"`
@@ -55848,15 +55848,15 @@ type CreateSilentauthAuthResponse struct {
 	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
 	// 授权流程ID
 	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty"`
-	// 授权方式
+	// 授权方式：ONLINE、OFFLINE
 	AuthorizedWay *string `json:"authorized_way,omitempty" xml:"authorized_way,omitempty"`
 	// 签署链接，仅 ONLINE 返回
 	SignUrl *string `json:"sign_url,omitempty" xml:"sign_url,omitempty"`
 	// 授权资料下载地址，仅 OFFLINE 返回
 	FileUrl *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
-	// 企业名
+	// 企业名对应入参字段name
 	MerchantName *string `json:"merchant_name,omitempty" xml:"merchant_name,omitempty"`
-	// 企业统一社会信用代码
+	// 企业统一社会信用代码对应入参字段id_number
 	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty"`
 	// 机构号
 	OrganizationId *string `json:"organization_id,omitempty" xml:"organization_id,omitempty"`
@@ -56127,7 +56127,7 @@ type QuerySilentauthRealnameRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// 实名认证流程ID
+	// 实名认证流程ID（实名认证接口返回值）
 	UserFlowId *string `json:"user_flow_id,omitempty" xml:"user_flow_id,omitempty" require:"true"`
 }
 
@@ -56165,7 +56165,7 @@ type QuerySilentauthRealnameResponse struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// 失败原因，FAIL 时返回
 	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
-	// 流程完成时间，30分钟窗口起点
+	// 流程完成时间（yyyy-mm-dd hh:mm:ss）
 	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
 }
 
@@ -56461,9 +56461,9 @@ type QuerySilentauthCaResponse struct {
 	IdNumber *string `json:"id_number,omitempty" xml:"id_number,omitempty"`
 	// 企业名称
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// 证书有效期开始时间
+	// CA证书有效期开始时间（yyyy-mm-dd）
 	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
-	// 证书有效期结束时间
+	// CA证书有效期结束时间（yyyy-mm-dd）
 	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
 }
 
@@ -56642,11 +56642,11 @@ type RecordquerySilentauthAuthRequest struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// 统一社会信用代码
 	IdNumber *string `json:"id_number,omitempty" xml:"id_number,omitempty"`
-	// 法定代表人姓名（ATO已解密明文传入）
+	// 法定代表人姓名
 	LegalPerson *string `json:"legal_person,omitempty" xml:"legal_person,omitempty"`
-	// 法定代表人证件号（ATO已解密明文传入）
+	// 法定代表人证件号
 	LegalPersonId *string `json:"legal_person_id,omitempty" xml:"legal_person_id,omitempty"`
-	// 企业账号，twc直连商户必传
+	// 企业账号
 	OrganizationId *string `json:"organization_id,omitempty" xml:"organization_id,omitempty"`
 	// 授权id
 	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty"`
@@ -56711,17 +56711,21 @@ type RecordquerySilentauthAuthResponse struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// 组织机构证件号
 	IdNumber *string `json:"id_number,omitempty" xml:"id_number,omitempty"`
-	// 授权生效时间（yyyymmdd）
+	// 授权生效时间
+	// 格式：yyyy-mm-dd
 	StartTime *string `json:"start_time,omitempty" xml:"start_time,omitempty"`
-	// 授权失效时间（yyyymmdd）
+	// 授权失效时间
+	// 格式：yyyy-mm-dd
 	EndTime *string `json:"end_time,omitempty" xml:"end_time,omitempty"`
 	// 授权状态：1 进行中、2 成功、3 失败、4 取消
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// 失败原因，status 为 3 时返回
 	FailReason *string `json:"fail_reason,omitempty" xml:"fail_reason,omitempty"`
 	// 授权资料下载地址
+	// 授权类型为OFFLINE授权状态=1时返回
 	FileUrl *string `json:"file_url,omitempty" xml:"file_url,omitempty"`
 	// 授权流程签署链接，链接90天内有效
+	// 授权类型为ONLINE授权状态=1时返回
 	SignUrl *string `json:"sign_url,omitempty" xml:"sign_url,omitempty"`
 }
 
@@ -56798,7 +56802,7 @@ type SubmitSilentauthFileRequest struct {
 	// 待上传文件名
 	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
 	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
-	// 授权流程ID
+	// authorized_way=OFFLINE时静默授权链接获取接口返回的auth_id
 	AuthId *string `json:"auth_id,omitempty" xml:"auth_id,omitempty" require:"true"`
 }
 
@@ -57129,7 +57133,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.13.49"),
+				"sdk_version":      tea.String("1.13.50"),
 				"_prod_code":       tea.String("TWC"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -70949,9 +70953,9 @@ func (client *Client) QuerySilentauthAuthEx(request *QuerySilentauthAuthRequest,
 
 // Description:
 //
-// Description: 经办人支付宝刷脸实名发起
+// Description: 经办人支付宝刷脸实名
 //
-// Summary: 经办人支付宝刷脸实名发起
+// Summary: 经办人支付宝刷脸实名
 func (client *Client) InitSilentauthRealname(request *InitSilentauthRealnameRequest) (_result *InitSilentauthRealnameResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -70966,9 +70970,9 @@ func (client *Client) InitSilentauthRealname(request *InitSilentauthRealnameRequ
 
 // Description:
 //
-// Description: 经办人支付宝刷脸实名发起
+// Description: 经办人支付宝刷脸实名
 //
-// Summary: 经办人支付宝刷脸实名发起
+// Summary: 经办人支付宝刷脸实名
 func (client *Client) InitSilentauthRealnameEx(request *InitSilentauthRealnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *InitSilentauthRealnameResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -71165,9 +71169,9 @@ func (client *Client) CreateSilentauthAccountEx(request *CreateSilentauthAccount
 
 // Description:
 //
-// Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+// Description: 默授权有效记录查询
 //
-// Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+// Summary: 默授权有效记录查询
 func (client *Client) RecordquerySilentauthAuth(request *RecordquerySilentauthAuthRequest) (_result *RecordquerySilentauthAuthResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -71182,9 +71186,9 @@ func (client *Client) RecordquerySilentauthAuth(request *RecordquerySilentauthAu
 
 // Description:
 //
-// Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+// Description: 默授权有效记录查询
 //
-// Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+// Summary: 默授权有效记录查询
 func (client *Client) RecordquerySilentauthAuthEx(request *RecordquerySilentauthAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *RecordquerySilentauthAuthResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
