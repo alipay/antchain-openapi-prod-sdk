@@ -25,6 +25,14 @@ public class InitOnetimeActivepayRequest extends TeaModel {
     @NameInMap("return_url")
     public String returnUrl;
 
+    // 用户 ip(京东风控)JDPAY 必填
+    @NameInMap("user_ip")
+    public String userIp;
+
+    // 屏蔽支付工具,仅 JDPAY 生效
+    @NameInMap("disable_pay_tools")
+    public java.util.List<String> disablePayTools;
+
     public static InitOnetimeActivepayRequest build(java.util.Map<String, ?> map) throws Exception {
         InitOnetimeActivepayRequest self = new InitOnetimeActivepayRequest();
         return TeaModel.build(map, self);
@@ -68,6 +76,22 @@ public class InitOnetimeActivepayRequest extends TeaModel {
     }
     public String getReturnUrl() {
         return this.returnUrl;
+    }
+
+    public InitOnetimeActivepayRequest setUserIp(String userIp) {
+        this.userIp = userIp;
+        return this;
+    }
+    public String getUserIp() {
+        return this.userIp;
+    }
+
+    public InitOnetimeActivepayRequest setDisablePayTools(java.util.List<String> disablePayTools) {
+        this.disablePayTools = disablePayTools;
+        return this;
+    }
+    public java.util.List<String> getDisablePayTools() {
+        return this.disablePayTools;
     }
 
 }

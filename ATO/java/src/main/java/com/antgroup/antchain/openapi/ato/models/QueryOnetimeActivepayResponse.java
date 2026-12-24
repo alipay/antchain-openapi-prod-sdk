@@ -56,6 +56,20 @@ public class QueryOnetimeActivepayResponse extends TeaModel {
     @NameInMap("pay_trade_no")
     public String payTradeNo;
 
+    // 支付工具:WECHAT/ALIPAY
+    // (AGGPay_H5 成功时返回 )
+    @NameInMap("pay_tool")
+    public String payTool;
+
+    // 支付工具对应交易号
+    // (AGGPay_H5 成功时返回 )
+    @NameInMap("pay_tool_no")
+    public String payToolNo;
+
+    // 支付渠道
+    @NameInMap("pay_channel")
+    public String payChannel;
+
     public static QueryOnetimeActivepayResponse build(java.util.Map<String, ?> map) throws Exception {
         QueryOnetimeActivepayResponse self = new QueryOnetimeActivepayResponse();
         return TeaModel.build(map, self);
@@ -163,6 +177,30 @@ public class QueryOnetimeActivepayResponse extends TeaModel {
     }
     public String getPayTradeNo() {
         return this.payTradeNo;
+    }
+
+    public QueryOnetimeActivepayResponse setPayTool(String payTool) {
+        this.payTool = payTool;
+        return this;
+    }
+    public String getPayTool() {
+        return this.payTool;
+    }
+
+    public QueryOnetimeActivepayResponse setPayToolNo(String payToolNo) {
+        this.payToolNo = payToolNo;
+        return this;
+    }
+    public String getPayToolNo() {
+        return this.payToolNo;
+    }
+
+    public QueryOnetimeActivepayResponse setPayChannel(String payChannel) {
+        this.payChannel = payChannel;
+        return this;
+    }
+    public String getPayChannel() {
+        return this.payChannel;
     }
 
 }
