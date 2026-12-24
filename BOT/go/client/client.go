@@ -3331,6 +3331,78 @@ func (s *Data) SetRemaining(v int64) *Data {
 	return s
 }
 
+// 专家摘要项（I-0166）
+type OpenApiExpertItem struct {
+	// 专家插件ID，即 ai_plugin.plugin_id，客户端按不透明字符串透传
+	// example:
+	//
+	// computer-use
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 专家名称
+	// example:
+	//
+	// 电脑操作专家
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	// example:
+	//
+	// 使用已授权的客户端工具检查页面
+	Description *string `json:"description,omitempty" xml:"description,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	// example:
+	//
+	// 1
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 是否可召唤
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	// example:
+	//
+	// READY
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertItem) SetExpertId(v string) *OpenApiExpertItem {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetName(v string) *OpenApiExpertItem {
+	s.Name = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetDescription(v string) *OpenApiExpertItem {
+	s.Description = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetRevision(v string) *OpenApiExpertItem {
+	s.Revision = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetEnabled(v bool) *OpenApiExpertItem {
+	s.Enabled = &v
+	return s
+}
+
+func (s *OpenApiExpertItem) SetAvailability(v string) *OpenApiExpertItem {
+	s.Availability = &v
+	return s
+}
+
 // JT设备所关联实体设备信息
 type RelatedEntity struct {
 	// 所关联实体的类型
@@ -5157,6 +5229,58 @@ func (s *Device) SetDeviceStatus(v string) *Device {
 
 func (s *Device) SetTrustiotDeviceId(v int64) *Device {
 	s.TrustiotDeviceId = &v
+	return s
+}
+
+// 导入专家包生成或复用的资产项（I-0166）
+type OpenApiExpertImportAssetItem struct {
+	// 专家包内依赖声明的 localId
+	// example:
+	//
+	// computer
+	LocalId *string `json:"local_id,omitempty" xml:"local_id,omitempty" require:"true"`
+	// 新建或复用的资产插件ID
+	// example:
+	//
+	// computer-endpoint-mcp
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+	// 资产类型：SKILL/MCP
+	// example:
+	//
+	// MCP
+	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 是否复用已有资产（false 为本次新建）
+	// example:
+	//
+	// false
+	Reused *bool `json:"reused,omitempty" xml:"reused,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertImportAssetItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertImportAssetItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertImportAssetItem) SetLocalId(v string) *OpenApiExpertImportAssetItem {
+	s.LocalId = &v
+	return s
+}
+
+func (s *OpenApiExpertImportAssetItem) SetPluginId(v string) *OpenApiExpertImportAssetItem {
+	s.PluginId = &v
+	return s
+}
+
+func (s *OpenApiExpertImportAssetItem) SetType(v string) *OpenApiExpertImportAssetItem {
+	s.Type = &v
+	return s
+}
+
+func (s *OpenApiExpertImportAssetItem) SetReused(v bool) *OpenApiExpertImportAssetItem {
+	s.Reused = &v
 	return s
 }
 
@@ -11032,6 +11156,45 @@ func (s *RegByDeviceIdParm) SetCorpName(v string) *RegByDeviceIdParm {
 	return s
 }
 
+// 专家目录摘要
+type ExpertCatalogItem struct {
+	// 专家ID
+	// example:
+	//
+	// expert_xxxxxxxx
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 专家名称
+	// example:
+	//
+	// 客服专家
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+}
+
+func (s ExpertCatalogItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExpertCatalogItem) GoString() string {
+	return s.String()
+}
+
+func (s *ExpertCatalogItem) SetExpertId(v string) *ExpertCatalogItem {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *ExpertCatalogItem) SetName(v string) *ExpertCatalogItem {
+	s.Name = &v
+	return s
+}
+
+func (s *ExpertCatalogItem) SetDescription(v string) *ExpertCatalogItem {
+	s.Description = &v
+	return s
+}
+
 // Sdk分页查询结果
 type SdkPageResponse struct {
 	// 页数
@@ -16006,6 +16169,58 @@ func (s *SendCollectorResult) SetErrorMsg(v string) *SendCollectorResult {
 
 func (s *SendCollectorResult) SetExtraInfo(v string) *SendCollectorResult {
 	s.ExtraInfo = &v
+	return s
+}
+
+// 可纳入专家的资产摘要项（I-0166）
+type OpenApiExpertAssetItem struct {
+	// 资产插件ID
+	// example:
+	//
+	// computer-endpoint-mcp
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+	// 资产名称
+	// example:
+	//
+	// 电脑操作端点
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 资产类型：SKILL/MCP
+	// example:
+	//
+	// MCP
+	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 资产修订号
+	// example:
+	//
+	// 3
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertAssetItem) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertAssetItem) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertAssetItem) SetPluginId(v string) *OpenApiExpertAssetItem {
+	s.PluginId = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetItem) SetName(v string) *OpenApiExpertAssetItem {
+	s.Name = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetItem) SetType(v string) *OpenApiExpertAssetItem {
+	s.Type = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetItem) SetRevision(v string) *OpenApiExpertAssetItem {
+	s.Revision = &v
 	return s
 }
 
@@ -29299,6 +29514,244 @@ func (s *UsageIotagentSessionTurnResponse) SetModelCalls(v []*TurnUsageModelCall
 
 func (s *UsageIotagentSessionTurnResponse) SetUsageByBillingItem(v []*TurnUsageBillingItem) *UsageIotagentSessionTurnResponse {
 	s.UsageByBillingItem = v
+	return s
+}
+
+type ListIotagentExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 智能体ID，须归属当前实例且非 Team
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+}
+
+func (s ListIotagentExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotagentExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotagentExpertRequest) SetAuthToken(v string) *ListIotagentExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListIotagentExpertRequest) SetProductInstanceId(v string) *ListIotagentExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListIotagentExpertRequest) SetInstanceId(v string) *ListIotagentExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ListIotagentExpertRequest) SetAgentId(v string) *ListIotagentExpertRequest {
+	s.AgentId = &v
+	return s
+}
+
+type ListIotagentExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 可选专家摘要列表（expert_id、name、description）
+	Experts []*ExpertCatalogItem `json:"experts,omitempty" xml:"experts,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ListIotagentExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotagentExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotagentExpertResponse) SetReqMsgId(v string) *ListIotagentExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListIotagentExpertResponse) SetResultCode(v string) *ListIotagentExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListIotagentExpertResponse) SetResultMsg(v string) *ListIotagentExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListIotagentExpertResponse) SetExperts(v []*ExpertCatalogItem) *ListIotagentExpertResponse {
+	s.Experts = v
+	return s
+}
+
+type UnbindIotagentAgentPluginRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 智能体ID
+	AgentId *string `json:"agent_id,omitempty" xml:"agent_id,omitempty" require:"true"`
+	// 插件ID（SKILL/MCP 资产 ID）
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+}
+
+func (s UnbindIotagentAgentPluginRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnbindIotagentAgentPluginRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UnbindIotagentAgentPluginRequest) SetAuthToken(v string) *UnbindIotagentAgentPluginRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginRequest) SetProductInstanceId(v string) *UnbindIotagentAgentPluginRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginRequest) SetInstanceId(v string) *UnbindIotagentAgentPluginRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginRequest) SetAgentId(v string) *UnbindIotagentAgentPluginRequest {
+	s.AgentId = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginRequest) SetPluginId(v string) *UnbindIotagentAgentPluginRequest {
+	s.PluginId = &v
+	return s
+}
+
+type UnbindIotagentAgentPluginResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 解绑成功标记，已解绑场景同样返回 true
+	Unbound *bool `json:"unbound,omitempty" xml:"unbound,omitempty" require:"true"`
+}
+
+func (s UnbindIotagentAgentPluginResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnbindIotagentAgentPluginResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UnbindIotagentAgentPluginResponse) SetReqMsgId(v string) *UnbindIotagentAgentPluginResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginResponse) SetResultCode(v string) *UnbindIotagentAgentPluginResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginResponse) SetResultMsg(v string) *UnbindIotagentAgentPluginResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UnbindIotagentAgentPluginResponse) SetUnbound(v bool) *UnbindIotagentAgentPluginResponse {
+	s.Unbound = &v
+	return s
+}
+
+type DeleteIotagentPluginRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 插件ID（SKILL/MCP 资产 ID）
+	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty" require:"true"`
+}
+
+func (s DeleteIotagentPluginRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteIotagentPluginRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteIotagentPluginRequest) SetAuthToken(v string) *DeleteIotagentPluginRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DeleteIotagentPluginRequest) SetProductInstanceId(v string) *DeleteIotagentPluginRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DeleteIotagentPluginRequest) SetInstanceId(v string) *DeleteIotagentPluginRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *DeleteIotagentPluginRequest) SetPluginId(v string) *DeleteIotagentPluginRequest {
+	s.PluginId = &v
+	return s
+}
+
+type DeleteIotagentPluginResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 删除成功标记
+	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty" require:"true"`
+}
+
+func (s DeleteIotagentPluginResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteIotagentPluginResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteIotagentPluginResponse) SetReqMsgId(v string) *DeleteIotagentPluginResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DeleteIotagentPluginResponse) SetResultCode(v string) *DeleteIotagentPluginResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DeleteIotagentPluginResponse) SetResultMsg(v string) *DeleteIotagentPluginResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DeleteIotagentPluginResponse) SetDeleted(v bool) *DeleteIotagentPluginResponse {
+	s.Deleted = &v
 	return s
 }
 
@@ -50099,6 +50552,965 @@ func (s *ListIotsuccessProductKnowledgebaseContentResponse) SetItems(v []*OpenAp
 	return s
 }
 
+type ListIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 页码，从1开始
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty"`
+	// 每页条数，上限100
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+	// 名称或说明关键字
+	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+}
+
+func (s ListIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotsuccessExpertRequest) SetAuthToken(v string) *ListIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertRequest) SetProductInstanceId(v string) *ListIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertRequest) SetInstanceId(v string) *ListIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertRequest) SetPageNum(v int64) *ListIotsuccessExpertRequest {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertRequest) SetPageSize(v int64) *ListIotsuccessExpertRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertRequest) SetKeyword(v string) *ListIotsuccessExpertRequest {
+	s.Keyword = &v
+	return s
+}
+
+type ListIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家摘要列表
+	Items []*OpenApiExpertItem `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+	// 总数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 页码
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty" require:"true"`
+	// 每页条数
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+}
+
+func (s ListIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotsuccessExpertResponse) SetReqMsgId(v string) *ListIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertResponse) SetResultCode(v string) *ListIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertResponse) SetResultMsg(v string) *ListIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertResponse) SetItems(v []*OpenApiExpertItem) *ListIotsuccessExpertResponse {
+	s.Items = v
+	return s
+}
+
+func (s *ListIotsuccessExpertResponse) SetTotal(v int64) *ListIotsuccessExpertResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertResponse) SetPageNum(v int64) *ListIotsuccessExpertResponse {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertResponse) SetPageSize(v int64) *ListIotsuccessExpertResponse {
+	s.PageSize = &v
+	return s
+}
+
+type DetailIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+}
+
+func (s DetailIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DetailIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DetailIotsuccessExpertRequest) SetAuthToken(v string) *DetailIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertRequest) SetProductInstanceId(v string) *DetailIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertRequest) SetInstanceId(v string) *DetailIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertRequest) SetExpertId(v string) *DetailIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+type DetailIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 专家名称
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty" require:"true"`
+	// 本轮召唤时注入主Agent的专家指令
+	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty" require:"true"`
+	// 已授权Skill资产引用
+	SkillPluginIds []*string `json:"skill_plugin_ids,omitempty" xml:"skill_plugin_ids,omitempty" require:"true" type:"Repeated"`
+	// 已授权MCP资产引用
+	McpPluginIds []*string `json:"mcp_plugin_ids,omitempty" xml:"mcp_plugin_ids,omitempty" require:"true" type:"Repeated"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 是否可召唤
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s DetailIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DetailIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DetailIotsuccessExpertResponse) SetReqMsgId(v string) *DetailIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetResultCode(v string) *DetailIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetResultMsg(v string) *DetailIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetExpertId(v string) *DetailIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetName(v string) *DetailIotsuccessExpertResponse {
+	s.Name = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetDescription(v string) *DetailIotsuccessExpertResponse {
+	s.Description = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetInstructions(v string) *DetailIotsuccessExpertResponse {
+	s.Instructions = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetSkillPluginIds(v []*string) *DetailIotsuccessExpertResponse {
+	s.SkillPluginIds = v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetMcpPluginIds(v []*string) *DetailIotsuccessExpertResponse {
+	s.McpPluginIds = v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetRevision(v string) *DetailIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetEnabled(v bool) *DetailIotsuccessExpertResponse {
+	s.Enabled = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetAvailability(v string) *DetailIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+type ListIotsuccessExpertAssetRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 资产类型：SKILL/MCP
+	Type *string `json:"type,omitempty" xml:"type,omitempty" require:"true"`
+	// 页码，从1开始
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty"`
+	// 每页条数，上限100
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty"`
+	// 名称或说明关键字
+	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+}
+
+func (s ListIotsuccessExpertAssetRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotsuccessExpertAssetRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetAuthToken(v string) *ListIotsuccessExpertAssetRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetProductInstanceId(v string) *ListIotsuccessExpertAssetRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetInstanceId(v string) *ListIotsuccessExpertAssetRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetType(v string) *ListIotsuccessExpertAssetRequest {
+	s.Type = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetPageNum(v int64) *ListIotsuccessExpertAssetRequest {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetPageSize(v int64) *ListIotsuccessExpertAssetRequest {
+	s.PageSize = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetRequest) SetKeyword(v string) *ListIotsuccessExpertAssetRequest {
+	s.Keyword = &v
+	return s
+}
+
+type ListIotsuccessExpertAssetResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 可纳入目标范围的资产摘要列表
+	Items []*OpenApiExpertAssetItem `json:"items,omitempty" xml:"items,omitempty" require:"true" type:"Repeated"`
+	// 总数
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty" require:"true"`
+	// 页码
+	PageNum *int64 `json:"page_num,omitempty" xml:"page_num,omitempty" require:"true"`
+	// 每页条数
+	PageSize *int64 `json:"page_size,omitempty" xml:"page_size,omitempty" require:"true"`
+}
+
+func (s ListIotsuccessExpertAssetResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListIotsuccessExpertAssetResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetReqMsgId(v string) *ListIotsuccessExpertAssetResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetResultCode(v string) *ListIotsuccessExpertAssetResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetResultMsg(v string) *ListIotsuccessExpertAssetResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetItems(v []*OpenApiExpertAssetItem) *ListIotsuccessExpertAssetResponse {
+	s.Items = v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetTotal(v int64) *ListIotsuccessExpertAssetResponse {
+	s.Total = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetPageNum(v int64) *ListIotsuccessExpertAssetResponse {
+	s.PageNum = &v
+	return s
+}
+
+func (s *ListIotsuccessExpertAssetResponse) SetPageSize(v int64) *ListIotsuccessExpertAssetResponse {
+	s.PageSize = &v
+	return s
+}
+
+type CreateIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家名称
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// 本轮召唤时注入主Agent的专家指令
+	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty" require:"true"`
+	// 已授权Skill资产引用，去重数组，允许为空
+	SkillPluginIds []*string `json:"skill_plugin_ids,omitempty" xml:"skill_plugin_ids,omitempty" type:"Repeated"`
+	// 已授权MCP资产引用，去重数组，允许为空
+	McpPluginIds []*string `json:"mcp_plugin_ids,omitempty" xml:"mcp_plugin_ids,omitempty" type:"Repeated"`
+}
+
+func (s CreateIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateIotsuccessExpertRequest) SetAuthToken(v string) *CreateIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetProductInstanceId(v string) *CreateIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetInstanceId(v string) *CreateIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetName(v string) *CreateIotsuccessExpertRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetDescription(v string) *CreateIotsuccessExpertRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetInstructions(v string) *CreateIotsuccessExpertRequest {
+	s.Instructions = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetSkillPluginIds(v []*string) *CreateIotsuccessExpertRequest {
+	s.SkillPluginIds = v
+	return s
+}
+
+func (s *CreateIotsuccessExpertRequest) SetMcpPluginIds(v []*string) *CreateIotsuccessExpertRequest {
+	s.McpPluginIds = v
+	return s
+}
+
+type CreateIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s CreateIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateIotsuccessExpertResponse) SetReqMsgId(v string) *CreateIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertResponse) SetResultCode(v string) *CreateIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertResponse) SetResultMsg(v string) *CreateIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertResponse) SetExpertId(v string) *CreateIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertResponse) SetRevision(v string) *CreateIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *CreateIotsuccessExpertResponse) SetAvailability(v string) *CreateIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+type UpdateIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 更新时携带的乐观修订号
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty" require:"true"`
+	// 专家名称
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 专家说明
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// 本轮召唤时注入主Agent的专家指令
+	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty" require:"true"`
+	// 已授权Skill资产引用，去重数组，允许为空
+	SkillPluginIds []*string `json:"skill_plugin_ids,omitempty" xml:"skill_plugin_ids,omitempty" type:"Repeated"`
+	// 已授权MCP资产引用，去重数组，允许为空
+	McpPluginIds []*string `json:"mcp_plugin_ids,omitempty" xml:"mcp_plugin_ids,omitempty" type:"Repeated"`
+}
+
+func (s UpdateIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetAuthToken(v string) *UpdateIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetProductInstanceId(v string) *UpdateIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetInstanceId(v string) *UpdateIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetExpertId(v string) *UpdateIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetExpectedRevision(v string) *UpdateIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetName(v string) *UpdateIotsuccessExpertRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetDescription(v string) *UpdateIotsuccessExpertRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetInstructions(v string) *UpdateIotsuccessExpertRequest {
+	s.Instructions = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetSkillPluginIds(v []*string) *UpdateIotsuccessExpertRequest {
+	s.SkillPluginIds = v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertRequest) SetMcpPluginIds(v []*string) *UpdateIotsuccessExpertRequest {
+	s.McpPluginIds = v
+	return s
+}
+
+type UpdateIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+}
+
+func (s UpdateIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateIotsuccessExpertResponse) SetReqMsgId(v string) *UpdateIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertResponse) SetResultCode(v string) *UpdateIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertResponse) SetResultMsg(v string) *UpdateIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertResponse) SetExpertId(v string) *UpdateIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertResponse) SetRevision(v string) *UpdateIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *UpdateIotsuccessExpertResponse) SetAvailability(v string) *UpdateIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+type SetenabledIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 更新时携带的乐观修订号
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty" require:"true"`
+	// 是否启用
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+}
+
+func (s SetenabledIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SetenabledIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *SetenabledIotsuccessExpertRequest) SetAuthToken(v string) *SetenabledIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertRequest) SetProductInstanceId(v string) *SetenabledIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertRequest) SetInstanceId(v string) *SetenabledIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertRequest) SetExpertId(v string) *SetenabledIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertRequest) SetExpectedRevision(v string) *SetenabledIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertRequest) SetEnabled(v bool) *SetenabledIotsuccessExpertRequest {
+	s.Enabled = &v
+	return s
+}
+
+type SetenabledIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 是否启用
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
+}
+
+func (s SetenabledIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s SetenabledIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *SetenabledIotsuccessExpertResponse) SetReqMsgId(v string) *SetenabledIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertResponse) SetResultCode(v string) *SetenabledIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertResponse) SetResultMsg(v string) *SetenabledIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertResponse) SetExpertId(v string) *SetenabledIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertResponse) SetRevision(v string) *SetenabledIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *SetenabledIotsuccessExpertResponse) SetEnabled(v bool) *SetenabledIotsuccessExpertResponse {
+	s.Enabled = &v
+	return s
+}
+
+type UploadIotsuccessExpertImportRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 专家包ZIP文件名
+	FileName *string `json:"file_name,omitempty" xml:"file_name,omitempty" require:"true"`
+	// 文件字节数
+	ContentLength *int64 `json:"content_length,omitempty" xml:"content_length,omitempty" require:"true"`
+	// 文件SHA-256摘要，十六进制小写
+	Sha256 *string `json:"sha256,omitempty" xml:"sha256,omitempty" require:"true"`
+}
+
+func (s UploadIotsuccessExpertImportRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadIotsuccessExpertImportRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UploadIotsuccessExpertImportRequest) SetAuthToken(v string) *UploadIotsuccessExpertImportRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportRequest) SetProductInstanceId(v string) *UploadIotsuccessExpertImportRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportRequest) SetInstanceId(v string) *UploadIotsuccessExpertImportRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportRequest) SetFileName(v string) *UploadIotsuccessExpertImportRequest {
+	s.FileName = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportRequest) SetContentLength(v int64) *UploadIotsuccessExpertImportRequest {
+	s.ContentLength = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportRequest) SetSha256(v string) *UploadIotsuccessExpertImportRequest {
+	s.Sha256 = &v
+	return s
+}
+
+type UploadIotsuccessExpertImportResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 上传标识
+	UploadId *string `json:"upload_id,omitempty" xml:"upload_id,omitempty" require:"true"`
+	// 短期上传地址，只允许写入指定临时对象
+	UploadUrl *string `json:"upload_url,omitempty" xml:"upload_url,omitempty" require:"true"`
+	// 地址过期时间（毫秒时间戳字符串）
+	ExpiresAt *string `json:"expires_at,omitempty" xml:"expires_at,omitempty" require:"true"`
+}
+
+func (s UploadIotsuccessExpertImportResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UploadIotsuccessExpertImportResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UploadIotsuccessExpertImportResponse) SetReqMsgId(v string) *UploadIotsuccessExpertImportResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportResponse) SetResultCode(v string) *UploadIotsuccessExpertImportResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportResponse) SetResultMsg(v string) *UploadIotsuccessExpertImportResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportResponse) SetUploadId(v string) *UploadIotsuccessExpertImportResponse {
+	s.UploadId = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportResponse) SetUploadUrl(v string) *UploadIotsuccessExpertImportResponse {
+	s.UploadUrl = &v
+	return s
+}
+
+func (s *UploadIotsuccessExpertImportResponse) SetExpiresAt(v string) *UploadIotsuccessExpertImportResponse {
+	s.ExpiresAt = &v
+	return s
+}
+
+type ImportIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 已确认暂存文件的fileId：先经现有 files/uploadurl 上传 ZIP、files/confirm 确认后取得
+	// 待上传文件
+	FileObject io.Reader `json:"fileObject,omitempty" xml:"fileObject,omitempty"`
+	// 待上传文件名
+	FileObjectName *string `json:"fileObjectName,omitempty" xml:"fileObjectName,omitempty"`
+	FileId         *string `json:"file_id,omitempty" xml:"file_id,omitempty" require:"true"`
+	// 导入请求号，认证租户与目标操作内唯一；同号同摘要回原结果，同号不同摘要拒绝
+	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty" require:"true"`
+	// 更新已有专家时携带的专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty"`
+	// 更新已有专家时携带的乐观修订号
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty"`
+}
+
+func (s ImportIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ImportIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ImportIotsuccessExpertRequest) SetAuthToken(v string) *ImportIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetProductInstanceId(v string) *ImportIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetInstanceId(v string) *ImportIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetFileObject(v io.Reader) *ImportIotsuccessExpertRequest {
+	s.FileObject = v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetFileObjectName(v string) *ImportIotsuccessExpertRequest {
+	s.FileObjectName = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetFileId(v string) *ImportIotsuccessExpertRequest {
+	s.FileId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetRequestId(v string) *ImportIotsuccessExpertRequest {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetExpertId(v string) *ImportIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertRequest) SetExpectedRevision(v string) *ImportIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+type ImportIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 专家插件ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，从1开始
+	Revision *string `json:"revision,omitempty" xml:"revision,omitempty" require:"true"`
+	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+	// 导入或复用的资产映射
+	Assets []*OpenApiExpertImportAssetItem `json:"assets,omitempty" xml:"assets,omitempty" require:"true" type:"Repeated"`
+}
+
+func (s ImportIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ImportIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ImportIotsuccessExpertResponse) SetReqMsgId(v string) *ImportIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertResponse) SetResultCode(v string) *ImportIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertResponse) SetResultMsg(v string) *ImportIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertResponse) SetExpertId(v string) *ImportIotsuccessExpertResponse {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertResponse) SetRevision(v string) *ImportIotsuccessExpertResponse {
+	s.Revision = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertResponse) SetAvailability(v string) *ImportIotsuccessExpertResponse {
+	s.Availability = &v
+	return s
+}
+
+func (s *ImportIotsuccessExpertResponse) SetAssets(v []*OpenApiExpertImportAssetItem) *ImportIotsuccessExpertResponse {
+	s.Assets = v
+	return s
+}
+
 type CreateDeviceDatamodelRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -65342,7 +66754,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.23.1"),
+				"sdk_version":      tea.String("1.23.2"),
 				"_prod_code":       tea.String("BOT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -69305,6 +70717,114 @@ func (client *Client) UsageIotagentSessionTurnEx(request *UsageIotagentSessionTu
 	}
 	_result = &UsageIotagentSessionTurnResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.session.turn.usage"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 查询当前租户与智能体可选专家目录
+//
+// Summary: I-0166 查询当前租户与智能体可选专家目录
+func (client *Client) ListIotagentExpert(request *ListIotagentExpertRequest) (_result *ListIotagentExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListIotagentExpertResponse{}
+	_body, _err := client.ListIotagentExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 查询当前租户与智能体可选专家目录
+//
+// Summary: I-0166 查询当前租户与智能体可选专家目录
+func (client *Client) ListIotagentExpertEx(request *ListIotagentExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListIotagentExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListIotagentExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.expert.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+//
+// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+func (client *Client) UnbindIotagentAgentPlugin(request *UnbindIotagentAgentPluginRequest) (_result *UnbindIotagentAgentPluginResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UnbindIotagentAgentPluginResponse{}
+	_body, _err := client.UnbindIotagentAgentPluginEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+//
+// Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+func (client *Client) UnbindIotagentAgentPluginEx(request *UnbindIotagentAgentPluginRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UnbindIotagentAgentPluginResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UnbindIotagentAgentPluginResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.agent.plugin.unbind"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+//
+// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+func (client *Client) DeleteIotagentPlugin(request *DeleteIotagentPluginRequest) (_result *DeleteIotagentPluginResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteIotagentPluginResponse{}
+	_body, _err := client.DeleteIotagentPluginEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+//
+// Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+func (client *Client) DeleteIotagentPluginEx(request *DeleteIotagentPluginRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteIotagentPluginResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DeleteIotagentPluginResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotagent.plugin.delete"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -76175,6 +77695,294 @@ func (client *Client) ListIotsuccessProductKnowledgebaseContentEx(request *ListI
 	}
 	_result = &ListIotsuccessProductKnowledgebaseContentResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.product.knowledgebase.content.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义分页列表（本客户可维护）
+//
+// Summary: I-0166 专家定义分页列表（本客户可维护）
+func (client *Client) ListIotsuccessExpert(request *ListIotsuccessExpertRequest) (_result *ListIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListIotsuccessExpertResponse{}
+	_body, _err := client.ListIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义分页列表（本客户可维护）
+//
+// Summary: I-0166 专家定义分页列表（本客户可维护）
+func (client *Client) ListIotsuccessExpertEx(request *ListIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义详情
+//
+// Summary: I-0166 专家定义详情
+func (client *Client) DetailIotsuccessExpert(request *DetailIotsuccessExpertRequest) (_result *DetailIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DetailIotsuccessExpertResponse{}
+	_body, _err := client.DetailIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 专家定义详情
+//
+// Summary: I-0166 专家定义详情
+func (client *Client) DetailIotsuccessExpertEx(request *DetailIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DetailIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DetailIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.detail"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 可纳入专家的资产分页列表
+//
+// Summary: I-0166 可纳入专家的资产分页列表
+func (client *Client) ListIotsuccessExpertAsset(request *ListIotsuccessExpertAssetRequest) (_result *ListIotsuccessExpertAssetResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListIotsuccessExpertAssetResponse{}
+	_body, _err := client.ListIotsuccessExpertAssetEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 可纳入专家的资产分页列表
+//
+// Summary: I-0166 可纳入专家的资产分页列表
+func (client *Client) ListIotsuccessExpertAssetEx(request *ListIotsuccessExpertAssetRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListIotsuccessExpertAssetResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ListIotsuccessExpertAssetResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.asset.list"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 创建专家定义
+//
+// Summary: I-0166 创建专家定义
+func (client *Client) CreateIotsuccessExpert(request *CreateIotsuccessExpertRequest) (_result *CreateIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateIotsuccessExpertResponse{}
+	_body, _err := client.CreateIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 创建专家定义
+//
+// Summary: I-0166 创建专家定义
+func (client *Client) CreateIotsuccessExpertEx(request *CreateIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CreateIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.create"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 按修订号整体更新专家定义
+//
+// Summary: I-0166 按修订号整体更新专家定义
+func (client *Client) UpdateIotsuccessExpert(request *UpdateIotsuccessExpertRequest) (_result *UpdateIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateIotsuccessExpertResponse{}
+	_body, _err := client.UpdateIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 按修订号整体更新专家定义
+//
+// Summary: I-0166 按修订号整体更新专家定义
+func (client *Client) UpdateIotsuccessExpertEx(request *UpdateIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UpdateIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.update"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 启用或停用专家
+//
+// Summary: I-0166 启用或停用专家
+func (client *Client) SetenabledIotsuccessExpert(request *SetenabledIotsuccessExpertRequest) (_result *SetenabledIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SetenabledIotsuccessExpertResponse{}
+	_body, _err := client.SetenabledIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 启用或停用专家
+//
+// Summary: I-0166 启用或停用专家
+func (client *Client) SetenabledIotsuccessExpertEx(request *SetenabledIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *SetenabledIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &SetenabledIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.setenabled"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 申请专家包临时上传地址
+//
+// Summary: I-0166 申请专家包临时上传地址
+func (client *Client) UploadIotsuccessExpertImport(request *UploadIotsuccessExpertImportRequest) (_result *UploadIotsuccessExpertImportResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UploadIotsuccessExpertImportResponse{}
+	_body, _err := client.UploadIotsuccessExpertImportEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 申请专家包临时上传地址
+//
+// Summary: I-0166 申请专家包临时上传地址
+func (client *Client) UploadIotsuccessExpertImportEx(request *UploadIotsuccessExpertImportRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UploadIotsuccessExpertImportResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UploadIotsuccessExpertImportResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.import.upload"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 导入专家包（同请求号幂等）
+//
+// Summary: I-0166 导入专家包（同请求号幂等）
+func (client *Client) ImportIotsuccessExpert(request *ImportIotsuccessExpertRequest) (_result *ImportIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ImportIotsuccessExpertResponse{}
+	_body, _err := client.ImportIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 导入专家包（同请求号幂等）
+//
+// Summary: I-0166 导入专家包（同请求号幂等）
+func (client *Client) ImportIotsuccessExpertEx(request *ImportIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ImportIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ImportIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.import"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
