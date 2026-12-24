@@ -61,6 +61,16 @@ public class DetailBlockchainBotIotsuccessExpertResponse extends TeaModel {
     @Validation(required = true)
     public String availability;
 
+    // 已授权Skill明细（名称与描述）
+    @NameInMap("skills")
+    @Validation(required = true)
+    public java.util.List<OpenApiExpertAssetDetail> skills;
+
+    // 已授权MCP明细（名称与描述）
+    @NameInMap("mcps")
+    @Validation(required = true)
+    public java.util.List<OpenApiExpertAssetDetail> mcps;
+
     public static DetailBlockchainBotIotsuccessExpertResponse build(java.util.Map<String, ?> map) throws Exception {
         DetailBlockchainBotIotsuccessExpertResponse self = new DetailBlockchainBotIotsuccessExpertResponse();
         return TeaModel.build(map, self);
@@ -160,6 +170,22 @@ public class DetailBlockchainBotIotsuccessExpertResponse extends TeaModel {
     }
     public String getAvailability() {
         return this.availability;
+    }
+
+    public DetailBlockchainBotIotsuccessExpertResponse setSkills(java.util.List<OpenApiExpertAssetDetail> skills) {
+        this.skills = skills;
+        return this;
+    }
+    public java.util.List<OpenApiExpertAssetDetail> getSkills() {
+        return this.skills;
+    }
+
+    public DetailBlockchainBotIotsuccessExpertResponse setMcps(java.util.List<OpenApiExpertAssetDetail> mcps) {
+        this.mcps = mcps;
+        return this;
+    }
+    public java.util.List<OpenApiExpertAssetDetail> getMcps() {
+        return this.mcps;
     }
 
 }
