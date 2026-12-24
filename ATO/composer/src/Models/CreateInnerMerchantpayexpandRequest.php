@@ -29,6 +29,9 @@ class CreateInnerMerchantpayexpandRequest extends Model {
         'merchantHoldingInfo' => 'merchant_holding_info',
         'merchantSettleInfo' => 'merchant_settle_info',
         'traceId' => 'trace_id',
+        'needWithholding' => 'need_withholding',
+        'needPreAuthPay' => 'need_pre_auth_pay',
+        'productService' => 'product_service',
     ];
     public function validate() {
         Model::validateRequired('tenantId', $this->tenantId, true);
@@ -89,6 +92,15 @@ class CreateInnerMerchantpayexpandRequest extends Model {
         if (null !== $this->traceId) {
             $res['trace_id'] = $this->traceId;
         }
+        if (null !== $this->needWithholding) {
+            $res['need_withholding'] = $this->needWithholding;
+        }
+        if (null !== $this->needPreAuthPay) {
+            $res['need_pre_auth_pay'] = $this->needPreAuthPay;
+        }
+        if (null !== $this->productService) {
+            $res['product_service'] = $this->productService;
+        }
         return $res;
     }
     /**
@@ -144,6 +156,15 @@ class CreateInnerMerchantpayexpandRequest extends Model {
         }
         if(isset($map['trace_id'])){
             $model->traceId = $map['trace_id'];
+        }
+        if(isset($map['need_withholding'])){
+            $model->needWithholding = $map['need_withholding'];
+        }
+        if(isset($map['need_pre_auth_pay'])){
+            $model->needPreAuthPay = $map['need_pre_auth_pay'];
+        }
+        if(isset($map['product_service'])){
+            $model->productService = $map['product_service'];
         }
         return $model;
     }
@@ -247,5 +268,23 @@ class CreateInnerMerchantpayexpandRequest extends Model {
      * @var string
      */
     public $traceId;
+
+    // 是否需要开通代扣，默认是
+    /**
+     * @var bool
+     */
+    public $needWithholding;
+
+    // 是否需要开通预授权，默认否
+    /**
+     * @var bool
+     */
+    public $needPreAuthPay;
+
+    // 京东进件参数 PROTOCOL_PAY 协议支付 （默认值） AGGREGATE_PAY 聚合支付
+    /**
+     * @var string
+     */
+    public $productService;
 
 }

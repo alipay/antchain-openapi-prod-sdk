@@ -14,6 +14,7 @@ class QueryMerchantexpandMerchantResponse extends Model {
         'failReason' => 'fail_reason',
         'pendingEventLink' => 'pending_event_link',
         'subMerchantId' => 'sub_merchant_id',
+        'productService' => 'product_service',
     ];
     public function validate() {}
     public function toMap() {
@@ -38,6 +39,9 @@ class QueryMerchantexpandMerchantResponse extends Model {
         }
         if (null !== $this->subMerchantId) {
             $res['sub_merchant_id'] = $this->subMerchantId;
+        }
+        if (null !== $this->productService) {
+            $res['product_service'] = $this->productService;
         }
         return $res;
     }
@@ -67,6 +71,9 @@ class QueryMerchantexpandMerchantResponse extends Model {
         }
         if(isset($map['sub_merchant_id'])){
             $model->subMerchantId = $map['sub_merchant_id'];
+        }
+        if(isset($map['product_service'])){
+            $model->productService = $map['product_service'];
         }
         return $model;
     }
@@ -116,5 +123,13 @@ class QueryMerchantexpandMerchantResponse extends Model {
      * @var string
      */
     public $subMerchantId;
+
+    // 京东支付类型
+    // PROTOCOL_PAY	协议支付
+    // AGGREGATE_PAY	聚合支付
+    /**
+     * @var string
+     */
+    public $productService;
 
 }

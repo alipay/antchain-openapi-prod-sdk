@@ -16,6 +16,7 @@ class MerchantPayChannelInfo extends Model {
         'bankAccountType' => 'bank_account_type',
         'subMerchantId' => 'sub_merchant_id',
         'payExpandId' => 'pay_expand_id',
+        'openServiceList' => 'open_service_list',
     ];
     public function validate() {
         Model::validateRequired('payChannel', $this->payChannel, true);
@@ -48,6 +49,9 @@ class MerchantPayChannelInfo extends Model {
         }
         if (null !== $this->payExpandId) {
             $res['pay_expand_id'] = $this->payExpandId;
+        }
+        if (null !== $this->openServiceList) {
+            $res['open_service_list'] = $this->openServiceList;
         }
         return $res;
     }
@@ -83,6 +87,9 @@ class MerchantPayChannelInfo extends Model {
         }
         if(isset($map['pay_expand_id'])){
             $model->payExpandId = $map['pay_expand_id'];
+        }
+        if(isset($map['open_service_list'])){
+            $model->openServiceList = $map['open_service_list'];
         }
         return $model;
     }
@@ -152,5 +159,12 @@ class MerchantPayChannelInfo extends Model {
      * @var string
      */
     public $payExpandId;
+
+    // 商户开通服务
+    /**
+     * @example ["聚合支付"]
+     * @var string
+     */
+    public $openServiceList;
 
 }
