@@ -30,6 +30,7 @@ class QueryInnerMerchantpayexpandResponse extends Model {
         'merchantHoldingInfo' => 'merchant_holding_info',
         'merchantSettleInfo' => 'merchant_settle_info',
         'payChannel' => 'pay_channel',
+        'openServiceList' => 'open_service_list',
     ];
     public function validate() {}
     public function toMap() {
@@ -87,6 +88,9 @@ class QueryInnerMerchantpayexpandResponse extends Model {
         }
         if (null !== $this->payChannel) {
             $res['pay_channel'] = $this->payChannel;
+        }
+        if (null !== $this->openServiceList) {
+            $res['open_service_list'] = $this->openServiceList;
         }
         return $res;
     }
@@ -149,6 +153,11 @@ class QueryInnerMerchantpayexpandResponse extends Model {
         }
         if(isset($map['pay_channel'])){
             $model->payChannel = $map['pay_channel'];
+        }
+        if(isset($map['open_service_list'])){
+            if(!empty($map['open_service_list'])){
+                $model->openServiceList = $map['open_service_list'];
+            }
         }
         return $model;
     }
@@ -250,5 +259,11 @@ class QueryInnerMerchantpayexpandResponse extends Model {
      * @var string
      */
     public $payChannel;
+
+    // 商户进件开通服务
+    /**
+     * @var string[]
+     */
+    public $openServiceList;
 
 }

@@ -25,6 +25,8 @@ class SubmitAcctSignflowRequest extends Model {
         'merchantLegalIdNumber' => 'merchant_legal_id_number',
         'merchantLegalMobile' => 'merchant_legal_mobile',
         'sealType' => 'seal_type',
+        'signValidity' => 'sign_validity',
+        'thirdSigner' => 'third_signer',
     ];
     public function validate() {
         Model::validateRequired('orderId', $this->orderId, true);
@@ -90,6 +92,12 @@ class SubmitAcctSignflowRequest extends Model {
         if (null !== $this->sealType) {
             $res['seal_type'] = $this->sealType;
         }
+        if (null !== $this->signValidity) {
+            $res['sign_validity'] = $this->signValidity;
+        }
+        if (null !== $this->thirdSigner) {
+            $res['third_signer'] = $this->thirdSigner;
+        }
         return $res;
     }
     /**
@@ -151,6 +159,12 @@ class SubmitAcctSignflowRequest extends Model {
         }
         if(isset($map['seal_type'])){
             $model->sealType = $map['seal_type'];
+        }
+        if(isset($map['sign_validity'])){
+            $model->signValidity = $map['sign_validity'];
+        }
+        if(isset($map['third_signer'])){
+            $model->thirdSigner = $map['third_signer'];
         }
         return $model;
     }
@@ -260,5 +274,17 @@ class SubmitAcctSignflowRequest extends Model {
      * @var string
      */
     public $sealType;
+
+    // 签署有效期，时间戳，例如：new Date().getTime()
+    /**
+     * @var string
+     */
+    public $signValidity;
+
+    // 除商户以外的第三方签署信息，需要通过此字段传入，需要使用JSONArray格式。注意其中orgIdNumber、orgLegalName、orgLegalIdNumber需要RSA加密。
+    /**
+     * @var string
+     */
+    public $thirdSigner;
 
 }

@@ -12,6 +12,7 @@ class MerchantExpandSummaryPage extends Model {
         'status' => 'status',
         'createTime' => 'create_time',
         'updateTime' => 'update_time',
+        'openServiceList' => 'open_service_list',
     ];
     public function validate() {
         Model::validateRequired('payExpandId', $this->payExpandId, true);
@@ -37,6 +38,9 @@ class MerchantExpandSummaryPage extends Model {
         if (null !== $this->updateTime) {
             $res['update_time'] = $this->updateTime;
         }
+        if (null !== $this->openServiceList) {
+            $res['open_service_list'] = $this->openServiceList;
+        }
         return $res;
     }
     /**
@@ -59,6 +63,9 @@ class MerchantExpandSummaryPage extends Model {
         }
         if(isset($map['update_time'])){
             $model->updateTime = $map['update_time'];
+        }
+        if(isset($map['open_service_list'])){
+            $model->openServiceList = $map['open_service_list'];
         }
         return $model;
     }
@@ -98,5 +105,12 @@ class MerchantExpandSummaryPage extends Model {
      * @var string
      */
     public $updateTime;
+
+    // 商户进件开通服务
+    /**
+     * @example ["聚合支付"]
+     * @var string
+     */
+    public $openServiceList;
 
 }

@@ -65,6 +65,75 @@ use AntChain\ATO\Models\GetAcctTradeorderRequest;
 use AntChain\ATO\Models\GetAcctTradeorderResponse;
 use AntChain\ATO\Models\SyncAcctTradeorderbreachRequest;
 use AntChain\ATO\Models\SyncAcctTradeorderbreachResponse;
+use AntChain\ATO\Models\SyncRentalProductRequest;
+use AntChain\ATO\Models\SyncRentalProductResponse;
+use AntChain\ATO\Models\QueryRentalProductRequest;
+use AntChain\ATO\Models\QueryRentalProductResponse;
+use AntChain\ATO\Models\ConfigRentalRiskstrategyRequest;
+use AntChain\ATO\Models\ConfigRentalRiskstrategyResponse;
+use AntChain\ATO\Models\QueryRentalRiskRequest;
+use AntChain\ATO\Models\QueryRentalRiskResponse;
+use AntChain\ATO\Models\CreateSignSchemeRequest;
+use AntChain\ATO\Models\CreateSignSchemeResponse;
+use AntChain\ATO\Models\ModifySignSchemeRequest;
+use AntChain\ATO\Models\ModifySignSchemeResponse;
+use AntChain\ATO\Models\StartSignFlowRequest;
+use AntChain\ATO\Models\StartSignFlowResponse;
+use AntChain\ATO\Models\QuerySignSchemeRequest;
+use AntChain\ATO\Models\QuerySignSchemeResponse;
+use AntChain\ATO\Models\CreateRentalOrderRequest;
+use AntChain\ATO\Models\CreateRentalOrderResponse;
+use AntChain\ATO\Models\SyncRentalOrderinfoRequest;
+use AntChain\ATO\Models\SyncRentalOrderinfoResponse;
+use AntChain\ATO\Models\QueryRentalOrderRequest;
+use AntChain\ATO\Models\QueryRentalOrderResponse;
+use AntChain\ATO\Models\SyncRentalLogisticsRequest;
+use AntChain\ATO\Models\SyncRentalLogisticsResponse;
+use AntChain\ATO\Models\QueryRentalLogisticsRequest;
+use AntChain\ATO\Models\QueryRentalLogisticsResponse;
+use AntChain\ATO\Models\SyncRentalPayorderRequest;
+use AntChain\ATO\Models\SyncRentalPayorderResponse;
+use AntChain\ATO\Models\QueryRentalPayorderRequest;
+use AntChain\ATO\Models\QueryRentalPayorderResponse;
+use AntChain\ATO\Models\ExecRentalPayRequest;
+use AntChain\ATO\Models\ExecRentalPayResponse;
+use AntChain\ATO\Models\QueryRentalPayRequest;
+use AntChain\ATO\Models\QueryRentalPayResponse;
+use AntChain\ATO\Models\CreateSilentauthAuthRequest;
+use AntChain\ATO\Models\CreateSilentauthAuthResponse;
+use AntChain\ATO\Models\QuerySilentauthAuthRequest;
+use AntChain\ATO\Models\QuerySilentauthAuthResponse;
+use AntChain\ATO\Models\InitSilentauthRealnameRequest;
+use AntChain\ATO\Models\InitSilentauthRealnameResponse;
+use AntChain\ATO\Models\QuerySilentauthRealnameRequest;
+use AntChain\ATO\Models\QuerySilentauthRealnameResponse;
+use AntChain\ATO\Models\UploadSilentauthFileRequest;
+use AntChain\ATO\Models\UploadSilentauthFileResponse;
+use AntChain\ATO\Models\CommitSilentauthFileRequest;
+use AntChain\ATO\Models\CommitSilentauthFileResponse;
+use AntChain\ATO\Models\QuerySilentauthCaRequest;
+use AntChain\ATO\Models\QuerySilentauthCaResponse;
+use AntChain\ATO\Models\NotifySilentauthResultRequest;
+use AntChain\ATO\Models\NotifySilentauthResultResponse;
+use AntChain\ATO\Models\RecordquerySilentauthAuthRequest;
+use AntChain\ATO\Models\RecordquerySilentauthAuthResponse;
+use AntChain\ATO\Models\CloseAcctOrderRequest;
+use AntChain\ATO\Models\CloseAcctOrderResponse;
+use AntChain\ATO\Models\ResetAcctTradeorderbreachRequest;
+use AntChain\ATO\Models\ResetAcctTradeorderbreachResponse;
+use AntChain\ATO\Models\CloseAcctTradeorderRequest;
+use AntChain\ATO\Models\CloseAcctTradeorderResponse;
+use AntChain\ATO\Models\ReuseInnerMerchantexpandRequest;
+use AntChain\ATO\Models\ReuseInnerMerchantexpandResponse;
+use AntChain\ATO\Models\SubmitSilentauthFileRequest;
+use AntChain\ATO\Models\SubmitSilentauthFileResponse;
+use AntChain\ATO\Models\CreateAntcloudGatewayxFileUploadRequest;
+use AntChain\ATO\Models\QueryInnerSigncapabilityRequest;
+use AntChain\ATO\Models\QueryInnerSigncapabilityResponse;
+use AntChain\ATO\Models\CreateInnerIdentitymatchRequest;
+use AntChain\ATO\Models\CreateInnerIdentitymatchResponse;
+use AntChain\ATO\Models\CheckInnerIdentitymatchRequest;
+use AntChain\ATO\Models\CheckInnerIdentitymatchResponse;
 use AntChain\ATO\Models\QueryInnerFundassetpackagerepaymentRequest;
 use AntChain\ATO\Models\QueryInnerFundassetpackagerepaymentResponse;
 use AntChain\ATO\Models\QueryInnerAprepaymentdetailRequest;
@@ -211,7 +280,6 @@ use AntChain\ATO\Models\GetFundOrderfulfillmentRequest;
 use AntChain\ATO\Models\GetFundOrderfulfillmentResponse;
 use AntChain\ATO\Models\UploadFundFlowRequest;
 use AntChain\ATO\Models\UploadFundFlowResponse;
-use AntChain\ATO\Models\CreateAntcloudGatewayxFileUploadRequest;
 use AntChain\ATO\Models\GetFundFlowRequest;
 use AntChain\ATO\Models\GetFundFlowResponse;
 use AntChain\ATO\Models\RefuseFundFlowRequest;
@@ -656,6 +724,10 @@ use AntChain\ATO\Models\PublishInnerSppdemandplanRequest;
 use AntChain\ATO\Models\PublishInnerSppdemandplanResponse;
 use AntChain\ATO\Models\SaveInnerSppdemandplanRequest;
 use AntChain\ATO\Models\SaveInnerSppdemandplanResponse;
+use AntChain\ATO\Models\QueryInnerLeadprefilterRequest;
+use AntChain\ATO\Models\QueryInnerLeadprefilterResponse;
+use AntChain\ATO\Models\ReportPromotionSubscriberdataRequest;
+use AntChain\ATO\Models\ReportPromotionSubscriberdataResponse;
 use AntChain\ATO\Models\SyncTradeRequest;
 use AntChain\ATO\Models\SyncTradeResponse;
 use AntChain\ATO\Models\GetTradeRequest;
@@ -881,7 +953,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.20.24",
+                    "sdk_version" => "1.20.67",
                     "_prod_code" => "ATO",
                     "_prod_channel" => "undefined"
                 ];
@@ -1586,6 +1658,880 @@ class Client {
     public function syncAcctTradeorderbreachEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return SyncAcctTradeorderbreachResponse::fromMap($this->doRequest("1.0", "antchain.ato.acct.tradeorderbreach.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租商品信息同步
+     * Summary: 短租商品信息同步
+     * @param SyncRentalProductRequest $request
+     * @return SyncRentalProductResponse
+     */
+    public function syncRentalProduct($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->syncRentalProductEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租商品信息同步
+     * Summary: 短租商品信息同步
+     * @param SyncRentalProductRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SyncRentalProductResponse
+     */
+    public function syncRentalProductEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SyncRentalProductResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.product.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租商品信息查询
+     * Summary: 短租商品信息查询
+     * @param QueryRentalProductRequest $request
+     * @return QueryRentalProductResponse
+     */
+    public function queryRentalProduct($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRentalProductEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租商品信息查询
+     * Summary: 短租商品信息查询
+     * @param QueryRentalProductRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRentalProductResponse
+     */
+    public function queryRentalProductEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRentalProductResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.product.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租风控策略配置
+     * Summary: 短租风控策略配置
+     * @param ConfigRentalRiskstrategyRequest $request
+     * @return ConfigRentalRiskstrategyResponse
+     */
+    public function configRentalRiskstrategy($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->configRentalRiskstrategyEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租风控策略配置
+     * Summary: 短租风控策略配置
+     * @param ConfigRentalRiskstrategyRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ConfigRentalRiskstrategyResponse
+     */
+    public function configRentalRiskstrategyEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ConfigRentalRiskstrategyResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.riskstrategy.config", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租风控查询
+     * Summary: 短租风控查询
+     * @param QueryRentalRiskRequest $request
+     * @return QueryRentalRiskResponse
+     */
+    public function queryRentalRisk($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRentalRiskEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租风控查询
+     * Summary: 短租风控查询
+     * @param QueryRentalRiskRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRentalRiskResponse
+     */
+    public function queryRentalRiskEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRentalRiskResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.risk.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租签约方案创建
+     * Summary: 短租签约方案创建
+     * @param CreateSignSchemeRequest $request
+     * @return CreateSignSchemeResponse
+     */
+    public function createSignScheme($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createSignSchemeEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租签约方案创建
+     * Summary: 短租签约方案创建
+     * @param CreateSignSchemeRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateSignSchemeResponse
+     */
+    public function createSignSchemeEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateSignSchemeResponse::fromMap($this->doRequest("1.0", "antchain.ato.sign.scheme.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租-签约方案修改
+     * Summary: 短租-签约方案修改
+     * @param ModifySignSchemeRequest $request
+     * @return ModifySignSchemeResponse
+     */
+    public function modifySignScheme($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->modifySignSchemeEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租-签约方案修改
+     * Summary: 短租-签约方案修改
+     * @param ModifySignSchemeRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ModifySignSchemeResponse
+     */
+    public function modifySignSchemeEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ModifySignSchemeResponse::fromMap($this->doRequest("1.0", "antchain.ato.sign.scheme.modify", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租-发起签约
+     * Summary: 短租-发起签约
+     * @param StartSignFlowRequest $request
+     * @return StartSignFlowResponse
+     */
+    public function startSignFlow($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->startSignFlowEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租-发起签约
+     * Summary: 短租-发起签约
+     * @param StartSignFlowRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return StartSignFlowResponse
+     */
+    public function startSignFlowEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return StartSignFlowResponse::fromMap($this->doRequest("1.0", "antchain.ato.sign.flow.start", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租-签约进度查询
+     * Summary: 短租-签约进度查询
+     * @param QuerySignSchemeRequest $request
+     * @return QuerySignSchemeResponse
+     */
+    public function querySignScheme($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySignSchemeEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租-签约进度查询
+     * Summary: 短租-签约进度查询
+     * @param QuerySignSchemeRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySignSchemeResponse
+     */
+    public function querySignSchemeEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySignSchemeResponse::fromMap($this->doRequest("1.0", "antchain.ato.sign.scheme.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租订单创建
+     * Summary: 短租订单创建
+     * @param CreateRentalOrderRequest $request
+     * @return CreateRentalOrderResponse
+     */
+    public function createRentalOrder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createRentalOrderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租订单创建
+     * Summary: 短租订单创建
+     * @param CreateRentalOrderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateRentalOrderResponse
+     */
+    public function createRentalOrderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateRentalOrderResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.order.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租订单信息同步
+     * Summary: 短租订单信息同步
+     * @param SyncRentalOrderinfoRequest $request
+     * @return SyncRentalOrderinfoResponse
+     */
+    public function syncRentalOrderinfo($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->syncRentalOrderinfoEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租订单信息同步
+     * Summary: 短租订单信息同步
+     * @param SyncRentalOrderinfoRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SyncRentalOrderinfoResponse
+     */
+    public function syncRentalOrderinfoEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SyncRentalOrderinfoResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.orderinfo.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租订单查询
+     * Summary: 短租订单查询
+     * @param QueryRentalOrderRequest $request
+     * @return QueryRentalOrderResponse
+     */
+    public function queryRentalOrder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRentalOrderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租订单查询
+     * Summary: 短租订单查询
+     * @param QueryRentalOrderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRentalOrderResponse
+     */
+    public function queryRentalOrderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRentalOrderResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.order.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租物流信息同步
+     * Summary: 短租物流信息同步
+     * @param SyncRentalLogisticsRequest $request
+     * @return SyncRentalLogisticsResponse
+     */
+    public function syncRentalLogistics($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->syncRentalLogisticsEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租物流信息同步
+     * Summary: 短租物流信息同步
+     * @param SyncRentalLogisticsRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SyncRentalLogisticsResponse
+     */
+    public function syncRentalLogisticsEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SyncRentalLogisticsResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.logistics.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租物流信息查询
+     * Summary: 短租物流信息查询
+     * @param QueryRentalLogisticsRequest $request
+     * @return QueryRentalLogisticsResponse
+     */
+    public function queryRentalLogistics($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRentalLogisticsEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租物流信息查询
+     * Summary: 短租物流信息查询
+     * @param QueryRentalLogisticsRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRentalLogisticsResponse
+     */
+    public function queryRentalLogisticsEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRentalLogisticsResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.logistics.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租平台支付单同步
+     * Summary: 短租平台支付单同步
+     * @param SyncRentalPayorderRequest $request
+     * @return SyncRentalPayorderResponse
+     */
+    public function syncRentalPayorder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->syncRentalPayorderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租平台支付单同步
+     * Summary: 短租平台支付单同步
+     * @param SyncRentalPayorderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SyncRentalPayorderResponse
+     */
+    public function syncRentalPayorderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SyncRentalPayorderResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.payorder.sync", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租平台支付单查询
+     * Summary: 短租平台支付单查询
+     * @param QueryRentalPayorderRequest $request
+     * @return QueryRentalPayorderResponse
+     */
+    public function queryRentalPayorder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRentalPayorderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租平台支付单查询
+     * Summary: 短租平台支付单查询
+     * @param QueryRentalPayorderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRentalPayorderResponse
+     */
+    public function queryRentalPayorderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRentalPayorderResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.payorder.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租扣款交易发起
+     * Summary: 短租扣款交易发起
+     * @param ExecRentalPayRequest $request
+     * @return ExecRentalPayResponse
+     */
+    public function execRentalPay($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->execRentalPayEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租扣款交易发起
+     * Summary: 短租扣款交易发起
+     * @param ExecRentalPayRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ExecRentalPayResponse
+     */
+    public function execRentalPayEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ExecRentalPayResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.pay.exec", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 短租扣款交易查询
+     * Summary: 短租扣款交易查询
+     * @param QueryRentalPayRequest $request
+     * @return QueryRentalPayResponse
+     */
+    public function queryRentalPay($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryRentalPayEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 短租扣款交易查询
+     * Summary: 短租扣款交易查询
+     * @param QueryRentalPayRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryRentalPayResponse
+     */
+    public function queryRentalPayEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryRentalPayResponse::fromMap($this->doRequest("1.0", "antchain.ato.rental.pay.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝静默授权链接获取
+     * Summary: e签宝静默授权链接获取
+     * @param CreateSilentauthAuthRequest $request
+     * @return CreateSilentauthAuthResponse
+     */
+    public function createSilentauthAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createSilentauthAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝静默授权链接获取
+     * Summary: e签宝静默授权链接获取
+     * @param CreateSilentauthAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateSilentauthAuthResponse
+     */
+    public function createSilentauthAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateSilentauthAuthResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.auth.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝静默授权状态查询（authId维度）
+     * Summary: e签宝静默授权状态查询（authId维度）
+     * @param QuerySilentauthAuthRequest $request
+     * @return QuerySilentauthAuthResponse
+     */
+    public function querySilentauthAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySilentauthAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝静默授权状态查询（authId维度）
+     * Summary: e签宝静默授权状态查询（authId维度）
+     * @param QuerySilentauthAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySilentauthAuthResponse
+     */
+    public function querySilentauthAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySilentauthAuthResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.auth.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝法人实名认证发起
+     * Summary: e签宝法人实名认证发起
+     * @param InitSilentauthRealnameRequest $request
+     * @return InitSilentauthRealnameResponse
+     */
+    public function initSilentauthRealname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->initSilentauthRealnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝法人实名认证发起
+     * Summary: e签宝法人实名认证发起
+     * @param InitSilentauthRealnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return InitSilentauthRealnameResponse
+     */
+    public function initSilentauthRealnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return InitSilentauthRealnameResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.realname.init", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝法人实名认证状态查询
+     * Summary: e签宝法人实名认证状态查询
+     * @param QuerySilentauthRealnameRequest $request
+     * @return QuerySilentauthRealnameResponse
+     */
+    public function querySilentauthRealname($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySilentauthRealnameEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝法人实名认证状态查询
+     * Summary: e签宝法人实名认证状态查询
+     * @param QuerySilentauthRealnameRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySilentauthRealnameResponse
+     */
+    public function querySilentauthRealnameEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySilentauthRealnameResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.realname.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝盖章文件上传地址获取
+     * Summary: e签宝盖章文件上传地址获取
+     * @param UploadSilentauthFileRequest $request
+     * @return UploadSilentauthFileResponse
+     */
+    public function uploadSilentauthFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->uploadSilentauthFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝盖章文件上传地址获取
+     * Summary: e签宝盖章文件上传地址获取
+     * @param UploadSilentauthFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UploadSilentauthFileResponse
+     */
+    public function uploadSilentauthFileEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UploadSilentauthFileResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.file.upload", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝线下盖章授权书提交
+     * Summary: e签宝线下盖章授权书提交
+     * @param CommitSilentauthFileRequest $request
+     * @return CommitSilentauthFileResponse
+     */
+    public function commitSilentauthFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->commitSilentauthFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝线下盖章授权书提交
+     * Summary: e签宝线下盖章授权书提交
+     * @param CommitSilentauthFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CommitSilentauthFileResponse
+     */
+    public function commitSilentauthFileEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CommitSilentauthFileResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.file.commit", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝CA数字证书有效期查询
+     * Summary: e签宝CA数字证书有效期查询
+     * @param QuerySilentauthCaRequest $request
+     * @return QuerySilentauthCaResponse
+     */
+    public function querySilentauthCa($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->querySilentauthCaEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝CA数字证书有效期查询
+     * Summary: e签宝CA数字证书有效期查询
+     * @param QuerySilentauthCaRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QuerySilentauthCaResponse
+     */
+    public function querySilentauthCaEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QuerySilentauthCaResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.ca.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝静默授权结果通知（TWC推送ATO）
+     * Summary: e签宝静默授权结果通知（TWC推送ATO）
+     * @param NotifySilentauthResultRequest $request
+     * @return NotifySilentauthResultResponse
+     */
+    public function notifySilentauthResult($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->notifySilentauthResultEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝静默授权结果通知（TWC推送ATO）
+     * Summary: e签宝静默授权结果通知（TWC推送ATO）
+     * @param NotifySilentauthResultRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return NotifySilentauthResultResponse
+     */
+    public function notifySilentauthResultEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return NotifySilentauthResultResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.result.notify", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+     * Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+     * @param RecordquerySilentauthAuthRequest $request
+     * @return RecordquerySilentauthAuthResponse
+     */
+    public function recordquerySilentauthAuth($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->recordquerySilentauthAuthEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: e签宝静默授权有效记录查询（企业四要素维度，certification）
+     * Summary: e签宝静默授权有效记录查询（企业四要素维度，certification）
+     * @param RecordquerySilentauthAuthRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return RecordquerySilentauthAuthResponse
+     */
+    public function recordquerySilentauthAuthEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return RecordquerySilentauthAuthResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.auth.recordquery", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 签约单关闭
+     * Summary: 签约单关闭
+     * @param CloseAcctOrderRequest $request
+     * @return CloseAcctOrderResponse
+     */
+    public function closeAcctOrder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->closeAcctOrderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 签约单关闭
+     * Summary: 签约单关闭
+     * @param CloseAcctOrderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CloseAcctOrderResponse
+     */
+    public function closeAcctOrderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CloseAcctOrderResponse::fromMap($this->doRequest("1.0", "antchain.ato.acct.order.close", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 交易单违约撤销
+     * Summary: 交易单违约撤销
+     * @param ResetAcctTradeorderbreachRequest $request
+     * @return ResetAcctTradeorderbreachResponse
+     */
+    public function resetAcctTradeorderbreach($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->resetAcctTradeorderbreachEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 交易单违约撤销
+     * Summary: 交易单违约撤销
+     * @param ResetAcctTradeorderbreachRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ResetAcctTradeorderbreachResponse
+     */
+    public function resetAcctTradeorderbreachEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ResetAcctTradeorderbreachResponse::fromMap($this->doRequest("1.0", "antchain.ato.acct.tradeorderbreach.reset", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 交易订单关闭
+     * Summary: 交易订单关闭
+     * @param CloseAcctTradeorderRequest $request
+     * @return CloseAcctTradeorderResponse
+     */
+    public function closeAcctTradeorder($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->closeAcctTradeorderEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 交易订单关闭
+     * Summary: 交易订单关闭
+     * @param CloseAcctTradeorderRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CloseAcctTradeorderResponse
+     */
+    public function closeAcctTradeorderEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CloseAcctTradeorderResponse::fromMap($this->doRequest("1.0", "antchain.ato.acct.tradeorder.close", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+     * Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+     * @param ReuseInnerMerchantexpandRequest $request
+     * @return ReuseInnerMerchantexpandResponse
+     */
+    public function reuseInnerMerchantexpand($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->reuseInnerMerchantexpandEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+     * Summary: 商户控制台信息复用查询：按租户查询最新一条未删除的进件记录，
+     * 返回应用信息与结算信息——用于商户再发起支付进件时前端回显
+     * @param ReuseInnerMerchantexpandRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ReuseInnerMerchantexpandResponse
+     */
+    public function reuseInnerMerchantexpandEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ReuseInnerMerchantexpandResponse::fromMap($this->doRequest("1.0", "antchain.ato.inner.merchantexpand.reuse", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 线下授权书提交
+     * Summary: 线下授权书提交
+     * @param SubmitSilentauthFileRequest $request
+     * @return SubmitSilentauthFileResponse
+     */
+    public function submitSilentauthFile($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->submitSilentauthFileEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 线下授权书提交
+     * Summary: 线下授权书提交
+     * @param SubmitSilentauthFileRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SubmitSilentauthFileResponse
+     */
+    public function submitSilentauthFileEx($request, $headers, $runtime){
+        if (!Utils::isUnset($request->fileObject)) {
+            $uploadReq = new CreateAntcloudGatewayxFileUploadRequest([
+                "authToken" => $request->authToken,
+                "apiCode" => "antchain.ato.silentauth.file.submit",
+                "fileName" => $request->fileObjectName
+            ]);
+            $uploadResp = $this->createAntcloudGatewayxFileUploadEx($uploadReq, $headers, $runtime);
+            if (!UtilClient::isSuccess($uploadResp->resultCode, "ok")) {
+                $submitSilentauthFileResponse = new SubmitSilentauthFileResponse([
+                    "reqMsgId" => $uploadResp->reqMsgId,
+                    "resultCode" => $uploadResp->resultCode,
+                    "resultMsg" => $uploadResp->resultMsg
+                ]);
+                return $submitSilentauthFileResponse;
+            }
+            $uploadHeaders = UtilClient::parseUploadHeaders($uploadResp->uploadHeaders);
+            UtilClient::putObject($request->fileObject, $uploadHeaders, $uploadResp->uploadUrl);
+            $request->fileId = $uploadResp->fileId;
+            $request->fileObject = null;
+        }
+        Utils::validateModel($request);
+        return SubmitSilentauthFileResponse::fromMap($this->doRequest("1.0", "antchain.ato.silentauth.file.submit", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 查询合同签署能力开关
+     * Summary: 查询合同签署能力开关
+     * @param QueryInnerSigncapabilityRequest $request
+     * @return QueryInnerSigncapabilityResponse
+     */
+    public function queryInnerSigncapability($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryInnerSigncapabilityEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 查询合同签署能力开关
+     * Summary: 查询合同签署能力开关
+     * @param QueryInnerSigncapabilityRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryInnerSigncapabilityResponse
+     */
+    public function queryInnerSigncapabilityEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryInnerSigncapabilityResponse::fromMap($this->doRequest("1.0", "antchain.ato.inner.signcapability.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 创建合并签署实人认证核验
+     * Summary: 创建合并签署实人认证核验
+     * @param CreateInnerIdentitymatchRequest $request
+     * @return CreateInnerIdentitymatchResponse
+     */
+    public function createInnerIdentitymatch($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createInnerIdentitymatchEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 创建合并签署实人认证核验
+     * Summary: 创建合并签署实人认证核验
+     * @param CreateInnerIdentitymatchRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateInnerIdentitymatchResponse
+     */
+    public function createInnerIdentitymatchEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateInnerIdentitymatchResponse::fromMap($this->doRequest("1.0", "antchain.ato.inner.identitymatch.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 校验合并签署实人认证核验结果
+     * Summary: 校验合并签署实人认证核验结果
+     * @param CheckInnerIdentitymatchRequest $request
+     * @return CheckInnerIdentitymatchResponse
+     */
+    public function checkInnerIdentitymatch($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->checkInnerIdentitymatchEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 校验合并签署实人认证核验结果
+     * Summary: 校验合并签署实人认证核验结果
+     * @param CheckInnerIdentitymatchRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CheckInnerIdentitymatchResponse
+     */
+    public function checkInnerIdentitymatchEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CheckInnerIdentitymatchResponse::fromMap($this->doRequest("1.0", "antchain.ato.inner.identitymatch.check", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
@@ -9035,6 +9981,56 @@ class Client {
     public function saveInnerSppdemandplanEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return SaveInnerSppdemandplanResponse::fromMap($this->doRequest("1.0", "antchain.ato.inner.sppdemandplan.save", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+     * Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+     * @param QueryInnerLeadprefilterRequest $request
+     * @return QueryInnerLeadprefilterResponse
+     */
+    public function queryInnerLeadprefilter($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->queryInnerLeadprefilterEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+     * Summary: 实时决策接口，可传入lead_id和lead_type获得决策返回值
+     * @param QueryInnerLeadprefilterRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return QueryInnerLeadprefilterResponse
+     */
+    public function queryInnerLeadprefilterEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return QueryInnerLeadprefilterResponse::fromMap($this->doRequest("1.0", "antchain.ato.inner.leadprefilter.query", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+     * Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+     * @param ReportPromotionSubscriberdataRequest $request
+     * @return ReportPromotionSubscriberdataResponse
+     */
+    public function reportPromotionSubscriberdata($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->reportPromotionSubscriberdataEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+     * Summary: 订阅方数据上报：订阅方单条上报业务数据记录，平台仅落库存储，供后续离线取数使用
+     * @param ReportPromotionSubscriberdataRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ReportPromotionSubscriberdataResponse
+     */
+    public function reportPromotionSubscriberdataEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ReportPromotionSubscriberdataResponse::fromMap($this->doRequest("1.0", "antchain.ato.promotion.subscriberdata.report", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
