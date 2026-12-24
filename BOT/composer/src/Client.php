@@ -228,6 +228,12 @@ use AntChain\BOT\Models\ListIotagentTaskRequest;
 use AntChain\BOT\Models\ListIotagentTaskResponse;
 use AntChain\BOT\Models\UsageIotagentSessionTurnRequest;
 use AntChain\BOT\Models\UsageIotagentSessionTurnResponse;
+use AntChain\BOT\Models\ListIotagentExpertRequest;
+use AntChain\BOT\Models\ListIotagentExpertResponse;
+use AntChain\BOT\Models\UnbindIotagentAgentPluginRequest;
+use AntChain\BOT\Models\UnbindIotagentAgentPluginResponse;
+use AntChain\BOT\Models\DeleteIotagentPluginRequest;
+use AntChain\BOT\Models\DeleteIotagentPluginResponse;
 use AntChain\BOT\Models\CreateAcsDeviceRequest;
 use AntChain\BOT\Models\CreateAcsDeviceResponse;
 use AntChain\BOT\Models\SendAcsCollectorRequest;
@@ -608,6 +614,22 @@ use AntChain\BOT\Models\StatusIoaProductDeviceImportRequest;
 use AntChain\BOT\Models\StatusIoaProductDeviceImportResponse;
 use AntChain\BOT\Models\ListIotsuccessProductKnowledgebaseContentRequest;
 use AntChain\BOT\Models\ListIotsuccessProductKnowledgebaseContentResponse;
+use AntChain\BOT\Models\ListIotsuccessExpertRequest;
+use AntChain\BOT\Models\ListIotsuccessExpertResponse;
+use AntChain\BOT\Models\DetailIotsuccessExpertRequest;
+use AntChain\BOT\Models\DetailIotsuccessExpertResponse;
+use AntChain\BOT\Models\ListIotsuccessExpertAssetRequest;
+use AntChain\BOT\Models\ListIotsuccessExpertAssetResponse;
+use AntChain\BOT\Models\CreateIotsuccessExpertRequest;
+use AntChain\BOT\Models\CreateIotsuccessExpertResponse;
+use AntChain\BOT\Models\UpdateIotsuccessExpertRequest;
+use AntChain\BOT\Models\UpdateIotsuccessExpertResponse;
+use AntChain\BOT\Models\SetenabledIotsuccessExpertRequest;
+use AntChain\BOT\Models\SetenabledIotsuccessExpertResponse;
+use AntChain\BOT\Models\UploadIotsuccessExpertImportRequest;
+use AntChain\BOT\Models\UploadIotsuccessExpertImportResponse;
+use AntChain\BOT\Models\ImportIotsuccessExpertRequest;
+use AntChain\BOT\Models\ImportIotsuccessExpertResponse;
 use AntChain\BOT\Models\CreateDeviceDatamodelRequest;
 use AntChain\BOT\Models\CreateDeviceDatamodelResponse;
 use AntChain\BOT\Models\GetDeviceDatamodelRequest;
@@ -1051,7 +1073,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.23.1",
+                    "sdk_version" => "1.23.2",
                     "_prod_code" => "BOT",
                     "_prod_channel" => "undefined"
                 ];
@@ -3809,6 +3831,81 @@ class Client {
     public function usageIotagentSessionTurnEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return UsageIotagentSessionTurnResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 查询当前租户与智能体可选专家目录
+     * Summary: I-0166 查询当前租户与智能体可选专家目录
+     * @param ListIotagentExpertRequest $request
+     * @return ListIotagentExpertResponse
+     */
+    public function listIotagentExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listIotagentExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 查询当前租户与智能体可选专家目录
+     * Summary: I-0166 查询当前租户与智能体可选专家目录
+     * @param ListIotagentExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListIotagentExpertResponse
+     */
+    public function listIotagentExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListIotagentExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.expert.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * @param UnbindIotagentAgentPluginRequest $request
+     * @return UnbindIotagentAgentPluginResponse
+     */
+    public function unbindIotagentAgentPlugin($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->unbindIotagentAgentPluginEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * @param UnbindIotagentAgentPluginRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UnbindIotagentAgentPluginResponse
+     */
+    public function unbindIotagentAgentPluginEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UnbindIotagentAgentPluginResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.agent.plugin.unbind", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * @param DeleteIotagentPluginRequest $request
+     * @return DeleteIotagentPluginResponse
+     */
+    public function deleteIotagentPlugin($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->deleteIotagentPluginEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * @param DeleteIotagentPluginRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DeleteIotagentPluginResponse
+     */
+    public function deleteIotagentPluginEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DeleteIotagentPluginResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.plugin.delete", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
@@ -8579,6 +8676,206 @@ class Client {
     public function listIotsuccessProductKnowledgebaseContentEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ListIotsuccessProductKnowledgebaseContentResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 专家定义分页列表（本客户可维护）
+     * Summary: I-0166 专家定义分页列表（本客户可维护）
+     * @param ListIotsuccessExpertRequest $request
+     * @return ListIotsuccessExpertResponse
+     */
+    public function listIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 专家定义分页列表（本客户可维护）
+     * Summary: I-0166 专家定义分页列表（本客户可维护）
+     * @param ListIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListIotsuccessExpertResponse
+     */
+    public function listIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 专家定义详情
+     * Summary: I-0166 专家定义详情
+     * @param DetailIotsuccessExpertRequest $request
+     * @return DetailIotsuccessExpertResponse
+     */
+    public function detailIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->detailIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 专家定义详情
+     * Summary: I-0166 专家定义详情
+     * @param DetailIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DetailIotsuccessExpertResponse
+     */
+    public function detailIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DetailIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.detail", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 可纳入专家的资产分页列表
+     * Summary: I-0166 可纳入专家的资产分页列表
+     * @param ListIotsuccessExpertAssetRequest $request
+     * @return ListIotsuccessExpertAssetResponse
+     */
+    public function listIotsuccessExpertAsset($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listIotsuccessExpertAssetEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 可纳入专家的资产分页列表
+     * Summary: I-0166 可纳入专家的资产分页列表
+     * @param ListIotsuccessExpertAssetRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListIotsuccessExpertAssetResponse
+     */
+    public function listIotsuccessExpertAssetEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListIotsuccessExpertAssetResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.asset.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 创建专家定义
+     * Summary: I-0166 创建专家定义
+     * @param CreateIotsuccessExpertRequest $request
+     * @return CreateIotsuccessExpertResponse
+     */
+    public function createIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 创建专家定义
+     * Summary: I-0166 创建专家定义
+     * @param CreateIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateIotsuccessExpertResponse
+     */
+    public function createIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 按修订号整体更新专家定义
+     * Summary: I-0166 按修订号整体更新专家定义
+     * @param UpdateIotsuccessExpertRequest $request
+     * @return UpdateIotsuccessExpertResponse
+     */
+    public function updateIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->updateIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 按修订号整体更新专家定义
+     * Summary: I-0166 按修订号整体更新专家定义
+     * @param UpdateIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UpdateIotsuccessExpertResponse
+     */
+    public function updateIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UpdateIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.update", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 启用或停用专家
+     * Summary: I-0166 启用或停用专家
+     * @param SetenabledIotsuccessExpertRequest $request
+     * @return SetenabledIotsuccessExpertResponse
+     */
+    public function setenabledIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->setenabledIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 启用或停用专家
+     * Summary: I-0166 启用或停用专家
+     * @param SetenabledIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SetenabledIotsuccessExpertResponse
+     */
+    public function setenabledIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SetenabledIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.setenabled", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 申请专家包临时上传地址
+     * Summary: I-0166 申请专家包临时上传地址
+     * @param UploadIotsuccessExpertImportRequest $request
+     * @return UploadIotsuccessExpertImportResponse
+     */
+    public function uploadIotsuccessExpertImport($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->uploadIotsuccessExpertImportEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 申请专家包临时上传地址
+     * Summary: I-0166 申请专家包临时上传地址
+     * @param UploadIotsuccessExpertImportRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UploadIotsuccessExpertImportResponse
+     */
+    public function uploadIotsuccessExpertImportEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UploadIotsuccessExpertImportResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.import.upload", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 导入专家包（同请求号幂等）
+     * Summary: I-0166 导入专家包（同请求号幂等）
+     * @param ImportIotsuccessExpertRequest $request
+     * @return ImportIotsuccessExpertResponse
+     */
+    public function importIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->importIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 导入专家包（同请求号幂等）
+     * Summary: I-0166 导入专家包（同请求号幂等）
+     * @param ImportIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ImportIotsuccessExpertResponse
+     */
+    public function importIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ImportIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
