@@ -20,7 +20,7 @@ public class CreateSilentauthAuthResponse extends TeaModel {
     @NameInMap("auth_id")
     public String authId;
 
-    // 授权方式
+    // 授权方式：ONLINE、OFFLINE
     @NameInMap("authorized_way")
     public String authorizedWay;
 
@@ -32,11 +32,11 @@ public class CreateSilentauthAuthResponse extends TeaModel {
     @NameInMap("file_url")
     public String fileUrl;
 
-    // 企业名
+    // 企业名对应入参字段name
     @NameInMap("merchant_name")
     public String merchantName;
 
-    // 企业统一社会信用代码
+    // 企业统一社会信用代码对应入参字段id_number
     @NameInMap("merchant_id")
     public String merchantId;
 

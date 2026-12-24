@@ -24,11 +24,13 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     @NameInMap("id_number")
     public String idNumber;
 
-    // 授权生效时间（yyyymmdd）
+    // 授权生效时间
+    // 格式：yyyy-mm-dd
     @NameInMap("start_time")
     public String startTime;
 
-    // 授权失效时间（yyyymmdd）
+    // 授权失效时间
+    // 格式：yyyy-mm-dd
     @NameInMap("end_time")
     public String endTime;
 
@@ -41,10 +43,12 @@ public class RecordquerySilentauthAuthResponse extends TeaModel {
     public String failReason;
 
     // 授权资料下载地址
+    // 授权类型为OFFLINE授权状态=1时返回
     @NameInMap("file_url")
     public String fileUrl;
 
     // 授权流程签署链接，链接90天内有效
+    // 授权类型为ONLINE授权状态=1时返回
     @NameInMap("sign_url")
     public String signUrl;
 

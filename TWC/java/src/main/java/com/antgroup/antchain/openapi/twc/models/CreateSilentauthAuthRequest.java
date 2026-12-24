@@ -11,7 +11,7 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 机构账号ID，ATO 路径可不传（由来源商户建号解析）
+    // 机构账号ID
     @NameInMap("organization_id")
     public String organizationId;
 
@@ -25,11 +25,11 @@ public class CreateSilentauthAuthRequest extends TeaModel {
     @Validation(required = true)
     public String idNumber;
 
-    // 法定代表人姓名，RSA加密传入
+    // 法定代表人姓名（非加密传入）
     @NameInMap("legal_person")
     public String legalPerson;
 
-    // 法定代表人证件号，RSA加密传入
+    // 法定代表人证件号（非加密传入）
     @NameInMap("legal_person_id")
     public String legalPersonId;
 

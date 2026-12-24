@@ -28,11 +28,11 @@ public class QuerySilentauthCaResponse extends TeaModel {
     @NameInMap("name")
     public String name;
 
-    // 证书有效期开始时间
+    // CA证书有效期开始时间（yyyy-mm-dd）
     @NameInMap("start_time")
     public String startTime;
 
-    // 证书有效期结束时间
+    // CA证书有效期结束时间（yyyy-mm-dd）
     @NameInMap("end_time")
     public String endTime;
 

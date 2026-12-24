@@ -28,7 +28,7 @@ public class SubmitSilentauthFileRequest extends TeaModel {
     @Validation(required = true)
     public String fileId;
 
-    // 授权流程ID
+    // authorized_way=OFFLINE时静默授权链接获取接口返回的auth_id
     @NameInMap("auth_id")
     @Validation(required = true)
     public String authId;

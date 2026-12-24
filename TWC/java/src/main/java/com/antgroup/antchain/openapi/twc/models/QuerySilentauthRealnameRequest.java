@@ -11,7 +11,7 @@ public class QuerySilentauthRealnameRequest extends TeaModel {
     @NameInMap("product_instance_id")
     public String productInstanceId;
 
-    // 实名认证流程ID
+    // 实名认证流程ID（实名认证接口返回值）
     @NameInMap("user_flow_id")
     @Validation(required = true)
     public String userFlowId;

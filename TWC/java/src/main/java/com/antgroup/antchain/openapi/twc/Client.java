@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.13.49"),
+                    new TeaPair("sdk_version", "1.13.50"),
                     new TeaPair("_prod_code", "TWC"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -8214,8 +8214,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 经办人支付宝刷脸实名发起
-     * Summary: 经办人支付宝刷脸实名发起</p>
+     * <p>Description: 经办人支付宝刷脸实名
+     * Summary: 经办人支付宝刷脸实名</p>
      */
     public InitSilentauthRealnameResponse initSilentauthRealname(InitSilentauthRealnameRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -8225,8 +8225,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 经办人支付宝刷脸实名发起
-     * Summary: 经办人支付宝刷脸实名发起</p>
+     * <p>Description: 经办人支付宝刷脸实名
+     * Summary: 经办人支付宝刷脸实名</p>
      */
     public InitSilentauthRealnameResponse initSilentauthRealnameEx(InitSilentauthRealnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
@@ -8340,8 +8340,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</p>
+     * <p>Description: 默授权有效记录查询
+     * Summary: 默授权有效记录查询</p>
      */
     public RecordquerySilentauthAuthResponse recordquerySilentauthAuth(RecordquerySilentauthAuthRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
@@ -8351,8 +8351,8 @@ public class Client {
 
     /**
      * <b>description</b> :
-     * <p>Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）</p>
+     * <p>Description: 默授权有效记录查询
+     * Summary: 默授权有效记录查询</p>
      */
     public RecordquerySilentauthAuthResponse recordquerySilentauthAuthEx(RecordquerySilentauthAuthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);

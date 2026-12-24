@@ -24,7 +24,7 @@ public class QuerySilentauthRealnameResponse extends TeaModel {
     @NameInMap("fail_reason")
     public String failReason;
 
-    // 流程完成时间，30分钟窗口起点
+    // 流程完成时间（yyyy-mm-dd hh:mm:ss）
     @NameInMap("end_time")
     public String endTime;
 

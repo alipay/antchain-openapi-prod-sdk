@@ -19,15 +19,15 @@ public class RecordquerySilentauthAuthRequest extends TeaModel {
     @NameInMap("id_number")
     public String idNumber;
 
-    // 法定代表人姓名（ATO已解密明文传入）
+    // 法定代表人姓名
     @NameInMap("legal_person")
     public String legalPerson;
 
-    // 法定代表人证件号（ATO已解密明文传入）
+    // 法定代表人证件号
     @NameInMap("legal_person_id")
     public String legalPersonId;
 
-    // 企业账号，twc直连商户必传
+    // 企业账号
     @NameInMap("organization_id")
     public String organizationId;
 
