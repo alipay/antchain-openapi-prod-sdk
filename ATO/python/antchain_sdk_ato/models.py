@@ -14465,9 +14465,9 @@ class CreateSilentauthAuthRequest(TeaModel):
         self.authorized_way = authorized_way
         # 签署完成后的跳转地址，仅ONLINE生效
         self.return_url = return_url
-        # 经办人实名认证流程ID，OFFLINE必填
+        # 法人实名认证流程ID，OFFLINE必填
         self.user_flow_id = user_flow_id
-        # 经办人手机号,如果创建的账号没有预留手机号的话,则必填,如果预留了,可不填
+        # 法人手机号 首次调用接口必传
         self.mobile = mobile
 
     def validate(self):
@@ -14963,7 +14963,7 @@ class QuerySilentauthRealnameResponse(TeaModel):
         self.status = status
         # 认证失败原因，status 为 FAIL 时返回
         self.fail_reason = fail_reason
-        # 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+        # 流程完成时间（yyyy-mm-dd hh:mm:ss）
         self.end_time = end_time
 
     def validate(self):
@@ -15333,9 +15333,9 @@ class QuerySilentauthCaResponse(TeaModel):
         self.merchant_id = merchant_id
         # 企业名称
         self.merchant_name = merchant_name
-        # CA证书有效期开始时间
+        # CA证书有效期开始时间（yyyy-mm-dd）
         self.start_time = start_time
-        # CA证书有效期结束时间
+        # CA证书有效期结束时间（yyyy-mm-dd）
         self.end_time = end_time
 
     def validate(self):
@@ -15508,13 +15508,13 @@ class RecordquerySilentauthAuthRequest(TeaModel):
         # OAuth模式下的授权token
         self.auth_token = auth_token
         self.product_instance_id = product_instance_id
-        # 企业统一社会信用代码
+        # 企业统一社会信用代码（企业四要素）
         self.merchant_id = merchant_id
-        # 企业名称，须与工商登记一致
+        # 企业名称，须与工商登记一致（企业四要素）
         self.merchant_name = merchant_name
-        # 法定代表人姓名，RSA公钥加密传输
+        # 法定代表人姓名，RSA公钥加密传输（企业四要素）
         self.merchant_legal_name = merchant_legal_name
-        # 法定代表人证件号，RSA公钥加密传输
+        # 法定代表人证件号，RSA公钥加密传输（企业四要素）
         self.merchant_legal_id_number = merchant_legal_id_number
         # 授权流程ID，与四要素二选一；传入时查询该授权流程的状态与效期
         self.auth_id = auth_id
@@ -15584,21 +15584,23 @@ class RecordquerySilentauthAuthResponse(TeaModel):
         self.result_code = result_code
         # 异常信息的文本描述
         self.result_msg = result_msg
-        # 组织机构名称
+        # 企业统一社会信用代码
         self.merchant_id = merchant_id
-        # 组织机构证件类型（CRED_ORG_USCC统一社会信用代码/CRED_ORG_REGCODE工商注册号）
+        # 企业名称，须与工商登记一致
         self.merchant_name = merchant_name
-        # 授权生效时间（yyyymmdd）
+        # 授权生效时间（yyyy-mm-dd）
         self.start_time = start_time
-        # 授权失效时间（yyyymmdd）
+        # 授权失效时间（yyyy-mm-dd）
         self.end_time = end_time
         # 授权状态：1 进行中、2 授权成功、3 授权失败、4 取消授权
         self.status = status
         # 授权失败原因，status 为 3 时返回
         self.fail_reason = fail_reason
         # 授权资料下载地址
+        # 授权类型为OFFLINE且状态=1时
         self.file_url = file_url
         # 授权流程签署链接，链接90天内有效
+        # 授权状态为ONLINE且status=1时
         self.sign_url = sign_url
 
     def validate(self):
