@@ -3041,6 +3041,74 @@ class Data(TeaModel):
         return self
 
 
+class OpenApiExpertItem(TeaModel):
+    def __init__(
+        self,
+        expert_id: str = None,
+        name: str = None,
+        description: str = None,
+        revision: str = None,
+        enabled: bool = None,
+        availability: str = None,
+    ):
+        # 专家插件ID，即 ai_plugin.plugin_id，客户端按不透明字符串透传
+        self.expert_id = expert_id
+        # 专家名称
+        self.name = name
+        # 专家说明
+        self.description = description
+        # 乐观修订号，从1开始
+        self.revision = revision
+        # 是否可召唤
+        self.enabled = enabled
+        # 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+        self.availability = availability
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.name, 'name')
+        self.validate_required(self.description, 'description')
+        self.validate_required(self.revision, 'revision')
+        self.validate_required(self.enabled, 'enabled')
+        self.validate_required(self.availability, 'availability')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.name is not None:
+            result['name'] = self.name
+        if self.description is not None:
+            result['description'] = self.description
+        if self.revision is not None:
+            result['revision'] = self.revision
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+        if self.availability is not None:
+            result['availability'] = self.availability
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('description') is not None:
+            self.description = m.get('description')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+        if m.get('availability') is not None:
+            self.availability = m.get('availability')
+        return self
+
+
 class RelatedEntity(TeaModel):
     def __init__(
         self,
@@ -4818,6 +4886,58 @@ class Device(TeaModel):
             self.device_status = m.get('device_status')
         if m.get('trustiot_device_id') is not None:
             self.trustiot_device_id = m.get('trustiot_device_id')
+        return self
+
+
+class OpenApiExpertImportAssetItem(TeaModel):
+    def __init__(
+        self,
+        local_id: str = None,
+        plugin_id: str = None,
+        type: str = None,
+        reused: bool = None,
+    ):
+        # 专家包内依赖声明的 localId
+        self.local_id = local_id
+        # 新建或复用的资产插件ID
+        self.plugin_id = plugin_id
+        # 资产类型：SKILL/MCP
+        self.type = type
+        # 是否复用已有资产（false 为本次新建）
+        self.reused = reused
+
+    def validate(self):
+        self.validate_required(self.local_id, 'local_id')
+        self.validate_required(self.plugin_id, 'plugin_id')
+        self.validate_required(self.type, 'type')
+        self.validate_required(self.reused, 'reused')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.local_id is not None:
+            result['local_id'] = self.local_id
+        if self.plugin_id is not None:
+            result['plugin_id'] = self.plugin_id
+        if self.type is not None:
+            result['type'] = self.type
+        if self.reused is not None:
+            result['reused'] = self.reused
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('local_id') is not None:
+            self.local_id = m.get('local_id')
+        if m.get('plugin_id') is not None:
+            self.plugin_id = m.get('plugin_id')
+        if m.get('type') is not None:
+            self.type = m.get('type')
+        if m.get('reused') is not None:
+            self.reused = m.get('reused')
         return self
 
 
@@ -10244,6 +10364,49 @@ class RegByDeviceIdParm(TeaModel):
         return self
 
 
+class ExpertCatalogItem(TeaModel):
+    def __init__(
+        self,
+        expert_id: str = None,
+        name: str = None,
+        description: str = None,
+    ):
+        # 专家ID
+        self.expert_id = expert_id
+        # 专家名称
+        self.name = name
+        # 专家说明
+        self.description = description
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.name, 'name')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.name is not None:
+            result['name'] = self.name
+        if self.description is not None:
+            result['description'] = self.description
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('description') is not None:
+            self.description = m.get('description')
+        return self
+
+
 class SdkPageResponse(TeaModel):
     def __init__(
         self,
@@ -14914,6 +15077,58 @@ class SendCollectorResult(TeaModel):
             self.error_msg = m.get('error_msg')
         if m.get('extra_info') is not None:
             self.extra_info = m.get('extra_info')
+        return self
+
+
+class OpenApiExpertAssetItem(TeaModel):
+    def __init__(
+        self,
+        plugin_id: str = None,
+        name: str = None,
+        type: str = None,
+        revision: str = None,
+    ):
+        # 资产插件ID
+        self.plugin_id = plugin_id
+        # 资产名称
+        self.name = name
+        # 资产类型：SKILL/MCP
+        self.type = type
+        # 资产修订号
+        self.revision = revision
+
+    def validate(self):
+        self.validate_required(self.plugin_id, 'plugin_id')
+        self.validate_required(self.name, 'name')
+        self.validate_required(self.type, 'type')
+        self.validate_required(self.revision, 'revision')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.plugin_id is not None:
+            result['plugin_id'] = self.plugin_id
+        if self.name is not None:
+            result['name'] = self.name
+        if self.type is not None:
+            result['type'] = self.type
+        if self.revision is not None:
+            result['revision'] = self.revision
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('plugin_id') is not None:
+            self.plugin_id = m.get('plugin_id')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('type') is not None:
+            self.type = m.get('type')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
         return self
 
 
@@ -25283,6 +25498,317 @@ class UsageBlockchainBotIotagentSessionTurnResponse(TeaModel):
         return self
 
 
+class ListBlockchainBotIotagentExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        agent_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 智能体ID，须归属当前实例且非 Team
+        self.agent_id = agent_id
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.agent_id, 'agent_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.agent_id is not None:
+            result['agent_id'] = self.agent_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('agent_id') is not None:
+            self.agent_id = m.get('agent_id')
+        return self
+
+
+class ListBlockchainBotIotagentExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        experts: List[ExpertCatalogItem] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 可选专家摘要列表（expert_id、name、description）
+        self.experts = experts
+
+    def validate(self):
+        self.validate_required(self.experts, 'experts')
+        if self.experts:
+            for k in self.experts:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        result['experts'] = []
+        if self.experts is not None:
+            for k in self.experts:
+                result['experts'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        self.experts = []
+        if m.get('experts') is not None:
+            for k in m.get('experts'):
+                temp_model = ExpertCatalogItem()
+                self.experts.append(temp_model.from_map(k))
+        return self
+
+
+class UnbindBlockchainBotIotagentAgentPluginRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        agent_id: str = None,
+        plugin_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 智能体ID
+        self.agent_id = agent_id
+        # 插件ID（SKILL/MCP 资产 ID）
+        self.plugin_id = plugin_id
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.agent_id, 'agent_id')
+        self.validate_required(self.plugin_id, 'plugin_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.agent_id is not None:
+            result['agent_id'] = self.agent_id
+        if self.plugin_id is not None:
+            result['plugin_id'] = self.plugin_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('agent_id') is not None:
+            self.agent_id = m.get('agent_id')
+        if m.get('plugin_id') is not None:
+            self.plugin_id = m.get('plugin_id')
+        return self
+
+
+class UnbindBlockchainBotIotagentAgentPluginResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        unbound: bool = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 解绑成功标记，已解绑场景同样返回 true
+        self.unbound = unbound
+
+    def validate(self):
+        self.validate_required(self.unbound, 'unbound')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.unbound is not None:
+            result['unbound'] = self.unbound
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('unbound') is not None:
+            self.unbound = m.get('unbound')
+        return self
+
+
+class DeleteBlockchainBotIotagentPluginRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        plugin_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 插件ID（SKILL/MCP 资产 ID）
+        self.plugin_id = plugin_id
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.plugin_id, 'plugin_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.plugin_id is not None:
+            result['plugin_id'] = self.plugin_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('plugin_id') is not None:
+            self.plugin_id = m.get('plugin_id')
+        return self
+
+
+class DeleteBlockchainBotIotagentPluginResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        deleted: bool = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 删除成功标记
+        self.deleted = deleted
+
+    def validate(self):
+        self.validate_required(self.deleted, 'deleted')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.deleted is not None:
+            result['deleted'] = self.deleted
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('deleted') is not None:
+            self.deleted = m.get('deleted')
+        return self
+
+
 class QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest(TeaModel):
     def __init__(
         self,
@@ -31018,6 +31544,1193 @@ class ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse(TeaModel):
             for k in m.get('items'):
                 temp_model = OpenApiKbDocumentInfo()
                 self.items.append(temp_model.from_map(k))
+        return self
+
+
+class ListBlockchainBotIotsuccessExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        page_num: int = None,
+        page_size: int = None,
+        keyword: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 页码，从1开始
+        self.page_num = page_num
+        # 每页条数，上限100
+        self.page_size = page_size
+        # 名称或说明关键字
+        self.keyword = keyword
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.page_num is not None:
+            result['page_num'] = self.page_num
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        if self.keyword is not None:
+            result['keyword'] = self.keyword
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('page_num') is not None:
+            self.page_num = m.get('page_num')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        if m.get('keyword') is not None:
+            self.keyword = m.get('keyword')
+        return self
+
+
+class ListBlockchainBotIotsuccessExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        items: List[OpenApiExpertItem] = None,
+        total: int = None,
+        page_num: int = None,
+        page_size: int = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 专家摘要列表
+        self.items = items
+        # 总数
+        self.total = total
+        # 页码
+        self.page_num = page_num
+        # 每页条数
+        self.page_size = page_size
+
+    def validate(self):
+        self.validate_required(self.items, 'items')
+        if self.items:
+            for k in self.items:
+                if k:
+                    k.validate()
+        self.validate_required(self.total, 'total')
+        self.validate_required(self.page_num, 'page_num')
+        self.validate_required(self.page_size, 'page_size')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        result['items'] = []
+        if self.items is not None:
+            for k in self.items:
+                result['items'].append(k.to_map() if k else None)
+        if self.total is not None:
+            result['total'] = self.total
+        if self.page_num is not None:
+            result['page_num'] = self.page_num
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        self.items = []
+        if m.get('items') is not None:
+            for k in m.get('items'):
+                temp_model = OpenApiExpertItem()
+                self.items.append(temp_model.from_map(k))
+        if m.get('total') is not None:
+            self.total = m.get('total')
+        if m.get('page_num') is not None:
+            self.page_num = m.get('page_num')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        return self
+
+
+class DetailBlockchainBotIotsuccessExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        expert_id: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 专家插件ID
+        self.expert_id = expert_id
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.expert_id, 'expert_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        return self
+
+
+class DetailBlockchainBotIotsuccessExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        expert_id: str = None,
+        name: str = None,
+        description: str = None,
+        instructions: str = None,
+        skill_plugin_ids: List[str] = None,
+        mcp_plugin_ids: List[str] = None,
+        revision: str = None,
+        enabled: bool = None,
+        availability: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 专家名称
+        self.name = name
+        # 专家说明
+        self.description = description
+        # 本轮召唤时注入主Agent的专家指令
+        self.instructions = instructions
+        # 已授权Skill资产引用
+        self.skill_plugin_ids = skill_plugin_ids
+        # 已授权MCP资产引用
+        self.mcp_plugin_ids = mcp_plugin_ids
+        # 乐观修订号，从1开始
+        self.revision = revision
+        # 是否可召唤
+        self.enabled = enabled
+        # 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+        self.availability = availability
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.name, 'name')
+        self.validate_required(self.description, 'description')
+        self.validate_required(self.instructions, 'instructions')
+        self.validate_required(self.skill_plugin_ids, 'skill_plugin_ids')
+        self.validate_required(self.mcp_plugin_ids, 'mcp_plugin_ids')
+        self.validate_required(self.revision, 'revision')
+        self.validate_required(self.enabled, 'enabled')
+        self.validate_required(self.availability, 'availability')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.name is not None:
+            result['name'] = self.name
+        if self.description is not None:
+            result['description'] = self.description
+        if self.instructions is not None:
+            result['instructions'] = self.instructions
+        if self.skill_plugin_ids is not None:
+            result['skill_plugin_ids'] = self.skill_plugin_ids
+        if self.mcp_plugin_ids is not None:
+            result['mcp_plugin_ids'] = self.mcp_plugin_ids
+        if self.revision is not None:
+            result['revision'] = self.revision
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+        if self.availability is not None:
+            result['availability'] = self.availability
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('description') is not None:
+            self.description = m.get('description')
+        if m.get('instructions') is not None:
+            self.instructions = m.get('instructions')
+        if m.get('skill_plugin_ids') is not None:
+            self.skill_plugin_ids = m.get('skill_plugin_ids')
+        if m.get('mcp_plugin_ids') is not None:
+            self.mcp_plugin_ids = m.get('mcp_plugin_ids')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+        if m.get('availability') is not None:
+            self.availability = m.get('availability')
+        return self
+
+
+class ListBlockchainBotIotsuccessExpertAssetRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        type: str = None,
+        page_num: int = None,
+        page_size: int = None,
+        keyword: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 资产类型：SKILL/MCP
+        self.type = type
+        # 页码，从1开始
+        self.page_num = page_num
+        # 每页条数，上限100
+        self.page_size = page_size
+        # 名称或说明关键字
+        self.keyword = keyword
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.type, 'type')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.type is not None:
+            result['type'] = self.type
+        if self.page_num is not None:
+            result['page_num'] = self.page_num
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        if self.keyword is not None:
+            result['keyword'] = self.keyword
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('type') is not None:
+            self.type = m.get('type')
+        if m.get('page_num') is not None:
+            self.page_num = m.get('page_num')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        if m.get('keyword') is not None:
+            self.keyword = m.get('keyword')
+        return self
+
+
+class ListBlockchainBotIotsuccessExpertAssetResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        items: List[OpenApiExpertAssetItem] = None,
+        total: int = None,
+        page_num: int = None,
+        page_size: int = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 可纳入目标范围的资产摘要列表
+        self.items = items
+        # 总数
+        self.total = total
+        # 页码
+        self.page_num = page_num
+        # 每页条数
+        self.page_size = page_size
+
+    def validate(self):
+        self.validate_required(self.items, 'items')
+        if self.items:
+            for k in self.items:
+                if k:
+                    k.validate()
+        self.validate_required(self.total, 'total')
+        self.validate_required(self.page_num, 'page_num')
+        self.validate_required(self.page_size, 'page_size')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        result['items'] = []
+        if self.items is not None:
+            for k in self.items:
+                result['items'].append(k.to_map() if k else None)
+        if self.total is not None:
+            result['total'] = self.total
+        if self.page_num is not None:
+            result['page_num'] = self.page_num
+        if self.page_size is not None:
+            result['page_size'] = self.page_size
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        self.items = []
+        if m.get('items') is not None:
+            for k in m.get('items'):
+                temp_model = OpenApiExpertAssetItem()
+                self.items.append(temp_model.from_map(k))
+        if m.get('total') is not None:
+            self.total = m.get('total')
+        if m.get('page_num') is not None:
+            self.page_num = m.get('page_num')
+        if m.get('page_size') is not None:
+            self.page_size = m.get('page_size')
+        return self
+
+
+class CreateBlockchainBotIotsuccessExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        name: str = None,
+        description: str = None,
+        instructions: str = None,
+        skill_plugin_ids: List[str] = None,
+        mcp_plugin_ids: List[str] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 专家名称
+        self.name = name
+        # 专家说明
+        self.description = description
+        # 本轮召唤时注入主Agent的专家指令
+        self.instructions = instructions
+        # 已授权Skill资产引用，去重数组，允许为空
+        self.skill_plugin_ids = skill_plugin_ids
+        # 已授权MCP资产引用，去重数组，允许为空
+        self.mcp_plugin_ids = mcp_plugin_ids
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.name, 'name')
+        self.validate_required(self.instructions, 'instructions')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.name is not None:
+            result['name'] = self.name
+        if self.description is not None:
+            result['description'] = self.description
+        if self.instructions is not None:
+            result['instructions'] = self.instructions
+        if self.skill_plugin_ids is not None:
+            result['skill_plugin_ids'] = self.skill_plugin_ids
+        if self.mcp_plugin_ids is not None:
+            result['mcp_plugin_ids'] = self.mcp_plugin_ids
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('description') is not None:
+            self.description = m.get('description')
+        if m.get('instructions') is not None:
+            self.instructions = m.get('instructions')
+        if m.get('skill_plugin_ids') is not None:
+            self.skill_plugin_ids = m.get('skill_plugin_ids')
+        if m.get('mcp_plugin_ids') is not None:
+            self.mcp_plugin_ids = m.get('mcp_plugin_ids')
+        return self
+
+
+class CreateBlockchainBotIotsuccessExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        expert_id: str = None,
+        revision: str = None,
+        availability: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 乐观修订号，从1开始
+        self.revision = revision
+        # 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+        self.availability = availability
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.revision, 'revision')
+        self.validate_required(self.availability, 'availability')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.revision is not None:
+            result['revision'] = self.revision
+        if self.availability is not None:
+            result['availability'] = self.availability
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+        if m.get('availability') is not None:
+            self.availability = m.get('availability')
+        return self
+
+
+class UpdateBlockchainBotIotsuccessExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        expert_id: str = None,
+        expected_revision: str = None,
+        name: str = None,
+        description: str = None,
+        instructions: str = None,
+        skill_plugin_ids: List[str] = None,
+        mcp_plugin_ids: List[str] = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 更新时携带的乐观修订号
+        self.expected_revision = expected_revision
+        # 专家名称
+        self.name = name
+        # 专家说明
+        self.description = description
+        # 本轮召唤时注入主Agent的专家指令
+        self.instructions = instructions
+        # 已授权Skill资产引用，去重数组，允许为空
+        self.skill_plugin_ids = skill_plugin_ids
+        # 已授权MCP资产引用，去重数组，允许为空
+        self.mcp_plugin_ids = mcp_plugin_ids
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.expected_revision, 'expected_revision')
+        self.validate_required(self.name, 'name')
+        self.validate_required(self.instructions, 'instructions')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.expected_revision is not None:
+            result['expected_revision'] = self.expected_revision
+        if self.name is not None:
+            result['name'] = self.name
+        if self.description is not None:
+            result['description'] = self.description
+        if self.instructions is not None:
+            result['instructions'] = self.instructions
+        if self.skill_plugin_ids is not None:
+            result['skill_plugin_ids'] = self.skill_plugin_ids
+        if self.mcp_plugin_ids is not None:
+            result['mcp_plugin_ids'] = self.mcp_plugin_ids
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('expected_revision') is not None:
+            self.expected_revision = m.get('expected_revision')
+        if m.get('name') is not None:
+            self.name = m.get('name')
+        if m.get('description') is not None:
+            self.description = m.get('description')
+        if m.get('instructions') is not None:
+            self.instructions = m.get('instructions')
+        if m.get('skill_plugin_ids') is not None:
+            self.skill_plugin_ids = m.get('skill_plugin_ids')
+        if m.get('mcp_plugin_ids') is not None:
+            self.mcp_plugin_ids = m.get('mcp_plugin_ids')
+        return self
+
+
+class UpdateBlockchainBotIotsuccessExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        expert_id: str = None,
+        revision: str = None,
+        availability: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 乐观修订号，从1开始
+        self.revision = revision
+        # 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+        self.availability = availability
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.revision, 'revision')
+        self.validate_required(self.availability, 'availability')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.revision is not None:
+            result['revision'] = self.revision
+        if self.availability is not None:
+            result['availability'] = self.availability
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+        if m.get('availability') is not None:
+            self.availability = m.get('availability')
+        return self
+
+
+class SetenabledBlockchainBotIotsuccessExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        expert_id: str = None,
+        expected_revision: str = None,
+        enabled: bool = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 更新时携带的乐观修订号
+        self.expected_revision = expected_revision
+        # 是否启用
+        self.enabled = enabled
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.expected_revision, 'expected_revision')
+        self.validate_required(self.enabled, 'enabled')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.expected_revision is not None:
+            result['expected_revision'] = self.expected_revision
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('expected_revision') is not None:
+            self.expected_revision = m.get('expected_revision')
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+        return self
+
+
+class SetenabledBlockchainBotIotsuccessExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        expert_id: str = None,
+        revision: str = None,
+        enabled: bool = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 乐观修订号，从1开始
+        self.revision = revision
+        # 是否启用
+        self.enabled = enabled
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.revision, 'revision')
+        self.validate_required(self.enabled, 'enabled')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.revision is not None:
+            result['revision'] = self.revision
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+        return self
+
+
+class UploadBlockchainBotIotsuccessExpertImportRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        file_name: str = None,
+        content_length: int = None,
+        sha_256: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 专家包ZIP文件名
+        self.file_name = file_name
+        # 文件字节数
+        self.content_length = content_length
+        # 文件SHA-256摘要，十六进制小写
+        self.sha_256 = sha_256
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.file_name, 'file_name')
+        self.validate_required(self.content_length, 'content_length')
+        self.validate_required(self.sha_256, 'sha_256')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.file_name is not None:
+            result['file_name'] = self.file_name
+        if self.content_length is not None:
+            result['content_length'] = self.content_length
+        if self.sha_256 is not None:
+            result['sha256'] = self.sha_256
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('file_name') is not None:
+            self.file_name = m.get('file_name')
+        if m.get('content_length') is not None:
+            self.content_length = m.get('content_length')
+        if m.get('sha256') is not None:
+            self.sha_256 = m.get('sha256')
+        return self
+
+
+class UploadBlockchainBotIotsuccessExpertImportResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        upload_id: str = None,
+        upload_url: str = None,
+        expires_at: str = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 上传标识
+        self.upload_id = upload_id
+        # 短期上传地址，只允许写入指定临时对象
+        self.upload_url = upload_url
+        # 地址过期时间（毫秒时间戳字符串）
+        self.expires_at = expires_at
+
+    def validate(self):
+        self.validate_required(self.upload_id, 'upload_id')
+        self.validate_required(self.upload_url, 'upload_url')
+        self.validate_required(self.expires_at, 'expires_at')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.upload_id is not None:
+            result['upload_id'] = self.upload_id
+        if self.upload_url is not None:
+            result['upload_url'] = self.upload_url
+        if self.expires_at is not None:
+            result['expires_at'] = self.expires_at
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('upload_id') is not None:
+            self.upload_id = m.get('upload_id')
+        if m.get('upload_url') is not None:
+            self.upload_url = m.get('upload_url')
+        if m.get('expires_at') is not None:
+            self.expires_at = m.get('expires_at')
+        return self
+
+
+class ImportBlockchainBotIotsuccessExpertRequest(TeaModel):
+    def __init__(
+        self,
+        auth_token: str = None,
+        product_instance_id: str = None,
+        instance_id: str = None,
+        file_object: BinaryIO = None,
+        file_object_name: str = None,
+        file_id: str = None,
+        request_id: str = None,
+        expert_id: str = None,
+        expected_revision: str = None,
+    ):
+        # OAuth模式下的授权token
+        self.auth_token = auth_token
+        self.product_instance_id = product_instance_id
+        # 云实例ID，认证租户内归属校验
+        self.instance_id = instance_id
+        # 已确认暂存文件的fileId：先经现有 files/uploadurl 上传 ZIP、files/confirm 确认后取得
+        # 待上传文件
+        self.file_object = file_object
+        # 待上传文件名
+        self.file_object_name = file_object_name
+        self.file_id = file_id
+        # 导入请求号，认证租户与目标操作内唯一；同号同摘要回原结果，同号不同摘要拒绝
+        self.request_id = request_id
+        # 更新已有专家时携带的专家插件ID
+        self.expert_id = expert_id
+        # 更新已有专家时携带的乐观修订号
+        self.expected_revision = expected_revision
+
+    def validate(self):
+        self.validate_required(self.instance_id, 'instance_id')
+        self.validate_required(self.file_id, 'file_id')
+        self.validate_required(self.request_id, 'request_id')
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.auth_token is not None:
+            result['auth_token'] = self.auth_token
+        if self.product_instance_id is not None:
+            result['product_instance_id'] = self.product_instance_id
+        if self.instance_id is not None:
+            result['instance_id'] = self.instance_id
+        if self.file_object is not None:
+            result['fileObject'] = self.file_object
+        if self.file_object_name is not None:
+            result['fileObjectName'] = self.file_object_name
+        if self.file_id is not None:
+            result['file_id'] = self.file_id
+        if self.request_id is not None:
+            result['request_id'] = self.request_id
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.expected_revision is not None:
+            result['expected_revision'] = self.expected_revision
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth_token') is not None:
+            self.auth_token = m.get('auth_token')
+        if m.get('product_instance_id') is not None:
+            self.product_instance_id = m.get('product_instance_id')
+        if m.get('instance_id') is not None:
+            self.instance_id = m.get('instance_id')
+        if m.get('fileObject') is not None:
+            self.file_object = m.get('fileObject')
+        if m.get('fileObjectName') is not None:
+            self.file_object_name = m.get('fileObjectName')
+        if m.get('file_id') is not None:
+            self.file_id = m.get('file_id')
+        if m.get('request_id') is not None:
+            self.request_id = m.get('request_id')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('expected_revision') is not None:
+            self.expected_revision = m.get('expected_revision')
+        return self
+
+
+class ImportBlockchainBotIotsuccessExpertResponse(TeaModel):
+    def __init__(
+        self,
+        req_msg_id: str = None,
+        result_code: str = None,
+        result_msg: str = None,
+        expert_id: str = None,
+        revision: str = None,
+        availability: str = None,
+        assets: List[OpenApiExpertImportAssetItem] = None,
+    ):
+        # 请求唯一ID，用于链路跟踪和问题排查
+        self.req_msg_id = req_msg_id
+        # 结果码，一般OK表示调用成功
+        self.result_code = result_code
+        # 异常信息的文本描述
+        self.result_msg = result_msg
+        # 专家插件ID
+        self.expert_id = expert_id
+        # 乐观修订号，从1开始
+        self.revision = revision
+        # 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+        self.availability = availability
+        # 导入或复用的资产映射
+        self.assets = assets
+
+    def validate(self):
+        self.validate_required(self.expert_id, 'expert_id')
+        self.validate_required(self.revision, 'revision')
+        self.validate_required(self.availability, 'availability')
+        self.validate_required(self.assets, 'assets')
+        if self.assets:
+            for k in self.assets:
+                if k:
+                    k.validate()
+
+    def to_map(self):
+        _map = super().to_map()
+        if _map is not None:
+            return _map
+
+        result = dict()
+        if self.req_msg_id is not None:
+            result['req_msg_id'] = self.req_msg_id
+        if self.result_code is not None:
+            result['result_code'] = self.result_code
+        if self.result_msg is not None:
+            result['result_msg'] = self.result_msg
+        if self.expert_id is not None:
+            result['expert_id'] = self.expert_id
+        if self.revision is not None:
+            result['revision'] = self.revision
+        if self.availability is not None:
+            result['availability'] = self.availability
+        result['assets'] = []
+        if self.assets is not None:
+            for k in self.assets:
+                result['assets'].append(k.to_map() if k else None)
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('req_msg_id') is not None:
+            self.req_msg_id = m.get('req_msg_id')
+        if m.get('result_code') is not None:
+            self.result_code = m.get('result_code')
+        if m.get('result_msg') is not None:
+            self.result_msg = m.get('result_msg')
+        if m.get('expert_id') is not None:
+            self.expert_id = m.get('expert_id')
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+        if m.get('availability') is not None:
+            self.availability = m.get('availability')
+        self.assets = []
+        if m.get('assets') is not None:
+            for k in m.get('assets'):
+                temp_model = OpenApiExpertImportAssetItem()
+                self.assets.append(temp_model.from_map(k))
         return self
 
 
