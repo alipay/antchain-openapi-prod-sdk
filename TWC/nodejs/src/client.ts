@@ -43197,15 +43197,15 @@ export class CreateSilentauthAuthRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 机构账号ID，ATO 路径可不传（由来源商户建号解析）
+  // 机构账号ID
   organizationId?: string;
   // 企业名称
   name: string;
   // 统一社会信用代码
   idNumber: string;
-  // 法定代表人姓名，RSA加密传入
+  // 法定代表人姓名（非加密传入）
   legalPerson?: string;
-  // 法定代表人证件号，RSA加密传入
+  // 法定代表人证件号（非加密传入）
   legalPersonId?: string;
   // 授权方式：ONLINE、OFFLINE
   authorizedWay: string;
@@ -43261,15 +43261,15 @@ export class CreateSilentauthAuthResponse extends $tea.Model {
   resultMsg?: string;
   // 授权流程ID
   authId?: string;
-  // 授权方式
+  // 授权方式：ONLINE、OFFLINE
   authorizedWay?: string;
   // 签署链接，仅 ONLINE 返回
   signUrl?: string;
   // 授权资料下载地址，仅 OFFLINE 返回
   fileUrl?: string;
-  // 企业名
+  // 企业名对应入参字段name
   merchantName?: string;
-  // 企业统一社会信用代码
+  // 企业统一社会信用代码对应入参字段id_number
   merchantId?: string;
   // 机构号
   organizationId?: string;
@@ -43466,7 +43466,7 @@ export class QuerySilentauthRealnameRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
   productInstanceId?: string;
-  // 实名认证流程ID
+  // 实名认证流程ID（实名认证接口返回值）
   userFlowId: string;
   static names(): { [key: string]: string } {
     return {
@@ -43500,7 +43500,7 @@ export class QuerySilentauthRealnameResponse extends $tea.Model {
   status?: string;
   // 失败原因，FAIL 时返回
   failReason?: string;
-  // 流程完成时间，30分钟窗口起点
+  // 流程完成时间（yyyy-mm-dd hh:mm:ss）
   endTime?: string;
   static names(): { [key: string]: string } {
     return {
@@ -43727,9 +43727,9 @@ export class QuerySilentauthCaResponse extends $tea.Model {
   idNumber?: string;
   // 企业名称
   name?: string;
-  // 证书有效期开始时间
+  // CA证书有效期开始时间（yyyy-mm-dd）
   startTime?: string;
-  // 证书有效期结束时间
+  // CA证书有效期结束时间（yyyy-mm-dd）
   endTime?: string;
   static names(): { [key: string]: string } {
     return {
@@ -43857,11 +43857,11 @@ export class RecordquerySilentauthAuthRequest extends $tea.Model {
   name?: string;
   // 统一社会信用代码
   idNumber?: string;
-  // 法定代表人姓名（ATO已解密明文传入）
+  // 法定代表人姓名
   legalPerson?: string;
-  // 法定代表人证件号（ATO已解密明文传入）
+  // 法定代表人证件号
   legalPersonId?: string;
-  // 企业账号，twc直连商户必传
+  // 企业账号
   organizationId?: string;
   // 授权id
   authId?: string;
@@ -43907,17 +43907,21 @@ export class RecordquerySilentauthAuthResponse extends $tea.Model {
   name?: string;
   // 组织机构证件号
   idNumber?: string;
-  // 授权生效时间（yyyymmdd）
+  // 授权生效时间
+  // 格式：yyyy-mm-dd
   startTime?: string;
-  // 授权失效时间（yyyymmdd）
+  // 授权失效时间
+  // 格式：yyyy-mm-dd
   endTime?: string;
   // 授权状态：1 进行中、2 成功、3 失败、4 取消
   status?: string;
   // 失败原因，status 为 3 时返回
   failReason?: string;
   // 授权资料下载地址
+  // 授权类型为OFFLINE授权状态=1时返回
   fileUrl?: string;
   // 授权流程签署链接，链接90天内有效
+  // 授权类型为ONLINE授权状态=1时返回
   signUrl?: string;
   static names(): { [key: string]: string } {
     return {
@@ -43972,7 +43976,7 @@ export class SubmitSilentauthFileRequest extends $tea.Model {
    */
   fileObjectName?: string;
   fileId: string;
-  // 授权流程ID
+  // authorized_way=OFFLINE时静默授权链接获取接口返回的auth_id
   authId: string;
   static names(): { [key: string]: string } {
     return {
@@ -44238,7 +44242,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.13.49",
+          sdk_version: "1.13.50",
           _prod_code: "TWC",
           _prod_channel: "undefined",
         };
@@ -52314,8 +52318,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 经办人支付宝刷脸实名发起
-   * Summary: 经办人支付宝刷脸实名发起
+   * Description: 经办人支付宝刷脸实名
+   * Summary: 经办人支付宝刷脸实名
    */
   async initSilentauthRealname(request: InitSilentauthRealnameRequest): Promise<InitSilentauthRealnameResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -52325,8 +52329,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 经办人支付宝刷脸实名发起
-   * Summary: 经办人支付宝刷脸实名发起
+   * Description: 经办人支付宝刷脸实名
+   * Summary: 经办人支付宝刷脸实名
    */
   async initSilentauthRealnameEx(request: InitSilentauthRealnameRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<InitSilentauthRealnameResponse> {
     Util.validateModel(request);
@@ -52440,8 +52444,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-   * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+   * Description: 默授权有效记录查询
+   * Summary: 默授权有效记录查询
    */
   async recordquerySilentauthAuth(request: RecordquerySilentauthAuthRequest): Promise<RecordquerySilentauthAuthResponse> {
     let runtime = new $Util.RuntimeOptions({ });
@@ -52451,8 +52455,8 @@ export default class Client {
 
   /**
    * @remarks
-   * Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-   * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+   * Description: 默授权有效记录查询
+   * Summary: 默授权有效记录查询
    */
   async recordquerySilentauthAuthEx(request: RecordquerySilentauthAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<RecordquerySilentauthAuthResponse> {
     Util.validateModel(request);
