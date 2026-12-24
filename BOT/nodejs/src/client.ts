@@ -2991,6 +2991,71 @@ export class Data extends $tea.Model {
   }
 }
 
+// 专家摘要项（I-0166）
+export class OpenApiExpertItem extends $tea.Model {
+  // 专家插件ID，即 ai_plugin.plugin_id，客户端按不透明字符串透传
+  /**
+   * @example
+   * computer-use
+   */
+  expertId: string;
+  // 专家名称
+  /**
+   * @example
+   * 电脑操作专家
+   */
+  name: string;
+  // 专家说明
+  /**
+   * @example
+   * 使用已授权的客户端工具检查页面
+   */
+  description: string;
+  // 乐观修订号，从1开始
+  /**
+   * @example
+   * 1
+   */
+  revision: string;
+  // 是否可召唤
+  /**
+   * @example
+   * true
+   */
+  enabled: boolean;
+  // 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+  /**
+   * @example
+   * READY
+   */
+  availability: string;
+  static names(): { [key: string]: string } {
+    return {
+      expertId: 'expert_id',
+      name: 'name',
+      description: 'description',
+      revision: 'revision',
+      enabled: 'enabled',
+      availability: 'availability',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      expertId: 'string',
+      name: 'string',
+      description: 'string',
+      revision: 'string',
+      enabled: 'boolean',
+      availability: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // JT设备所关联实体设备信息
 export class RelatedEntity extends $tea.Model {
   // 所关联实体的类型
@@ -4636,6 +4701,55 @@ export class Device extends $tea.Model {
       factoryTime: 'string',
       deviceStatus: 'string',
       trustiotDeviceId: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 导入专家包生成或复用的资产项（I-0166）
+export class OpenApiExpertImportAssetItem extends $tea.Model {
+  // 专家包内依赖声明的 localId
+  /**
+   * @example
+   * computer
+   */
+  localId: string;
+  // 新建或复用的资产插件ID
+  /**
+   * @example
+   * computer-endpoint-mcp
+   */
+  pluginId: string;
+  // 资产类型：SKILL/MCP
+  /**
+   * @example
+   * MCP
+   */
+  type: string;
+  // 是否复用已有资产（false 为本次新建）
+  /**
+   * @example
+   * false
+   */
+  reused: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      localId: 'local_id',
+      pluginId: 'plugin_id',
+      type: 'type',
+      reused: 'reused',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      localId: 'string',
+      pluginId: 'string',
+      type: 'string',
+      reused: 'boolean',
     };
   }
 
@@ -9888,6 +10002,43 @@ export class RegByDeviceIdParm extends $tea.Model {
   }
 }
 
+// 专家目录摘要
+export class ExpertCatalogItem extends $tea.Model {
+  // 专家ID
+  /**
+   * @example
+   * expert_xxxxxxxx
+   */
+  expertId: string;
+  // 专家名称
+  /**
+   * @example
+   * 客服专家
+   */
+  name: string;
+  // 专家说明
+  description?: string;
+  static names(): { [key: string]: string } {
+    return {
+      expertId: 'expert_id',
+      name: 'name',
+      description: 'description',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      expertId: 'string',
+      name: 'string',
+      description: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // Sdk分页查询结果
 export class SdkPageResponse extends $tea.Model {
   // 页数
@@ -14354,6 +14505,55 @@ export class SendCollectorResult extends $tea.Model {
       errorCode: 'string',
       errorMsg: 'string',
       extraInfo: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 可纳入专家的资产摘要项（I-0166）
+export class OpenApiExpertAssetItem extends $tea.Model {
+  // 资产插件ID
+  /**
+   * @example
+   * computer-endpoint-mcp
+   */
+  pluginId: string;
+  // 资产名称
+  /**
+   * @example
+   * 电脑操作端点
+   */
+  name: string;
+  // 资产类型：SKILL/MCP
+  /**
+   * @example
+   * MCP
+   */
+  type: string;
+  // 资产修订号
+  /**
+   * @example
+   * 3
+   */
+  revision: string;
+  static names(): { [key: string]: string } {
+    return {
+      pluginId: 'plugin_id',
+      name: 'name',
+      type: 'type',
+      revision: 'revision',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      pluginId: 'string',
+      name: 'string',
+      type: 'string',
+      revision: 'string',
     };
   }
 
@@ -24797,6 +24997,199 @@ export class UsageIotagentSessionTurnResponse extends $tea.Model {
       totalUsage: TurnUsageTotal,
       modelCalls: { 'type': 'array', 'itemType': TurnUsageModelCall },
       usageByBillingItem: { 'type': 'array', 'itemType': TurnUsageBillingItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotagentExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 实例ID，认证租户内归属校验
+  instanceId: string;
+  // 智能体ID，须归属当前实例且非 Team
+  agentId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      agentId: 'agent_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      agentId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotagentExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 可选专家摘要列表（expert_id、name、description）
+  experts: ExpertCatalogItem[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      experts: 'experts',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      experts: { 'type': 'array', 'itemType': ExpertCatalogItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UnbindIotagentAgentPluginRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 实例ID，认证租户内归属校验
+  instanceId: string;
+  // 智能体ID
+  agentId: string;
+  // 插件ID（SKILL/MCP 资产 ID）
+  pluginId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      agentId: 'agent_id',
+      pluginId: 'plugin_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      agentId: 'string',
+      pluginId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UnbindIotagentAgentPluginResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 解绑成功标记，已解绑场景同样返回 true
+  unbound: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      unbound: 'unbound',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      unbound: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteIotagentPluginRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 实例ID，认证租户内归属校验
+  instanceId: string;
+  // 插件ID（SKILL/MCP 资产 ID）
+  pluginId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      pluginId: 'plugin_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      pluginId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteIotagentPluginResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 删除成功标记
+  deleted: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      deleted: 'deleted',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      deleted: 'boolean',
     };
   }
 
@@ -40290,6 +40683,712 @@ export class ListIotsuccessProductKnowledgebaseContentResponse extends $tea.Mode
   }
 }
 
+export class ListIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 页码，从1开始
+  pageNum?: number;
+  // 每页条数，上限100
+  pageSize?: number;
+  // 名称或说明关键字
+  keyword?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      pageNum: 'page_num',
+      pageSize: 'page_size',
+      keyword: 'keyword',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      pageNum: 'number',
+      pageSize: 'number',
+      keyword: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 专家摘要列表
+  items: OpenApiExpertItem[];
+  // 总数
+  total: number;
+  // 页码
+  pageNum: number;
+  // 每页条数
+  pageSize: number;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      items: 'items',
+      total: 'total',
+      pageNum: 'page_num',
+      pageSize: 'page_size',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      items: { 'type': 'array', 'itemType': OpenApiExpertItem },
+      total: 'number',
+      pageNum: 'number',
+      pageSize: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DetailIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 专家插件ID
+  expertId: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      expertId: 'expert_id',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      expertId: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DetailIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 专家插件ID
+  expertId: string;
+  // 专家名称
+  name: string;
+  // 专家说明
+  description: string;
+  // 本轮召唤时注入主Agent的专家指令
+  instructions: string;
+  // 已授权Skill资产引用
+  skillPluginIds: string[];
+  // 已授权MCP资产引用
+  mcpPluginIds: string[];
+  // 乐观修订号，从1开始
+  revision: string;
+  // 是否可召唤
+  enabled: boolean;
+  // 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+  availability: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      expertId: 'expert_id',
+      name: 'name',
+      description: 'description',
+      instructions: 'instructions',
+      skillPluginIds: 'skill_plugin_ids',
+      mcpPluginIds: 'mcp_plugin_ids',
+      revision: 'revision',
+      enabled: 'enabled',
+      availability: 'availability',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      expertId: 'string',
+      name: 'string',
+      description: 'string',
+      instructions: 'string',
+      skillPluginIds: { 'type': 'array', 'itemType': 'string' },
+      mcpPluginIds: { 'type': 'array', 'itemType': 'string' },
+      revision: 'string',
+      enabled: 'boolean',
+      availability: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotsuccessExpertAssetRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 资产类型：SKILL/MCP
+  type: string;
+  // 页码，从1开始
+  pageNum?: number;
+  // 每页条数，上限100
+  pageSize?: number;
+  // 名称或说明关键字
+  keyword?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      type: 'type',
+      pageNum: 'page_num',
+      pageSize: 'page_size',
+      keyword: 'keyword',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      type: 'string',
+      pageNum: 'number',
+      pageSize: 'number',
+      keyword: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListIotsuccessExpertAssetResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 可纳入目标范围的资产摘要列表
+  items: OpenApiExpertAssetItem[];
+  // 总数
+  total: number;
+  // 页码
+  pageNum: number;
+  // 每页条数
+  pageSize: number;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      items: 'items',
+      total: 'total',
+      pageNum: 'page_num',
+      pageSize: 'page_size',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      items: { 'type': 'array', 'itemType': OpenApiExpertAssetItem },
+      total: 'number',
+      pageNum: 'number',
+      pageSize: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 专家名称
+  name: string;
+  // 专家说明
+  description?: string;
+  // 本轮召唤时注入主Agent的专家指令
+  instructions: string;
+  // 已授权Skill资产引用，去重数组，允许为空
+  skillPluginIds?: string[];
+  // 已授权MCP资产引用，去重数组，允许为空
+  mcpPluginIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      name: 'name',
+      description: 'description',
+      instructions: 'instructions',
+      skillPluginIds: 'skill_plugin_ids',
+      mcpPluginIds: 'mcp_plugin_ids',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      name: 'string',
+      description: 'string',
+      instructions: 'string',
+      skillPluginIds: { 'type': 'array', 'itemType': 'string' },
+      mcpPluginIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 专家插件ID
+  expertId: string;
+  // 乐观修订号，从1开始
+  revision: string;
+  // 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+  availability: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      expertId: 'expert_id',
+      revision: 'revision',
+      availability: 'availability',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      expertId: 'string',
+      revision: 'string',
+      availability: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 专家插件ID
+  expertId: string;
+  // 更新时携带的乐观修订号
+  expectedRevision: string;
+  // 专家名称
+  name: string;
+  // 专家说明
+  description?: string;
+  // 本轮召唤时注入主Agent的专家指令
+  instructions: string;
+  // 已授权Skill资产引用，去重数组，允许为空
+  skillPluginIds?: string[];
+  // 已授权MCP资产引用，去重数组，允许为空
+  mcpPluginIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      expertId: 'expert_id',
+      expectedRevision: 'expected_revision',
+      name: 'name',
+      description: 'description',
+      instructions: 'instructions',
+      skillPluginIds: 'skill_plugin_ids',
+      mcpPluginIds: 'mcp_plugin_ids',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      expertId: 'string',
+      expectedRevision: 'string',
+      name: 'string',
+      description: 'string',
+      instructions: 'string',
+      skillPluginIds: { 'type': 'array', 'itemType': 'string' },
+      mcpPluginIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 专家插件ID
+  expertId: string;
+  // 乐观修订号，从1开始
+  revision: string;
+  // 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+  availability: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      expertId: 'expert_id',
+      revision: 'revision',
+      availability: 'availability',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      expertId: 'string',
+      revision: 'string',
+      availability: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SetenabledIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 专家插件ID
+  expertId: string;
+  // 更新时携带的乐观修订号
+  expectedRevision: string;
+  // 是否启用
+  enabled: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      expertId: 'expert_id',
+      expectedRevision: 'expected_revision',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      expertId: 'string',
+      expectedRevision: 'string',
+      enabled: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class SetenabledIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 专家插件ID
+  expertId: string;
+  // 乐观修订号，从1开始
+  revision: string;
+  // 是否启用
+  enabled: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      expertId: 'expert_id',
+      revision: 'revision',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      expertId: 'string',
+      revision: 'string',
+      enabled: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UploadIotsuccessExpertImportRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 专家包ZIP文件名
+  fileName: string;
+  // 文件字节数
+  contentLength: number;
+  // 文件SHA-256摘要，十六进制小写
+  sha256: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      fileName: 'file_name',
+      contentLength: 'content_length',
+      sha256: 'sha256',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      fileName: 'string',
+      contentLength: 'number',
+      sha256: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UploadIotsuccessExpertImportResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 上传标识
+  uploadId: string;
+  // 短期上传地址，只允许写入指定临时对象
+  uploadUrl: string;
+  // 地址过期时间（毫秒时间戳字符串）
+  expiresAt: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      uploadId: 'upload_id',
+      uploadUrl: 'upload_url',
+      expiresAt: 'expires_at',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      uploadId: 'string',
+      uploadUrl: 'string',
+      expiresAt: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ImportIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 已确认暂存文件的fileId：先经现有 files/uploadurl 上传 ZIP、files/confirm 确认后取得
+  /**
+   * @remarks
+   * 待上传文件
+   */
+  fileObject?: Readable;
+  /**
+   * @remarks
+   * 待上传文件名
+   */
+  fileObjectName?: string;
+  fileId: string;
+  // 导入请求号，认证租户与目标操作内唯一；同号同摘要回原结果，同号不同摘要拒绝
+  requestId: string;
+  // 更新已有专家时携带的专家插件ID
+  expertId?: string;
+  // 更新已有专家时携带的乐观修订号
+  expectedRevision?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      fileObject: 'fileObject',
+      fileObjectName: 'fileObjectName',
+      fileId: 'file_id',
+      requestId: 'request_id',
+      expertId: 'expert_id',
+      expectedRevision: 'expected_revision',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      fileObject: 'Readable',
+      fileObjectName: 'string',
+      fileId: 'string',
+      requestId: 'string',
+      expertId: 'string',
+      expectedRevision: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ImportIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 专家插件ID
+  expertId: string;
+  // 乐观修订号，从1开始
+  revision: string;
+  // 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
+  availability: string;
+  // 导入或复用的资产映射
+  assets: OpenApiExpertImportAssetItem[];
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      expertId: 'expert_id',
+      revision: 'revision',
+      availability: 'availability',
+      assets: 'assets',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      expertId: 'string',
+      revision: 'string',
+      availability: 'string',
+      assets: { 'type': 'array', 'itemType': OpenApiExpertImportAssetItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateDeviceDatamodelRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -52098,7 +53197,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.23.1",
+          sdk_version: "1.23.2",
           _prod_code: "BOT",
           _prod_channel: "undefined",
         };
@@ -54435,6 +55534,69 @@ export default class Client {
   async usageIotagentSessionTurnEx(request: UsageIotagentSessionTurnRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UsageIotagentSessionTurnResponse> {
     Util.validateModel(request);
     return $tea.cast<UsageIotagentSessionTurnResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.session.turn.usage", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UsageIotagentSessionTurnResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 查询当前租户与智能体可选专家目录
+   * Summary: I-0166 查询当前租户与智能体可选专家目录
+   */
+  async listIotagentExpert(request: ListIotagentExpertRequest): Promise<ListIotagentExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listIotagentExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 查询当前租户与智能体可选专家目录
+   * Summary: I-0166 查询当前租户与智能体可选专家目录
+   */
+  async listIotagentExpertEx(request: ListIotagentExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListIotagentExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ListIotagentExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.expert.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListIotagentExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+   * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+   */
+  async unbindIotagentAgentPlugin(request: UnbindIotagentAgentPluginRequest): Promise<UnbindIotagentAgentPluginResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.unbindIotagentAgentPluginEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+   * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+   */
+  async unbindIotagentAgentPluginEx(request: UnbindIotagentAgentPluginRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UnbindIotagentAgentPluginResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UnbindIotagentAgentPluginResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.agent.plugin.unbind", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UnbindIotagentAgentPluginResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+   * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+   */
+  async deleteIotagentPlugin(request: DeleteIotagentPluginRequest): Promise<DeleteIotagentPluginResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteIotagentPluginEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+   * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+   */
+  async deleteIotagentPluginEx(request: DeleteIotagentPluginRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<DeleteIotagentPluginResponse> {
+    Util.validateModel(request);
+    return $tea.cast<DeleteIotagentPluginResponse>(await this.doRequest("1.0", "blockchain.bot.iotagent.plugin.delete", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new DeleteIotagentPluginResponse({}));
   }
 
   /**
@@ -58447,6 +59609,174 @@ export default class Client {
   async listIotsuccessProductKnowledgebaseContentEx(request: ListIotsuccessProductKnowledgebaseContentRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListIotsuccessProductKnowledgebaseContentResponse> {
     Util.validateModel(request);
     return $tea.cast<ListIotsuccessProductKnowledgebaseContentResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListIotsuccessProductKnowledgebaseContentResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 专家定义分页列表（本客户可维护）
+   * Summary: I-0166 专家定义分页列表（本客户可维护）
+   */
+  async listIotsuccessExpert(request: ListIotsuccessExpertRequest): Promise<ListIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 专家定义分页列表（本客户可维护）
+   * Summary: I-0166 专家定义分页列表（本客户可维护）
+   */
+  async listIotsuccessExpertEx(request: ListIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ListIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListIotsuccessExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 专家定义详情
+   * Summary: I-0166 专家定义详情
+   */
+  async detailIotsuccessExpert(request: DetailIotsuccessExpertRequest): Promise<DetailIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.detailIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 专家定义详情
+   * Summary: I-0166 专家定义详情
+   */
+  async detailIotsuccessExpertEx(request: DetailIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<DetailIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<DetailIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.detail", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new DetailIotsuccessExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 可纳入专家的资产分页列表
+   * Summary: I-0166 可纳入专家的资产分页列表
+   */
+  async listIotsuccessExpertAsset(request: ListIotsuccessExpertAssetRequest): Promise<ListIotsuccessExpertAssetResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listIotsuccessExpertAssetEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 可纳入专家的资产分页列表
+   * Summary: I-0166 可纳入专家的资产分页列表
+   */
+  async listIotsuccessExpertAssetEx(request: ListIotsuccessExpertAssetRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ListIotsuccessExpertAssetResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ListIotsuccessExpertAssetResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.asset.list", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ListIotsuccessExpertAssetResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 创建专家定义
+   * Summary: I-0166 创建专家定义
+   */
+  async createIotsuccessExpert(request: CreateIotsuccessExpertRequest): Promise<CreateIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 创建专家定义
+   * Summary: I-0166 创建专家定义
+   */
+  async createIotsuccessExpertEx(request: CreateIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<CreateIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<CreateIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.create", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new CreateIotsuccessExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 按修订号整体更新专家定义
+   * Summary: I-0166 按修订号整体更新专家定义
+   */
+  async updateIotsuccessExpert(request: UpdateIotsuccessExpertRequest): Promise<UpdateIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 按修订号整体更新专家定义
+   * Summary: I-0166 按修订号整体更新专家定义
+   */
+  async updateIotsuccessExpertEx(request: UpdateIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UpdateIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UpdateIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.update", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UpdateIotsuccessExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 启用或停用专家
+   * Summary: I-0166 启用或停用专家
+   */
+  async setenabledIotsuccessExpert(request: SetenabledIotsuccessExpertRequest): Promise<SetenabledIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.setenabledIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 启用或停用专家
+   * Summary: I-0166 启用或停用专家
+   */
+  async setenabledIotsuccessExpertEx(request: SetenabledIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<SetenabledIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<SetenabledIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.setenabled", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new SetenabledIotsuccessExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 申请专家包临时上传地址
+   * Summary: I-0166 申请专家包临时上传地址
+   */
+  async uploadIotsuccessExpertImport(request: UploadIotsuccessExpertImportRequest): Promise<UploadIotsuccessExpertImportResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.uploadIotsuccessExpertImportEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 申请专家包临时上传地址
+   * Summary: I-0166 申请专家包临时上传地址
+   */
+  async uploadIotsuccessExpertImportEx(request: UploadIotsuccessExpertImportRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UploadIotsuccessExpertImportResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UploadIotsuccessExpertImportResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.import.upload", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UploadIotsuccessExpertImportResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 导入专家包（同请求号幂等）
+   * Summary: I-0166 导入专家包（同请求号幂等）
+   */
+  async importIotsuccessExpert(request: ImportIotsuccessExpertRequest): Promise<ImportIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.importIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 导入专家包（同请求号幂等）
+   * Summary: I-0166 导入专家包（同请求号幂等）
+   */
+  async importIotsuccessExpertEx(request: ImportIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ImportIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ImportIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ImportIotsuccessExpertResponse({}));
   }
 
   /**
