@@ -55,7 +55,7 @@ class QuerySilentauthRealnameRequest extends Model {
      */
     public $productInstanceId;
 
-    // 实名认证流程ID
+    // 实名认证流程ID（实名认证接口返回值）
     /**
      * @var string
      */

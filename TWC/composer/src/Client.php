@@ -931,7 +931,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.13.49",
+                    "sdk_version" => "1.13.50",
                     "_prod_code" => "TWC",
                     "_prod_channel" => "undefined"
                 ];
@@ -10531,8 +10531,8 @@ class Client {
     }
 
     /**
-     * Description: 经办人支付宝刷脸实名发起
-     * Summary: 经办人支付宝刷脸实名发起
+     * Description: 经办人支付宝刷脸实名
+     * Summary: 经办人支付宝刷脸实名
      * @param InitSilentauthRealnameRequest $request
      * @return InitSilentauthRealnameResponse
      */
@@ -10543,8 +10543,8 @@ class Client {
     }
 
     /**
-     * Description: 经办人支付宝刷脸实名发起
-     * Summary: 经办人支付宝刷脸实名发起
+     * Description: 经办人支付宝刷脸实名
+     * Summary: 经办人支付宝刷脸实名
      * @param InitSilentauthRealnameRequest $request
      * @param string[] $headers
      * @param RuntimeOptions $runtime
@@ -10681,8 +10681,8 @@ class Client {
     }
 
     /**
-     * Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * Description: 默授权有效记录查询
+     * Summary: 默授权有效记录查询
      * @param RecordquerySilentauthAuthRequest $request
      * @return RecordquerySilentauthAuthResponse
      */
@@ -10693,8 +10693,8 @@ class Client {
     }
 
     /**
-     * Description: 静默授权有效记录查询（证件号维度，效期毫秒透传）
-     * Summary: 静默授权有效记录查询（证件号维度，效期毫秒透传）
+     * Description: 默授权有效记录查询
+     * Summary: 默授权有效记录查询
      * @param RecordquerySilentauthAuthRequest $request
      * @param string[] $headers
      * @param RuntimeOptions $runtime

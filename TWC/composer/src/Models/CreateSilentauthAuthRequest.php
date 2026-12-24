@@ -113,7 +113,7 @@ class CreateSilentauthAuthRequest extends Model {
      */
     public $productInstanceId;
 
-    // 机构账号ID，ATO 路径可不传（由来源商户建号解析）
+    // 机构账号ID
     /**
      * @var string
      */
@@ -131,13 +131,13 @@ class CreateSilentauthAuthRequest extends Model {
      */
     public $idNumber;
 
-    // 法定代表人姓名，RSA加密传入
+    // 法定代表人姓名（非加密传入）
     /**
      * @var string
      */
     public $legalPerson;
 
-    // 法定代表人证件号，RSA加密传入
+    // 法定代表人证件号（非加密传入）
     /**
      * @var string
      */

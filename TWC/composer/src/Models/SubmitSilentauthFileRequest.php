@@ -94,7 +94,7 @@ class SubmitSilentauthFileRequest extends Model {
      */
     public $fileId;
 
-    // 授权流程ID
+    // authorized_way=OFFLINE时静默授权链接获取接口返回的auth_id
     /**
      * @var string
      */

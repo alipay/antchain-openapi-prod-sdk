@@ -100,19 +100,19 @@ class RecordquerySilentauthAuthRequest extends Model {
      */
     public $idNumber;
 
-    // 法定代表人姓名（ATO已解密明文传入）
+    // 法定代表人姓名
     /**
      * @var string
      */
     public $legalPerson;
 
-    // 法定代表人证件号（ATO已解密明文传入）
+    // 法定代表人证件号
     /**
      * @var string
      */
     public $legalPersonId;
 
-    // 企业账号，twc直连商户必传
+    // 企业账号
     /**
      * @var string
      */

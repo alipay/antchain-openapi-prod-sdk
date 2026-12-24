@@ -93,7 +93,7 @@ class QuerySilentauthRealnameResponse extends Model {
      */
     public $failReason;
 
-    // 流程完成时间，30分钟窗口起点
+    // 流程完成时间（yyyy-mm-dd hh:mm:ss）
     /**
      * @var string
      */

@@ -115,7 +115,7 @@ class CreateSilentauthAuthResponse extends Model {
      */
     public $authId;
 
-    // 授权方式
+    // 授权方式：ONLINE、OFFLINE
     /**
      * @var string
      */
@@ -133,13 +133,13 @@ class CreateSilentauthAuthResponse extends Model {
      */
     public $fileUrl;
 
-    // 企业名
+    // 企业名对应入参字段name
     /**
      * @var string
      */
     public $merchantName;
 
-    // 企业统一社会信用代码
+    // 企业统一社会信用代码对应入参字段id_number
     /**
      * @var string
      */
