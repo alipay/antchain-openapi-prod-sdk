@@ -34,7 +34,7 @@ namespace AntChain.SDK.ATO.Models
         [Validation(Required=false)]
         public string FailReason { get; set; }
 
-        // 流程完成时间，SUCCESS 后以此为30分钟窗口起点
+        // 流程完成时间（yyyy-mm-dd hh:mm:ss）
         [NameInMap("end_time")]
         [Validation(Required=false)]
         public string EndTime { get; set; }

@@ -158,7 +158,7 @@ namespace AntChain.SDK.ATO
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.20.65"},
+                        {"sdk_version", "1.20.67"},
                         {"_prod_code", "ATO"},
                         {"_prod_channel", "undefined"},
                     };
@@ -301,7 +301,7 @@ namespace AntChain.SDK.ATO
                         {"req_msg_id", AntChain.AlipayUtil.AntchainUtils.GetNonce()},
                         {"access_key", _accessKeyId},
                         {"base_sdk_version", "TeaSDK-2.0"},
-                        {"sdk_version", "1.20.65"},
+                        {"sdk_version", "1.20.67"},
                         {"_prod_code", "ATO"},
                         {"_prod_channel", "undefined"},
                     };
@@ -2455,8 +2455,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证发起
-        /// Summary: e签宝经办人实名认证发起</para>
+        /// <para>Description: e签宝法人实名认证发起
+        /// Summary: e签宝法人实名认证发起</para>
         /// </description>
         public InitSilentauthRealnameResponse InitSilentauthRealname(InitSilentauthRealnameRequest request)
         {
@@ -2467,8 +2467,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证发起
-        /// Summary: e签宝经办人实名认证发起</para>
+        /// <para>Description: e签宝法人实名认证发起
+        /// Summary: e签宝法人实名认证发起</para>
         /// </description>
         public async Task<InitSilentauthRealnameResponse> InitSilentauthRealnameAsync(InitSilentauthRealnameRequest request)
         {
@@ -2479,8 +2479,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证发起
-        /// Summary: e签宝经办人实名认证发起</para>
+        /// <para>Description: e签宝法人实名认证发起
+        /// Summary: e签宝法人实名认证发起</para>
         /// </description>
         public InitSilentauthRealnameResponse InitSilentauthRealnameEx(InitSilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -2490,8 +2490,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证发起
-        /// Summary: e签宝经办人实名认证发起</para>
+        /// <para>Description: e签宝法人实名认证发起
+        /// Summary: e签宝法人实名认证发起</para>
         /// </description>
         public async Task<InitSilentauthRealnameResponse> InitSilentauthRealnameExAsync(InitSilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -2501,8 +2501,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证状态查询
-        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// <para>Description: e签宝法人实名认证状态查询
+        /// Summary: e签宝法人实名认证状态查询</para>
         /// </description>
         public QuerySilentauthRealnameResponse QuerySilentauthRealname(QuerySilentauthRealnameRequest request)
         {
@@ -2513,8 +2513,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证状态查询
-        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// <para>Description: e签宝法人实名认证状态查询
+        /// Summary: e签宝法人实名认证状态查询</para>
         /// </description>
         public async Task<QuerySilentauthRealnameResponse> QuerySilentauthRealnameAsync(QuerySilentauthRealnameRequest request)
         {
@@ -2525,8 +2525,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证状态查询
-        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// <para>Description: e签宝法人实名认证状态查询
+        /// Summary: e签宝法人实名认证状态查询</para>
         /// </description>
         public QuerySilentauthRealnameResponse QuerySilentauthRealnameEx(QuerySilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
@@ -2536,8 +2536,8 @@ namespace AntChain.SDK.ATO
 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Description: e签宝经办人实名认证状态查询
-        /// Summary: e签宝经办人实名认证状态查询</para>
+        /// <para>Description: e签宝法人实名认证状态查询
+        /// Summary: e签宝法人实名认证状态查询</para>
         /// </description>
         public async Task<QuerySilentauthRealnameResponse> QuerySilentauthRealnameExAsync(QuerySilentauthRealnameRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
