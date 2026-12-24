@@ -140,6 +140,12 @@ use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentTaskRequest;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentTaskResponse;
 use AntChain\IOTAGENT\Models\UsageBlockchainBotIotagentSessionTurnRequest;
 use AntChain\IOTAGENT\Models\UsageBlockchainBotIotagentSessionTurnResponse;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentExpertRequest;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotagentExpertResponse;
+use AntChain\IOTAGENT\Models\UnbindBlockchainBotIotagentAgentPluginRequest;
+use AntChain\IOTAGENT\Models\UnbindBlockchainBotIotagentAgentPluginResponse;
+use AntChain\IOTAGENT\Models\DeleteBlockchainBotIotagentPluginRequest;
+use AntChain\IOTAGENT\Models\DeleteBlockchainBotIotagentPluginResponse;
 use AntChain\IOTAGENT\Models\QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest;
 use AntChain\IOTAGENT\Models\QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantResponse;
 use AntChain\IOTAGENT\Models\SigncontractBlockchainBotAiotdatalinkAntfinanceassistantRequest;
@@ -230,6 +236,22 @@ use AntChain\IOTAGENT\Models\StatusBlockchainBotIoaProductDeviceImportRequest;
 use AntChain\IOTAGENT\Models\StatusBlockchainBotIoaProductDeviceImportResponse;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessProductKnowledgebaseContentRequest;
 use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessExpertRequest;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessExpertResponse;
+use AntChain\IOTAGENT\Models\DetailBlockchainBotIotsuccessExpertRequest;
+use AntChain\IOTAGENT\Models\DetailBlockchainBotIotsuccessExpertResponse;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessExpertAssetRequest;
+use AntChain\IOTAGENT\Models\ListBlockchainBotIotsuccessExpertAssetResponse;
+use AntChain\IOTAGENT\Models\CreateBlockchainBotIotsuccessExpertRequest;
+use AntChain\IOTAGENT\Models\CreateBlockchainBotIotsuccessExpertResponse;
+use AntChain\IOTAGENT\Models\UpdateBlockchainBotIotsuccessExpertRequest;
+use AntChain\IOTAGENT\Models\UpdateBlockchainBotIotsuccessExpertResponse;
+use AntChain\IOTAGENT\Models\SetenabledBlockchainBotIotsuccessExpertRequest;
+use AntChain\IOTAGENT\Models\SetenabledBlockchainBotIotsuccessExpertResponse;
+use AntChain\IOTAGENT\Models\UploadBlockchainBotIotsuccessExpertImportRequest;
+use AntChain\IOTAGENT\Models\UploadBlockchainBotIotsuccessExpertImportResponse;
+use AntChain\IOTAGENT\Models\ImportBlockchainBotIotsuccessExpertRequest;
+use AntChain\IOTAGENT\Models\ImportBlockchainBotIotsuccessExpertResponse;
 use AntChain\IOTAGENT\Models\CreateAntcloudGatewayxFileUploadResponse;
 
 class Client {
@@ -367,7 +389,7 @@ class Client {
                     "req_msg_id" => UtilClient::getNonce(),
                     "access_key" => $this->_accessKeyId,
                     "base_sdk_version" => "TeaSDK-2.0",
-                    "sdk_version" => "1.5.8",
+                    "sdk_version" => "1.5.9",
                     "_prod_code" => "IOTAGENT",
                     "_prod_channel" => "undefined"
                 ];
@@ -2028,6 +2050,81 @@ class Client {
     }
 
     /**
+     * Description: I-0166 查询当前租户与智能体可选专家目录
+     * Summary: I-0166 查询当前租户与智能体可选专家目录
+     * @param ListBlockchainBotIotagentExpertRequest $request
+     * @return ListBlockchainBotIotagentExpertResponse
+     */
+    public function listBlockchainBotIotagentExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listBlockchainBotIotagentExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 查询当前租户与智能体可选专家目录
+     * Summary: I-0166 查询当前租户与智能体可选专家目录
+     * @param ListBlockchainBotIotagentExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListBlockchainBotIotagentExpertResponse
+     */
+    public function listBlockchainBotIotagentExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListBlockchainBotIotagentExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.expert.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * @param UnbindBlockchainBotIotagentAgentPluginRequest $request
+     * @return UnbindBlockchainBotIotagentAgentPluginResponse
+     */
+    public function unbindBlockchainBotIotagentAgentPlugin($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->unbindBlockchainBotIotagentAgentPluginEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+     * @param UnbindBlockchainBotIotagentAgentPluginRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UnbindBlockchainBotIotagentAgentPluginResponse
+     */
+    public function unbindBlockchainBotIotagentAgentPluginEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UnbindBlockchainBotIotagentAgentPluginResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.agent.plugin.unbind", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * @param DeleteBlockchainBotIotagentPluginRequest $request
+     * @return DeleteBlockchainBotIotagentPluginResponse
+     */
+    public function deleteBlockchainBotIotagentPlugin($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->deleteBlockchainBotIotagentPluginEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+     * @param DeleteBlockchainBotIotagentPluginRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DeleteBlockchainBotIotagentPluginResponse
+     */
+    public function deleteBlockchainBotIotagentPluginEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DeleteBlockchainBotIotagentPluginResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotagent.plugin.delete", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
      * Description: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
      * Summary: 蚂小财签约状态查询，参考RPC接口文档：https://yuque.antfin.com/pw3zzd/cplb7g/ghfep7wirmlxlg3u#ZHvWp
      * @param QuerycontractBlockchainBotAiotdatalinkAntfinanceassistantRequest $request
@@ -3150,6 +3247,206 @@ class Client {
     public function listBlockchainBotIotsuccessProductKnowledgebaseContentEx($request, $headers, $runtime){
         Utils::validateModel($request);
         return ListBlockchainBotIotsuccessProductKnowledgebaseContentResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.product.knowledgebase.content.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 专家定义分页列表（本客户可维护）
+     * Summary: I-0166 专家定义分页列表（本客户可维护）
+     * @param ListBlockchainBotIotsuccessExpertRequest $request
+     * @return ListBlockchainBotIotsuccessExpertResponse
+     */
+    public function listBlockchainBotIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listBlockchainBotIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 专家定义分页列表（本客户可维护）
+     * Summary: I-0166 专家定义分页列表（本客户可维护）
+     * @param ListBlockchainBotIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListBlockchainBotIotsuccessExpertResponse
+     */
+    public function listBlockchainBotIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListBlockchainBotIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 专家定义详情
+     * Summary: I-0166 专家定义详情
+     * @param DetailBlockchainBotIotsuccessExpertRequest $request
+     * @return DetailBlockchainBotIotsuccessExpertResponse
+     */
+    public function detailBlockchainBotIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->detailBlockchainBotIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 专家定义详情
+     * Summary: I-0166 专家定义详情
+     * @param DetailBlockchainBotIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return DetailBlockchainBotIotsuccessExpertResponse
+     */
+    public function detailBlockchainBotIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return DetailBlockchainBotIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.detail", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 可纳入专家的资产分页列表
+     * Summary: I-0166 可纳入专家的资产分页列表
+     * @param ListBlockchainBotIotsuccessExpertAssetRequest $request
+     * @return ListBlockchainBotIotsuccessExpertAssetResponse
+     */
+    public function listBlockchainBotIotsuccessExpertAsset($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->listBlockchainBotIotsuccessExpertAssetEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 可纳入专家的资产分页列表
+     * Summary: I-0166 可纳入专家的资产分页列表
+     * @param ListBlockchainBotIotsuccessExpertAssetRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ListBlockchainBotIotsuccessExpertAssetResponse
+     */
+    public function listBlockchainBotIotsuccessExpertAssetEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ListBlockchainBotIotsuccessExpertAssetResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.asset.list", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 创建专家定义
+     * Summary: I-0166 创建专家定义
+     * @param CreateBlockchainBotIotsuccessExpertRequest $request
+     * @return CreateBlockchainBotIotsuccessExpertResponse
+     */
+    public function createBlockchainBotIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->createBlockchainBotIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 创建专家定义
+     * Summary: I-0166 创建专家定义
+     * @param CreateBlockchainBotIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return CreateBlockchainBotIotsuccessExpertResponse
+     */
+    public function createBlockchainBotIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return CreateBlockchainBotIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.create", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 按修订号整体更新专家定义
+     * Summary: I-0166 按修订号整体更新专家定义
+     * @param UpdateBlockchainBotIotsuccessExpertRequest $request
+     * @return UpdateBlockchainBotIotsuccessExpertResponse
+     */
+    public function updateBlockchainBotIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->updateBlockchainBotIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 按修订号整体更新专家定义
+     * Summary: I-0166 按修订号整体更新专家定义
+     * @param UpdateBlockchainBotIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UpdateBlockchainBotIotsuccessExpertResponse
+     */
+    public function updateBlockchainBotIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UpdateBlockchainBotIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.update", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 启用或停用专家
+     * Summary: I-0166 启用或停用专家
+     * @param SetenabledBlockchainBotIotsuccessExpertRequest $request
+     * @return SetenabledBlockchainBotIotsuccessExpertResponse
+     */
+    public function setenabledBlockchainBotIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->setenabledBlockchainBotIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 启用或停用专家
+     * Summary: I-0166 启用或停用专家
+     * @param SetenabledBlockchainBotIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return SetenabledBlockchainBotIotsuccessExpertResponse
+     */
+    public function setenabledBlockchainBotIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return SetenabledBlockchainBotIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.setenabled", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 申请专家包临时上传地址
+     * Summary: I-0166 申请专家包临时上传地址
+     * @param UploadBlockchainBotIotsuccessExpertImportRequest $request
+     * @return UploadBlockchainBotIotsuccessExpertImportResponse
+     */
+    public function uploadBlockchainBotIotsuccessExpertImport($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->uploadBlockchainBotIotsuccessExpertImportEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 申请专家包临时上传地址
+     * Summary: I-0166 申请专家包临时上传地址
+     * @param UploadBlockchainBotIotsuccessExpertImportRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return UploadBlockchainBotIotsuccessExpertImportResponse
+     */
+    public function uploadBlockchainBotIotsuccessExpertImportEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return UploadBlockchainBotIotsuccessExpertImportResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.import.upload", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
+    }
+
+    /**
+     * Description: I-0166 导入专家包（同请求号幂等）
+     * Summary: I-0166 导入专家包（同请求号幂等）
+     * @param ImportBlockchainBotIotsuccessExpertRequest $request
+     * @return ImportBlockchainBotIotsuccessExpertResponse
+     */
+    public function importBlockchainBotIotsuccessExpert($request){
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+        return $this->importBlockchainBotIotsuccessExpertEx($request, $headers, $runtime);
+    }
+
+    /**
+     * Description: I-0166 导入专家包（同请求号幂等）
+     * Summary: I-0166 导入专家包（同请求号幂等）
+     * @param ImportBlockchainBotIotsuccessExpertRequest $request
+     * @param string[] $headers
+     * @param RuntimeOptions $runtime
+     * @return ImportBlockchainBotIotsuccessExpertResponse
+     */
+    public function importBlockchainBotIotsuccessExpertEx($request, $headers, $runtime){
+        Utils::validateModel($request);
+        return ImportBlockchainBotIotsuccessExpertResponse::fromMap($this->doRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", "/gateway.do", Tea::merge($request), $headers, $runtime));
     }
 
     /**
