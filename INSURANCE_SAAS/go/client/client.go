@@ -260,21 +260,21 @@ type LifeLeadItem struct {
 	//
 	// 20261214xxxxxxxxxxx
 	LeadId *string `json:"lead_id,omitempty" xml:"lead_id,omitempty" require:"true"`
-	// 加密后的用户标识
-	// example:
-	//
-	// xxxx
-	EncryptedUserId *string `json:"encrypted_user_id,omitempty" xml:"encrypted_user_id,omitempty" require:"true"`
-	// 外呼任务ID。蚂蚁据此映射「加V链路」
-	// example:
-	//
-	// xxxx
-	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty" require:"true"`
 	// 单条扩展字段（JSON 字符串）
 	// example:
 	//
 	// {}
 	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
+	// 加密用户标识
+	// example:
+	//
+	// xxxx
+	EncryptedUserId *string `json:"encrypted_user_id,omitempty" xml:"encrypted_user_id,omitempty"`
+	// 外呼任务id
+	// example:
+	//
+	// xxxx
+	TaskId *string `json:"task_id,omitempty" xml:"task_id,omitempty"`
 }
 
 func (s LifeLeadItem) String() string {
@@ -290,6 +290,11 @@ func (s *LifeLeadItem) SetLeadId(v string) *LifeLeadItem {
 	return s
 }
 
+func (s *LifeLeadItem) SetExtInfo(v string) *LifeLeadItem {
+	s.ExtInfo = &v
+	return s
+}
+
 func (s *LifeLeadItem) SetEncryptedUserId(v string) *LifeLeadItem {
 	s.EncryptedUserId = &v
 	return s
@@ -297,11 +302,6 @@ func (s *LifeLeadItem) SetEncryptedUserId(v string) *LifeLeadItem {
 
 func (s *LifeLeadItem) SetTaskId(v string) *LifeLeadItem {
 	s.TaskId = &v
-	return s
-}
-
-func (s *LifeLeadItem) SetExtInfo(v string) *LifeLeadItem {
-	s.ExtInfo = &v
 	return s
 }
 
@@ -3100,8 +3100,6 @@ type NotifyMktLifeleadRequest struct {
 	EncryptionType *string `json:"encryption_type,omitempty" xml:"encryption_type,omitempty" require:"true"`
 	// 线索明细
 	LeadList []*LifeLeadItem `json:"lead_list,omitempty" xml:"lead_list,omitempty" require:"true" type:"Repeated"`
-	// 批次级扩展字段
-	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
 }
 
 func (s NotifyMktLifeleadRequest) String() string {
@@ -3134,11 +3132,6 @@ func (s *NotifyMktLifeleadRequest) SetEncryptionType(v string) *NotifyMktLifelea
 
 func (s *NotifyMktLifeleadRequest) SetLeadList(v []*LifeLeadItem) *NotifyMktLifeleadRequest {
 	s.LeadList = v
-	return s
-}
-
-func (s *NotifyMktLifeleadRequest) SetExtInfo(v string) *NotifyMktLifeleadRequest {
-	s.ExtInfo = &v
 	return s
 }
 
@@ -3200,6 +3193,10 @@ type ReceiptMktLifeleadRequest struct {
 	MessageDetail *string `json:"message_detail,omitempty" xml:"message_detail,omitempty" require:"true"`
 	// 扩展字段（JSON 字符串）
 	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
+	// 加密用户标识
+	EncryptedUserId *string `json:"encrypted_user_id,omitempty" xml:"encrypted_user_id,omitempty"`
+	// 加密类型
+	EncryptedType *string `json:"encrypted_type,omitempty" xml:"encrypted_type,omitempty"`
 }
 
 func (s ReceiptMktLifeleadRequest) String() string {
@@ -3255,6 +3252,16 @@ func (s *ReceiptMktLifeleadRequest) SetExtInfo(v string) *ReceiptMktLifeleadRequ
 	return s
 }
 
+func (s *ReceiptMktLifeleadRequest) SetEncryptedUserId(v string) *ReceiptMktLifeleadRequest {
+	s.EncryptedUserId = &v
+	return s
+}
+
+func (s *ReceiptMktLifeleadRequest) SetEncryptedType(v string) *ReceiptMktLifeleadRequest {
+	s.EncryptedType = &v
+	return s
+}
+
 type ReceiptMktLifeleadResponse struct {
 	// 请求唯一ID，用于链路跟踪和问题排查
 	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
@@ -3302,7 +3309,7 @@ type RegisterMktLifeleadRequest struct {
 	// 保险营销项目ID，由蚂蚁提供
 	ProjectId *string `json:"project_id,omitempty" xml:"project_id,omitempty" require:"true"`
 	// 加密类型：MD5 / SHA256 / MOBILE，整批一致
-	EncryptionType *string `json:"encryption_type,omitempty" xml:"encryption_type,omitempty" require:"true"`
+	EncryptionType *string `json:"encryption_type,omitempty" xml:"encryption_type,omitempty"`
 	// 线索明细
 	LeadList []*LifeLeadItem `json:"lead_list,omitempty" xml:"lead_list,omitempty" require:"true" type:"Repeated"`
 }
@@ -8399,7 +8406,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.13.9"),
+				"sdk_version":      tea.String("1.13.10"),
 				"_prod_code":       tea.String("INSURANCE_SAAS"),
 				"_prod_channel":    tea.String("undefined"),
 			}
