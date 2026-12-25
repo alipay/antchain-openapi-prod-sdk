@@ -26,7 +26,7 @@ namespace AntChain.SDK.INSURANCE_SAAS.Models
 
         // 加密类型：MD5 / SHA256 / MOBILE，整批一致
         [NameInMap("encryption_type")]
-        [Validation(Required=true)]
+        [Validation(Required=false)]
         public string EncryptionType { get; set; }
 
         // 线索明细

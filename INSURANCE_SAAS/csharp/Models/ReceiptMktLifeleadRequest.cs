@@ -54,6 +54,16 @@ namespace AntChain.SDK.INSURANCE_SAAS.Models
         [Validation(Required=false)]
         public string ExtInfo { get; set; }
 
+        // 加密用户标识
+        [NameInMap("encrypted_user_id")]
+        [Validation(Required=false)]
+        public string EncryptedUserId { get; set; }
+
+        // 加密类型
+        [NameInMap("encrypted_type")]
+        [Validation(Required=false)]
+        public string EncryptedType { get; set; }
+
     }
 
 }

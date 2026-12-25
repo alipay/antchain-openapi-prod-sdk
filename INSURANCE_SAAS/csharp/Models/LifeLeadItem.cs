@@ -19,24 +19,6 @@ namespace AntChain.SDK.INSURANCE_SAAS.Models
         [Validation(Required=true)]
         public string LeadId { get; set; }
 
-        // 加密后的用户标识
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>xxxx</para>
-        /// </summary>
-        [NameInMap("encrypted_user_id")]
-        [Validation(Required=true)]
-        public string EncryptedUserId { get; set; }
-
-        // 外呼任务ID。蚂蚁据此映射「加V链路」
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>xxxx</para>
-        /// </summary>
-        [NameInMap("task_id")]
-        [Validation(Required=true)]
-        public string TaskId { get; set; }
-
         // 单条扩展字段（JSON 字符串）
         /// <summary>
         /// <b>Example:</b>
@@ -45,6 +27,24 @@ namespace AntChain.SDK.INSURANCE_SAAS.Models
         [NameInMap("ext_info")]
         [Validation(Required=false)]
         public string ExtInfo { get; set; }
+
+        // 加密用户标识
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>xxxx</para>
+        /// </summary>
+        [NameInMap("encrypted_user_id")]
+        [Validation(Required=false)]
+        public string EncryptedUserId { get; set; }
+
+        // 外呼任务id
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>xxxx</para>
+        /// </summary>
+        [NameInMap("task_id")]
+        [Validation(Required=false)]
+        public string TaskId { get; set; }
 
     }
 

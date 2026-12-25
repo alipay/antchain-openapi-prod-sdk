@@ -34,11 +34,6 @@ namespace AntChain.SDK.INSURANCE_SAAS.Models
         [Validation(Required=true)]
         public List<LifeLeadItem> LeadList { get; set; }
 
-        // 批次级扩展字段
-        [NameInMap("ext_info")]
-        [Validation(Required=false)]
-        public string ExtInfo { get; set; }
-
     }
 
 }
