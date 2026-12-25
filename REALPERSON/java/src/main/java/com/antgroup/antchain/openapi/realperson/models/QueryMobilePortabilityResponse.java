@@ -21,8 +21,8 @@ public class QueryMobilePortabilityResponse extends TeaModel {
     public String newOperator;
 
     // 是否携号转网
-    @NameInMap("is_number_portability")
-    public String isNumberPortability;
+    @NameInMap("number_portability")
+    public String numberPortability;
 
     // 扩展参数
     @NameInMap("extern_info")
@@ -65,12 +65,12 @@ public class QueryMobilePortabilityResponse extends TeaModel {
         return this.newOperator;
     }
 
-    public QueryMobilePortabilityResponse setIsNumberPortability(String isNumberPortability) {
-        this.isNumberPortability = isNumberPortability;
+    public QueryMobilePortabilityResponse setNumberPortability(String numberPortability) {
+        this.numberPortability = numberPortability;
         return this;
     }
-    public String getIsNumberPortability() {
-        return this.isNumberPortability;
+    public String getNumberPortability() {
+        return this.numberPortability;
     }
 
     public QueryMobilePortabilityResponse setExternInfo(String externInfo) {
