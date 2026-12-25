@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.23.8"),
+                    new TeaPair("sdk_version", "1.23.9"),
                     new TeaPair("_prod_code", "REALPERSON"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -2190,6 +2190,27 @@ public class Client {
     public QueryMobileAttributionResponse queryMobileAttributionEx(QueryMobileAttributionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "di.realperson.mobile.attribution.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryMobileAttributionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 个人手机号携号转网判断
+     * Summary: 个人手机号携号转网判断</p>
+     */
+    public QueryMobilePortabilityResponse queryMobilePortability(QueryMobilePortabilityRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryMobilePortabilityEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 个人手机号携号转网判断
+     * Summary: 个人手机号携号转网判断</p>
+     */
+    public QueryMobilePortabilityResponse queryMobilePortabilityEx(QueryMobilePortabilityRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "di.realperson.mobile.portability.query", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new QueryMobilePortabilityResponse());
     }
 
     /**
