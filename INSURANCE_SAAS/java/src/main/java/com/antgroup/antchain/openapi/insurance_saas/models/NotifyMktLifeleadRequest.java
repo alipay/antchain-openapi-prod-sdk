@@ -28,10 +28,6 @@ public class NotifyMktLifeleadRequest extends TeaModel {
     @Validation(required = true)
     public java.util.List<LifeLeadItem> leadList;
 
-    // 批次级扩展字段
-    @NameInMap("ext_info")
-    public String extInfo;
-
     public static NotifyMktLifeleadRequest build(java.util.Map<String, ?> map) throws Exception {
         NotifyMktLifeleadRequest self = new NotifyMktLifeleadRequest();
         return TeaModel.build(map, self);
@@ -75,14 +71,6 @@ public class NotifyMktLifeleadRequest extends TeaModel {
     }
     public java.util.List<LifeLeadItem> getLeadList() {
         return this.leadList;
-    }
-
-    public NotifyMktLifeleadRequest setExtInfo(String extInfo) {
-        this.extInfo = extInfo;
-        return this;
-    }
-    public String getExtInfo() {
-        return this.extInfo;
     }
 
 }

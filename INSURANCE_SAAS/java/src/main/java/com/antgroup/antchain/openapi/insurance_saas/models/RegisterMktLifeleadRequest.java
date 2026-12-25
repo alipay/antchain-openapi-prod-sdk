@@ -20,7 +20,6 @@ public class RegisterMktLifeleadRequest extends TeaModel {
 
     // 加密类型：MD5 / SHA256 / MOBILE，整批一致
     @NameInMap("encryption_type")
-    @Validation(required = true)
     public String encryptionType;
 
     // 线索明细

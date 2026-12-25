@@ -46,6 +46,14 @@ public class ReceiptMktLifeleadRequest extends TeaModel {
     @NameInMap("ext_info")
     public String extInfo;
 
+    // 加密用户标识
+    @NameInMap("encrypted_user_id")
+    public String encryptedUserId;
+
+    // 加密类型
+    @NameInMap("encrypted_type")
+    public String encryptedType;
+
     public static ReceiptMktLifeleadRequest build(java.util.Map<String, ?> map) throws Exception {
         ReceiptMktLifeleadRequest self = new ReceiptMktLifeleadRequest();
         return TeaModel.build(map, self);
@@ -121,6 +129,22 @@ public class ReceiptMktLifeleadRequest extends TeaModel {
     }
     public String getExtInfo() {
         return this.extInfo;
+    }
+
+    public ReceiptMktLifeleadRequest setEncryptedUserId(String encryptedUserId) {
+        this.encryptedUserId = encryptedUserId;
+        return this;
+    }
+    public String getEncryptedUserId() {
+        return this.encryptedUserId;
+    }
+
+    public ReceiptMktLifeleadRequest setEncryptedType(String encryptedType) {
+        this.encryptedType = encryptedType;
+        return this;
+    }
+    public String getEncryptedType() {
+        return this.encryptedType;
     }
 
 }

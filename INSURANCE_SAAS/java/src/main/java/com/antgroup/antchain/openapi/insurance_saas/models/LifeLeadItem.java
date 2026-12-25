@@ -13,24 +13,6 @@ public class LifeLeadItem extends TeaModel {
     @Validation(required = true)
     public String leadId;
 
-    // 加密后的用户标识
-    /**
-     * <strong>example:</strong>
-     * <p>xxxx</p>
-     */
-    @NameInMap("encrypted_user_id")
-    @Validation(required = true)
-    public String encryptedUserId;
-
-    // 外呼任务ID。蚂蚁据此映射「加V链路」
-    /**
-     * <strong>example:</strong>
-     * <p>xxxx</p>
-     */
-    @NameInMap("task_id")
-    @Validation(required = true)
-    public String taskId;
-
     // 单条扩展字段（JSON 字符串）
     /**
      * <strong>example:</strong>
@@ -38,6 +20,22 @@ public class LifeLeadItem extends TeaModel {
      */
     @NameInMap("ext_info")
     public String extInfo;
+
+    // 加密用户标识
+    /**
+     * <strong>example:</strong>
+     * <p>xxxx</p>
+     */
+    @NameInMap("encrypted_user_id")
+    public String encryptedUserId;
+
+    // 外呼任务id
+    /**
+     * <strong>example:</strong>
+     * <p>xxxx</p>
+     */
+    @NameInMap("task_id")
+    public String taskId;
 
     public static LifeLeadItem build(java.util.Map<String, ?> map) throws Exception {
         LifeLeadItem self = new LifeLeadItem();
@@ -50,6 +48,14 @@ public class LifeLeadItem extends TeaModel {
     }
     public String getLeadId() {
         return this.leadId;
+    }
+
+    public LifeLeadItem setExtInfo(String extInfo) {
+        this.extInfo = extInfo;
+        return this;
+    }
+    public String getExtInfo() {
+        return this.extInfo;
     }
 
     public LifeLeadItem setEncryptedUserId(String encryptedUserId) {
@@ -66,14 +72,6 @@ public class LifeLeadItem extends TeaModel {
     }
     public String getTaskId() {
         return this.taskId;
-    }
-
-    public LifeLeadItem setExtInfo(String extInfo) {
-        this.extInfo = extInfo;
-        return this;
-    }
-    public String getExtInfo() {
-        return this.extInfo;
     }
 
 }

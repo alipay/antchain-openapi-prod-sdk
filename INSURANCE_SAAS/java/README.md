@@ -8,7 +8,7 @@
 <dependency>
    <groupId>com.antgroup.antchain.openapi</groupId>
    <artifactId>insurance_saas</artifactId>
-   <version>1.13.9</version>
+   <version>1.13.10</version>
 </dependency>
 ```
 
