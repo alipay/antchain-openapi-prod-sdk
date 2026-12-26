@@ -9731,6 +9731,39 @@ export class IdListView extends $tea.Model {
   }
 }
 
+// 专家引用的技能或 MCP 描述（I-0166）
+export class OpenApiExpertAssetDetail extends $tea.Model {
+  // 资产名称
+  /**
+   * @example
+   * 英语练习助手
+   */
+  name: string;
+  // 资产描述
+  /**
+   * @example
+   * 面向英语口语练习的技能
+   */
+  description: string;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'name',
+      description: 'description',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      description: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 // 商品数字指纹鉴定结果
 export class GoodsDigitalFingerprintIdentifyResultData extends $tea.Model {
   // 鉴定结果
@@ -16394,6 +16427,55 @@ export class OTAModuleResponse extends $tea.Model {
       mid: 'string',
       gmtCreate: 'string',
       gmtModified: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+// 设备绑定查询设备
+export class BindQueryDevices extends $tea.Model {
+  // ""
+  /**
+   * @example
+   * ""
+   */
+  trustDeviceId?: string;
+  // ""
+  /**
+   * @example
+   * ""
+   */
+  trustProductKey?: string;
+  // ""
+  /**
+   * @example
+   * ""
+   */
+  deviceName?: string;
+  // ""
+  /**
+   * @example
+   * ""
+   */
+  bindingVersion?: string;
+  static names(): { [key: string]: string } {
+    return {
+      trustDeviceId: 'trust_device_id',
+      trustProductKey: 'trust_product_key',
+      deviceName: 'device_name',
+      bindingVersion: 'binding_version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      trustDeviceId: 'string',
+      trustProductKey: 'string',
+      deviceName: 'string',
+      bindingVersion: 'string',
     };
   }
 
@@ -36902,6 +36984,547 @@ export class PushElectrocarAipanelskinResponse extends $tea.Model {
   }
 }
 
+export class PublishUcAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 手机号，支持 +86 前缀或 11 位大陆手机号，≤16 字符
+  phone: string;
+  // 登录流程号，≤128 字符；同一流程内验证码才有效
+  loginFlow: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      phone: 'phone',
+      loginFlow: 'login_flow',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      phone: 'string',
+      loginFlow: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class PublishUcAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 验证码编号，登录时传入
+  smsVerificationId?: string;
+  // 验证码有效期，固定 "300"（秒）
+  expiresIn?: string;
+  // string	重发冷却时间，固定 "60"（秒）
+  retryAfter?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      smsVerificationId: 'sms_verification_id',
+      expiresIn: 'expires_in',
+      retryAfter: 'retry_after',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      smsVerificationId: 'string',
+      expiresIn: 'string',
+      retryAfter: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class LoginUcAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 发送验证码返回的编号，≤64 字符
+  smsVerificationId: string;
+  // 6 位数字短信验证码
+  code: string;
+  // 用户同意条款版本，需与应用配置一致，≤128 字符
+  consentVersion: string;
+  // 与发送验证码时传入的登录流程号一致，≤128 字符
+  loginFlow: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      smsVerificationId: 'sms_verification_id',
+      code: 'code',
+      consentVersion: 'consent_version',
+      loginFlow: 'login_flow',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      smsVerificationId: 'string',
+      code: 'string',
+      consentVersion: 'string',
+      loginFlow: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class LoginUcAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 个人会话凭据，2 小时有效
+  consumerToken?: string;
+  // 有效期，固定 "7200"（秒）
+  expiresIn?: string;
+  // 仅短信登录返回：{ "consumerTenantId": "...", "userId": "..." }
+  profile?: string;
+  // 是否本次首次开户
+  created?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      consumerToken: 'consumer_token',
+      expiresIn: 'expires_in',
+      profile: 'profile',
+      created: 'created',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      consumerToken: 'string',
+      expiresIn: 'string',
+      profile: 'string',
+      created: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecUcAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 厂商签发的短时 RS256 JWT，≤8192 字符
+  ticket: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      ticket: 'ticket',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      ticket: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ExecUcAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 个人会话凭据，2 小时有效
+  consumerToken?: string;
+  // 固定 "7200"
+  expiresIn?: string;
+  // 是否本次首次开户
+  created?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      consumerToken: 'consumer_token',
+      expiresIn: 'expires_in',
+      created: 'created',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      consumerToken: 'string',
+      expiresIn: 'string',
+      created: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class LogoutUcAuthRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 要撤销的个人会话凭据，≤128 字符
+  consumerToken: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      consumerToken: 'consumer_token',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      consumerToken: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class LogoutUcAuthResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 固定 true
+  loggendOut?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      loggendOut: 'loggend_out',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      loggendOut: 'boolean',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryIotxDevicesRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 个人会话凭据，≤128 字符
+  consumerToken: string;
+  // 查询单次操作回执，≤128 字符；不能与 cursor/limit 同时传
+  operationId?: string;
+  // 分页游标，≤256 字符
+  cursor?: string;
+  // 每页数量，默认 20，最大 100
+  limit?: number;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      consumerToken: 'consumer_token',
+      operationId: 'operation_id',
+      cursor: 'cursor',
+      limit: 'limit',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      consumerToken: 'string',
+      operationId: 'string',
+      cursor: 'string',
+      limit: 'number',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryIotxDevicesResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 操作号
+  operationId?: string;
+  // 信任设备 ID
+  trustDeviceId?: string;
+  // BOUND / UNBOUND
+  state?: string;
+  // 操作后的绑定版本
+  bindingVersion?: string;
+  // array	设备列表，元素为 { trustDeviceId, trustProductKey, deviceName, bindingVersion }
+  devices?: BindQueryDevices[];
+  // 下一页游标；没有更多时为 null
+  nextCursor?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      operationId: 'operation_id',
+      trustDeviceId: 'trust_device_id',
+      state: 'state',
+      bindingVersion: 'binding_version',
+      devices: 'devices',
+      nextCursor: 'next_cursor',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      operationId: 'string',
+      trustDeviceId: 'string',
+      state: 'string',
+      bindingVersion: 'string',
+      devices: { 'type': 'array', 'itemType': BindQueryDevices },
+      nextCursor: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class BindIotxDevicesRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 个人会话凭据，≤128 字符
+  consumerToken: string;
+  // 幂等操作号，≤128 字符
+  operationId: string;
+  // 信任设备 ID，≤128 字符；与 trustProductKey+deviceName 二选一
+  trustDeviceId?: string;
+  // 信任产品 Key，≤128 字符；需与 deviceName 同时传
+  trustProductKey: string;
+  // 设备名称，≤255 字符；需与 trustProductKey 同时传
+  deviceName: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      consumerToken: 'consumer_token',
+      operationId: 'operation_id',
+      trustDeviceId: 'trust_device_id',
+      trustProductKey: 'trust_product_key',
+      deviceName: 'device_name',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      consumerToken: 'string',
+      operationId: 'string',
+      trustDeviceId: 'string',
+      trustProductKey: 'string',
+      deviceName: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class BindIotxDevicesResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 本次操作号
+  operationId?: string;
+  // 信任设备 ID
+  trustDeviceId?: string;
+  // BOUND
+  state?: string;
+  // 绑定版本号（字符串）
+  bindingVersion?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      operationId: 'operation_id',
+      trustDeviceId: 'trust_device_id',
+      state: 'state',
+      bindingVersion: 'binding_version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      operationId: 'string',
+      trustDeviceId: 'string',
+      state: 'string',
+      bindingVersion: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UnbindIotxDevicesRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 个人会话凭据，≤128 字符
+  consumerToken: string;
+  // 信任设备 ID，≤128 字符
+  trustDeviceId: string;
+  // 幂等操作号，≤128 字符
+  operationId: string;
+  // 当前绑定版本，必须与 bindingVersion 一致
+  expectedVersion: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      consumerToken: 'consumer_token',
+      trustDeviceId: 'trust_device_id',
+      operationId: 'operation_id',
+      expectedVersion: 'expected_version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      consumerToken: 'string',
+      trustDeviceId: 'string',
+      operationId: 'string',
+      expectedVersion: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UnbindIotxDevicesResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 本次操作号
+  operationId?: string;
+  // 信任设备 ID
+  trustDeviceId?: string;
+  // string	UNBOUND
+  state?: string;
+  // 解绑后的绑定版本号（原版本 +1）
+  bindingVersion?: string;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      operationId: 'operation_id',
+      trustDeviceId: 'trust_device_id',
+      state: 'state',
+      bindingVersion: 'binding_version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      operationId: 'string',
+      trustDeviceId: 'string',
+      state: 'string',
+      bindingVersion: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class QueryIotplatformPurchaseorderRequest extends $tea.Model {
   // OAuth模式下的授权token
   authToken?: string;
@@ -40822,6 +41445,10 @@ export class DetailIotsuccessExpertResponse extends $tea.Model {
   enabled: boolean;
   // 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
   availability: string;
+  // 已授权Skill明细（名称与描述）
+  skills: OpenApiExpertAssetDetail[];
+  // 已授权MCP明细（名称与描述）
+  mcps: OpenApiExpertAssetDetail[];
   static names(): { [key: string]: string } {
     return {
       reqMsgId: 'req_msg_id',
@@ -40836,6 +41463,8 @@ export class DetailIotsuccessExpertResponse extends $tea.Model {
       revision: 'revision',
       enabled: 'enabled',
       availability: 'availability',
+      skills: 'skills',
+      mcps: 'mcps',
     };
   }
 
@@ -40853,6 +41482,8 @@ export class DetailIotsuccessExpertResponse extends $tea.Model {
       revision: 'string',
       enabled: 'boolean',
       availability: 'string',
+      skills: { 'type': 'array', 'itemType': OpenApiExpertAssetDetail },
+      mcps: { 'type': 'array', 'itemType': OpenApiExpertAssetDetail },
     };
   }
 
@@ -41381,6 +42012,73 @@ export class ImportIotsuccessExpertResponse extends $tea.Model {
       revision: 'string',
       availability: 'string',
       assets: { 'type': 'array', 'itemType': OpenApiExpertImportAssetItem },
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteIotsuccessExpertRequest extends $tea.Model {
+  // OAuth模式下的授权token
+  authToken?: string;
+  productInstanceId?: string;
+  // 云实例ID，认证租户内归属校验
+  instanceId: string;
+  // 待删除的客户专家ID
+  expertId: string;
+  // 乐观修订号，必须与专家当前修订一致
+  expectedRevision: string;
+  static names(): { [key: string]: string } {
+    return {
+      authToken: 'auth_token',
+      productInstanceId: 'product_instance_id',
+      instanceId: 'instance_id',
+      expertId: 'expert_id',
+      expectedRevision: 'expected_revision',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authToken: 'string',
+      productInstanceId: 'string',
+      instanceId: 'string',
+      expertId: 'string',
+      expectedRevision: 'string',
+    };
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteIotsuccessExpertResponse extends $tea.Model {
+  // 请求唯一ID，用于链路跟踪和问题排查
+  reqMsgId?: string;
+  // 结果码，一般OK表示调用成功
+  resultCode?: string;
+  // 异常信息的文本描述
+  resultMsg?: string;
+  // 是否删除成功，恒为true
+  deleted: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      reqMsgId: 'req_msg_id',
+      resultCode: 'result_code',
+      resultMsg: 'result_msg',
+      deleted: 'deleted',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      reqMsgId: 'string',
+      resultCode: 'string',
+      resultMsg: 'string',
+      deleted: 'boolean',
     };
   }
 
@@ -53197,7 +53895,7 @@ export default class Client {
           req_msg_id: AntchainUtil.getNonce(),
           access_key: this._accessKeyId,
           base_sdk_version: "TeaSDK-2.0",
-          sdk_version: "1.23.2",
+          sdk_version: "1.23.4",
           _prod_code: "BOT",
           _prod_channel: "undefined",
         };
@@ -58563,6 +59261,153 @@ export default class Client {
 
   /**
    * @remarks
+   * Description: 发送短信验证码
+   * Summary: 发送短信验证码
+   */
+  async publishUcAuth(request: PublishUcAuthRequest): Promise<PublishUcAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.publishUcAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 发送短信验证码
+   * Summary: 发送短信验证码
+   */
+  async publishUcAuthEx(request: PublishUcAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<PublishUcAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<PublishUcAuthResponse>(await this.doRequest("1.0", "blockchain.bot.uc.auth.publish", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new PublishUcAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 短信验证码登录
+   * Summary: 短信验证码登录
+   */
+  async loginUcAuth(request: LoginUcAuthRequest): Promise<LoginUcAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.loginUcAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 短信验证码登录
+   * Summary: 短信验证码登录
+   */
+  async loginUcAuthEx(request: LoginUcAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<LoginUcAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<LoginUcAuthResponse>(await this.doRequest("1.0", "blockchain.bot.uc.auth.login", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new LoginUcAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 合作方票据换会话
+   * Summary: 合作方票据换会话
+   */
+  async execUcAuth(request: ExecUcAuthRequest): Promise<ExecUcAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.execUcAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 合作方票据换会话
+   * Summary: 合作方票据换会话
+   */
+  async execUcAuthEx(request: ExecUcAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ExecUcAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<ExecUcAuthResponse>(await this.doRequest("1.0", "blockchain.bot.uc.auth.exec", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ExecUcAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 退出登录
+   * Summary: 退出登录
+   */
+  async logoutUcAuth(request: LogoutUcAuthRequest): Promise<LogoutUcAuthResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.logoutUcAuthEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 退出登录
+   * Summary: 退出登录
+   */
+  async logoutUcAuthEx(request: LogoutUcAuthRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<LogoutUcAuthResponse> {
+    Util.validateModel(request);
+    return $tea.cast<LogoutUcAuthResponse>(await this.doRequest("1.0", "blockchain.bot.uc.auth.logout", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new LogoutUcAuthResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 查询设备 / 操作回执
+   * Summary: 查询设备 / 操作回执
+   */
+  async queryIotxDevices(request: QueryIotxDevicesRequest): Promise<QueryIotxDevicesResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryIotxDevicesEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 查询设备 / 操作回执
+   * Summary: 查询设备 / 操作回执
+   */
+  async queryIotxDevicesEx(request: QueryIotxDevicesRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<QueryIotxDevicesResponse> {
+    Util.validateModel(request);
+    return $tea.cast<QueryIotxDevicesResponse>(await this.doRequest("1.0", "blockchain.bot.iotx.devices.query", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new QueryIotxDevicesResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 绑定设备
+   * Summary: 绑定设备
+   */
+  async bindIotxDevices(request: BindIotxDevicesRequest): Promise<BindIotxDevicesResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.bindIotxDevicesEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 绑定设备
+   * Summary: 绑定设备
+   */
+  async bindIotxDevicesEx(request: BindIotxDevicesRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<BindIotxDevicesResponse> {
+    Util.validateModel(request);
+    return $tea.cast<BindIotxDevicesResponse>(await this.doRequest("1.0", "blockchain.bot.iotx.devices.bind", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new BindIotxDevicesResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: 解绑设备
+   * Summary: 解绑设备
+   */
+  async unbindIotxDevices(request: UnbindIotxDevicesRequest): Promise<UnbindIotxDevicesResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.unbindIotxDevicesEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: 解绑设备
+   * Summary: 解绑设备
+   */
+  async unbindIotxDevicesEx(request: UnbindIotxDevicesRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<UnbindIotxDevicesResponse> {
+    Util.validateModel(request);
+    return $tea.cast<UnbindIotxDevicesResponse>(await this.doRequest("1.0", "blockchain.bot.iotx.devices.unbind", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new UnbindIotxDevicesResponse({}));
+  }
+
+  /**
+   * @remarks
    * Description: 根据设备串号查询采购设备
    * Summary: 根据设备串号查询采购设备
    */
@@ -59777,6 +60622,27 @@ export default class Client {
   async importIotsuccessExpertEx(request: ImportIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<ImportIotsuccessExpertResponse> {
     Util.validateModel(request);
     return $tea.cast<ImportIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.import", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new ImportIotsuccessExpertResponse({}));
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 删除客户专家及其自有内置资产
+   * Summary: I-0166 删除客户专家及其自有内置资产
+   */
+  async deleteIotsuccessExpert(request: DeleteIotsuccessExpertRequest): Promise<DeleteIotsuccessExpertResponse> {
+    let runtime = new $Util.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteIotsuccessExpertEx(request, headers, runtime);
+  }
+
+  /**
+   * @remarks
+   * Description: I-0166 删除客户专家及其自有内置资产
+   * Summary: I-0166 删除客户专家及其自有内置资产
+   */
+  async deleteIotsuccessExpertEx(request: DeleteIotsuccessExpertRequest, headers: {[key: string ]: string}, runtime: $Util.RuntimeOptions): Promise<DeleteIotsuccessExpertResponse> {
+    Util.validateModel(request);
+    return $tea.cast<DeleteIotsuccessExpertResponse>(await this.doRequest("1.0", "blockchain.bot.iotsuccess.expert.delete", "HTTPS", "POST", `/gateway.do`, $tea.toMap(request), headers, runtime), new DeleteIotsuccessExpertResponse({}));
   }
 
   /**
