@@ -135,7 +135,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.23.1',
+                    'sdk_version': '1.23.4',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -239,7 +239,7 @@ class Client:
                     'req_msg_id': AntchainUtils.get_nonce(),
                     'access_key': self._access_key_id,
                     'base_sdk_version': 'TeaSDK-2.0',
-                    'sdk_version': '1.23.1',
+                    'sdk_version': '1.23.4',
                     '_prod_code': 'BOT',
                     '_prod_channel': 'undefined'
                 }
@@ -6337,6 +6337,174 @@ class Client:
         return TeaCore.from_map(
             bot_models.UsageIotagentSessionTurnResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.iotagent.session.turn.usage', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def list_iotagent_expert(
+        self,
+        request: bot_models.ListIotagentExpertRequest,
+    ) -> bot_models.ListIotagentExpertResponse:
+        """
+        Description: I-0166 查询当前租户与智能体可选专家目录
+        Summary: I-0166 查询当前租户与智能体可选专家目录
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.list_iotagent_expert_ex(request, headers, runtime)
+
+    async def list_iotagent_expert_async(
+        self,
+        request: bot_models.ListIotagentExpertRequest,
+    ) -> bot_models.ListIotagentExpertResponse:
+        """
+        Description: I-0166 查询当前租户与智能体可选专家目录
+        Summary: I-0166 查询当前租户与智能体可选专家目录
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.list_iotagent_expert_ex_async(request, headers, runtime)
+
+    def list_iotagent_expert_ex(
+        self,
+        request: bot_models.ListIotagentExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotagentExpertResponse:
+        """
+        Description: I-0166 查询当前租户与智能体可选专家目录
+        Summary: I-0166 查询当前租户与智能体可选专家目录
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotagentExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.expert.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def list_iotagent_expert_ex_async(
+        self,
+        request: bot_models.ListIotagentExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotagentExpertResponse:
+        """
+        Description: I-0166 查询当前租户与智能体可选专家目录
+        Summary: I-0166 查询当前租户与智能体可选专家目录
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotagentExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.expert.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def unbind_iotagent_agent_plugin(
+        self,
+        request: bot_models.UnbindIotagentAgentPluginRequest,
+    ) -> bot_models.UnbindIotagentAgentPluginResponse:
+        """
+        Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.unbind_iotagent_agent_plugin_ex(request, headers, runtime)
+
+    async def unbind_iotagent_agent_plugin_async(
+        self,
+        request: bot_models.UnbindIotagentAgentPluginRequest,
+    ) -> bot_models.UnbindIotagentAgentPluginResponse:
+        """
+        Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.unbind_iotagent_agent_plugin_ex_async(request, headers, runtime)
+
+    def unbind_iotagent_agent_plugin_ex(
+        self,
+        request: bot_models.UnbindIotagentAgentPluginRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UnbindIotagentAgentPluginResponse:
+        """
+        Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UnbindIotagentAgentPluginResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.agent.plugin.unbind', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def unbind_iotagent_agent_plugin_ex_async(
+        self,
+        request: bot_models.UnbindIotagentAgentPluginRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UnbindIotagentAgentPluginResponse:
+        """
+        Description: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        Summary: I-0166 解绑单体 Agent 直挂插件（幂等，成功返回 unbound=true）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UnbindIotagentAgentPluginResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.agent.plugin.unbind', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def delete_iotagent_plugin(
+        self,
+        request: bot_models.DeleteIotagentPluginRequest,
+    ) -> bot_models.DeleteIotagentPluginResponse:
+        """
+        Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.delete_iotagent_plugin_ex(request, headers, runtime)
+
+    async def delete_iotagent_plugin_async(
+        self,
+        request: bot_models.DeleteIotagentPluginRequest,
+    ) -> bot_models.DeleteIotagentPluginResponse:
+        """
+        Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.delete_iotagent_plugin_ex_async(request, headers, runtime)
+
+    def delete_iotagent_plugin_ex(
+        self,
+        request: bot_models.DeleteIotagentPluginRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DeleteIotagentPluginResponse:
+        """
+        Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DeleteIotagentPluginResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotagent.plugin.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def delete_iotagent_plugin_ex_async(
+        self,
+        request: bot_models.DeleteIotagentPluginRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DeleteIotagentPluginResponse:
+        """
+        Description: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        Summary: I-0166 删除本租户自有、可独立管理且无引用的 SKILL/MCP 资产
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DeleteIotagentPluginResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotagent.plugin.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_acs_device(
@@ -14215,6 +14383,398 @@ class Client:
             await self.do_request_async('1.0', 'blockchain.bot.electrocar.aipanelskin.push', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
+    def publish_uc_auth(
+        self,
+        request: bot_models.PublishUcAuthRequest,
+    ) -> bot_models.PublishUcAuthResponse:
+        """
+        Description: 发送短信验证码
+        Summary: 发送短信验证码
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.publish_uc_auth_ex(request, headers, runtime)
+
+    async def publish_uc_auth_async(
+        self,
+        request: bot_models.PublishUcAuthRequest,
+    ) -> bot_models.PublishUcAuthResponse:
+        """
+        Description: 发送短信验证码
+        Summary: 发送短信验证码
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.publish_uc_auth_ex_async(request, headers, runtime)
+
+    def publish_uc_auth_ex(
+        self,
+        request: bot_models.PublishUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.PublishUcAuthResponse:
+        """
+        Description: 发送短信验证码
+        Summary: 发送短信验证码
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.PublishUcAuthResponse(),
+            self.do_request('1.0', 'blockchain.bot.uc.auth.publish', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def publish_uc_auth_ex_async(
+        self,
+        request: bot_models.PublishUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.PublishUcAuthResponse:
+        """
+        Description: 发送短信验证码
+        Summary: 发送短信验证码
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.PublishUcAuthResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.uc.auth.publish', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def login_uc_auth(
+        self,
+        request: bot_models.LoginUcAuthRequest,
+    ) -> bot_models.LoginUcAuthResponse:
+        """
+        Description: 短信验证码登录
+        Summary: 短信验证码登录
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.login_uc_auth_ex(request, headers, runtime)
+
+    async def login_uc_auth_async(
+        self,
+        request: bot_models.LoginUcAuthRequest,
+    ) -> bot_models.LoginUcAuthResponse:
+        """
+        Description: 短信验证码登录
+        Summary: 短信验证码登录
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.login_uc_auth_ex_async(request, headers, runtime)
+
+    def login_uc_auth_ex(
+        self,
+        request: bot_models.LoginUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.LoginUcAuthResponse:
+        """
+        Description: 短信验证码登录
+        Summary: 短信验证码登录
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.LoginUcAuthResponse(),
+            self.do_request('1.0', 'blockchain.bot.uc.auth.login', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def login_uc_auth_ex_async(
+        self,
+        request: bot_models.LoginUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.LoginUcAuthResponse:
+        """
+        Description: 短信验证码登录
+        Summary: 短信验证码登录
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.LoginUcAuthResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.uc.auth.login', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def exec_uc_auth(
+        self,
+        request: bot_models.ExecUcAuthRequest,
+    ) -> bot_models.ExecUcAuthResponse:
+        """
+        Description: 合作方票据换会话
+        Summary: 合作方票据换会话
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.exec_uc_auth_ex(request, headers, runtime)
+
+    async def exec_uc_auth_async(
+        self,
+        request: bot_models.ExecUcAuthRequest,
+    ) -> bot_models.ExecUcAuthResponse:
+        """
+        Description: 合作方票据换会话
+        Summary: 合作方票据换会话
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.exec_uc_auth_ex_async(request, headers, runtime)
+
+    def exec_uc_auth_ex(
+        self,
+        request: bot_models.ExecUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ExecUcAuthResponse:
+        """
+        Description: 合作方票据换会话
+        Summary: 合作方票据换会话
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ExecUcAuthResponse(),
+            self.do_request('1.0', 'blockchain.bot.uc.auth.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def exec_uc_auth_ex_async(
+        self,
+        request: bot_models.ExecUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ExecUcAuthResponse:
+        """
+        Description: 合作方票据换会话
+        Summary: 合作方票据换会话
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ExecUcAuthResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.uc.auth.exec', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def logout_uc_auth(
+        self,
+        request: bot_models.LogoutUcAuthRequest,
+    ) -> bot_models.LogoutUcAuthResponse:
+        """
+        Description: 退出登录
+        Summary: 退出登录
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.logout_uc_auth_ex(request, headers, runtime)
+
+    async def logout_uc_auth_async(
+        self,
+        request: bot_models.LogoutUcAuthRequest,
+    ) -> bot_models.LogoutUcAuthResponse:
+        """
+        Description: 退出登录
+        Summary: 退出登录
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.logout_uc_auth_ex_async(request, headers, runtime)
+
+    def logout_uc_auth_ex(
+        self,
+        request: bot_models.LogoutUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.LogoutUcAuthResponse:
+        """
+        Description: 退出登录
+        Summary: 退出登录
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.LogoutUcAuthResponse(),
+            self.do_request('1.0', 'blockchain.bot.uc.auth.logout', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def logout_uc_auth_ex_async(
+        self,
+        request: bot_models.LogoutUcAuthRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.LogoutUcAuthResponse:
+        """
+        Description: 退出登录
+        Summary: 退出登录
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.LogoutUcAuthResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.uc.auth.logout', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def query_iotx_devices(
+        self,
+        request: bot_models.QueryIotxDevicesRequest,
+    ) -> bot_models.QueryIotxDevicesResponse:
+        """
+        Description: 查询设备 / 操作回执
+        Summary: 查询设备 / 操作回执
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.query_iotx_devices_ex(request, headers, runtime)
+
+    async def query_iotx_devices_async(
+        self,
+        request: bot_models.QueryIotxDevicesRequest,
+    ) -> bot_models.QueryIotxDevicesResponse:
+        """
+        Description: 查询设备 / 操作回执
+        Summary: 查询设备 / 操作回执
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.query_iotx_devices_ex_async(request, headers, runtime)
+
+    def query_iotx_devices_ex(
+        self,
+        request: bot_models.QueryIotxDevicesRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.QueryIotxDevicesResponse:
+        """
+        Description: 查询设备 / 操作回执
+        Summary: 查询设备 / 操作回执
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.QueryIotxDevicesResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotx.devices.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def query_iotx_devices_ex_async(
+        self,
+        request: bot_models.QueryIotxDevicesRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.QueryIotxDevicesResponse:
+        """
+        Description: 查询设备 / 操作回执
+        Summary: 查询设备 / 操作回执
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.QueryIotxDevicesResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotx.devices.query', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def bind_iotx_devices(
+        self,
+        request: bot_models.BindIotxDevicesRequest,
+    ) -> bot_models.BindIotxDevicesResponse:
+        """
+        Description: 绑定设备
+        Summary: 绑定设备
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.bind_iotx_devices_ex(request, headers, runtime)
+
+    async def bind_iotx_devices_async(
+        self,
+        request: bot_models.BindIotxDevicesRequest,
+    ) -> bot_models.BindIotxDevicesResponse:
+        """
+        Description: 绑定设备
+        Summary: 绑定设备
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.bind_iotx_devices_ex_async(request, headers, runtime)
+
+    def bind_iotx_devices_ex(
+        self,
+        request: bot_models.BindIotxDevicesRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.BindIotxDevicesResponse:
+        """
+        Description: 绑定设备
+        Summary: 绑定设备
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.BindIotxDevicesResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotx.devices.bind', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def bind_iotx_devices_ex_async(
+        self,
+        request: bot_models.BindIotxDevicesRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.BindIotxDevicesResponse:
+        """
+        Description: 绑定设备
+        Summary: 绑定设备
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.BindIotxDevicesResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotx.devices.bind', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def unbind_iotx_devices(
+        self,
+        request: bot_models.UnbindIotxDevicesRequest,
+    ) -> bot_models.UnbindIotxDevicesResponse:
+        """
+        Description: 解绑设备
+        Summary: 解绑设备
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.unbind_iotx_devices_ex(request, headers, runtime)
+
+    async def unbind_iotx_devices_async(
+        self,
+        request: bot_models.UnbindIotxDevicesRequest,
+    ) -> bot_models.UnbindIotxDevicesResponse:
+        """
+        Description: 解绑设备
+        Summary: 解绑设备
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.unbind_iotx_devices_ex_async(request, headers, runtime)
+
+    def unbind_iotx_devices_ex(
+        self,
+        request: bot_models.UnbindIotxDevicesRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UnbindIotxDevicesResponse:
+        """
+        Description: 解绑设备
+        Summary: 解绑设备
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UnbindIotxDevicesResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotx.devices.unbind', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def unbind_iotx_devices_ex_async(
+        self,
+        request: bot_models.UnbindIotxDevicesRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UnbindIotxDevicesResponse:
+        """
+        Description: 解绑设备
+        Summary: 解绑设备
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UnbindIotxDevicesResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotx.devices.unbind', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
     def query_iotplatform_purchaseorder(
         self,
         request: bot_models.QueryIotplatformPurchaseorderRequest,
@@ -17013,6 +17573,510 @@ class Client:
         return TeaCore.from_map(
             bot_models.ListIotsuccessProductKnowledgebaseContentResponse(),
             await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.product.knowledgebase.content.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def list_iotsuccess_expert(
+        self,
+        request: bot_models.ListIotsuccessExpertRequest,
+    ) -> bot_models.ListIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义分页列表（本客户可维护）
+        Summary: I-0166 专家定义分页列表（本客户可维护）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.list_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def list_iotsuccess_expert_async(
+        self,
+        request: bot_models.ListIotsuccessExpertRequest,
+    ) -> bot_models.ListIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义分页列表（本客户可维护）
+        Summary: I-0166 专家定义分页列表（本客户可维护）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.list_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def list_iotsuccess_expert_ex(
+        self,
+        request: bot_models.ListIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义分页列表（本客户可维护）
+        Summary: I-0166 专家定义分页列表（本客户可维护）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def list_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.ListIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义分页列表（本客户可维护）
+        Summary: I-0166 专家定义分页列表（本客户可维护）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def detail_iotsuccess_expert(
+        self,
+        request: bot_models.DetailIotsuccessExpertRequest,
+    ) -> bot_models.DetailIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义详情
+        Summary: I-0166 专家定义详情
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.detail_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def detail_iotsuccess_expert_async(
+        self,
+        request: bot_models.DetailIotsuccessExpertRequest,
+    ) -> bot_models.DetailIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义详情
+        Summary: I-0166 专家定义详情
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.detail_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def detail_iotsuccess_expert_ex(
+        self,
+        request: bot_models.DetailIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DetailIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义详情
+        Summary: I-0166 专家定义详情
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DetailIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.detail', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def detail_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.DetailIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DetailIotsuccessExpertResponse:
+        """
+        Description: I-0166 专家定义详情
+        Summary: I-0166 专家定义详情
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DetailIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.detail', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def list_iotsuccess_expert_asset(
+        self,
+        request: bot_models.ListIotsuccessExpertAssetRequest,
+    ) -> bot_models.ListIotsuccessExpertAssetResponse:
+        """
+        Description: I-0166 可纳入专家的资产分页列表
+        Summary: I-0166 可纳入专家的资产分页列表
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.list_iotsuccess_expert_asset_ex(request, headers, runtime)
+
+    async def list_iotsuccess_expert_asset_async(
+        self,
+        request: bot_models.ListIotsuccessExpertAssetRequest,
+    ) -> bot_models.ListIotsuccessExpertAssetResponse:
+        """
+        Description: I-0166 可纳入专家的资产分页列表
+        Summary: I-0166 可纳入专家的资产分页列表
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.list_iotsuccess_expert_asset_ex_async(request, headers, runtime)
+
+    def list_iotsuccess_expert_asset_ex(
+        self,
+        request: bot_models.ListIotsuccessExpertAssetRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotsuccessExpertAssetResponse:
+        """
+        Description: I-0166 可纳入专家的资产分页列表
+        Summary: I-0166 可纳入专家的资产分页列表
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotsuccessExpertAssetResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.asset.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def list_iotsuccess_expert_asset_ex_async(
+        self,
+        request: bot_models.ListIotsuccessExpertAssetRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ListIotsuccessExpertAssetResponse:
+        """
+        Description: I-0166 可纳入专家的资产分页列表
+        Summary: I-0166 可纳入专家的资产分页列表
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ListIotsuccessExpertAssetResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.asset.list', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def create_iotsuccess_expert(
+        self,
+        request: bot_models.CreateIotsuccessExpertRequest,
+    ) -> bot_models.CreateIotsuccessExpertResponse:
+        """
+        Description: I-0166 创建专家定义
+        Summary: I-0166 创建专家定义
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.create_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def create_iotsuccess_expert_async(
+        self,
+        request: bot_models.CreateIotsuccessExpertRequest,
+    ) -> bot_models.CreateIotsuccessExpertResponse:
+        """
+        Description: I-0166 创建专家定义
+        Summary: I-0166 创建专家定义
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.create_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def create_iotsuccess_expert_ex(
+        self,
+        request: bot_models.CreateIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.CreateIotsuccessExpertResponse:
+        """
+        Description: I-0166 创建专家定义
+        Summary: I-0166 创建专家定义
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.CreateIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def create_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.CreateIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.CreateIotsuccessExpertResponse:
+        """
+        Description: I-0166 创建专家定义
+        Summary: I-0166 创建专家定义
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.CreateIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.create', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def update_iotsuccess_expert(
+        self,
+        request: bot_models.UpdateIotsuccessExpertRequest,
+    ) -> bot_models.UpdateIotsuccessExpertResponse:
+        """
+        Description: I-0166 按修订号整体更新专家定义
+        Summary: I-0166 按修订号整体更新专家定义
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.update_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def update_iotsuccess_expert_async(
+        self,
+        request: bot_models.UpdateIotsuccessExpertRequest,
+    ) -> bot_models.UpdateIotsuccessExpertResponse:
+        """
+        Description: I-0166 按修订号整体更新专家定义
+        Summary: I-0166 按修订号整体更新专家定义
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.update_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def update_iotsuccess_expert_ex(
+        self,
+        request: bot_models.UpdateIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UpdateIotsuccessExpertResponse:
+        """
+        Description: I-0166 按修订号整体更新专家定义
+        Summary: I-0166 按修订号整体更新专家定义
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UpdateIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.update', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def update_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.UpdateIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UpdateIotsuccessExpertResponse:
+        """
+        Description: I-0166 按修订号整体更新专家定义
+        Summary: I-0166 按修订号整体更新专家定义
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UpdateIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.update', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def setenabled_iotsuccess_expert(
+        self,
+        request: bot_models.SetenabledIotsuccessExpertRequest,
+    ) -> bot_models.SetenabledIotsuccessExpertResponse:
+        """
+        Description: I-0166 启用或停用专家
+        Summary: I-0166 启用或停用专家
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.setenabled_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def setenabled_iotsuccess_expert_async(
+        self,
+        request: bot_models.SetenabledIotsuccessExpertRequest,
+    ) -> bot_models.SetenabledIotsuccessExpertResponse:
+        """
+        Description: I-0166 启用或停用专家
+        Summary: I-0166 启用或停用专家
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.setenabled_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def setenabled_iotsuccess_expert_ex(
+        self,
+        request: bot_models.SetenabledIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.SetenabledIotsuccessExpertResponse:
+        """
+        Description: I-0166 启用或停用专家
+        Summary: I-0166 启用或停用专家
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.SetenabledIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.setenabled', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def setenabled_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.SetenabledIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.SetenabledIotsuccessExpertResponse:
+        """
+        Description: I-0166 启用或停用专家
+        Summary: I-0166 启用或停用专家
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.SetenabledIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.setenabled', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def upload_iotsuccess_expert_import(
+        self,
+        request: bot_models.UploadIotsuccessExpertImportRequest,
+    ) -> bot_models.UploadIotsuccessExpertImportResponse:
+        """
+        Description: I-0166 申请专家包临时上传地址
+        Summary: I-0166 申请专家包临时上传地址
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.upload_iotsuccess_expert_import_ex(request, headers, runtime)
+
+    async def upload_iotsuccess_expert_import_async(
+        self,
+        request: bot_models.UploadIotsuccessExpertImportRequest,
+    ) -> bot_models.UploadIotsuccessExpertImportResponse:
+        """
+        Description: I-0166 申请专家包临时上传地址
+        Summary: I-0166 申请专家包临时上传地址
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.upload_iotsuccess_expert_import_ex_async(request, headers, runtime)
+
+    def upload_iotsuccess_expert_import_ex(
+        self,
+        request: bot_models.UploadIotsuccessExpertImportRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UploadIotsuccessExpertImportResponse:
+        """
+        Description: I-0166 申请专家包临时上传地址
+        Summary: I-0166 申请专家包临时上传地址
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UploadIotsuccessExpertImportResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.import.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def upload_iotsuccess_expert_import_ex_async(
+        self,
+        request: bot_models.UploadIotsuccessExpertImportRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.UploadIotsuccessExpertImportResponse:
+        """
+        Description: I-0166 申请专家包临时上传地址
+        Summary: I-0166 申请专家包临时上传地址
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.UploadIotsuccessExpertImportResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.import.upload', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def import_iotsuccess_expert(
+        self,
+        request: bot_models.ImportIotsuccessExpertRequest,
+    ) -> bot_models.ImportIotsuccessExpertResponse:
+        """
+        Description: I-0166 导入专家包（同请求号幂等）
+        Summary: I-0166 导入专家包（同请求号幂等）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.import_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def import_iotsuccess_expert_async(
+        self,
+        request: bot_models.ImportIotsuccessExpertRequest,
+    ) -> bot_models.ImportIotsuccessExpertResponse:
+        """
+        Description: I-0166 导入专家包（同请求号幂等）
+        Summary: I-0166 导入专家包（同请求号幂等）
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.import_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def import_iotsuccess_expert_ex(
+        self,
+        request: bot_models.ImportIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ImportIotsuccessExpertResponse:
+        """
+        Description: I-0166 导入专家包（同请求号幂等）
+        Summary: I-0166 导入专家包（同请求号幂等）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ImportIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.import', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def import_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.ImportIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.ImportIotsuccessExpertResponse:
+        """
+        Description: I-0166 导入专家包（同请求号幂等）
+        Summary: I-0166 导入专家包（同请求号幂等）
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.ImportIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.import', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    def delete_iotsuccess_expert(
+        self,
+        request: bot_models.DeleteIotsuccessExpertRequest,
+    ) -> bot_models.DeleteIotsuccessExpertResponse:
+        """
+        Description: I-0166 删除客户专家及其自有内置资产
+        Summary: I-0166 删除客户专家及其自有内置资产
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return self.delete_iotsuccess_expert_ex(request, headers, runtime)
+
+    async def delete_iotsuccess_expert_async(
+        self,
+        request: bot_models.DeleteIotsuccessExpertRequest,
+    ) -> bot_models.DeleteIotsuccessExpertResponse:
+        """
+        Description: I-0166 删除客户专家及其自有内置资产
+        Summary: I-0166 删除客户专家及其自有内置资产
+        """
+        runtime = util_models.RuntimeOptions()
+        headers = {}
+        return await self.delete_iotsuccess_expert_ex_async(request, headers, runtime)
+
+    def delete_iotsuccess_expert_ex(
+        self,
+        request: bot_models.DeleteIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DeleteIotsuccessExpertResponse:
+        """
+        Description: I-0166 删除客户专家及其自有内置资产
+        Summary: I-0166 删除客户专家及其自有内置资产
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DeleteIotsuccessExpertResponse(),
+            self.do_request('1.0', 'blockchain.bot.iotsuccess.expert.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
+        )
+
+    async def delete_iotsuccess_expert_ex_async(
+        self,
+        request: bot_models.DeleteIotsuccessExpertRequest,
+        headers: Dict[str, str],
+        runtime: util_models.RuntimeOptions,
+    ) -> bot_models.DeleteIotsuccessExpertResponse:
+        """
+        Description: I-0166 删除客户专家及其自有内置资产
+        Summary: I-0166 删除客户专家及其自有内置资产
+        """
+        UtilClient.validate_model(request)
+        return TeaCore.from_map(
+            bot_models.DeleteIotsuccessExpertResponse(),
+            await self.do_request_async('1.0', 'blockchain.bot.iotsuccess.expert.delete', 'HTTPS', 'POST', f'/gateway.do', TeaCore.to_map(request), headers, runtime)
         )
 
     def create_device_datamodel(
