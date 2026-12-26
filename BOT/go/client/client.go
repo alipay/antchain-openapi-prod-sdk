@@ -10849,6 +10849,38 @@ func (s *IdListView) SetDataName(v string) *IdListView {
 	return s
 }
 
+// 专家引用的技能或 MCP 描述（I-0166）
+type OpenApiExpertAssetDetail struct {
+	// 资产名称
+	// example:
+	//
+	// 英语练习助手
+	Name *string `json:"name,omitempty" xml:"name,omitempty" require:"true"`
+	// 资产描述
+	// example:
+	//
+	// 面向英语口语练习的技能
+	Description *string `json:"description,omitempty" xml:"description,omitempty" require:"true"`
+}
+
+func (s OpenApiExpertAssetDetail) String() string {
+	return tea.Prettify(s)
+}
+
+func (s OpenApiExpertAssetDetail) GoString() string {
+	return s.String()
+}
+
+func (s *OpenApiExpertAssetDetail) SetName(v string) *OpenApiExpertAssetDetail {
+	s.Name = &v
+	return s
+}
+
+func (s *OpenApiExpertAssetDetail) SetDescription(v string) *OpenApiExpertAssetDetail {
+	s.Description = &v
+	return s
+}
+
 // 商品数字指纹鉴定结果
 type GoodsDigitalFingerprintIdentifyResultData struct {
 	// 鉴定结果
@@ -18263,6 +18295,58 @@ func (s *OTAModuleResponse) SetGmtCreate(v string) *OTAModuleResponse {
 
 func (s *OTAModuleResponse) SetGmtModified(v string) *OTAModuleResponse {
 	s.GmtModified = &v
+	return s
+}
+
+// 设备绑定查询设备
+type BindQueryDevices struct {
+	// ""
+	// example:
+	//
+	// ""
+	TrustDeviceId *string `json:"trust_device_id,omitempty" xml:"trust_device_id,omitempty"`
+	// ""
+	// example:
+	//
+	// ""
+	TrustProductKey *string `json:"trust_product_key,omitempty" xml:"trust_product_key,omitempty"`
+	// ""
+	// example:
+	//
+	// ""
+	DeviceName *string `json:"device_name,omitempty" xml:"device_name,omitempty"`
+	// ""
+	// example:
+	//
+	// ""
+	BindingVersion *string `json:"binding_version,omitempty" xml:"binding_version,omitempty"`
+}
+
+func (s BindQueryDevices) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BindQueryDevices) GoString() string {
+	return s.String()
+}
+
+func (s *BindQueryDevices) SetTrustDeviceId(v string) *BindQueryDevices {
+	s.TrustDeviceId = &v
+	return s
+}
+
+func (s *BindQueryDevices) SetTrustProductKey(v string) *BindQueryDevices {
+	s.TrustProductKey = &v
+	return s
+}
+
+func (s *BindQueryDevices) SetDeviceName(v string) *BindQueryDevices {
+	s.DeviceName = &v
+	return s
+}
+
+func (s *BindQueryDevices) SetBindingVersion(v string) *BindQueryDevices {
+	s.BindingVersion = &v
 	return s
 }
 
@@ -45459,6 +45543,720 @@ func (s *PushElectrocarAipanelskinResponse) SetData(v *AiPanelPushResponse) *Pus
 	return s
 }
 
+type PublishUcAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 手机号，支持 +86 前缀或 11 位大陆手机号，≤16 字符
+	Phone *string `json:"phone,omitempty" xml:"phone,omitempty" require:"true"`
+	// 登录流程号，≤128 字符；同一流程内验证码才有效
+	LoginFlow *string `json:"login_flow,omitempty" xml:"login_flow,omitempty" require:"true"`
+}
+
+func (s PublishUcAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PublishUcAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *PublishUcAuthRequest) SetAuthToken(v string) *PublishUcAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *PublishUcAuthRequest) SetProductInstanceId(v string) *PublishUcAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *PublishUcAuthRequest) SetPhone(v string) *PublishUcAuthRequest {
+	s.Phone = &v
+	return s
+}
+
+func (s *PublishUcAuthRequest) SetLoginFlow(v string) *PublishUcAuthRequest {
+	s.LoginFlow = &v
+	return s
+}
+
+type PublishUcAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 验证码编号，登录时传入
+	SmsVerificationId *string `json:"sms_verification_id,omitempty" xml:"sms_verification_id,omitempty"`
+	// 验证码有效期，固定 "300"（秒）
+	ExpiresIn *string `json:"expires_in,omitempty" xml:"expires_in,omitempty"`
+	// string	重发冷却时间，固定 "60"（秒）
+	RetryAfter *string `json:"retry_after,omitempty" xml:"retry_after,omitempty"`
+}
+
+func (s PublishUcAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PublishUcAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *PublishUcAuthResponse) SetReqMsgId(v string) *PublishUcAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *PublishUcAuthResponse) SetResultCode(v string) *PublishUcAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *PublishUcAuthResponse) SetResultMsg(v string) *PublishUcAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *PublishUcAuthResponse) SetSmsVerificationId(v string) *PublishUcAuthResponse {
+	s.SmsVerificationId = &v
+	return s
+}
+
+func (s *PublishUcAuthResponse) SetExpiresIn(v string) *PublishUcAuthResponse {
+	s.ExpiresIn = &v
+	return s
+}
+
+func (s *PublishUcAuthResponse) SetRetryAfter(v string) *PublishUcAuthResponse {
+	s.RetryAfter = &v
+	return s
+}
+
+type LoginUcAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 发送验证码返回的编号，≤64 字符
+	SmsVerificationId *string `json:"sms_verification_id,omitempty" xml:"sms_verification_id,omitempty" require:"true"`
+	// 6 位数字短信验证码
+	Code *string `json:"code,omitempty" xml:"code,omitempty" require:"true"`
+	// 用户同意条款版本，需与应用配置一致，≤128 字符
+	ConsentVersion *string `json:"consent_version,omitempty" xml:"consent_version,omitempty" require:"true"`
+	// 与发送验证码时传入的登录流程号一致，≤128 字符
+	LoginFlow *string `json:"login_flow,omitempty" xml:"login_flow,omitempty" require:"true"`
+}
+
+func (s LoginUcAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s LoginUcAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *LoginUcAuthRequest) SetAuthToken(v string) *LoginUcAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *LoginUcAuthRequest) SetProductInstanceId(v string) *LoginUcAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *LoginUcAuthRequest) SetSmsVerificationId(v string) *LoginUcAuthRequest {
+	s.SmsVerificationId = &v
+	return s
+}
+
+func (s *LoginUcAuthRequest) SetCode(v string) *LoginUcAuthRequest {
+	s.Code = &v
+	return s
+}
+
+func (s *LoginUcAuthRequest) SetConsentVersion(v string) *LoginUcAuthRequest {
+	s.ConsentVersion = &v
+	return s
+}
+
+func (s *LoginUcAuthRequest) SetLoginFlow(v string) *LoginUcAuthRequest {
+	s.LoginFlow = &v
+	return s
+}
+
+type LoginUcAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 个人会话凭据，2 小时有效
+	ConsumerToken *string `json:"consumer_token,omitempty" xml:"consumer_token,omitempty"`
+	// 有效期，固定 "7200"（秒）
+	ExpiresIn *string `json:"expires_in,omitempty" xml:"expires_in,omitempty"`
+	// 仅短信登录返回：{ "consumerTenantId": "...", "userId": "..." }
+	Profile *string `json:"profile,omitempty" xml:"profile,omitempty"`
+	// 是否本次首次开户
+	Created *bool `json:"created,omitempty" xml:"created,omitempty"`
+}
+
+func (s LoginUcAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s LoginUcAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *LoginUcAuthResponse) SetReqMsgId(v string) *LoginUcAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *LoginUcAuthResponse) SetResultCode(v string) *LoginUcAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *LoginUcAuthResponse) SetResultMsg(v string) *LoginUcAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *LoginUcAuthResponse) SetConsumerToken(v string) *LoginUcAuthResponse {
+	s.ConsumerToken = &v
+	return s
+}
+
+func (s *LoginUcAuthResponse) SetExpiresIn(v string) *LoginUcAuthResponse {
+	s.ExpiresIn = &v
+	return s
+}
+
+func (s *LoginUcAuthResponse) SetProfile(v string) *LoginUcAuthResponse {
+	s.Profile = &v
+	return s
+}
+
+func (s *LoginUcAuthResponse) SetCreated(v bool) *LoginUcAuthResponse {
+	s.Created = &v
+	return s
+}
+
+type ExecUcAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 厂商签发的短时 RS256 JWT，≤8192 字符
+	Ticket *string `json:"ticket,omitempty" xml:"ticket,omitempty" require:"true"`
+}
+
+func (s ExecUcAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecUcAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ExecUcAuthRequest) SetAuthToken(v string) *ExecUcAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *ExecUcAuthRequest) SetProductInstanceId(v string) *ExecUcAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *ExecUcAuthRequest) SetTicket(v string) *ExecUcAuthRequest {
+	s.Ticket = &v
+	return s
+}
+
+type ExecUcAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 个人会话凭据，2 小时有效
+	ConsumerToken *string `json:"consumer_token,omitempty" xml:"consumer_token,omitempty"`
+	// 固定 "7200"
+	ExpiresIn *string `json:"expires_in,omitempty" xml:"expires_in,omitempty"`
+	// 是否本次首次开户
+	Created *bool `json:"created,omitempty" xml:"created,omitempty"`
+}
+
+func (s ExecUcAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ExecUcAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ExecUcAuthResponse) SetReqMsgId(v string) *ExecUcAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *ExecUcAuthResponse) SetResultCode(v string) *ExecUcAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *ExecUcAuthResponse) SetResultMsg(v string) *ExecUcAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *ExecUcAuthResponse) SetConsumerToken(v string) *ExecUcAuthResponse {
+	s.ConsumerToken = &v
+	return s
+}
+
+func (s *ExecUcAuthResponse) SetExpiresIn(v string) *ExecUcAuthResponse {
+	s.ExpiresIn = &v
+	return s
+}
+
+func (s *ExecUcAuthResponse) SetCreated(v bool) *ExecUcAuthResponse {
+	s.Created = &v
+	return s
+}
+
+type LogoutUcAuthRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 要撤销的个人会话凭据，≤128 字符
+	ConsumerToken *string `json:"consumer_token,omitempty" xml:"consumer_token,omitempty" require:"true"`
+}
+
+func (s LogoutUcAuthRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s LogoutUcAuthRequest) GoString() string {
+	return s.String()
+}
+
+func (s *LogoutUcAuthRequest) SetAuthToken(v string) *LogoutUcAuthRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *LogoutUcAuthRequest) SetProductInstanceId(v string) *LogoutUcAuthRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *LogoutUcAuthRequest) SetConsumerToken(v string) *LogoutUcAuthRequest {
+	s.ConsumerToken = &v
+	return s
+}
+
+type LogoutUcAuthResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 固定 true
+	LoggendOut *bool `json:"loggend_out,omitempty" xml:"loggend_out,omitempty"`
+}
+
+func (s LogoutUcAuthResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s LogoutUcAuthResponse) GoString() string {
+	return s.String()
+}
+
+func (s *LogoutUcAuthResponse) SetReqMsgId(v string) *LogoutUcAuthResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *LogoutUcAuthResponse) SetResultCode(v string) *LogoutUcAuthResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *LogoutUcAuthResponse) SetResultMsg(v string) *LogoutUcAuthResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *LogoutUcAuthResponse) SetLoggendOut(v bool) *LogoutUcAuthResponse {
+	s.LoggendOut = &v
+	return s
+}
+
+type QueryIotxDevicesRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 个人会话凭据，≤128 字符
+	ConsumerToken *string `json:"consumer_token,omitempty" xml:"consumer_token,omitempty" require:"true"`
+	// 查询单次操作回执，≤128 字符；不能与 cursor/limit 同时传
+	OperationId *string `json:"operation_id,omitempty" xml:"operation_id,omitempty"`
+	// 分页游标，≤256 字符
+	Cursor *string `json:"cursor,omitempty" xml:"cursor,omitempty"`
+	// 每页数量，默认 20，最大 100
+	Limit *int64 `json:"limit,omitempty" xml:"limit,omitempty"`
+}
+
+func (s QueryIotxDevicesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryIotxDevicesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryIotxDevicesRequest) SetAuthToken(v string) *QueryIotxDevicesRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryIotxDevicesRequest) SetProductInstanceId(v string) *QueryIotxDevicesRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryIotxDevicesRequest) SetConsumerToken(v string) *QueryIotxDevicesRequest {
+	s.ConsumerToken = &v
+	return s
+}
+
+func (s *QueryIotxDevicesRequest) SetOperationId(v string) *QueryIotxDevicesRequest {
+	s.OperationId = &v
+	return s
+}
+
+func (s *QueryIotxDevicesRequest) SetCursor(v string) *QueryIotxDevicesRequest {
+	s.Cursor = &v
+	return s
+}
+
+func (s *QueryIotxDevicesRequest) SetLimit(v int64) *QueryIotxDevicesRequest {
+	s.Limit = &v
+	return s
+}
+
+type QueryIotxDevicesResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 操作号
+	OperationId *string `json:"operation_id,omitempty" xml:"operation_id,omitempty"`
+	// 信任设备 ID
+	TrustDeviceId *string `json:"trust_device_id,omitempty" xml:"trust_device_id,omitempty"`
+	// BOUND / UNBOUND
+	State *string `json:"state,omitempty" xml:"state,omitempty"`
+	// 操作后的绑定版本
+	BindingVersion *string `json:"binding_version,omitempty" xml:"binding_version,omitempty"`
+	// array	设备列表，元素为 { trustDeviceId, trustProductKey, deviceName, bindingVersion }
+	Devices []*BindQueryDevices `json:"devices,omitempty" xml:"devices,omitempty" type:"Repeated"`
+	// 下一页游标；没有更多时为 null
+	NextCursor *string `json:"next_cursor,omitempty" xml:"next_cursor,omitempty"`
+}
+
+func (s QueryIotxDevicesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryIotxDevicesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryIotxDevicesResponse) SetReqMsgId(v string) *QueryIotxDevicesResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetResultCode(v string) *QueryIotxDevicesResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetResultMsg(v string) *QueryIotxDevicesResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetOperationId(v string) *QueryIotxDevicesResponse {
+	s.OperationId = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetTrustDeviceId(v string) *QueryIotxDevicesResponse {
+	s.TrustDeviceId = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetState(v string) *QueryIotxDevicesResponse {
+	s.State = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetBindingVersion(v string) *QueryIotxDevicesResponse {
+	s.BindingVersion = &v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetDevices(v []*BindQueryDevices) *QueryIotxDevicesResponse {
+	s.Devices = v
+	return s
+}
+
+func (s *QueryIotxDevicesResponse) SetNextCursor(v string) *QueryIotxDevicesResponse {
+	s.NextCursor = &v
+	return s
+}
+
+type BindIotxDevicesRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 个人会话凭据，≤128 字符
+	ConsumerToken *string `json:"consumer_token,omitempty" xml:"consumer_token,omitempty" require:"true"`
+	// 幂等操作号，≤128 字符
+	OperationId *string `json:"operation_id,omitempty" xml:"operation_id,omitempty" require:"true"`
+	// 信任设备 ID，≤128 字符；与 trustProductKey+deviceName 二选一
+	TrustDeviceId *string `json:"trust_device_id,omitempty" xml:"trust_device_id,omitempty"`
+	// 信任产品 Key，≤128 字符；需与 deviceName 同时传
+	TrustProductKey *string `json:"trust_product_key,omitempty" xml:"trust_product_key,omitempty" require:"true"`
+	// 设备名称，≤255 字符；需与 trustProductKey 同时传
+	DeviceName *string `json:"device_name,omitempty" xml:"device_name,omitempty" require:"true"`
+}
+
+func (s BindIotxDevicesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BindIotxDevicesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *BindIotxDevicesRequest) SetAuthToken(v string) *BindIotxDevicesRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *BindIotxDevicesRequest) SetProductInstanceId(v string) *BindIotxDevicesRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *BindIotxDevicesRequest) SetConsumerToken(v string) *BindIotxDevicesRequest {
+	s.ConsumerToken = &v
+	return s
+}
+
+func (s *BindIotxDevicesRequest) SetOperationId(v string) *BindIotxDevicesRequest {
+	s.OperationId = &v
+	return s
+}
+
+func (s *BindIotxDevicesRequest) SetTrustDeviceId(v string) *BindIotxDevicesRequest {
+	s.TrustDeviceId = &v
+	return s
+}
+
+func (s *BindIotxDevicesRequest) SetTrustProductKey(v string) *BindIotxDevicesRequest {
+	s.TrustProductKey = &v
+	return s
+}
+
+func (s *BindIotxDevicesRequest) SetDeviceName(v string) *BindIotxDevicesRequest {
+	s.DeviceName = &v
+	return s
+}
+
+type BindIotxDevicesResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 本次操作号
+	OperationId *string `json:"operation_id,omitempty" xml:"operation_id,omitempty"`
+	// 信任设备 ID
+	TrustDeviceId *string `json:"trust_device_id,omitempty" xml:"trust_device_id,omitempty"`
+	// BOUND
+	State *string `json:"state,omitempty" xml:"state,omitempty"`
+	// 绑定版本号（字符串）
+	BindingVersion *string `json:"binding_version,omitempty" xml:"binding_version,omitempty"`
+}
+
+func (s BindIotxDevicesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s BindIotxDevicesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *BindIotxDevicesResponse) SetReqMsgId(v string) *BindIotxDevicesResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *BindIotxDevicesResponse) SetResultCode(v string) *BindIotxDevicesResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *BindIotxDevicesResponse) SetResultMsg(v string) *BindIotxDevicesResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *BindIotxDevicesResponse) SetOperationId(v string) *BindIotxDevicesResponse {
+	s.OperationId = &v
+	return s
+}
+
+func (s *BindIotxDevicesResponse) SetTrustDeviceId(v string) *BindIotxDevicesResponse {
+	s.TrustDeviceId = &v
+	return s
+}
+
+func (s *BindIotxDevicesResponse) SetState(v string) *BindIotxDevicesResponse {
+	s.State = &v
+	return s
+}
+
+func (s *BindIotxDevicesResponse) SetBindingVersion(v string) *BindIotxDevicesResponse {
+	s.BindingVersion = &v
+	return s
+}
+
+type UnbindIotxDevicesRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 个人会话凭据，≤128 字符
+	ConsumerToken *string `json:"consumer_token,omitempty" xml:"consumer_token,omitempty" require:"true"`
+	// 信任设备 ID，≤128 字符
+	TrustDeviceId *string `json:"trust_device_id,omitempty" xml:"trust_device_id,omitempty" require:"true"`
+	// 幂等操作号，≤128 字符
+	OperationId *string `json:"operation_id,omitempty" xml:"operation_id,omitempty" require:"true"`
+	// 当前绑定版本，必须与 bindingVersion 一致
+	ExpectedVersion *string `json:"expected_version,omitempty" xml:"expected_version,omitempty" require:"true"`
+}
+
+func (s UnbindIotxDevicesRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnbindIotxDevicesRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UnbindIotxDevicesRequest) SetAuthToken(v string) *UnbindIotxDevicesRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesRequest) SetProductInstanceId(v string) *UnbindIotxDevicesRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesRequest) SetConsumerToken(v string) *UnbindIotxDevicesRequest {
+	s.ConsumerToken = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesRequest) SetTrustDeviceId(v string) *UnbindIotxDevicesRequest {
+	s.TrustDeviceId = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesRequest) SetOperationId(v string) *UnbindIotxDevicesRequest {
+	s.OperationId = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesRequest) SetExpectedVersion(v string) *UnbindIotxDevicesRequest {
+	s.ExpectedVersion = &v
+	return s
+}
+
+type UnbindIotxDevicesResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 本次操作号
+	OperationId *string `json:"operation_id,omitempty" xml:"operation_id,omitempty"`
+	// 信任设备 ID
+	TrustDeviceId *string `json:"trust_device_id,omitempty" xml:"trust_device_id,omitempty"`
+	// string	UNBOUND
+	State *string `json:"state,omitempty" xml:"state,omitempty"`
+	// 解绑后的绑定版本号（原版本 +1）
+	BindingVersion *string `json:"binding_version,omitempty" xml:"binding_version,omitempty"`
+}
+
+func (s UnbindIotxDevicesResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UnbindIotxDevicesResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UnbindIotxDevicesResponse) SetReqMsgId(v string) *UnbindIotxDevicesResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesResponse) SetResultCode(v string) *UnbindIotxDevicesResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesResponse) SetResultMsg(v string) *UnbindIotxDevicesResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesResponse) SetOperationId(v string) *UnbindIotxDevicesResponse {
+	s.OperationId = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesResponse) SetTrustDeviceId(v string) *UnbindIotxDevicesResponse {
+	s.TrustDeviceId = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesResponse) SetState(v string) *UnbindIotxDevicesResponse {
+	s.State = &v
+	return s
+}
+
+func (s *UnbindIotxDevicesResponse) SetBindingVersion(v string) *UnbindIotxDevicesResponse {
+	s.BindingVersion = &v
+	return s
+}
+
 type QueryIotplatformPurchaseorderRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
@@ -50727,6 +51525,10 @@ type DetailIotsuccessExpertResponse struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty" require:"true"`
 	// 依赖状态：READY/DISABLED/DEPENDENCY_UNAVAILABLE
 	Availability *string `json:"availability,omitempty" xml:"availability,omitempty" require:"true"`
+	// 已授权Skill明细（名称与描述）
+	Skills []*OpenApiExpertAssetDetail `json:"skills,omitempty" xml:"skills,omitempty" require:"true" type:"Repeated"`
+	// 已授权MCP明细（名称与描述）
+	Mcps []*OpenApiExpertAssetDetail `json:"mcps,omitempty" xml:"mcps,omitempty" require:"true" type:"Repeated"`
 }
 
 func (s DetailIotsuccessExpertResponse) String() string {
@@ -50794,6 +51596,16 @@ func (s *DetailIotsuccessExpertResponse) SetEnabled(v bool) *DetailIotsuccessExp
 
 func (s *DetailIotsuccessExpertResponse) SetAvailability(v string) *DetailIotsuccessExpertResponse {
 	s.Availability = &v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetSkills(v []*OpenApiExpertAssetDetail) *DetailIotsuccessExpertResponse {
+	s.Skills = v
+	return s
+}
+
+func (s *DetailIotsuccessExpertResponse) SetMcps(v []*OpenApiExpertAssetDetail) *DetailIotsuccessExpertResponse {
+	s.Mcps = v
 	return s
 }
 
@@ -51508,6 +52320,90 @@ func (s *ImportIotsuccessExpertResponse) SetAvailability(v string) *ImportIotsuc
 
 func (s *ImportIotsuccessExpertResponse) SetAssets(v []*OpenApiExpertImportAssetItem) *ImportIotsuccessExpertResponse {
 	s.Assets = v
+	return s
+}
+
+type DeleteIotsuccessExpertRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 云实例ID，认证租户内归属校验
+	InstanceId *string `json:"instance_id,omitempty" xml:"instance_id,omitempty" require:"true"`
+	// 待删除的客户专家ID
+	ExpertId *string `json:"expert_id,omitempty" xml:"expert_id,omitempty" require:"true"`
+	// 乐观修订号，必须与专家当前修订一致
+	ExpectedRevision *string `json:"expected_revision,omitempty" xml:"expected_revision,omitempty" require:"true"`
+}
+
+func (s DeleteIotsuccessExpertRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteIotsuccessExpertRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteIotsuccessExpertRequest) SetAuthToken(v string) *DeleteIotsuccessExpertRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertRequest) SetProductInstanceId(v string) *DeleteIotsuccessExpertRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertRequest) SetInstanceId(v string) *DeleteIotsuccessExpertRequest {
+	s.InstanceId = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertRequest) SetExpertId(v string) *DeleteIotsuccessExpertRequest {
+	s.ExpertId = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertRequest) SetExpectedRevision(v string) *DeleteIotsuccessExpertRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+type DeleteIotsuccessExpertResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 是否删除成功，恒为true
+	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty" require:"true"`
+}
+
+func (s DeleteIotsuccessExpertResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteIotsuccessExpertResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteIotsuccessExpertResponse) SetReqMsgId(v string) *DeleteIotsuccessExpertResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertResponse) SetResultCode(v string) *DeleteIotsuccessExpertResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertResponse) SetResultMsg(v string) *DeleteIotsuccessExpertResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DeleteIotsuccessExpertResponse) SetDeleted(v bool) *DeleteIotsuccessExpertResponse {
+	s.Deleted = &v
 	return s
 }
 
@@ -66754,7 +67650,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.23.2"),
+				"sdk_version":      tea.String("1.23.4"),
 				"_prod_code":       tea.String("BOT"),
 				"_prod_channel":    tea.String("undefined"),
 			}
@@ -75904,6 +76800,258 @@ func (client *Client) PushElectrocarAipanelskinEx(request *PushElectrocarAipanel
 
 // Description:
 //
+// Description: 发送短信验证码
+//
+// Summary: 发送短信验证码
+func (client *Client) PublishUcAuth(request *PublishUcAuthRequest) (_result *PublishUcAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PublishUcAuthResponse{}
+	_body, _err := client.PublishUcAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 发送短信验证码
+//
+// Summary: 发送短信验证码
+func (client *Client) PublishUcAuthEx(request *PublishUcAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *PublishUcAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &PublishUcAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.uc.auth.publish"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短信验证码登录
+//
+// Summary: 短信验证码登录
+func (client *Client) LoginUcAuth(request *LoginUcAuthRequest) (_result *LoginUcAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &LoginUcAuthResponse{}
+	_body, _err := client.LoginUcAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 短信验证码登录
+//
+// Summary: 短信验证码登录
+func (client *Client) LoginUcAuthEx(request *LoginUcAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *LoginUcAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &LoginUcAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.uc.auth.login"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 合作方票据换会话
+//
+// Summary: 合作方票据换会话
+func (client *Client) ExecUcAuth(request *ExecUcAuthRequest) (_result *ExecUcAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExecUcAuthResponse{}
+	_body, _err := client.ExecUcAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 合作方票据换会话
+//
+// Summary: 合作方票据换会话
+func (client *Client) ExecUcAuthEx(request *ExecUcAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ExecUcAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &ExecUcAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.uc.auth.exec"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 退出登录
+//
+// Summary: 退出登录
+func (client *Client) LogoutUcAuth(request *LogoutUcAuthRequest) (_result *LogoutUcAuthResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &LogoutUcAuthResponse{}
+	_body, _err := client.LogoutUcAuthEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 退出登录
+//
+// Summary: 退出登录
+func (client *Client) LogoutUcAuthEx(request *LogoutUcAuthRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *LogoutUcAuthResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &LogoutUcAuthResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.uc.auth.logout"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询设备 / 操作回执
+//
+// Summary: 查询设备 / 操作回执
+func (client *Client) QueryIotxDevices(request *QueryIotxDevicesRequest) (_result *QueryIotxDevicesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryIotxDevicesResponse{}
+	_body, _err := client.QueryIotxDevicesEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 查询设备 / 操作回执
+//
+// Summary: 查询设备 / 操作回执
+func (client *Client) QueryIotxDevicesEx(request *QueryIotxDevicesRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryIotxDevicesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryIotxDevicesResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotx.devices.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 绑定设备
+//
+// Summary: 绑定设备
+func (client *Client) BindIotxDevices(request *BindIotxDevicesRequest) (_result *BindIotxDevicesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &BindIotxDevicesResponse{}
+	_body, _err := client.BindIotxDevicesEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 绑定设备
+//
+// Summary: 绑定设备
+func (client *Client) BindIotxDevicesEx(request *BindIotxDevicesRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *BindIotxDevicesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &BindIotxDevicesResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotx.devices.bind"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 解绑设备
+//
+// Summary: 解绑设备
+func (client *Client) UnbindIotxDevices(request *UnbindIotxDevicesRequest) (_result *UnbindIotxDevicesResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UnbindIotxDevicesResponse{}
+	_body, _err := client.UnbindIotxDevicesEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 解绑设备
+//
+// Summary: 解绑设备
+func (client *Client) UnbindIotxDevicesEx(request *UnbindIotxDevicesRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UnbindIotxDevicesResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &UnbindIotxDevicesResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotx.devices.unbind"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
 // Description: 根据设备串号查询采购设备
 //
 // Summary: 根据设备串号查询采购设备
@@ -77983,6 +79131,42 @@ func (client *Client) ImportIotsuccessExpertEx(request *ImportIotsuccessExpertRe
 	}
 	_result = &ImportIotsuccessExpertResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.import"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 删除客户专家及其自有内置资产
+//
+// Summary: I-0166 删除客户专家及其自有内置资产
+func (client *Client) DeleteIotsuccessExpert(request *DeleteIotsuccessExpertRequest) (_result *DeleteIotsuccessExpertResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteIotsuccessExpertResponse{}
+	_body, _err := client.DeleteIotsuccessExpertEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: I-0166 删除客户专家及其自有内置资产
+//
+// Summary: I-0166 删除客户专家及其自有内置资产
+func (client *Client) DeleteIotsuccessExpertEx(request *DeleteIotsuccessExpertRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteIotsuccessExpertResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DeleteIotsuccessExpertResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("blockchain.bot.iotsuccess.expert.delete"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
