@@ -126,7 +126,7 @@ public class Client {
                     new TeaPair("req_msg_id", com.antgroup.antchain.openapi.antchain.util.AntchainUtils.getNonce()),
                     new TeaPair("access_key", _accessKeyId),
                     new TeaPair("base_sdk_version", "TeaSDK-2.0"),
-                    new TeaPair("sdk_version", "1.23.4"),
+                    new TeaPair("sdk_version", "1.23.5"),
                     new TeaPair("_prod_code", "BOT"),
                     new TeaPair("_prod_channel", "undefined")
                 );
@@ -5649,6 +5649,342 @@ public class Client {
     public UnbindIotxDevicesResponse unbindIotxDevicesEx(UnbindIotxDevicesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.iotx.devices.unbind", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UnbindIotxDevicesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 开通或续办客户
+     * Summary: 开通或续办客户</p>
+     */
+    public CreateBadgeSubtenantResponse createBadgeSubtenant(CreateBadgeSubtenantRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createBadgeSubtenantEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 开通或续办客户
+     * Summary: 开通或续办客户</p>
+     */
+    public CreateBadgeSubtenantResponse createBadgeSubtenantEx(CreateBadgeSubtenantRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenant.create", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CreateBadgeSubtenantResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询客户开通回执
+     * Summary: 查询客户开通回执</p>
+     */
+    public OperationBadgeSubtenantResponse operationBadgeSubtenant(OperationBadgeSubtenantRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.operationBadgeSubtenantEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询客户开通回执
+     * Summary: 查询客户开通回执</p>
+     */
+    public OperationBadgeSubtenantResponse operationBadgeSubtenantEx(OperationBadgeSubtenantRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenant.operation", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new OperationBadgeSubtenantResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 直属客户分页
+     * Summary: 直属客户分页</p>
+     */
+    public ListBadgeSubtenantResponse listBadgeSubtenant(ListBadgeSubtenantRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listBadgeSubtenantEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 直属客户分页
+     * Summary: 直属客户分页</p>
+     */
+    public ListBadgeSubtenantResponse listBadgeSubtenantEx(ListBadgeSubtenantRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenant.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListBadgeSubtenantResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 直属客户详情
+     * Summary: 直属客户详情</p>
+     */
+    public DetailBadgeSubtenantResponse detailBadgeSubtenant(DetailBadgeSubtenantRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.detailBadgeSubtenantEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 直属客户详情
+     * Summary: 直属客户详情</p>
+     */
+    public DetailBadgeSubtenantResponse detailBadgeSubtenantEx(DetailBadgeSubtenantRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenant.detail", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DetailBadgeSubtenantResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 获取设备分页
+     * Summary: 获取设备分页</p>
+     */
+    public PageBadgeDevicesResponse pageBadgeDevices(PageBadgeDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.pageBadgeDevicesEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 获取设备分页
+     * Summary: 获取设备分页</p>
+     */
+    public PageBadgeDevicesResponse pageBadgeDevicesEx(PageBadgeDevicesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.devices.page", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new PageBadgeDevicesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 设备详情或扫码预览
+     * Summary: 设备详情或扫码预览</p>
+     */
+    public DetailBadgeDevicesResponse detailBadgeDevices(DetailBadgeDevicesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.detailBadgeDevicesEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 设备详情或扫码预览
+     * Summary: 设备详情或扫码预览</p>
+     */
+    public DetailBadgeDevicesResponse detailBadgeDevicesEx(DetailBadgeDevicesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.devices.detail", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DetailBadgeDevicesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 员工领取或管理员代绑
+     * Summary: 员工领取或管理员代绑</p>
+     */
+    public BindBadgeWearResponse bindBadgeWear(BindBadgeWearRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.bindBadgeWearEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 员工领取或管理员代绑
+     * Summary: 员工领取或管理员代绑</p>
+     */
+    public BindBadgeWearResponse bindBadgeWearEx(BindBadgeWearRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.wear.bind", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new BindBadgeWearResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 员工退牌或管理员代退
+     * Summary: 员工退牌或管理员代退</p>
+     */
+    public UnbindBadgeWearResponse unbindBadgeWear(UnbindBadgeWearRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.unbindBadgeWearEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 员工退牌或管理员代退
+     * Summary: 员工退牌或管理员代退</p>
+     */
+    public UnbindBadgeWearResponse unbindBadgeWearEx(UnbindBadgeWearRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.wear.unbind", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new UnbindBadgeWearResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 按离职截止时间批量退牌
+     * Summary: 按离职截止时间批量退牌</p>
+     */
+    public ExpireBadgeWearResponse expireBadgeWear(ExpireBadgeWearRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.expireBadgeWearEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 按离职截止时间批量退牌
+     * Summary: 按离职截止时间批量退牌</p>
+     */
+    public ExpireBadgeWearResponse expireBadgeWearEx(ExpireBadgeWearRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.wear.expire", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ExpireBadgeWearResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询领退或离职回执
+     * Summary: 查询领退或离职回执</p>
+     */
+    public DetailBadgeWearoperationsResponse detailBadgeWearoperations(DetailBadgeWearoperationsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.detailBadgeWearoperationsEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询领退或离职回执
+     * Summary: 查询领退或离职回执</p>
+     */
+    public DetailBadgeWearoperationsResponse detailBadgeWearoperationsEx(DetailBadgeWearoperationsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.wearoperations.detail", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new DetailBadgeWearoperationsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询设备佩戴历史
+     * Summary: 查询设备佩戴历史</p>
+     */
+    public HistoryBadgeWearResponse historyBadgeWear(HistoryBadgeWearRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.historyBadgeWearEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询设备佩戴历史
+     * Summary: 查询设备佩戴历史</p>
+     */
+    public HistoryBadgeWearResponse historyBadgeWearEx(HistoryBadgeWearRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.wear.history", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new HistoryBadgeWearResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询 IAM 成员候选
+     * Summary: 查询 IAM 成员候选</p>
+     */
+    public CandidatesBadgeSubtenantmemberResponse candidatesBadgeSubtenantmember(CandidatesBadgeSubtenantmemberRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.candidatesBadgeSubtenantmemberEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询 IAM 成员候选
+     * Summary: 查询 IAM 成员候选</p>
+     */
+    public CandidatesBadgeSubtenantmemberResponse candidatesBadgeSubtenantmemberEx(CandidatesBadgeSubtenantmemberRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenantmember.candidates", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new CandidatesBadgeSubtenantmemberResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询 UC 成员
+     * Summary: 查询 UC 成员</p>
+     */
+    public ListBadgeSubtenantmemberResponse listBadgeSubtenantmember(ListBadgeSubtenantmemberRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listBadgeSubtenantmemberEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 查询 UC 成员
+     * Summary: 查询 UC 成员</p>
+     */
+    public ListBadgeSubtenantmemberResponse listBadgeSubtenantmemberEx(ListBadgeSubtenantmemberRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenantmember.list", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new ListBadgeSubtenantmemberResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 录入或复用成员
+     * Summary: 录入或复用成员</p>
+     */
+    public OnboardBadgeSubtenantmemberResponse onboardBadgeSubtenantmember(OnboardBadgeSubtenantmemberRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.onboardBadgeSubtenantmemberEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 录入或复用成员
+     * Summary: 录入或复用成员</p>
+     */
+    public OnboardBadgeSubtenantmemberResponse onboardBadgeSubtenantmemberEx(OnboardBadgeSubtenantmemberRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenantmember.onboard", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new OnboardBadgeSubtenantmemberResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 同步成员资料
+     * Summary: 同步成员资料</p>
+     */
+    public SyncBadgeSubtenantmemberResponse syncBadgeSubtenantmember(SyncBadgeSubtenantmemberRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.syncBadgeSubtenantmemberEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 同步成员资料
+     * Summary: 同步成员资料</p>
+     */
+    public SyncBadgeSubtenantmemberResponse syncBadgeSubtenantmemberEx(SyncBadgeSubtenantmemberRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenantmember.sync", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new SyncBadgeSubtenantmemberResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 启停成员工牌授权
+     * Summary: 启停成员工牌授权</p>
+     */
+    public StatusBadgeSubtenantmemberResponse statusBadgeSubtenantmember(StatusBadgeSubtenantmemberRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.statusBadgeSubtenantmemberEx(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Description: 启停成员工牌授权
+     * Summary: 启停成员工牌授权</p>
+     */
+    public StatusBadgeSubtenantmemberResponse statusBadgeSubtenantmemberEx(StatusBadgeSubtenantmemberRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        return TeaModel.toModel(this.doRequest("1.0", "blockchain.bot.badge.subtenantmember.status", "HTTPS", "POST", "/gateway.do", TeaModel.buildMap(request), headers, runtime), new StatusBadgeSubtenantmemberResponse());
     }
 
     /**
